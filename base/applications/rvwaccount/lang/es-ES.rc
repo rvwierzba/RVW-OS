@@ -1,0 +1,30 @@
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Cuenta"
+    IDS_CONNECT "Iniciar sesión con Google\nAbre la página de Google en Firefox"
+    IDS_NOT_CONNECTED "Conecte su cuenta de Google"
+    IDS_NOT_CONNECTED_TEXT "Es opcional. RVW OS usa su nombre y su foto en el menú y en Configuración, y ofrece Google Drive y la conexión con su teléfono.\n\nUsted sigue entrando en el equipo como antes, incluso sin internet."
+    IDS_HELLO "Hola, "
+    IDS_CONNECTED_TEXT "Su cuenta está conectada. ¿Qué quiere hacer?"
+    IDS_DRIVE "Abrir Google Drive\nEn Firefox"
+    IDS_DRIVE_APP "Instalar el programa de Google Drive\nMantiene sus archivos en una carpeta"
+    IDS_ANTIGRAVITY "Instalar Google Antigravity\nCree programas y textos con la IA de Google"
+    IDS_PHONE "Conectar un teléfono Android\nInstala KDE Connect: notificaciones, archivos y copiar y pegar"
+    IDS_DISCONNECT "Desconectar\nQuita el nombre y la foto de este equipo"
+    IDS_WAITING "Continúe en Firefox"
+    IDS_WAITING_TEXT "Elija su cuenta en la página de Google. Esta ventana se cierra sola."
+    IDS_FAILED "La cuenta no se conectó"
+    IDS_FAILED_TEXT "Compruebe la conexión a internet y vuelva a intentarlo cuando quiera, en Configuración, Cuentas."
+    IDS_INSTALLING_DRIVE "Instalando Google Drive"
+    IDS_INSTALLING_ANTIGRAVITY "Instalando Google Antigravity"
+    IDS_INSTALLING_PHONE "Instalando KDE Connect"
+    IDS_INSTALLING_TEXT "Se descarga de su editor. Tarda unos minutos."
+    IDS_INSTALLED "Listo"
+    IDS_INSTALLED_TEXT "El programa está en el menú. La primera vez, inicie sesión en él con su cuenta."
+    IDS_INSTALL_FAILED "El programa no se instaló"
+    IDS_INSTALL_FAILED_TEXT "Compruebe la conexión a internet. Algunos programas todavía no funcionan en RVW OS."
+    IDS_PAGE_DONE "Todo listo. Ya puede cerrar esta página."
+    IDS_PAGE_DENIED "La cuenta no se conectó. Ya puede cerrar esta página."
+END

@@ -956,4 +956,11 @@ BuildUpdate(PageBuilder &page)
                     if (!WriteDword(HKEY_LOCAL_MACHINE, UPDATE_KEY, L"Enabled", on != 0))
                         ShowError(host->Window(), ERROR_ACCESS_DENIED);
                 }).Enabled = admin;
+    page.Toggle(Str(IDS_UPDATE_APPS), Str(IDS_UPDATE_APPS_DESC), L"apps_list_20_regular",
+                ReadDword(HKEY_LOCAL_MACHINE, UPDATE_KEY, L"Apps", 1) != 0,
+                [host](int on)
+                {
+                    if (!WriteDword(HKEY_LOCAL_MACHINE, UPDATE_KEY, L"Apps", on != 0))
+                        ShowError(host->Window(), ERROR_ACCESS_DENIED);
+                }).Enabled = admin;
 }

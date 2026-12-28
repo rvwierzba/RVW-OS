@@ -266,6 +266,11 @@ BuildAccounts(PageBuilder &page)
     page.Navigate(Str(IDS_PAGE_SIGNIN), Str(IDS_SIGNIN_DESC), L"key_20_regular", PageId::SignIn).Keywords =
         Str(IDS_SIGNIN_KEYWORDS);
     page.Navigate(Str(IDS_PAGE_OTHER_USERS), Str(IDS_OTHER_USERS_DESC), L"people_20_regular", PageId::OtherUsers);
+    if (SearchPathW(NULL, L"rvwaccount.exe", NULL, 0, NULL, NULL))
+    {
+        page.Link(Str(IDS_ACCOUNT_GOOGLE), Str(IDS_ACCOUNT_GOOGLE_DESC), L"person_20_regular",
+                  [](int) { Launch(L"rvwaccount.exe"); });
+    }
     page.Link(Str(IDS_LOCK_NOW), Str(IDS_LOCK_NOW_DESC), L"lock_closed_20_regular", [](int) { LockWorkStation(); });
 }
 

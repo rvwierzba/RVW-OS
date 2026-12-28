@@ -1,0 +1,7 @@
+/* Written by CMake from the client that Google gave to RVW OS; it stays out of the repository */
+#pragma once
+
+#define GOOGLE_CLIENT_ID "@GOOGLE_CLIENT_ID@"
+#define GOOGLE_CLIENT_SECRET "@GOOGLE_CLIENT_SECRET@"
+#define GOOGLE_AUTH_URL "@GOOGLE_AUTH_URL@"
+#define GOOGLE_TOKEN_URL "@GOOGLE_TOKEN_URL@"

@@ -327,7 +327,8 @@ public:
         m_IndexReady(false)
     {
         ULONG length = _countof(m_User);
-        if (!GetUserNameExW(NameDisplay, m_User, &length) || !m_User[0])
+        if (!ShellFrame::GetAccountName(m_User, length) &&
+            (!GetUserNameExW(NameDisplay, m_User, &length) || !m_User[0]))
         {
             DWORD size = _countof(m_User);
             if (!GetUserNameW(m_User, &size))
@@ -2234,8 +2235,12 @@ private:
             canvas.FillRound(tile, m_Theme.ScaleF(8.0f), GlassTint(TopLevel(m_Page) == PageId::Accounts ? 26 : 13));
         SetRect(&avatar, tile.left + m_Theme.Scale(10), (tile.top + tile.bottom - m_Theme.Scale(44)) / 2,
                 tile.left + m_Theme.Scale(54), (tile.top + tile.bottom + m_Theme.Scale(44)) / 2);
-        canvas.FillRound(avatar, m_Theme.ScaleF(22.0f), GlassTint(26));
-        CenterIcon(canvas, avatar, m_Theme.Scale(20), L"person_20_regular", Glass(GlassTone::Text));
+        canvas.Graphics().Flush(Gdiplus::FlushIntentionSync);
+        if (!ShellFrame::DrawAccountPicture(canvas.Dc(), avatar))
+        {
+            canvas.FillRound(avatar, m_Theme.ScaleF(22.0f), GlassTint(26));
+            CenterIcon(canvas, avatar, m_Theme.Scale(20), L"person_20_regular", Glass(GlassTone::Text));
+        }
         name.left = avatar.right + m_Theme.Scale(12);
         name.right = name.left + AccountTextWidth();
         name.top = top;
@@ -3074,7 +3079,7 @@ private:
             if (row.Icon)
                 CenterIcon(canvas, hero.Badge, m_Theme.Scale(48), row.Icon, c.Link);
         }
-        else
+        else if (m_Page != PageId::Accounts || !ShellFrame::DrawAccountPicture(canvas.Dc(), hero.Badge))
         {
             canvas.FillEllipse(hero.Badge, c.Accent);
             CenterIcon(canvas, hero.Badge, m_Theme.Scale(20), row.Icon ? row.Icon : L"info_20_regular", c.AccentText);

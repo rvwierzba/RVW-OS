@@ -923,4 +923,8 @@
 #define IDS_POWER_BALANCED             1072
 #define IDS_POWER_SAVER                1073
 #define IDS_POWER_PERFORMANCE          1074
+#define IDS_UPDATE_APPS                1075
+#define IDS_UPDATE_APPS_DESC           1076
+#define IDS_ACCOUNT_GOOGLE             1077
+#define IDS_ACCOUNT_GOOGLE_DESC        1078
 #define IDR_OPENH264_LICENSE           2001

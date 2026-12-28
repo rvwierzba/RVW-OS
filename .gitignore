@@ -29,3 +29,4 @@ feeds.conf
 /submodules/openssl/
 /submodules/winui/
 __pycache__/
+client_secret*.json
