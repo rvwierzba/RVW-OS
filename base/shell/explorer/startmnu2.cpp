@@ -352,6 +352,28 @@ SM2FindChild(SM2ITEM *pParent, LPCWSTR pszName, BOOL bFolder)
     return NULL;
 }
 
+/* The disk keeps the English names of these folders; shell32 has the names to show */
+static VOID
+SM2GetFolderName(LPCWSTR pszFolder, LPWSTR pszName, UINT cchName)
+{
+    static const struct { LPCWSTR Folder; UINT Name; } Known[] =
+    {
+        { L"Administrative Tools", 67 /* IDS_ADMINTOOLS */ },
+        { L"StartUp", 48 /* IDS_STARTUP */ },
+    };
+    WCHAR szPath[MAX_PATH];
+
+    StringCchCopyW(pszName, cchName, pszFolder);
+    for (UINT i = 0; i < _countof(Known); i++)
+    {
+        if (!lstrcmpiW(pszFolder, Known[i].Folder) &&
+            LoadStringW(GetModuleHandleW(L"shell32.dll"), Known[i].Name, szPath, _countof(szPath)))
+        {
+            StringCchCopyW(pszName, cchName, PathFindFileNameW(szPath));
+        }
+    }
+}
+
 static VOID
 SM2EnumFolder(LPCWSTR pszDir, SM2ITEM *pParent, BOOL bFilesOnly)
 {
@@ -371,6 +393,9 @@ SM2EnumFolder(LPCWSTR pszDir, SM2ITEM *pParent, BOOL bFilesOnly)
             continue;
         if (wfd.dwFileAttributes & FILE_ATTRIBUTE_HIDDEN)
             continue;
+        /* PowerShell opens in the Terminal; its own shortcut would be a second terminal */
+        if (!_wcsnicmp(wfd.cFileName, L"PowerShell", 10) && (!wfd.cFileName[10] || wfd.cFileName[10] == L' '))
+            continue;
 
         WCHAR szFull[MAX_PATH];
         StringCchPrintfW(szFull, _countof(szFull), L"%s\\%s", pszDir, wfd.cFileName);
@@ -379,12 +404,14 @@ SM2EnumFolder(LPCWSTR pszDir, SM2ITEM *pParent, BOOL bFilesOnly)
         {
             if (bFilesOnly)
                 continue;
-            SM2ITEM *pFolder = SM2FindChild(pParent, wfd.cFileName, TRUE);
+            WCHAR szFolder[MAX_PATH];
+            SM2GetFolderName(wfd.cFileName, szFolder, _countof(szFolder));
+            SM2ITEM *pFolder = SM2FindChild(pParent, szFolder, TRUE);
             if (!pFolder)
             {
                 pFolder = new SM2ITEM();
                 pFolder->bFolder = TRUE;
-                pFolder->szName = wfd.cFileName;
+                pFolder->szName = szFolder;
                 pFolder->szPath = szFull;
                 pParent->Children.Add(pFolder);
             }
@@ -1688,7 +1715,9 @@ public:
                 }
 
                 Grouped[j] = TRUE;
-                if (LastUsed[j] > linkTime)
+                /* When none was opened directly, the shortest name is the program itself and not one of its tasks */
+                if (LastUsed[j] > linkTime ||
+                    (!linkTime && m_Flat[j]->szName.GetLength() < m_Flat[representative]->szName.GetLength()))
                 {
                     representative = j;
                     linkTime = LastUsed[j];
@@ -1698,6 +1727,18 @@ public:
                 LastUsed[j] = 0;
             }
             LastUsed[representative] = groupTime;
+        }
+
+        /* The way to remove a program or its private window is no program to suggest */
+        static const PCWSTR Secondary[] = { L"uninstall", L"desinstal", L"private browsing", L"navega\u00E7\u00E3o privativa",
+                                            L"navegaci\u00F3n privada" };
+        for (SIZE_T i = 0; i < m_Flat.GetCount(); i++)
+        {
+            for (SIZE_T j = 0; j < _countof(Secondary); j++)
+            {
+                if (StrStrIW(m_Flat[i]->szName, Secondary[j]))
+                    LastUsed[i] = 0;
+            }
         }
 
         CAtlArray<BOOL> Used;
@@ -2882,6 +2923,10 @@ public:
     VOID DrawEarzuAvatar(HDC hdc, const RECT &rcPic)
     {
         WCHAR szInitial[2] = { m_szUser[0], UNICODE_NULL };
+
+        if (ShellFrame::DrawAccountPicture(hdc, rcPic))
+            return;
+
         Gdiplus::Graphics Graphics(hdc);
         Gdiplus::RectF Bounds((Gdiplus::REAL)rcPic.left, (Gdiplus::REAL)rcPic.top,
                               (Gdiplus::REAL)(rcPic.right - rcPic.left), (Gdiplus::REAL)(rcPic.bottom - rcPic.top));
@@ -2926,7 +2971,10 @@ public:
 
                 EzHover(hdc, rc, (rc.bottom - rc.top) / 2, base, alpha, bPressed);
                 DrawEarzuAvatar(hdc, rcPic);
-                EzText(hdc, m_szUser, rcText, m_hFontBody, m_Ez.Text1, DT_LEFT);
+                WCHAR szName[256];
+
+                EzText(hdc, ShellFrame::GetAccountName(szName, _countof(szName)) ? szName : m_szUser, rcText, m_hFontBody,
+                       m_Ez.Text1, DT_LEFT);
             }
             else if (row.nType == SM2R_SHUTARROW)
             {

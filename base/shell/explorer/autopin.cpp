@@ -75,7 +75,8 @@ IsProgramLink(PCWSTR Path, CStringW &Target)
 {
     static const PCWSTR LinkWords[] = { L"uninstall", L"desinstal", L"remove ", L"readme", L"help", L"ajuda", L"ayuda",
                                         L"manual", L"changelog", L"license", L"website", L"release notes" };
-    static const PCWSTR FileWords[] = { L"unins", L"setup", L"install", L"update", L"repair", L"crash", L"helper" };
+    static const PCWSTR FileWords[] = { L"unins", L"setup", L"install", L"update", L"repair", L"crash", L"helper",
+                                        L"pwsh.exe" };
     WCHAR Windows[MAX_PATH];
 
     if (ContainsWord(PathFindFileNameW(Path), LinkWords, _countof(LinkWords)) ||

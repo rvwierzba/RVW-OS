@@ -39,6 +39,7 @@
 #include "wine/debug.h"
 #ifdef __LIBERNT__
 #include "wine/list.h"
+#include <libernt/taskbarappid.h>
 #endif
 
 WINE_DEFAULT_DEBUG_CHANNEL(shcore);
@@ -47,6 +48,9 @@ static DWORD shcore_tls;
 static IUnknown *process_ref;
 static SRWLOCK explicit_appid_lock = SRWLOCK_INIT;
 static WCHAR *explicit_appid;
+#ifdef __LIBERNT__
+static HANDLE explicit_appid_section;
+#endif
 
 #if (NTDDI_VERSION < NTDDI_WINTHRESHOLD)
 typedef enum
@@ -433,6 +437,27 @@ HRESULT WINAPI IUnknown_SetSite(IUnknown *obj, IUnknown *site)
     return hr;
 }
 
+#ifdef __LIBERNT__
+/* The taskbar reads the id of another process from this section, which lives as long as the process */
+static void publish_explicit_appid(const WCHAR *appid)
+{
+    WCHAR name[sizeof(TASKBAR_APPID_SECTION) / sizeof(WCHAR) + 8];
+    WCHAR *view;
+
+    if (lstrlenW(appid) >= TASKBAR_APPID_CHARS) return;
+    if (!explicit_appid_section)
+    {
+        wsprintfW(name, TASKBAR_APPID_SECTION, GetCurrentProcessId());
+        explicit_appid_section = CreateFileMappingW(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0,
+                                                    TASKBAR_APPID_CHARS * sizeof(WCHAR), name);
+        if (!explicit_appid_section) return;
+    }
+    if (!(view = MapViewOfFile(explicit_appid_section, FILE_MAP_WRITE, 0, 0, 0))) return;
+    lstrcpynW(view, appid, TASKBAR_APPID_CHARS);
+    UnmapViewOfFile(view);
+}
+#endif
+
 HRESULT WINAPI SetCurrentProcessExplicitAppUserModelID(const WCHAR *appid)
 {
     WCHAR *copy;
@@ -450,6 +475,9 @@ HRESULT WINAPI SetCurrentProcessExplicitAppUserModelID(const WCHAR *appid)
     AcquireSRWLockExclusive(&explicit_appid_lock);
     previous = explicit_appid;
     explicit_appid = copy;
+#ifdef __LIBERNT__
+    publish_explicit_appid(copy);
+#endif
     ReleaseSRWLockExclusive(&explicit_appid_lock);
 
     CoTaskMemFree(previous);

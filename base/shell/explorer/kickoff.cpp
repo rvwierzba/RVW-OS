@@ -1134,6 +1134,8 @@ public:
                                         Color(LntColorSetSelection, LntBackgroundNormal));
             rc = m_rcAvatar;
         }
+        if (ShellFrame::DrawAccountPicture(hdc, rc))
+            return;
         ShellFrame::FillRoundSmooth(hdc, rc, (float)(rc.right - rc.left) / 2.0f, Accent);
         InflateRect(&rc, -1, -1);
         ShellFrame::FillRoundSmooth(hdc, rc, (float)(rc.right - rc.left) / 2.0f, Mix(Accent, Back, 18));

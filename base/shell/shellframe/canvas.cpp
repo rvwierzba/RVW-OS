@@ -320,6 +320,46 @@ FillRoundSmooth(HDC hdc, const RECT &rc, float radius, COLORREF color)
     SettleAlpha(hdc, rc);
 }
 
+bool
+GetAccountName(LPWSTR name, DWORD length)
+{
+    DWORD size = length * sizeof(WCHAR);
+
+    return RegGetValueW(HKEY_CURRENT_USER, L"Software\\RVW OS\\Account", L"Name", RRF_RT_REG_SZ, NULL, name, &size) ==
+               ERROR_SUCCESS && name[0];
+}
+
+/* rvwaccount.exe leaves the picture of the Google account as a round bitmap with premultiplied alpha */
+bool
+DrawAccountPicture(HDC hdc, const RECT &rc)
+{
+    WCHAR path[MAX_PATH];
+    DWORD size = sizeof(path);
+    BLENDFUNCTION blend = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+    BITMAP info;
+    BOOL drawn = FALSE;
+
+    if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\RVW OS\\Account", L"Picture", RRF_RT_REG_SZ, NULL, path, &size) != ERROR_SUCCESS)
+        return false;
+    HBITMAP bitmap = (HBITMAP)LoadImageW(NULL, path, IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE | LR_CREATEDIBSECTION);
+    if (!bitmap)
+        return false;
+    HDC memory = CreateCompatibleDC(hdc);
+    if (memory && GetObjectW(bitmap, sizeof(info), &info) && info.bmBitsPixel == 32)
+    {
+        HGDIOBJ old = SelectObject(memory, bitmap);
+        int mode = SetStretchBltMode(hdc, HALFTONE);
+
+        drawn = GdiAlphaBlend(hdc, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top, memory, 0, 0, info.bmWidth,
+                              info.bmHeight, blend);
+        SetStretchBltMode(hdc, mode);
+        SelectObject(memory, old);
+    }
+    DeleteDC(memory);
+    DeleteObject(bitmap);
+    return drawn != FALSE;
+}
+
 void
 MarkGlassContent(HDC hdc, const RECT &rc)
 {

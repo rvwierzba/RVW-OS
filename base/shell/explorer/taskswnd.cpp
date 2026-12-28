@@ -201,6 +201,28 @@ GetWindowAppId(HWND hWnd, LPWSTR pszAppId, DWORD cchAppId)
     return Found;
 }
 
+static BOOL
+GetProcessAppId(DWORD dwProcessId, LPWSTR pszAppId, DWORD cchAppId)
+{
+    WCHAR szName[_countof(TASKBAR_APPID_SECTION) + 8];
+    HANDLE hSection;
+    LPCWSTR pszView;
+
+    pszAppId[0] = 0;
+    StringCchPrintfW(szName, _countof(szName), TASKBAR_APPID_SECTION, dwProcessId);
+    hSection = OpenFileMappingW(FILE_MAP_READ, FALSE, szName);
+    if (!hSection)
+        return FALSE;
+    pszView = (LPCWSTR)MapViewOfFile(hSection, FILE_MAP_READ, 0, 0, TASKBAR_APPID_CHARS * sizeof(WCHAR));
+    if (pszView)
+    {
+        StringCchCopyNW(pszAppId, cchAppId, pszView, TASKBAR_APPID_CHARS - 1);
+        UnmapViewOfFile(pszView);
+    }
+    CloseHandle(hSection);
+    return pszAppId[0] != 0;
+}
+
 typedef struct _TASK_GROUP
 {
     /* We have to use a linked list instead of an array so we don't have to
@@ -1116,17 +1138,25 @@ public:
         return NULL;
     }
 
+    PTASK_GROUP FindTaskGroupByAppId(IN PCWSTR pszAppId)
+    {
+        for (PTASK_GROUP TaskGroup = m_TaskGroups; TaskGroup; TaskGroup = TaskGroup->Next)
+        {
+            if (!_wcsicmp(TaskGroup->szAppId, pszAppId) || !_wcsicmp(TaskGroup->szPinAppId, pszAppId))
+                return TaskGroup;
+        }
+        return NULL;
+    }
+
     PTASK_GROUP FindPinGroup(IN PCWSTR pszTarget, IN PCWSTR pszAppId)
     {
         PTASK_GROUP TaskGroup;
 
         if (!pszAppId[0])
             return FindTaskGroupByKey(pszTarget);
-        for (TaskGroup = m_TaskGroups; TaskGroup; TaskGroup = TaskGroup->Next)
-        {
-            if (!_wcsicmp(TaskGroup->szAppId, pszAppId) || !_wcsicmp(TaskGroup->szPinAppId, pszAppId))
-                return TaskGroup;
-        }
+        TaskGroup = FindTaskGroupByAppId(pszAppId);
+        if (TaskGroup)
+            return TaskGroup;
         for (TaskGroup = m_TaskGroups; TaskGroup; TaskGroup = TaskGroup->Next)
         {
             if (!TaskGroup->szAppId[0] && !TaskGroup->szPinAppId[0] && !TaskGroup->IsPinned &&
@@ -2553,6 +2583,28 @@ public:
         return NULL;
     }
 
+    VOID GetTaskAppId(IN HWND hWnd, IN DWORD dwProcessId, OUT LPWSTR pszAppId, IN DWORD cchAppId)
+    {
+        WCHAR szExePath[MAX_PATH];
+        BOOL OfWindow = GetWindowAppId(hWnd, pszAppId, cchAppId);
+
+        if ((!OfWindow && !GetProcessAppId(dwProcessId, pszAppId, cchAppId)) || FindTaskGroupByAppId(pszAppId))
+            return;
+
+        /* An id that no button carries gives way to the program path, or a pin without an id would show the program twice */
+        if (OfWindow)
+        {
+            PTASK_GROUP Pin;
+
+            if (!GetTaskExePath(dwProcessId, szExePath, _countof(szExePath)))
+                return;
+            Pin = FindTaskGroupByPath(szExePath);
+            if (!Pin || !Pin->IsPinned || Pin->szPinAppId[0])
+                return;
+        }
+        pszAppId[0] = 0;
+    }
+
     PTASK_GROUP AddToTaskGroup(IN HWND hWnd)
     {
         DWORD dwProcessId;
@@ -2568,7 +2620,7 @@ public:
         }
 
         GetTaskExePath(dwProcessId, szExePath, _countof(szExePath));
-        GetWindowAppId(hWnd, szAppId, _countof(szAppId));
+        GetTaskAppId(hWnd, dwProcessId, szAppId, _countof(szAppId));
 
         TaskGroup = szAppId[0] ? NULL : FindLaunchingTaskGroup(dwProcessId);
         if (TaskGroup)
@@ -2875,10 +2927,12 @@ public:
     BOOL RegroupTaskItemByAppId(IN PTASK_ITEM TaskItem)
     {
         WCHAR szAppId[128];
+        DWORD dwProcessId = 0;
 
         if (!TaskItem->Group)
             return FALSE;
-        GetWindowAppId(TaskItem->hWnd, szAppId, _countof(szAppId));
+        GetWindowThreadProcessId(TaskItem->hWnd, &dwProcessId);
+        GetTaskAppId(TaskItem->hWnd, dwProcessId, szAppId, _countof(szAppId));
         if (_wcsicmp(szAppId, TaskItem->Group->szAppId) == 0)
             return FALSE;
 

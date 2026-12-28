@@ -49,6 +49,7 @@
 #include <ui/rosdlgs.h>
 #include <shellutils.h>
 #include <libernt/branding.h>
+#include <libernt/taskbarappid.h>
 #include <libernt/trayicons.h>
 
 typedef HRESULT(WINAPI *PFN_LNT_OPEN_ACTIVE_STYLE)(DWORD, HLNTSTYLE *);
