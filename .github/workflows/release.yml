@@ -3,7 +3,7 @@ run-name: RVW OS ${{ inputs.version || github.event.head_commit.message }}
 on:
   push:
     branches: [master]
-    paths-ignore: ['**.md', '.github/**', 'media/graphics/screenshots/**', 'scripts/rvw/**', 'docs/**']
+    paths-ignore: ['**.md', '.github/**', 'media/graphics/screenshots/**', 'scripts/rvw/**', 'docs/**', 'index.html', '.nojekyll']
   workflow_dispatch:
     inputs:
       version:
@@ -77,8 +77,8 @@ jobs:
       if: ${{ steps.cache_rosbe.outputs.cache-hit != 'true' }}
       run: sh /tmp/rosbe-bootstrap.sh
 
-    - name: Cache ccache
-      uses: actions/cache@v5
+    - name: Restore ccache
+      uses: actions/cache/restore@v5
       with:
         path: ccache
         key: release-ccache-${{ github.run_id }}
@@ -91,16 +91,23 @@ jobs:
       env:
         GOOGLE_CLIENT: ${{ secrets.RVW_GOOGLE_CLIENT }}
       run: |
-        # Without the secret the system is built without the Google sign-in
+        # Without a good secret the system is built without the Google sign-in
         OPTIONS="-DBUNDLED_PACKAGES=$PWD/packages"
-        if [ -n "$GOOGLE_CLIENT" ]; then
-          printf '%s' "$GOOGLE_CLIENT" > "$RUNNER_TEMP/google.json"
+        if python3 scripts/rvw/google_client.py "$RUNNER_TEMP/google.json"; then
           OPTIONS="$OPTIONS -DGOOGLE_CLIENT_FILE=$RUNNER_TEMP/google.json"
         fi
         export CCACHE_DIR="$PWD/ccache" CCACHE_BASEDIR="$PWD" CCACHE_MAXSIZE=3G CCACHE_SLOPPINESS=time_macros
         . "$HOME/.local/opt/rosbe/rosbe-env.sh"
         ./configure.sh --clang --release -a amd64 -DREACTOS_TARGET_NT=0xA00 -DENABLE_CCACHE=1 -DBOOTLOADER_WIM_RAMDISK=ON $OPTIONS
         ninja -C "$OUTPUT" liberntiso rvwiso
+
+    # Kept even when the build fails, so that the next one goes on from there
+    - name: Save ccache
+      if: ${{ always() && hashFiles('ccache/**') != '' }}
+      uses: actions/cache/save@v5
+      with:
+        path: ccache
+        key: release-ccache-${{ github.run_id }}-${{ github.run_attempt }}
 
     - name: Prepare the files to publish
       run: python3 scripts/rvw/release.py --iso "$OUTPUT/RVW-OS.iso" --update "$OUTPUT/LiberNT.iso" --version "$VERSION" --build "$GITHUB_RUN_NUMBER" --out release
