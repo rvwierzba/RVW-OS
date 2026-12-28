@@ -3,7 +3,7 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 IDD_RECOVERY DIALOGEX 0, 0, 260, 64
 STYLE DS_MODALFRAME | DS_CENTER | DS_SETFOREGROUND | WS_POPUP | WS_CAPTION | WS_VISIBLE
 EXSTYLE WS_EX_TOPMOST
-CAPTION "Windows Error Reporting"
+CAPTION "RVW OS"
 FONT 8, "MS Shell Dlg"
 BEGIN
     LTEXT "", IDC_RECOVERY_TEXT, 8, 8, 244, 28
@@ -14,5 +14,5 @@ STRINGTABLE
 BEGIN
     IDS_RECOVERING "Recovering your information from %s..."
     IDS_CANCELLING "Cancelling the recovery of %s..."
-    IDS_STOPPED_WORKING "%s has stopped working\n\nA problem caused the program to stop working correctly. Windows will close the program.\n\nDo you want to save a crash dump for debugging in %s?"
+    IDS_STOPPED_WORKING "%s has stopped working\n\nRVW OS will close the program. What you did not save in it may be lost.\n\nDo you want to keep a report of the error in %s?"
 END

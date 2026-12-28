@@ -18,7 +18,7 @@ import sys
 LANGUAGES = ("pt-BR", "es-ES")
 CORE = ("base/applications/rvwguard", "base/applications/rvwaccount",
         "base/applications/systemsettings", "base/applications/terminal", "base/applications/winrvw", "base/applications/winver", "base/setup/libernt", "base/shell/explorer",
-        "base/system/services", "base/system/winlogon", "dll/win32/msgina", "dll/win32/shell32")
+        "base/system/services", "base/system/werfault", "base/system/winlogon", "dll/win32/msgina", "dll/win32/shell32")
 ENTRY = re.compile(r'^\s*(\w+)\s*,?\s*L?"((?:[^"\\]|\\.|"")*)"', re.M)
 TABLE = re.compile(r"^\s*STRINGTABLE\b.*?^\s*(?:BEGIN|\{)\s*$(.*?)^\s*(?:END|\})\s*$", re.S | re.M)
 TEMPLATE = re.compile(r"^(\w+)\s+(?:DIALOG|DIALOGEX|MENU|MENUEX)\b", re.M)
