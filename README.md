@@ -1,48 +1,115 @@
-# RVW OS
+<p align="center">
+  <img src="media/graphics/branding/rvw/rvw-logo.svg" alt="RVW OS" width="420">
+</p>
 
-Sistema operacional leve e sem bloatware baseado no **LiberNT** (NT 10.0), focado em compatibilidade com pacotes `.exe` e `.msi`, reconhecimento de hardware e uma interface translúcida híbrida inspirada no Windows 11 e no macOS.
+<p align="center">
+  <b>Leve, bonito, sem bloatware e compatível com programas do Windows.</b><br>
+  Sistema operacional livre em português, inglês e espanhol, baseado no <a href="https://github.com/LiberNT/LiberNT">LiberNT</a> (NT 10.0).
+</p>
 
-## Visão Geral e Princípios
+<p align="center">
+  <a href="https://github.com/rvwierzba/RVW-OS/releases/latest/download/RVW-OS.iso"><img src="https://img.shields.io/badge/Baixar_a_ISO-64_bits-1fbf8f?style=for-the-badge&labelColor=1f55e6" alt="Baixar a ISO do RVW OS" height="44"></a>
+</p>
 
-O **RVW OS** é um fork independente do [LiberNT](https://github.com/LiberNT/LiberNT) voltado para uso próprio e estudo de sistemas operacionais.
+<p align="center">
+  <a href="https://rvwierzba.github.io/RVW-OS/">Página do projeto</a> ·
+  <a href="docs/manual/pt.md">Manual</a> ·
+  <a href="https://github.com/rvwierzba/RVW-OS/releases">Todas as versões</a> ·
+  <a href="https://github.com/rvwierzba/RVW-OS/issues/new">Relatar um problema</a>
+</p>
 
-- **Base e Compatibilidade:** Manter intacta a arquitetura NT 10.0, o suporte a drivers e os identificadores internos de API/versão usados por instaladores `.exe` e `.msi` para não quebrar compatibilidade.
-- **Zero Bloatware:** Remoção de telemetria, propagandas, assistentes de IA forçados (Copilot), OneDrive e aplicativos promocionais nativos.
-- **Desempenho:** Redução de processos em segundo plano na inicialização e menor consumo de memória em repouso.
-- **Branding:** Alterar o nome de exibição para **RVW OS** apenas onde for seguro (tela de boot, tela "Sobre o sistema", instalador e papel de parede minimalista em dark mode).
+<div align="center">
 
-## Interface Gráfica (Shell e UI/UX)
+**Português** · [English](README.en.md) · [Español](README.es.md)
 
-- **Tema Padrão:** Dark Mode (mantendo estrutura para alternância com Light Mode).
-- **Acabamento Visual:** Uso acentuado de translucidez e desfoque (glassmorphism / DWM blur) na Dock, janelas, menus e launcher.
-- **Dock Inferior:** Substituição da taskbar tradicional por uma dock centralizada na parte inferior, com cantos arredondados, fundo translúcido e feedback visual limpo para aplicativos abertos e fixados.
-- **Controles de Janela:** Manter os botões de minimizar (`-`), maximizar/restaurar (`□`) e fechar (`X`) na posição padrão do Windows (canto superior direito), mas redesenhados em formato menor e circular/arredondado ao estilo macOS.
+</div>
 
-## Aplicativos Padrão
+![Área de trabalho do RVW OS](docs/assets/desktop.png)
 
-Substituições definidas em vez dos softwares padrão da Microsoft:
+<table>
+  <tr>
+    <td><img src="docs/assets/start.png" alt="Menu Iniciar"></td>
+    <td><img src="docs/assets/settings.png" alt="Configurações"></td>
+  </tr>
+  <tr>
+    <td align="center">Menu Iniciar</td>
+    <td align="center">Configurações</td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/terminal.png" alt="Terminal com abas"></td>
+    <td><img src="docs/assets/light.png" alt="Tema claro"></td>
+  </tr>
+  <tr>
+    <td align="center">Terminal com abas</td>
+    <td align="center">Tema claro</td>
+  </tr>
+  <tr>
+    <td><img src="docs/assets/antivirus.png" alt="Antivírus"></td>
+    <td><img src="docs/assets/setup-desktop.png" alt="Instalador"></td>
+  </tr>
+  <tr>
+    <td align="center">Antivírus</td>
+    <td align="center">Instalador</td>
+  </tr>
+</table>
 
-- **Navegador:** Firefox
-- **Suíte de Escritório:** OnlyOffice
-- **Player de Mídia:** K-Lite Codec Pack / Media Player Classic (MPC-HC)
+## O que ele tem
 
-## Diretrizes para Agentes de Código (Antigravity / Claude Code)
+- **Dock** central e translúcida. Todo programa instalado aparece nela sozinho.
+- **Tema escuro por padrão**, com tema claro em **Configurações → Personalização**.
+- **Botões de janela redondos** à direita, ponteiro preto com brilho e anel de espera azul.
+- **Três idiomas** nas telas principais e no instalador: português, inglês e espanhol.
+- **Antivírus já ligado:** o motor livre ClamAV com interface própria. Verifica sozinho o que chega em Downloads e na Área de Trabalho e isola ameaças.
+- **Sem bloatware:** nada de propaganda, telemetria, OneDrive ou programa que você não possa desmarcar.
+- **Compatível** com instaladores `.exe` e `.msi` de 64 e 32 bits, pela arquitetura NT 10.0.
 
-- Antes de alterar qualquer arquivo de interface, ler o `AGENTS.md` original do repositório (se presente) e mapear exatamente os diretórios do shell, taskbar, DWM e decoração de janelas.
-- Trabalhar sempre em branches isoladas e em incrementos pequenos (MVP), validando um módulo por vez (ex.: primeiro os botões de janela, depois a Dock).
-- Identificar o comando de compilação parcial para recompilar apenas o módulo de UI alterado, evitando full rebuilds desnecessários.
-- Não modificar `ntoskrnl` ou drivers sem autorização explícita e plano de rollback.
+### Programas padrão
 
-## Configuração Inicial e Build
+O assistente do primeiro boot baixa cada um do site oficial, confere a assinatura ou o SHA-256 e o deixa como padrão. Precisa de internet.
 
-O projeto é compilado em ambiente **WSL2 (Linux)** utilizando o toolchain do RosBE / Clang / Ninja, seguindo o fluxo base do LiberNT:
+| Programa | Abre |
+|---|---|
+| **Firefox** (único navegador) | Páginas, links e PDF |
+| **OnlyOffice** | Documentos, planilhas e apresentações; salva em `.docx`, `.xlsx` e `.pptx` |
+| **Media Player Classic (MPC-HC)** | Áudio e vídeo; é o player do K-Lite Codec Pack |
+| **7-Zip** | `.rar`, `.7z`, `.tar`, `.gz` e outros |
+| **Google Antigravity** | Inteligência artificial para criar e programar; entre com a sua conta Google |
+
+## Instalar
+
+1. [Baixe a ISO](https://github.com/rvwierzba/RVW-OS/releases/latest/download/RVW-OS.iso).
+2. Grave em um pendrive com o [Rufus](https://rufus.ie), ou abra a ISO numa máquina virtual (UEFI, 4 GB de memória, 32 GB de disco).
+3. Inicie por ela, abra **Install RVW OS**, escolha o idioma e siga o instalador.
+
+> [!WARNING]
+> O RVW OS é experimental. Teste primeiro numa máquina virtual e não instale em um computador com dados sem backup.
+
+Requisitos, máquinas virtuais e solução de problemas estão no [manual](docs/manual/pt.md).
+
+## Atualizações e segurança
+
+- **Vêm deste repositório.** O sistema consulta a última [versão](https://github.com/rvwierzba/RVW-OS/releases), confere o SHA-256 e instala em **Configurações → Atualização do RVW OS**.
+- **Cada mudança na `master` vira versão** automaticamente. Se a compilação falhar, nada é publicado.
+- **As correções de segurança do LiberNT** chegam toda segunda-feira num pull request, sem tocar no que é do RVW OS.
+- **As atualizações da Microsoft não se aplicam:** elas trocam arquivos do Windows, e o código aqui é outro.
+
+## Desenvolver
 
 ```bash
-git clone [https://github.com/rvwierzba/RVW-OS.git](https://github.com/rvwierzba/RVW-OS.git)
-cd RVW-OS
-git remote add upstream [https://github.com/LiberNT/LiberNT.git](https://github.com/LiberNT/LiberNT.git)
+. ~/.local/opt/rosbe/rosbe-env.sh
+scripts/feeds update mesa
+./configure.sh --clang --release -a amd64 --no-feeds-update -DREACTOS_TARGET_NT=0xA00 -DBOOTLOADER_WIM_RAMDISK=ON
+ninja -C output-Clang-amd64-release liberntiso
 ```
 
-## Créditos e Licença
+| Documento | Para quê |
+|---|---|
+| [Manual](docs/manual/pt.md) | Instalar, usar, compilar e publicar |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Enviar mudanças |
+| [AGENTS.md](AGENTS.md) | Regras de engenharia, para pessoas e agentes de código |
+| [CODING_STYLE.md](CODING_STYLE.md) | Estilo de código |
+| [Identidade visual](media/graphics/branding/rvw/README.md) | Logo, cores e papéis de parede |
 
-Projeto baseado no LiberNT e no ReactOS. Mantém as licenças originais do repositório upstream.
+## Créditos e licença
+
+O RVW OS é baseado no [LiberNT](https://github.com/LiberNT/LiberNT) e no [ReactOS](https://reactos.org) e mantém as licenças originais ([COPYING](COPYING), [CREDITS.md](CREDITS.md)). O nome e o logotipo LiberNT pertencem ao projeto LiberNT; por isso o RVW OS usa [nome e arte próprios](TRADEMARK.md). Firefox, OnlyOffice, MPC-HC, 7-Zip, ClamAV e Antigravity pertencem aos seus autores. Sem vínculo com a Microsoft.

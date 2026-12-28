@@ -1,0 +1,45 @@
+name: Upstream fixes
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  propose:
+    if: ${{ github.repository == 'rvwierzba/RVW-OS' }}
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+
+    - name: Pick the security fixes of LiberNT
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        python3 scripts/rvw/upstream_fixes.py
+
+    - name: Open the pull request
+      run: |
+        if [ ! -s upstream-fixes.md ]; then
+          echo "Nothing new upstream."
+          exit 0
+        fi
+        python3 scripts/rvw/rebrand.py
+        if ! git diff --quiet; then
+          git commit -qam "Show the RVW OS name in the texts of the upstream fixes"
+        fi
+        if [ -n "$(git log origin/${{ github.event.repository.default_branch }}..HEAD --oneline)" ]; then
+          git push --force origin HEAD:refs/heads/upstream-security
+          gh pr create --head upstream-security --title "Security fixes from LiberNT" --body-file upstream-fixes.md ||
+            gh pr edit upstream-security --body-file upstream-fixes.md
+        else
+          gh issue create --title "LiberNT security fixes to apply by hand" --body-file upstream-fixes.md
+        fi

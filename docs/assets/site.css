@@ -1,0 +1,97 @@
+:root {
+  --night: #0d0e14; --panel: #171c26; --line: #2a3140; --text: #eef2f8; --soft: #a9b4c6;
+  --blue: #2f6bff; --teal: #1cb4c8; --green: #6fe0a0; --radius: 14px;
+  --sans: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, -apple-system, Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--night); color: var(--text); font: 18px/1.6 var(--sans); padding-bottom: 120px; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: #8fc1ff; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+h1, h2 { font-weight: 650; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); max-width: 21ch; }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); max-width: 18ch; }
+h3 { font-size: 1.32rem; font-weight: 600; line-height: 1.3; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; background: var(--text); color: var(--night); padding: 8px 14px; z-index: 9; }
+
+.top, main > section, footer { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; position: relative; z-index: 1; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 1.5rem; font-weight: 600; }
+.langs { display: flex; gap: 4px; font-size: .95rem; }
+.langs a { color: var(--soft); text-decoration: none; padding: 6px 12px; border-radius: 99px; }
+.langs a:hover { color: var(--text); }
+.langs [aria-current] { color: var(--text); background: var(--panel); }
+
+main > section { padding: 110px 0 0; }
+.hero { padding-top: 40px !important; position: relative; }
+.lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); color: var(--soft); max-width: 62ch; margin: 22px 0 28px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.button { background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; padding: 15px 30px; border-radius: 99px; font-size: 1.08rem; transition: background .15s; }
+.button:hover { background: #1f55e6; }
+.quiet { color: var(--text); }
+.note { color: var(--soft); font-size: .95rem; margin-top: 20px; }
+.screen { margin-top: 44px; position: relative; }
+.screen::before { content: ""; position: absolute; inset: 22% -50vw -90px; z-index: -1;
+  background: url("waves.jpg") center / cover; mask-image: linear-gradient(transparent, #000 35%, #000 60%, transparent); opacity: .85; }
+.screen img { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 40px 90px rgb(0 0 0 / .55); }
+body { overflow-x: clip; }
+
+.head { display: grid; gap: 18px; margin-bottom: 52px; }
+.head p { color: var(--soft); max-width: 58ch; }
+.feature { display: grid; grid-template-columns: 1.55fr 1fr; gap: 48px; align-items: center; margin-bottom: 72px; }
+.feature.flip > img { order: 2; }
+.feature.flip { grid-template-columns: 1fr 1.55fr; }
+.feature p, .pair p, .rows p, .steps p, .aside p { color: var(--soft); margin-top: 10px; max-width: 48ch; }
+.feature img, .pair img, .setup { border-radius: 12px; border: 1px solid var(--line); }
+.feature.wide { grid-template-columns: 1fr 1.2fr; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+figure { margin: 0; }
+figcaption { margin-top: 20px; }
+
+.apps { margin: 0; border-top: 1px solid var(--line); }
+.apps div { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.apps dt { font-size: 1.32rem; font-weight: 600; }
+.apps dd { margin: 0; color: var(--soft); }
+.guard { margin: 72px 0 0; }
+.aside { margin-top: 56px; background: var(--panel); border-radius: var(--radius); padding: 36px 40px; }
+.aside p { max-width: 68ch; }
+.aside a { display: inline-block; margin-top: 16px; }
+
+#install { display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 56px; align-items: start; }
+#install .head { grid-column: 1 / -1; }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 30px; }
+.steps li { counter-increment: step; padding-left: 58px; position: relative; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 600; background: var(--panel); color: var(--green); }
+.more { grid-column: 1 / -1; margin-top: 34px; }
+.rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 1px solid var(--line); padding-top: 32px; }
+.close p { color: var(--soft); max-width: 52ch; margin: 20px 0 30px; }
+footer { margin-top: 110px; padding-top: 28px; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; }
+footer p { max-width: 80ch; }
+
+.dock { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; z-index: 5;
+  background: rgb(27 33 43 / .82); backdrop-filter: blur(18px) saturate(1.3); border: 1px solid #333c4d; border-radius: 26px; padding: 8px 10px;
+  box-shadow: 0 14px 40px rgb(0 0 0 / .45); max-width: calc(100% - 20px); }
+.dock a { color: var(--soft); text-decoration: none; font-size: .95rem; padding: 9px 14px; border-radius: 16px; position: relative; white-space: nowrap; }
+.dock a:hover { color: var(--text); background: rgb(255 255 255 / .06); }
+.dock a.on { color: var(--text); }
+.dock a.on::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: var(--text); }
+.dock .home { padding: 4px 8px; flex: none; }
+.dock .home img { width: 34px; max-width: none; }
+.dock .home.on::after { bottom: -3px; }
+
+@media (max-width: 820px) {
+  body { font-size: 17px; }
+  main > section { padding-top: 84px; }
+  .feature, .feature.flip, .feature.wide, .pair, .rows, #install { grid-template-columns: 1fr; gap: 26px; }
+  .feature.flip > img { order: 0; }
+  .apps div { grid-template-columns: 1fr; gap: 6px; }
+  .aside { padding: 26px 22px; }
+  .langs a { padding: 6px 8px; font-size: .88rem; }
+  .dock { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .dock a { font-size: .86rem; padding: 9px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

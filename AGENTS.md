@@ -1,14 +1,31 @@
 # AGENTS.md
 
-This file introduces LiberNT and sets the working rules and engineering criteria for everyone who changes it: human contributors, AI agents and other automated tools. Start with the introduction; the rules follow it.
+This file introduces RVW OS and sets the working rules and engineering criteria for everyone who changes it: people, AI agents and other automated tools. The [manual](docs/manual/en.md) says how to install, use, build and publish the system.
 
-## About LiberNT
+## About RVW OS
 
-LiberNT is a free NT operating system. It is a fork of ReactOS with extensive changes to kernel-space components and drivers, aimed at stability and modern hardware. It focuses on 64-bit platforms, amd64, arm64 and riscv64, and targets NT10/Windows 11 compatibility. LiberNT may collaborate with ReactOS occasionally, but the code written here is written for LiberNT first: never shape a change around sending it to ReactOS.
+RVW OS is a free operating system that runs Windows programs, built on [LiberNT](https://github.com/LiberNT/LiberNT), itself a fork of ReactOS. What is ours is the desktop, the look, the setup experience, the default programs, the languages and the update channel. The kernel, the drivers and the compatibility layers come from LiberNT and stay as close to it as possible, so its fixes keep applying.
 
-- Target architectures: amd64, i386 and arm64, with RISC-V64/PPC in progress.
-- Windows 11 is the compatibility reference.
-- A subdirectory can have its own `AGENTS.md`; its rules add to these for that subtree. The kernel has one for the memory manager.
+Inside the tree the inherited names (`libernt.exe`, `LiberNT.iso`, `__LIBERNT__`, registry keys, targets) stay: renaming them breaks compatibility and the sync of fixes. In the rules below, "LiberNT" means this inherited base.
+
+### What RVW OS decided
+
+- **Only authorised kernel changes.** The kernel (`ntos`, `hal`), the drivers, the NT 10.0 architecture and the reported version numbers do not change without the owner's explicit authorisation and a rollback plan. Authorised so far: the boot logo in `ntos/inbv` and the product name in the desktop text of win32k.
+- **Users see RVW OS, never LiberNT**, except in copyright and credits. `python3 scripts/rvw/rebrand.py --check` must report nothing.
+- **English, Portuguese and Spanish are complete** in every core module. A new string goes into `en-US.rc`, `pt-BR.rc` and `es-ES.rc` in the same change, and `python3 scripts/rvw/i18n_check.py` must pass.
+- **Dark is the default and light must work as well.** Take colours from the theme; never hard-code them.
+- **No bloatware:** no ads, telemetry or promotional app, and every downloaded program can be cleared before it installs.
+- **Protected without setup:** the antivirus (`base/applications/rvwguard`, engine from `submodules/clamav-payload.cmake`) works from the first boot. A change must not make the user configure it.
+- **Default programs** are Firefox, OnlyOffice, MPC-HC, 7-Zip and Google Antigravity, downloaded from their official sites and checked before they install. Their list is `base/setup/libernt/oobeapps.inf`.
+- **Artwork is generated.** Edit the SVG files or the scripts in `media/graphics/branding/rvw`, `media/cursors` and `media/themes/KDE/sources/rvw`, then run them. Only images with recorded redistribution rights go into the system.
+- **`master` is the published branch.** Every code change that reaches it becomes a release that installed systems receive, so it must build and boot first.
+
+### Before finishing a change
+
+1. Build the module, then the ISO.
+2. Boot the ISO in a virtual machine and look at what changed, in dark and light mode and in Portuguese.
+3. Run `scripts/rvw/i18n_check.py` and `scripts/rvw/rebrand.py --check`.
+4. Say what was tested and what was not.
 
 ### How LiberNT differs from ReactOS
 
@@ -28,7 +45,8 @@ Most of the tree is still shared with ReactOS, and the components synchronised w
 
 ### Reading the rules
 
-- The rules are written as instructions to whoever makes the change. Where a rule says "the user", read the maintainer or the person directing the work.
+- The rules are written as instructions to whoever makes the change. Where a rule says "the user", read the owner of RVW OS or the person directing the work.
+- The sections above win over the inherited rules below when they conflict. Comparing with Windows 11 is required for kernel, driver and API changes; for desktop and artwork changes a run in a virtual machine is enough.
 
 ## How an agent works here
 

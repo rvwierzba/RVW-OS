@@ -1,0 +1,100 @@
+name: Release
+run-name: RVW OS ${{ inputs.version || github.event.head_commit.message }}
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['**.md', '.github/**', 'media/graphics/screenshots/**', 'scripts/rvw/**', 'docs/**']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish, for example 1.1.0 (empty increments the last one)
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      OUTPUT: output-Clang-amd64-release
+    steps:
+    - name: Free disk space
+      run: |
+        sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/lib/jvm
+        sudo docker system prune --all --force
+
+    - name: Source checkout
+      uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+
+    - name: Choose the version
+      env:
+        REQUESTED: ${{ inputs.version }}
+      run: |
+        if [ -n "$REQUESTED" ]; then
+          VERSION="${REQUESTED#v}"
+        else
+          LAST="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
+          LAST="${LAST#v}"
+          if [ -n "$LAST" ]; then VERSION="${LAST%.*}.$((${LAST##*.} + 1))"; else VERSION=1.0.0; fi
+        fi
+        echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+        echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+    - name: Install host build tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake ninja-build flex bison ccache wget xz-utils tar zip python3-mako python3-yaml python3-packaging glslang-tools msitools
+
+    - name: Check the translations and the system name
+      run: |
+        python3 scripts/rvw/i18n_check.py
+        python3 scripts/rvw/rebrand.py --check
+
+    - name: Fetch the RosBE bootstrap
+      id: rosbe
+      run: |
+        curl -fsSL --retry 5 https://raw.githubusercontent.com/LiberNT/libernt-build-toolchain/main/rosbe-unix-bootstrap.sh -o /tmp/rosbe-bootstrap.sh
+        echo "sha=$(sha1sum /tmp/rosbe-bootstrap.sh | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+    - name: Cache RosBE
+      id: cache_rosbe
+      uses: actions/cache@v5
+      with:
+        path: ~/.local/opt/rosbe
+        key: rosbe-${{ runner.os }}-${{ steps.rosbe.outputs.sha }}
+
+    - name: Install RosBE
+      if: ${{ steps.cache_rosbe.outputs.cache-hit != 'true' }}
+      run: sh /tmp/rosbe-bootstrap.sh
+
+    - name: Cache ccache
+      uses: actions/cache@v5
+      with:
+        path: ccache
+        key: release-ccache-${{ github.run_id }}
+        restore-keys: release-ccache-
+
+    - name: Build the ISO
+      run: |
+        export CCACHE_DIR="$PWD/ccache" CCACHE_BASEDIR="$PWD" CCACHE_MAXSIZE=3G CCACHE_SLOPPINESS=time_macros
+        . "$HOME/.local/opt/rosbe/rosbe-env.sh"
+        ./configure.sh --clang --release -a amd64 -DREACTOS_TARGET_NT=0xA00 -DENABLE_CCACHE=1 -DBOOTLOADER_WIM_RAMDISK=ON
+        ninja -C "$OUTPUT" liberntiso
+
+    - name: Prepare the files to publish
+      run: python3 scripts/rvw/release.py --iso "$OUTPUT/LiberNT.iso" --version "$VERSION" --build "$GITHUB_RUN_NUMBER" --out release
+
+    - name: Publish
+      run: |
+        TAG="v${VERSION#v}"
+        gh release create "$TAG" release/* --target "$GITHUB_SHA" --title "RVW OS ${TAG#v}" --notes-file release-notes.md --latest

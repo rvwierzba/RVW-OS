@@ -1,8 +1,12 @@
 # Credits
 
+## RVW OS
+
+RVW OS is created and maintained by [rvwierzba](https://github.com/rvwierzba). It is based on LiberNT, and most of its code is the work of the people listed below.
+
 ## LiberNT
 
-LiberNT is available thanks to the work of:
+LiberNT, the base of RVW OS, is available thanks to the work of:
 
 - Ahmed ARIF (arif.ing@outlook.com)
 - Alula (git@alula.me)
@@ -11,11 +15,13 @@ LiberNT is available thanks to the work of:
 - mikuta0407 (https://github.com/mikuta0407)
 - EARZU CHAN (https://github.com/EarzuChan)
 
-To be listed here, add your name to this section in your pull request.
+## Antivirus engine
+
+RVW OS ships [ClamAV](https://github.com/Cisco-Talos/clamav) by Cisco Talos, unmodified, under the GNU GPL 2.0. Its licences are in `%SystemRoot%\ClamAV`.
 
 ## Artwork
 
-LiberNT uses artwork from:
+RVW OS and LiberNT use artwork from:
 
 - Microsoft Corporation (Fluent UI System Icons) (https://github.com/microsoft/fluentui-system-icons)
 - Papirus Development Team (https://github.com/PapirusDevelopmentTeam)

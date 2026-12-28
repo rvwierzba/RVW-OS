@@ -1,11 +1,7 @@
 name: Build
 on:
-  push:
-    branches: [master]
   pull_request:
-  # Saves the pull request configuration's ccache on the default branch, the only cache a new pull request can restore
-  schedule:
-    - cron: '0 3 * * *'
+    paths-ignore: ['**.md', 'docs/**']
   workflow_dispatch:
     inputs:
       sign:
