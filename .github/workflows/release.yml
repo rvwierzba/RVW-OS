@@ -84,15 +84,26 @@ jobs:
         key: release-ccache-${{ github.run_id }}
         restore-keys: release-ccache-
 
+    - name: Download the programs that come in the ISO
+      run: python3 scripts/rvw/bundle.py --out packages
+
     - name: Build the ISO
+      env:
+        GOOGLE_CLIENT: ${{ secrets.RVW_GOOGLE_CLIENT }}
       run: |
+        # Without the secret the system is built without the Google sign-in
+        OPTIONS="-DBUNDLED_PACKAGES=$PWD/packages"
+        if [ -n "$GOOGLE_CLIENT" ]; then
+          printf '%s' "$GOOGLE_CLIENT" > "$RUNNER_TEMP/google.json"
+          OPTIONS="$OPTIONS -DGOOGLE_CLIENT_FILE=$RUNNER_TEMP/google.json"
+        fi
         export CCACHE_DIR="$PWD/ccache" CCACHE_BASEDIR="$PWD" CCACHE_MAXSIZE=3G CCACHE_SLOPPINESS=time_macros
         . "$HOME/.local/opt/rosbe/rosbe-env.sh"
-        ./configure.sh --clang --release -a amd64 -DREACTOS_TARGET_NT=0xA00 -DENABLE_CCACHE=1 -DBOOTLOADER_WIM_RAMDISK=ON
-        ninja -C "$OUTPUT" liberntiso
+        ./configure.sh --clang --release -a amd64 -DREACTOS_TARGET_NT=0xA00 -DENABLE_CCACHE=1 -DBOOTLOADER_WIM_RAMDISK=ON $OPTIONS
+        ninja -C "$OUTPUT" liberntiso rvwiso
 
     - name: Prepare the files to publish
-      run: python3 scripts/rvw/release.py --iso "$OUTPUT/LiberNT.iso" --version "$VERSION" --build "$GITHUB_RUN_NUMBER" --out release
+      run: python3 scripts/rvw/release.py --iso "$OUTPUT/RVW-OS.iso" --update "$OUTPUT/LiberNT.iso" --version "$VERSION" --build "$GITHUB_RUN_NUMBER" --out release
 
     - name: Publish
       run: |

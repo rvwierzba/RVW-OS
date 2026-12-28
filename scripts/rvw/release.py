@@ -4,7 +4,9 @@
 # PURPOSE:     Write the files of a GitHub release: the ISO, the update package and the manifest installed systems read
 # COPYRIGHT:   Copyright 2026 RVW OS
 
-"""python3 scripts/rvw/release.py --iso LiberNT.iso --version 1.0.0 --build 12 --out release"""
+"""python3 scripts/rvw/release.py --iso RVW-OS.iso --update LiberNT.iso --version 1.0.0 --build 12 --out release
+
+--iso is what people download, with the programs in it. --update is the same system without them, for installed copies."""
 
 import argparse
 import hashlib
@@ -28,7 +30,7 @@ def sha256(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    for name in ("--iso", "--version", "--out"):
+    for name in ("--iso", "--update", "--version", "--out"):
         parser.add_argument(name, required=True)
     parser.add_argument("--build", required=True, type=int)
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", REPOSITORY))
@@ -40,7 +42,7 @@ def main():
     package = os.path.join(options.out, "RVW-OS-update.zip")
     shutil.copyfile(options.iso, iso)
     with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-        archive.write(iso, "LiberNT.iso")
+        archive.write(options.update, "LiberNT.iso")
     for path in (iso, package):
         if os.path.getsize(path) >= LIMIT:
             sys.exit("%s is larger than the 2 GB that GitHub accepts" % path)

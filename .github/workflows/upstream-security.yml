@@ -26,6 +26,17 @@ jobs:
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         python3 scripts/rvw/upstream_fixes.py
 
+    - name: Raise the versions of the programs
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        python3 scripts/rvw/bundle.py --raise > raised.txt
+        if [ -s raised.txt ]; then
+          git commit -qam "Raise the versions of the programs that come in the ISO"
+          { echo; echo "## Programs"; sed 's/^/- /' raised.txt; } >> upstream-fixes.md
+        fi
+        rm -f raised.txt
+
     - name: Open the pull request
       run: |
         if [ ! -s upstream-fixes.md ]; then
@@ -38,7 +49,7 @@ jobs:
         fi
         if [ -n "$(git log origin/${{ github.event.repository.default_branch }}..HEAD --oneline)" ]; then
           git push --force origin HEAD:refs/heads/upstream-security
-          gh pr create --head upstream-security --title "Security fixes from LiberNT" --body-file upstream-fixes.md ||
+          gh pr create --head upstream-security --title "Security fixes and newer programs" --body-file upstream-fixes.md ||
             gh pr edit upstream-security --body-file upstream-fixes.md
         else
           gh issue create --title "LiberNT security fixes to apply by hand" --body-file upstream-fixes.md
