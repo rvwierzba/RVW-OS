@@ -171,6 +171,21 @@ GetTermsFolder(
     return SUCCEEDED(StringCchCatW(Path, cchPath, L"\\terms"));
 }
 
+/* Opens the terms of a program that installs without asking */
+VOID
+ShowOobeAppNotice(
+    _In_ HWND hwndOwner,
+    _In_ PCWSTR File)
+{
+    WCHAR Folder[MAX_PATH], Path[MAX_PATH];
+
+    if (GetTermsFolder(Folder, ARRAYSIZE(Folder)) &&
+        FindLicenseTerms(Folder, File, GetThreadUILanguage(), Path, ARRAYSIZE(Path)))
+    {
+        ShellExecuteW(hwndOwner, NULL, Path, NULL, NULL, SW_SHOWNORMAL);
+    }
+}
+
 static BOOL
 NeedsTerms(
     _In_ const OOBE_APP* App,

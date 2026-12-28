@@ -268,6 +268,7 @@ BEGIN
     IDS_SIGNIN_GOOGLE "Entrar com o Google"
     IDS_SIGNIN_GOOGLE_NOTE "O seu nome e a sua foto vêm junto, e o RVW OS oferece o Google Drive, o Antigravity e a ligação com o seu celular Android. A página do Google abre no Firefox no fim da instalação."
     IDS_SIGNIN_LATER "Em dúvida? Use a conta neste computador. Você pode conectar o Google quando quiser, em Configurações, Contas."
+    IDS_OOBE_APPS_NOTICE "O Visual C++ é da Microsoft e é instalado sozinho, porque muitos programas precisam dele. Ao avançar, você aceita os <a>termos</a> dele."
     IDS_APPSTITLE "Quer mais alguma coisa?"
     IDS_APPSSUBTITLE "O navegador, o Office, o player de vídeo e o antivírus são instalados sozinhos."
     IDS_APPS_COL_NAME "Programa opcional"

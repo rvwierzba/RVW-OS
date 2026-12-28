@@ -174,6 +174,9 @@ CheckTerms(const char *ListPath)
             continue;
         Packages++;
         Terms = SectionValue(Section, "Terms");
+        /* Notice: the program installs without asking and the page links to its terms */
+        if (!Terms)
+            Terms = SectionValue(Section, "Notice");
         snprintf(Path, sizeof(Path), "%.*sterms/1033/%.*s", Slash ? (int)(Slash - ListPath) + 1 : 0, ListPath,
                  Terms ? (int)strcspn(Terms, "\"") : 0, Terms ? Terms : "");
         File = Terms ? fopen(Path, "rb") : NULL;

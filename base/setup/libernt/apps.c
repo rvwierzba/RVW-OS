@@ -382,6 +382,7 @@ LoadOobeApps(
             GetInfString(hInf, AppSection, L"Package", App->Package, ARRAYSIZE(App->Package));
             GetInfString(hInf, AppSection, L"WindowsLicense", App->WindowsLicense, ARRAYSIZE(App->WindowsLicense));
             GetInfString(hInf, AppSection, L"Terms", App->Terms, ARRAYSIZE(App->Terms));
+            GetInfString(hInf, AppSection, L"Notice", App->Notice, ARRAYSIZE(App->Notice));
             GetInfString(hInf, AppSection, L"Signer", App->Signer, ARRAYSIZE(App->Signer));
             GetInfString(hInf, AppSection, L"Sha256", App->Sha256, ARRAYSIZE(App->Sha256));
             if (GetInfString(hInf, AppSection, L"Space", Space, ARRAYSIZE(Space)))
@@ -723,6 +724,36 @@ HasOptionalApps(VOID)
     return FALSE;
 }
 
+/* A program that installs without asking may still have terms that the user accepts by going on */
+static PCWSTR
+GetAppNotice(VOID)
+{
+    for (ULONG Index = 0; Index < OobeAppCount; Index++)
+    {
+        if (OobeApps[Index].Notice[0])
+            return OobeApps[Index].Notice;
+    }
+    return NULL;
+}
+
+static VOID
+AddAppNotice(
+    _In_ HWND hwndDlg)
+{
+    RECT Rect = { 0, 142, 290, 160 };
+    WCHAR Text[512];
+    HWND hLink;
+
+    if (!GetAppNotice() || !LoadStringW(GetModuleHandleW(NULL), IDS_OOBE_APPS_NOTICE, Text, ARRAYSIZE(Text)))
+        return;
+    MapDialogRect(hwndDlg, &Rect);
+    hLink = CreateWindowExW(0, WC_LINK, Text, WS_CHILD | WS_VISIBLE | WS_TABSTOP, Rect.left, Rect.top,
+                            Rect.right - Rect.left, Rect.bottom - Rect.top, hwndDlg, (HMENU)IDC_APPNOTICE,
+                            GetModuleHandleW(NULL), NULL);
+    if (hLink)
+        SendMessageW(hLink, WM_SETFONT, SendMessageW(hwndDlg, WM_GETFONT, 0, 0), FALSE);
+}
+
 INT_PTR
 CALLBACK
 AppsPageProc(
@@ -740,6 +771,7 @@ AppsPageProc(
             SetWindowLongPtrW(hwndDlg, DWLP_USER, lParam);
             FillAppList(hList);
             ShowAppSpace(hwndDlg);
+            AddAppNotice(hwndDlg);
             return FALSE;
         }
 
@@ -765,6 +797,11 @@ AppsPageProc(
                     ClearDependentApps(hList, (ULONG)Change->lParam);
                 }
                 ShowAppSpace(hwndDlg);
+            }
+            else if (((LPNMHDR)lParam)->idFrom == IDC_APPNOTICE &&
+                     (((LPNMHDR)lParam)->code == NM_CLICK || ((LPNMHDR)lParam)->code == NM_RETURN))
+            {
+                ShowOobeAppNotice(GetParent(hwndDlg), GetAppNotice());
             }
             break;
 

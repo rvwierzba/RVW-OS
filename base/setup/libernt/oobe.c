@@ -1286,7 +1286,7 @@ wWinMain(
     }
 
     iccx.dwSize = sizeof(iccx);
-    iccx.dwICC = ICC_LISTVIEW_CLASSES | ICC_PROGRESS_CLASS;
+    iccx.dwICC = ICC_LISTVIEW_CLASSES | ICC_PROGRESS_CLASS | ICC_LINK_CLASS;
     InitCommonControlsEx(&iccx);
     hrCom = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
 

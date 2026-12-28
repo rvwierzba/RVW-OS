@@ -25,6 +25,7 @@ typedef struct _OOBE_APP
     WCHAR Package[64];
     WCHAR WindowsLicense[64];
     WCHAR Terms[64];
+    WCHAR Notice[64];
     WCHAR Signer[128];
     WCHAR Sha256[65];
     ULONG SpaceMb;
@@ -154,6 +155,11 @@ AskLicense(
     _Inout_ POOBE_LICENSE License);
 
 /* FALSE when the user declined the terms of a chosen component, which is then no longer chosen. */
+VOID
+ShowOobeAppNotice(
+    _In_ HWND hwndOwner,
+    _In_ PCWSTR File);
+
 BOOL
 AskOobeAppTerms(
     _In_ HWND hwndOwner,

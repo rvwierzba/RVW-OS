@@ -499,6 +499,7 @@
 #define IDC_SIGNIN_LOCAL             2391
 #define IDC_SIGNIN_GOOGLE            2392
 #define IDC_SIGNIN_LATER             2393
+#define IDC_APPNOTICE                2394
 #define IDS_SIGNINTITLE              6000
 #define IDS_SIGNINSUBTITLE           6001
 #define IDS_SIGNIN_LOCAL             6002
@@ -506,4 +507,5 @@
 #define IDS_SIGNIN_GOOGLE            6004
 #define IDS_SIGNIN_GOOGLE_NOTE       6005
 #define IDS_SIGNIN_LATER             6006
+#define IDS_OOBE_APPS_NOTICE         6007
 
