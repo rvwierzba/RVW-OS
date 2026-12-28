@@ -1,0 +1,7 @@
+add_executable(winrvw dialogs.cpp engine.cpp main.cpp window.cpp winrvw.rc)
+set_property(TARGET winrvw PROPERTY CXX_STANDARD 17)
+set_property(TARGET winrvw PROPERTY CXX_STANDARD_REQUIRED ON)
+set_module_type(winrvw win32gui UNICODE)
+target_link_libraries(winrvw cppstl cpprt uuid)
+add_importlibs(winrvw advapi32 user32 gdi32 shell32 shlwapi comdlg32 comctl32 uxtheme ole32 msvcrt kernel32)
+add_cd_file(TARGET winrvw DESTINATION reactos/system32 FOR all)
