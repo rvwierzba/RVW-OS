@@ -4562,6 +4562,9 @@ LxMmReleaseFileViews(
         }
 
         ZwUnmapViewOfSection(NtCurrentProcess(), (PVOID)(ULONG_PTR)Base);
+        /* A mapping longer than its file has a reservation after the view, and the range must be reserved as one: a
+           range left free is given to the next mapping of another thread */
+        LxVmReleaseReservations(Base, LX_ALIGN_UP(MapEnd, LX_ALLOC_GRANULARITY));
         LxVmAllocate(&Base, LX_ALIGN_UP(MapEnd, LX_ALLOC_GRANULARITY) - Base, MEM_RESERVE, PAGE_NOACCESS);
         Changed++;
     }
