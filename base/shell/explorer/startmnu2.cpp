@@ -1715,9 +1715,11 @@ public:
                 }
 
                 Grouped[j] = TRUE;
-                /* When none was opened directly, the shortest name is the program itself and not one of its tasks */
-                if (LastUsed[j] > linkTime ||
-                    (!linkTime && m_Flat[j]->szName.GetLength() < m_Flat[representative]->szName.GetLength()))
+                /* An installer writes its shortcuts together, and the shortest name is the program itself, not one of its tasks */
+                const ULONGLONG together = 10 * 10000000ULL;
+                const ULONGLONG apart = LastUsed[j] > linkTime ? LastUsed[j] - linkTime : linkTime - LastUsed[j];
+                if (apart < together ? m_Flat[j]->szName.GetLength() < m_Flat[representative]->szName.GetLength()
+                                     : LastUsed[j] > linkTime)
                 {
                     representative = j;
                     linkTime = LastUsed[j];
