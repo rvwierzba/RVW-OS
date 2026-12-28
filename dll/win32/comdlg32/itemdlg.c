@@ -2468,6 +2468,26 @@ static LRESULT CALLBACK itemdlg_msgfilter_proc(int code, WPARAM wparam, LPARAM l
 }
 #endif
 
+#ifdef __LIBERNT__
+/* Centers the dialog on its owner and keeps it inside the work area */
+static void center_dialog(HWND hwnd)
+{
+    HWND owner = GetWindow(hwnd, GW_OWNER);
+    MONITORINFO info = { sizeof(info) };
+    RECT rect, area;
+    int x, y;
+
+    if (!GetMonitorInfoW(MonitorFromWindow(owner ? owner : hwnd, MONITOR_DEFAULTTONEAREST), &info)) return;
+    GetWindowRect(hwnd, &rect);
+    if (!owner || IsIconic(owner) || !GetWindowRect(owner, &area)) area = info.rcWork;
+    x = (area.left + area.right - (rect.right - rect.left)) / 2;
+    y = (area.top + area.bottom - (rect.bottom - rect.top)) / 2;
+    x = max(info.rcWork.left, min(x, info.rcWork.right - (rect.right - rect.left)));
+    y = max(info.rcWork.top, min(y, info.rcWork.bottom - (rect.bottom - rect.top)));
+    SetWindowPos(hwnd, NULL, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+}
+#endif
+
 static LRESULT on_wm_initdialog(HWND hwnd, LPARAM lParam)
 {
     FileDialogImpl *This = (FileDialogImpl*)lParam;
@@ -2562,6 +2582,7 @@ static LRESULT on_wm_initdialog(HWND hwnd, LPARAM lParam)
     update_layout(This);
 
 #ifdef __LIBERNT__
+    center_dialog(hwnd);
     if(This->filterspec_count)
         This->filetypeindex_set = TRUE;
 #endif

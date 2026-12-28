@@ -35,6 +35,7 @@
 
 WINE_DEFAULT_DEBUG_CHANNEL(commdlg);
 
+#include "commctrl.h"
 #include "cdlg.h"
 #include <libernt/undocuser.h>
 
@@ -95,38 +96,79 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD Reason, LPVOID Reserved)
 }
 #undef GPA
 
+/* The color at a point of a window, taken from the innermost child that covers it */
+static COLORREF color_at(HWND hwnd, int x, int y)
+{
+    POINT pt = { x, y };
+    COLORREF color;
+    HWND child;
+    HDC hdc;
+
+    while ((child = ChildWindowFromPointEx(hwnd, pt, CWP_SKIPINVISIBLE | CWP_SKIPTRANSPARENT)) && child != hwnd)
+    {
+        MapWindowPoints(hwnd, child, &pt, 1);
+        hwnd = child;
+    }
+    if (!(hdc = GetDC(hwnd))) return CLR_INVALID;
+    color = GetPixel(hdc, pt.x, pt.y);
+    ReleaseDC(hwnd, hdc);
+    return color;
+}
+
 static BOOL window_is_dark(HWND hwnd)
 {
     static const int steps = 8;
     int i, light = 0, dark = 0;
     COLORREF color;
     RECT rect;
-    HDC hdc;
 
     if (GetPropW(hwnd, L"LiberNT.Dwm.ImmersiveDarkMode")) return TRUE;
-    if (!GetClientRect(hwnd, &rect) || rect.right < 32 || rect.bottom < 32 || !(hdc = GetDC(hwnd))) return FALSE;
+    if (!GetClientRect(hwnd, &rect) || rect.right < 32 || rect.bottom < 32) return FALSE;
 
     /* The edges show the program itself; the middle is often a white page */
     for (i = 1; i < 2 * steps; i++)
     {
-        color = GetPixel(hdc, i & 1 ? 4 : rect.right - 5, rect.bottom * i / (2 * steps));
+        color = color_at(hwnd, i & 1 ? 4 : rect.right - 5, rect.bottom * i / (2 * steps));
         if (color == CLR_INVALID) continue;
         if (GetRValue(color) * 299 + GetGValue(color) * 587 + GetBValue(color) * 114 < 96 * 1000) dark++;
         else light++;
     }
-    ReleaseDC(hwnd, hdc);
-    return dark > light;
+    /* A program that draws outside GDI shows nothing here and does not use the system colors, so it can not be spoiled */
+    return dark > light || !(dark + light);
+}
+
+/* The common controls keep a copy of the system colors and renew it only when one of them hears of a change */
+static void renew_control_colors(HANDLE context)
+{
+    ULONG_PTR cookie = 0;
+    BOOL active = context && context != INVALID_HANDLE_VALUE && ActivateActCtx(context, &cookie);
+    HWND tree = CreateWindowExW(0, WC_TREEVIEWW, NULL, WS_POPUP, 0, 0, 0, 0, NULL, NULL, COMDLG32_hInstance, NULL);
+
+    if (tree)
+    {
+        SendMessageW(tree, WM_SYSCOLORCHANGE, 0, 0);
+        DestroyWindow(tree);
+    }
+    if (active) DeactivateActCtx(0, cookie);
+}
+
+static BOOL use_system_colors(BOOL use)
+{
+    if (!UserUseSystemColorScheme(use)) return FALSE;
+    renew_control_colors(NULL);
+    renew_control_colors(COMDLG32_hActCtx);
+    return TRUE;
 }
 
 BOOL COMDLG32_UseOwnerColors(HWND owner)
 {
     if (owner) owner = GetAncestor(owner, GA_ROOT);
-    return owner && window_is_dark(owner) && UserUseSystemColorScheme(TRUE);
+    return owner && window_is_dark(owner) && use_system_colors(TRUE);
 }
 
 void COMDLG32_RestoreColors(BOOL changed)
 {
-    if (changed) UserUseSystemColorScheme(FALSE);
+    if (changed) use_system_colors(FALSE);
 }
 
 /***********************************************************************
