@@ -19,6 +19,10 @@ LiberNT, the base of RVW OS, is available thanks to the work of:
 
 RVW OS ships [ClamAV](https://github.com/Cisco-Talos/clamav) by Cisco Talos, unmodified, under the GNU GPL 2.0. Its licences are in `%SystemRoot%\ClamAV`.
 
+WinRVW runs the engine of [7-Zip](https://www.7-zip.org) by Igor Pavlov, unmodified, under the GNU LGPL and the unRAR restriction. Its licence is in `%SystemRoot%\WinRVW`.
+
+The Terminal gets its Linux commands from [BusyBox for Windows](https://github.com/git-for-windows/busybox-w32), as Git for Windows publishes it, under the GNU GPL 2.0. Only its manifest is changed, to ask for UTF-8 (`submodules/busybox-utf8.py`).
+
 ## Artwork
 
 RVW OS and LiberNT use artwork from:

@@ -36,11 +36,11 @@
     <td align="center">Settings</td>
   </tr>
   <tr>
-    <td><img src="docs/assets/terminal.png" alt="Terminal with tabs"></td>
+    <td><img src="docs/assets/terminal.png" alt="Terminal: Windows and Linux commands"></td>
     <td><img src="docs/assets/light.png" alt="Light theme"></td>
   </tr>
   <tr>
-    <td align="center">Terminal with tabs</td>
+    <td align="center">Terminal: Windows and Linux commands</td>
     <td align="center">Light theme</td>
   </tr>
   <tr>
@@ -51,6 +51,14 @@
     <td align="center">Antivirus</td>
     <td align="center">Setup</td>
   </tr>
+  <tr>
+    <td><img src="docs/assets/winrvw.png" alt="WinRVW"></td>
+    <td><img src="docs/assets/google.png" alt="Google sign-in, if you want it"></td>
+  </tr>
+  <tr>
+    <td align="center">WinRVW</td>
+    <td align="center">Google sign-in, if you want it</td>
+  </tr>
 </table>
 
 ## What it has
@@ -60,20 +68,28 @@
 - **Round window buttons** on the right, a black pointer with a soft glow and a blue waiting ring.
 - **Three languages** on the main screens and in Setup: English, Portuguese and Spanish.
 - **Antivirus already on:** the free ClamAV engine with an interface of our own. It checks what arrives in Downloads and on the desktop by itself and isolates threats.
-- **No bloatware:** no ads, telemetry, OneDrive or program you cannot clear.
+- **No bloatware:** no ads, telemetry, OneDrive or program you cannot remove.
+- **An account your way:** one on this computer, with no internet, or your Google account if you want.
+- **One Terminal for everything:** `cls` and `clear`, `dir` and `ls -la` work in the same window, with tabs and an administrator option.
+- **Linux and Docker when you need them:** `wsl --install` installs Ubuntu and `wsl --install docker` installs Docker.
 - **Compatible** with 64-bit and 32-bit `.exe` and `.msi` installers, through the NT 10.0 architecture.
 
 ### Default programs
 
-The first-boot assistant downloads each one from its official site, checks its signature or SHA-256 and makes it the default. It needs internet access.
+They come in the ISO and install by themselves in the language of the system, with no questions and no internet.
 
 | Program | Opens |
 |---|---|
 | **Firefox** (the only browser) | Pages, links and PDF |
 | **OnlyOffice** | Documents, spreadsheets and slides; saves as `.docx`, `.xlsx` and `.pptx` |
 | **Media Player Classic (MPC-HC)** | Audio and video; it is the player of the K-Lite Codec Pack |
-| **7-Zip** | `.rar`, `.7z`, `.tar`, `.gz` and others |
-| **Google Antigravity** | Artificial intelligence to create and code; sign in with your Google account |
+| **WinRVW** | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` and others; a program of RVW OS itself, with passwords, split volumes and self-extracting archives |
+
+The only question is whether you want **Google Antigravity**, the artificial intelligence of Google to create and code.
+
+### Google account (optional)
+
+On first use you choose between **an account on this computer** and **signing in with Google**. With Google, your name and picture show in the system, and RVW OS offers Google Drive, Antigravity and KDE Connect, which links the computer to your Android phone. You sign in on the page of Google, in Firefox: RVW OS never sees your password and asks only for name, e-mail and picture.
 
 ## Install
 
@@ -81,8 +97,7 @@ The first-boot assistant downloads each one from its official site, checks its s
 2. Write it to a USB drive with [Rufus](https://rufus.ie), or open the ISO in a virtual machine (UEFI, 4 GB of memory, 32 GB disk).
 3. Boot from it, open **Install RVW OS**, choose your language and follow Setup.
 
-> [!WARNING]
-> RVW OS is experimental. Try it in a virtual machine first, and do not install it on a computer whose data has no backup.
+<sub>\* A young project that keeps evolving. Back up before you install it on a disk with files of yours.</sub>
 
 Requirements, virtual machines and troubleshooting are in the [manual](docs/manual/en.md).
 
@@ -90,7 +105,9 @@ Requirements, virtual machines and troubleshooting are in the [manual](docs/manu
 
 - **They come from this repository.** The system reads the latest [release](https://github.com/rvwierzba/RVW-OS/releases), checks its SHA-256 and installs it in **Settings → RVW OS Update**.
 - **Every change on `master` becomes a version** automatically. If the build fails, nothing is published.
-- **LiberNT security fixes** arrive every Monday in a pull request and leave the RVW OS parts alone.
+- **Programs update themselves** once a day from the site of each publisher. You can turn that off on the same screen.
+- **The antivirus** renews its signatures every 6 hours, and its own engine when Cisco publishes a new version.
+- **LiberNT security fixes** and newer versions of the programs in the ISO arrive every Monday in a pull request and leave the RVW OS parts alone.
 - **Microsoft updates do not apply:** they replace files of Windows, and this is different code.
 
 ## Develop
@@ -112,4 +129,4 @@ ninja -C output-Clang-amd64-release liberntiso
 
 ## Credits and licence
 
-RVW OS is based on [LiberNT](https://github.com/LiberNT/LiberNT) and [ReactOS](https://reactos.org) and keeps their licences ([COPYING](COPYING), [CREDITS.md](CREDITS.md)). The LiberNT name and logo belong to the LiberNT project, so RVW OS uses [its own name and artwork](TRADEMARK.md). Firefox, OnlyOffice, MPC-HC, 7-Zip, ClamAV and Antigravity belong to their authors. Not affiliated with Microsoft.
+RVW OS is based on [LiberNT](https://github.com/LiberNT/LiberNT) and [ReactOS](https://reactos.org) and keeps their licences ([COPYING](COPYING), [CREDITS.md](CREDITS.md)). The LiberNT name and logo belong to the LiberNT project, so RVW OS uses [its own name and artwork](TRADEMARK.md). Firefox, OnlyOffice, MPC-HC, ClamAV and Antigravity belong to their authors. WinRVW uses the free engine of [7-Zip](https://www.7-zip.org), by Igor Pavlov. Not affiliated with Microsoft.

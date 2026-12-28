@@ -48,6 +48,8 @@ body { overflow-x: clip; }
 .feature img, .pair img, .setup { border-radius: 12px; border: 1px solid var(--line); }
 .feature.wide { grid-template-columns: 1fr 1.2fr; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.pair + .feature, .apps + .feature { margin-top: 72px; }
+p code { white-space: nowrap; }
 figure { margin: 0; }
 figcaption { margin-top: 20px; }
 

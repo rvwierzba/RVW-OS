@@ -7,6 +7,9 @@
 - [Install](#install)
 - [Use](#use)
 - [Programs](#programs)
+- [Terminal](#terminal)
+- [Linux and Docker](#linux-and-docker)
+- [Google account](#google-account)
 - [Antivirus](#antivirus)
 - [Update](#update)
 - [Fix problems](#fix-problems)
@@ -25,10 +28,9 @@
 | Memory | 3 GB | 4 GB or more |
 | Disk | 20 GB | 32 GB or more |
 | Firmware | UEFI or BIOS | UEFI with Secure Boot off |
-| Internet | No | Yes, to download the default programs |
+| Internet | No | Yes, for updates |
 
-> [!WARNING]
-> The system is experimental. Back up and start with a virtual machine. Never install it on a disk with data you cannot lose.
+<sub>\* A young project that keeps evolving. Back up before you install it on a disk with files of yours.</sub>
 
 ### Step by step
 
@@ -42,7 +44,7 @@
 
 ![Setup](../assets/setup.png)
 
-On first boot an assistant offers the [default programs](#programs). To open it later, search for **Optional Components** in the Start menu.
+On first boot the [programs](#programs) install by themselves. The assistant asks only two things: whether you want to sign in with Google and whether you want Google Antigravity. To open it later, search for **Optional Components** in the Start menu.
 
 ### Virtual machines
 
@@ -69,20 +71,78 @@ On first boot an assistant offers the [default programs](#programs). To open it 
 | Firefox | http, https, HTML and PDF | mozilla.org |
 | OnlyOffice | Documents; saves as `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Audio and video | github.com/clsid2/mpc-hc |
-| 7-Zip | `.rar`, `.7z`, `.tar`, `.gz` | github.com/ip7z |
-| Google Antigravity | Artificial intelligence; sign in with a Google account | antigravity.google |
+| WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Part of RVW OS |
+| Google Antigravity (optional) | Artificial intelligence; sign in with a Google account | antigravity.google |
 
-The assistant also offers libraries that many programs ask for: Visual C++, .NET through Wine Mono, the FFmpeg codecs and PowerShell 7. Each package is checked by digital signature or SHA-256 before it installs.
+The libraries that many programs ask for install by themselves too: Visual C++, .NET through Wine Mono, the FFmpeg codecs and PowerShell 7. Visual C++ and Wine Mono are downloaded from their publishers on the first internet connection; the rest comes in the ISO. Japanese typing installs only when the system language is Japanese. Each package is checked by digital signature or SHA-256 before it installs.
 
-**Terminal.** Microsoft's Windows Terminal does not start on RVW OS because it needs Windows.UI.Xaml, which exists only in Windows. The system Terminal has the same colours, font and tabs.
+**WinRVW.** The archiver of RVW OS follows the layout of WinRAR: a file list, a tool bar with Add, Extract To, Test, View, Delete, Find and Info, and the same commands on the right-click menu of Explorer.
 
-**WinRAR.** 7-Zip takes its place because it is free software; it opens `.rar`. If you prefer WinRAR, download it from rarlab.com and install it as usual.
+- It opens `.rar`, `.zip`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`, `.iso`, `.cab` and others.
+- It creates `.7z`, `.zip`, `.tar`, `.gz` and `.xz`, with passwords, split volumes and self-extracting archives.
+- It does not create `.rar`: the licence of that format allows it only in WinRAR. If you need it, install WinRAR from rarlab.com.
+
+![WinRVW](../assets/winrvw.png)
+
+## Terminal
+
+The Terminal opens in PowerShell 7 and understands both ways of writing:
+
+| I want to | Windows | Linux |
+|---|---|---|
+| Clear the screen | `cls` | `clear` |
+| See the files | `dir` | `ls -la` |
+| Read a file | `type note.txt` | `cat note.txt` |
+| Find a text | `findstr error log.txt` | `grep -i error log.txt` |
+
+- **Tabs:** `Ctrl+Shift+T` opens another and `Ctrl+Shift+W` closes it. The arrow next to `+` chooses between PowerShell, Command Prompt and Linux.
+- **Administrator:** right-click the icon and choose **Run as administrator**.
+- **Look and shortcuts:** open **Settings** in the arrow menu.
+
+The **Linux** tab is a light shell (BusyBox) with more than a hundred commands over your own files. For a complete Linux, with `apt`, see the next part.
+
+![Terminal](../assets/terminal.png)
+
+## Linux and Docker
+
+```powershell
+wsl --install            # installs Ubuntu; it asks for a user name and a password
+wsl                      # opens Linux in the current folder
+wsl ls -la               # runs one command and comes back
+wsl --install docker     # installs Docker
+docker run --rm --network host hello-world
+```
+
+Linux and Docker are downloaded at that moment, so you need the internet. Linux programs run inside RVW OS itself, without a virtual machine. `wsl --shutdown` stops everything.
+
+What works in Docker: `run`, `build`, `exec`, `logs`, `ps` and `stop`, with 64-bit Linux images.
+
+What does not work yet:
+
+- separate networks and `-p`: always use `--network host`; the port of the program is open on the computer;
+- memory and processor limits;
+- Docker Desktop, which depends on the virtualization of Windows;
+- images take more space than on Linux, because the layers are copied.
+
+![Docker in the Terminal](../assets/linux.png)
+
+## Google account
+
+It is optional. Choose **Sign in with Google** on first use, or open **Settings → Accounts → Google account** whenever you like. The page of Google opens in Firefox; choose the account and come back to RVW OS.
+
+- Your name and picture show in the Start menu and in Settings.
+- The account window offers Google Drive, Antigravity and KDE Connect, which shares notifications, files and copied text with an Android phone.
+- The account of the computer stays local: you sign in even without the internet.
+- RVW OS asks only for name, e-mail and picture, does not see the password and keeps no access key. **Disconnect** erases what was left on the computer.
+
+![Local account or Google](../assets/google.png)
 
 ## Antivirus
 
 The antivirus comes installed and on; there is nothing to set up. On the first internet connection it downloads the signatures by itself, which takes a few minutes. After that it:
 
-- updates the signatures every 6 hours;
+- updates its signatures every 6 hours;
+- replaces its own engine when Cisco publishes a new version, after checking the signature and testing detection;
 - checks new files in **Downloads** and on the **desktop**;
 - scans your user folder once a week in the background;
 - isolates threats in the quarantine and tells you on screen.
@@ -98,6 +158,8 @@ To check something right away, right-click the file, folder or drive and choose 
 ## Update
 
 **Settings → RVW OS Update → Check.** The system reads `lntupdate.json` from the latest [release](https://github.com/rvwierzba/RVW-OS/releases), downloads the package, checks its SHA-256 and installs it, keeping your files and programs.
+
+**Programs:** once a day the system looks for newer versions on the site of each publisher and installs them in the background. The same screen turns that off.
 
 Microsoft updates cannot be used: they replace files of Windows, and RVW OS is different code. Security fixes come from LiberNT, the base of the system.
 
@@ -127,7 +189,17 @@ scripts/feeds update mesa
 ninja -C output-Clang-amd64-release liberntiso
 ```
 
-The result is `output-Clang-amd64-release/LiberNT.iso`. Targets, DLLs and folders keep their LiberNT names inside: changing them would break compatibility and the sync of fixes.
+The result is `output-Clang-amd64-release/LiberNT.iso`, without the programs. For the full ISO:
+
+```bash
+python3 scripts/rvw/bundle.py --out packages
+cmake -DBUNDLED_PACKAGES=$PWD/packages output-Clang-amd64-release
+ninja -C output-Clang-amd64-release rvwiso     # RVW-OS.iso
+```
+
+Google sign-in is built only with the JSON file of the OAuth client: `-DGOOGLE_CLIENT_FILE=/path/client.json`. That file does not go into the repository.
+
+ Targets, DLLs and folders keep their LiberNT names inside: changing them would break compatibility and the sync of fixes.
 
 To develop, use Debug and build only the module you changed:
 
@@ -149,8 +221,11 @@ ninja -C output-Clang-amd64-debug liberntimg   # preinstalled disk, to test
 | Settings | `base/applications/systemsettings` | target `systemsettings` |
 | Setup and assistant | `base/setup/libernt` | targets `libernt` and `oobe` |
 | Default program list | `base/setup/libernt/oobeapps.inf` | text file |
-| Terminal | `base/applications/terminal` | target `terminal` |
+| Terminal | `base/applications/terminal`; Linux commands in `submodules/busybox-payload.cmake` and `profile.ps1` | target `terminal` |
+| Linux and Docker | `subsystems/linux/lxcore`; the `wsl` command in `subsystems/linux/wsl` | targets `lxcore` and `wsl` |
 | Antivirus | `base/applications/rvwguard`; engine version in `submodules/clamav-payload.cmake` | target `rvwguard` |
+| WinRVW | `base/applications/winrvw`; engine version in `submodules/7zip-payload.cmake` | target `winrvw` |
+| Google account | `base/applications/rvwaccount` | target `rvwaccount` |
 | Update server | `base/setup/libernt/lntupdate.inf` | text file |
 | Translations | `lang/<language>.rc` of each module | `python3 scripts/rvw/i18n_check.py` |
 | The project page | `docs/template.html` and `docs/texts` | `python3 docs/build.py` |
@@ -165,10 +240,12 @@ English (`en-US`) is the reference; Portuguese (`pt-BR`) and Spanish (`es-ES`) a
 2. The **Release** workflow builds the ISO, adds 1 to the number (1.0.0 → 1.0.1) and publishes it. Documentation-only changes do not create a version.
 3. The download button and installed computers move to the new version.
 
+**Google sign-in in the published version:** in **Settings → Secrets and variables → Actions**, create the secret `RVW_GOOGLE_CLIENT` with the contents of the JSON file of the OAuth client. Without it the version comes without that sign-in.
+
 To choose the number: **Actions → Release → Run workflow**. If the build fails, nothing is published.
 
 ## Bring in LiberNT fixes
 
-Every Monday the **Upstream fixes** workflow looks for security commits in LiberNT and opens a pull request with those that apply cleanly. Conflicting ones are listed in its text. Merging is all it takes: the new version follows.
+Every Monday the **Upstream fixes** workflow looks for security commits in LiberNT and opens a pull request with those that apply cleanly and with newer versions of the programs in the ISO. Conflicting ones are listed in its text. Merging is all it takes: the new version follows.
 
 `python3 scripts/rvw/rebrand.py` restores the RVW OS name in texts that arrive with the old one.

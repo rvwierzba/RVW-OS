@@ -32,7 +32,7 @@
     <a class="button" href="https://github.com/rvwierzba/RVW-OS/releases/latest/download/RVW-OS.iso">Descargar la ISO</a>
     <a class="quiet" href="https://github.com/rvwierzba/RVW-OS/releases">Ver todas las versiones</a>
   </div>
-  <p class="note">64 bits · gratis · código abierto<br>Proyecto experimental: pruébelo primero en una máquina virtual.</p>
+  <p class="note">64 bits · gratis · código abierto<br>* Proyecto nuevo, en evolución. Haga una copia de seguridad antes de instalarlo en un disco con archivos suyos.</p>
   <div class="screen"><img src="../assets/desktop.png" alt="Escritorio de RVW OS con la Dock en el centro" width="1280" height="800"></div>
 </section>
 
@@ -52,22 +52,34 @@
   </div>
   <div class="pair">
     <figure><img src="../assets/start.png" alt="Menú Inicio" width="1280" height="800" loading="lazy"><figcaption><h3>Un menú Inicio que solo muestra lo suyo</h3><p>Búsqueda, sus programas y sus archivos recientes. Ningún anuncio.</p></figcaption></figure>
-    <figure><img src="../assets/terminal.png" alt="Terminal" width="1280" height="800" loading="lazy"><figcaption><h3>Terminal con pestañas</h3><p>El aspecto de Windows Terminal, con Símbolo del sistema y PowerShell en pestañas.</p></figcaption></figure>
+    <figure><img src="../assets/terminal.png" alt="Terminal" width="1280" height="800" loading="lazy"><figcaption><h3>Un Terminal que habla Windows y Linux</h3><p><code>cls</code> o <code>clear</code>, <code>dir</code> o <code>ls -la</code>: escriba como prefiera. Tiene pestañas, colores, atajos configurables y modo administrador.</p></figcaption></figure>
+  </div>
+  <div class="feature">
+    <img src="../assets/linux.png" alt="Contenedor de Docker abierto en el Terminal" width="960" height="600" loading="lazy">
+    <div><h3>Linux y Docker con un comando</h3><p><code>wsl --install</code> trae Ubuntu y <code>wsl --install docker</code> trae Docker. Funcionan junto a sus programas, sin máquina virtual.</p></div>
   </div>
 </section>
 
 <section id="apps">
-  <div class="head"><h2>Listo para trabajar desde el primer arranque</h2><p>El asistente descarga cada programa de su sitio oficial, comprueba la firma y lo deja como predeterminado. Puede desmarcar los que no quiera.</p></div>
+  <div class="head"><h2>Listo para trabajar desde el primer arranque</h2><p>Todo viene en la ISO y se instala solo, en el idioma del sistema. La única elección es si quiere Antigravity.</p></div>
   <dl class="apps">
     <div><dt>Firefox</dt><dd>El único navegador. Abre páginas, enlaces y PDF.</dd></div>
     <div><dt>OnlyOffice</dt><dd>Textos, hojas de cálculo y presentaciones, guardados en .docx, .xlsx y .pptx.</dd></div>
     <div><dt>Media Player Classic</dt><dd>Audio y vídeo con el reproductor del K-Lite Codec Pack.</dd></div>
-    <div><dt>7-Zip</dt><dd>Abre .rar, .7z, .zip y otros formatos comprimidos.</dd></div>
-    <div><dt>Google Antigravity</dt><dd>Inteligencia artificial de Google para crear y programar. Solo entre con su cuenta.</dd></div>
+    <div><dt>WinRVW</dt><dd>El compresor de RVW OS. Abre .rar, .zip y .7z, pone contraseña, divide en partes y crea archivos autoextraíbles.</dd></div>
+    <div><dt>Google Antigravity</dt><dd>Opcional: inteligencia artificial de Google para crear y programar.</dd></div>
   </dl>
-  <div class="feature flip guard">
+  <div class="feature">
+    <img src="../assets/winrvw.png" alt="WinRVW con un archivo abierto" width="1280" height="800" loading="lazy">
+    <div><h3>Un compresor que ya sabe usar</h3><p>WinRVW sigue la organización de WinRAR: la misma lista, los mismos botones y los comandos en el botón derecho. Es libre y está hecho para RVW OS.</p></div>
+  </div>
+  <div class="feature flip">
+    <img src="../assets/google.png" alt="Elección entre cuenta local y Google" width="1280" height="800" loading="lazy">
+    <div><h3>Cuenta local o Google, usted elige</h3><p>Use una cuenta solo de este equipo, o entre con Google para traer su nombre y su foto y tener a mano Drive, Antigravity y la conexión con su teléfono Android. La sesión se inicia en la página de Google; RVW OS no ve su contraseña.</p></div>
+  </div>
+  <div class="feature guard">
     <img src="../assets/antivirus.png" alt="Antivirus" width="896" height="560" loading="lazy">
-    <div><h3>Protegido desde el primer día</h3><p>El antivirus viene instalado y activado. Actualiza sus firmas, analiza lo que llega a Descargas y al Escritorio y aísla amenazas sin pedirle nada. El motor es ClamAV, libre y mantenido por Cisco.</p></div>
+    <div><h3>Protegido desde el primer día</h3><p>El antivirus viene instalado y activado. Actualiza sus firmas y su motor, analiza lo que llega a Descargas y al Escritorio y aísla amenazas sin pedirle nada. El motor es ClamAV, libre y mantenido por Cisco.</p></div>
   </div>
   <div class="aside"><h3>Sus instaladores siguen funcionando</h3><p>Por dentro, el sistema sigue la arquitectura NT 10.0. Por eso acepta instaladores .exe y .msi de 64 y 32 bits y controladores de Windows. Aún no funcionan todos los programas: cuéntenos cuál falló para corregirlo.</p><a href="https://github.com/rvwierzba/RVW-OS/issues/new">Informar de un programa</a></div>
 </section>
@@ -88,7 +100,7 @@
   <div class="rows">
     <div><h3>Comprobadas antes de instalar</h3><p>El paquete solo se aplica si su SHA-256 coincide con el publicado.</p></div>
     <div><h3>Seguridad revisada cada semana</h3><p>Las correcciones de seguridad de LiberNT, la base del sistema, llegan automáticamente para revisión, sin tocar lo propio de RVW OS.</p></div>
-    <div><h3>Sin Windows Update</h3><p>Los paquetes de Microsoft cambian archivos de Windows, que este sistema no usa.</p></div>
+    <div><h3>Los programas y el antivirus también</h3><p>Una vez al día el sistema busca versiones nuevas en el sitio de cada fabricante. El antivirus renueva sus firmas cada 6 horas y cambia su propio motor cuando sale uno nuevo.</p></div>
   </div>
 </section>
 

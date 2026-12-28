@@ -16,7 +16,9 @@ Inside the tree the inherited names (`libernt.exe`, `LiberNT.iso`, `__LIBERNT__`
 - **Dark is the default and light must work as well.** Take colours from the theme; never hard-code them.
 - **No bloatware:** no ads, telemetry or promotional app, and every downloaded program can be cleared before it installs.
 - **Protected without setup:** the antivirus (`base/applications/rvwguard`, engine from `submodules/clamav-payload.cmake`) works from the first boot. A change must not make the user configure it.
-- **Default programs** are Firefox, OnlyOffice, MPC-HC, 7-Zip and Google Antigravity, downloaded from their official sites and checked before they install. Their list is `base/setup/libernt/oobeapps.inf`.
+- **Default programs** are Firefox, OnlyOffice, MPC-HC and WinRVW (`base/applications/winrvw`, over the 7-Zip engine). `scripts/rvw/bundle.py` puts them in the ISO and first-boot setup installs them without asking; Google Antigravity is the only optional one. Their list is `base/setup/libernt/oobeapps.inf`.
+- **One Terminal** (`base/applications/terminal`) takes Windows and Linux commands: PowerShell 7 with `profile.ps1`, over BusyBox from `submodules/busybox-payload.cmake`.
+- **Linux runs in the kernel, not in a virtual machine** (`subsystems/linux/lxcore`). `subsystems/linux/wsl` is the `wsl` command and `docker.sh` sets Docker up for this kernel.
 - **Artwork is generated.** Edit the SVG files or the scripts in `media/graphics/branding/rvw`, `media/cursors` and `media/themes/KDE/sources/rvw`, then run them. Only images with recorded redistribution rights go into the system.
 - **`master` is the published branch.** Every code change that reaches it becomes a release that installed systems receive, so it must build and boot first.
 
