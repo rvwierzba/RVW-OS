@@ -3,8 +3,8 @@
 # PURPOSE:     Put the official ClamAV build of Cisco Talos in the images; rvwguard.exe drives it
 # COPYRIGHT:   Copyright 2026 RVW OS
 
-set(CLAMAV_VERSION 1.5.4)
-set(CLAMAV_SHA256 a025fa23a4b9d64fce448d5a211afcf30dc26ba6528186e6223d1b945f9d95d6)
+set(CLAMAV_VERSION 1.5.5)
+set(CLAMAV_SHA256 58876d43d212bef67c104c8d1a1caf59834e03bc3571a7bb418a27d196726d79)
 set(CLAMAV_PAYLOAD "" CACHE FILEPATH "Local ClamAV .msi used instead of downloading the release")
 
 include("${CMAKE_CURRENT_LIST_DIR}/payload-download.cmake")
@@ -45,3 +45,5 @@ add_cd_file(FILE "${_clamav_root}/ClamAV/certs/clamav.crt" DESTINATION reactos/C
 file(GLOB _clamav_licenses "${_clamav_root}/ClamAV/COPYING/COPYING.*")
 add_cd_file(FILE ${_clamav_licenses} DESTINATION reactos/ClamAV/COPYING FOR all)
 add_cd_file(FILE "${CMAKE_SOURCE_DIR}/base/applications/rvwguard/freshclam.conf" DESTINATION reactos/ClamAV FOR all)
+file(WRITE "${_clamav_root}/version.txt" "${CLAMAV_VERSION}\n")
+add_cd_file(FILE "${_clamav_root}/version.txt" DESTINATION reactos/ClamAV FOR all)

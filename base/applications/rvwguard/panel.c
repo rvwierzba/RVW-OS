@@ -84,7 +84,11 @@ WorkThread(_In_ PVOID Parameter)
 
     Work->Succeeded = !Work->UpdateOnly && GuardHasSignatures();
     if (!Work->Succeeded)
+    {
         Work->Succeeded = GuardUpdate(Work->Cancel);
+        if (Work->Succeeded && Work->UpdateOnly)
+            GuardUpdateEngine();
+    }
     if (Work->Succeeded && !Work->UpdateOnly)
         Work->Succeeded = GuardScan(&Work->Path, 1, FALSE, Work->Cancel, &Work->Result);
     return 0;
@@ -195,7 +199,7 @@ RunPanel(VOID)
     for (;;)
     {
         BOOL Enabled = GuardEnabled(), Ready = GuardHasSignatures();
-        WCHAR Texts[ARRAYSIZE(Ids)][128], Status[512], Updated[64], Scanned[64], Path[MAX_PATH];
+        WCHAR Texts[ARRAYSIZE(Ids)][128], Status[512], Updated[64], Scanned[64], Version[64], Path[MAX_PATH];
         TASKDIALOGCONFIG Config = { sizeof(Config) };
         TASKDIALOG_BUTTON Buttons[ARRAYSIZE(Ids)];
         INT Pressed = 0;
@@ -206,9 +210,10 @@ RunPanel(VOID)
             Buttons[i].nButtonID = Ids[i];
             Buttons[i].pszButtonText = Texts[i];
         }
+        GuardEngineVersion(Version, ARRAYSIZE(Version));
         FormatDay(VALUE_LAST_UPDATE, Updated, ARRAYSIZE(Updated));
         FormatDay(VALUE_LAST_SCAN, Scanned, ARRAYSIZE(Scanned));
-        GuardText(Status, ARRAYSIZE(Status), Enabled && !Ready ? IDS_PREPARING_TEXT : IDS_STATUS, Updated, Scanned);
+        GuardText(Status, ARRAYSIZE(Status), Enabled && !Ready ? IDS_PREPARING_TEXT : IDS_STATUS, Updated, Scanned, Version);
         Config.hInstance = GetModuleHandleW(NULL);
         Config.dwFlags = TDF_USE_COMMAND_LINKS | TDF_ALLOW_DIALOG_CANCELLATION | TDF_CAN_BE_MINIMIZED;
         Config.dwCommonButtons = TDCBF_CLOSE_BUTTON;
@@ -286,6 +291,9 @@ wWinMain(_In_ HINSTANCE Instance, _In_opt_ HINSTANCE Previous, _In_ PWSTR Comman
     CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
     if (!GuardDirectories())
         return 1;
+    /* Tests a downloaded engine by hand: rvwguard /engine clamav-1.5.5.win.x64.msi 1.5.5 */
+    if (Count > 3 && !lstrcmpiW(Arguments[1], L"/engine"))
+        return !GuardAdoptEngine(Arguments[2], Arguments[3]);
     Result = Count > 2 && !lstrcmpiW(Arguments[1], L"/scan") ? RunScan(Arguments[2]) : RunPanel();
     CoUninitialize();
     return Result;

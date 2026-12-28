@@ -12,6 +12,8 @@
 #include <shlobj.h>
 #include <shlwapi.h>
 #include <strsafe.h>
+#include <wininet.h>
+#include <wincrypt.h>
 
 #include "resource.h"
 
@@ -21,6 +23,8 @@
 #define VALUE_LAST_UPDATE   L"LastUpdate"
 #define VALUE_LAST_SCAN     L"LastScan"
 #define VALUE_WEEK_START    L"WeekStart"
+#define VALUE_ENGINE        L"Engine"
+#define VALUE_LAST_ENGINE   L"LastEngineCheck"
 
 #define SECONDS(n)          ((ULONGLONG)(n) * 10000000)
 #define HOURS(n)            SECONDS((n) * 3600ULL)
@@ -40,6 +44,12 @@ BOOL GuardDirectories(VOID);
 BOOL GuardHasSignatures(VOID);
 PCWSTR GuardQuarantine(VOID);
 BOOL GuardUpdate(_In_opt_ HANDLE Cancel);
+VOID GuardEngineVersion(_Out_writes_(Size) PWSTR Text, _In_ SIZE_T Size);
+BOOL GuardAdoptEngine(_In_ PCWSTR Package, _In_ PCWSTR Version);
+/* signature.c */
+BOOL SignedByTalos(_In_ PCWSTR Package, _In_ PCWSTR SignaturePath);
+
+BOOL GuardUpdateEngine(VOID);
 BOOL GuardScan(_In_reads_(Count) PCWSTR const *Paths, _In_ ULONG Count, _In_ BOOL Background, _In_opt_ HANDLE Cancel,
                _Out_ PSCAN_RESULT Result);
 ULONGLONG GuardNow(VOID);

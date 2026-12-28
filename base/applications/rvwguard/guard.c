@@ -153,7 +153,7 @@ RunGuard(VOID)
 {
     static const GUID *const Folders[] = { &FOLDERID_Downloads, &FOLDERID_Desktop };
     HANDLE Mutex = CreateMutexW(NULL, TRUE, GUARD_MUTEX);
-    ULONGLONG NextTry = 0;
+    ULONGLONG NextTry = 0, NextEngine = GuardNow() + SECONDS(300);
 
     if (!Mutex || GetLastError() == ERROR_ALREADY_EXISTS || IsLiveSystem() || !GuardDirectories())
         return 0;
@@ -192,6 +192,13 @@ RunGuard(VOID)
         if (!GuardHasSignatures())
             continue;
         ScanPending();
+        if (Now >= NextEngine && Now - GuardReadTime(VALUE_LAST_ENGINE) > DAYS(3))
+        {
+            NextEngine = Now + HOURS(1);
+            if (InternetGetConnectedState(&Flags, 0))
+                GuardUpdateEngine();
+            continue;
+        }
 
         WeekStart = max(GuardReadTime(VALUE_WEEK_START), GuardReadTime(VALUE_LAST_SCAN));
         if (!WeekStart)
