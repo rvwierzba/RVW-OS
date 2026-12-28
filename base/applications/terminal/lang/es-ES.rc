@@ -1,0 +1,125 @@
+/*
+ * PROJECT:     RVW OS Terminal
+ * LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
+ * PURPOSE:     Spanish resources
+ * COPYRIGHT:   Copyright 2026 RVW OS
+ */
+
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE               "Terminal"
+    IDS_NEW_TAB                 "Nueva pestaña"
+    IDS_SETTINGS                "Configuración"
+    IDS_ABOUT                   "Acerca de"
+    IDS_CLOSE_ALL_TABS          "Esta ventana tiene varias pestañas. ¿Cerrarlas todas?"
+    IDS_CLOSE_ALL_TABS_TITLE    "Cerrar todas las pestañas"
+    IDS_PROCESS_EXITED          "[El proceso terminó con el código %lu. Presione Entrar para cerrar esta pestaña.]"
+    IDS_START_FAILED            "No se pudo iniciar este perfil.\r\n\r\n%s"
+    IDS_SETTINGS_ERROR          "Configuración del Terminal"
+    IDS_FIND_HINT               "Buscar"
+    IDS_FIND_COUNT              "%d de %d"
+    IDS_FIND_NONE               "Sin resultados"
+    IDS_RENAME_TAB              "Cambiar el nombre de la pestaña"
+    IDS_OPEN_SETTINGS_FILE      "Abrir el archivo de configuración"
+    IDS_DUPLICATE_TAB           "Duplicar pestaña"
+    IDS_CLOSE_TAB               "Cerrar pestaña"
+    IDS_CLOSE_OTHER_TABS        "Cerrar las demás pestañas"
+    IDS_CLOSE_TABS_RIGHT        "Cerrar las pestañas de la derecha"
+    IDS_COPYRIGHT               "(C) Copyright 2026 LiberNT Team."
+    IDS_VERSION_LINE            "Versión 1.0"
+    IDS_DESCRIPTION             "Un terminal con pestañas para comandos de Windows y de Linux."
+    IDS_COPY                    "Copiar"
+    IDS_PASTE                   "Pegar"
+    IDS_SELECT_ALL              "Seleccionar todo"
+    IDS_FIND                    "Buscar"
+    IDS_CLEAR_BUFFER            "Limpiar la pantalla"
+    IDS_PROFILE_NEW             "Nuevo perfil"
+    IDS_SCHEME_NEW              "Nueva combinación"
+    IDS_SETTINGS_SAVED          "La configuración se guardó."
+    IDS_SETTINGS_SAVE_FAILED    "La configuración no se guardó"
+
+    IDS_THEME_SYSTEM            "Usar la configuración del sistema"
+    IDS_THEME_LIGHT             "Claro"
+    IDS_THEME_DARK              "Oscuro"
+    IDS_CURSOR_BAR              "Barra"
+    IDS_CURSOR_BLOCK            "Bloque"
+    IDS_CURSOR_UNDERLINE        "Subrayado"
+    IDS_EXIT_GRACEFUL           "Cerrar si termina sin errores"
+    IDS_EXIT_ALWAYS             "Cerrar siempre"
+    IDS_EXIT_NEVER              "Mantener la pestaña abierta"
+    IDS_COLUMN_ACTION           "Acción"
+    IDS_COLUMN_KEYS             "Teclas"
+    IDS_COLOR_FOREGROUND        "Texto"
+    IDS_COLOR_BACKGROUND        "Fondo"
+    IDS_COLOR_CURSOR            "Cursor"
+    IDS_COLOR_SELECTION         "Selección"
+
+    IDS_SETTINGS_WINDOW         "Configuración del Terminal"
+    IDS_SET_SECTION_PROFILES    "Perfiles"
+    IDS_SET_SECTION_COLORS      "Colores"
+    IDS_SET_SECTION_WINDOW      "Ventana"
+    IDS_SET_SECTION_KEYS        "Teclas"
+    IDS_SET_ADD                 "Nuevo"
+    IDS_SET_NAME                "Nombre"
+    IDS_SET_COMMAND             "Línea de comandos"
+    IDS_SET_DIRECTORY           "Carpeta inicial"
+    IDS_SET_TAB_TITLE           "Título de la pestaña"
+    IDS_SET_FONT                "Fuente y tamaño"
+    IDS_SET_BOLD                "Negrita"
+    IDS_SET_CURSOR              "Cursor"
+    IDS_SET_BLINK               "Parpadeo"
+    IDS_SET_HISTORY             "Líneas de historial"
+    IDS_SET_PADDING             "Margen"
+    IDS_SET_ON_EXIT             "Cuando el proceso termine"
+    IDS_SET_KEEP_TITLE          "Mantener el título indicado aquí"
+    IDS_SET_BELL_SOUND          "Reproducir un sonido con el aviso"
+    IDS_SET_HIDDEN              "Ocultar del menú de nueva pestaña"
+    IDS_SET_SCHEME_NAME         "Nombre de la combinación"
+    IDS_SET_SCHEME_COLORS       "Texto y cursor"
+    IDS_SET_PALETTE             "Paleta"
+    IDS_SET_DEFAULT_PROFILE     "Perfil predeterminado"
+    IDS_SET_THEME               "Tema"
+    IDS_SET_WINDOW_SIZE         "Tamaño de la ventana nueva"
+    IDS_SET_COLUMNS             "columnas"
+    IDS_SET_ROWS                "filas"
+    IDS_SET_WORD_DELIMITERS     "Separadores de palabras"
+    IDS_SET_COPY_ON_SELECT      "Copiar el texto en cuanto se seleccione"
+    IDS_SET_CONFIRM_CLOSE       "Preguntar antes de cerrar una ventana con varias pestañas"
+    IDS_SET_BELL_MARK           "Marcar las pestañas en segundo plano que den un aviso"
+    IDS_SET_DUPLICATE           "Duplicar"
+    IDS_SET_DELETE              "Eliminar"
+    IDS_SET_BROWSE              "Examinar..."
+    IDS_SET_ASSIGN              "Asignar"
+    IDS_SET_REMOVE              "Quitar"
+    IDS_SET_RESET               "Restablecer todo"
+    IDS_SET_SAVE                "Guardar"
+    IDS_SET_CANCEL              "Cancelar"
+    IDS_SET_OPEN_JSON           "Editar settings.json"
+    IDS_COMMAND_PROMPT          "Símbolo del sistema"
+END
+
+IDD_ABOUT DIALOGEX 0, 0, 250, 104
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Acerca del Terminal"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    ICON            "", IDC_ABOUT_ICON, 12, 12, 32, 32
+    LTEXT           "", IDC_ABOUT_NAME, 54, 12, 186, 10
+    LTEXT           "", IDC_ABOUT_VERSION, 54, 25, 186, 10
+    LTEXT           "", IDC_ABOUT_COPYRIGHT, 54, 38, 186, 10
+    LTEXT           "", IDC_ABOUT_DESCRIPTION, 54, 54, 186, 22
+    DEFPUSHBUTTON   "OK", IDOK, 190, 82, 50, 14
+END
+
+IDD_RENAME DIALOGEX 0, 0, 220, 58
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Cambiar el nombre de la pestaña"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    EDITTEXT        IDC_RENAME_EDIT, 7, 9, 206, 14, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 108, 36, 50, 14
+    PUSHBUTTON      "Cancelar", IDCANCEL, 163, 36, 50, 14
+END
+

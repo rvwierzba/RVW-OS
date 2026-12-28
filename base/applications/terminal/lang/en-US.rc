@@ -29,7 +29,7 @@ BEGIN
     IDS_CLOSE_TABS_RIGHT        "Close tabs to the right"
     IDS_COPYRIGHT               "(C) Copyright 2026 LiberNT Team."
     IDS_VERSION_LINE            "Version 1.0"
-    IDS_DESCRIPTION             "A tabbed terminal for the command prompt, PowerShell and Linux shells."
+    IDS_DESCRIPTION             "A tabbed terminal for the commands of Windows and of Linux."
     IDS_COPY                    "Copy"
     IDS_PASTE                   "Paste"
     IDS_SELECT_ALL              "Select all"
@@ -97,6 +97,7 @@ BEGIN
     IDS_SET_SAVE                "Save"
     IDS_SET_CANCEL              "Cancel"
     IDS_SET_OPEN_JSON           "Edit settings.json"
+    IDS_COMMAND_PROMPT          "Command Prompt"
 END
 
 IDD_ABOUT DIALOGEX 0, 0, 250, 104

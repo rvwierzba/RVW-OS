@@ -154,6 +154,47 @@ ShowAbout(HWND owner)
     DialogBoxW(g_Instance, MAKEINTRESOURCEW(IDD_ABOUT), owner, AboutProc);
 }
 
+/* BusyBox answers to the name it is started by: with these links, ls or grep work in any shell and in scripts. From \bin it
+ * also takes / as the root of the drive, and scripts find /bin/sh. */
+static void
+InstallLinuxTools()
+{
+    wchar_t source[MAX_PATH], tool[MAX_PATH], command[MAX_PATH * 2];
+    WIN32_FILE_ATTRIBUTE_DATA newest, current;
+    STARTUPINFOW startup = { sizeof(startup) };
+    PROCESS_INFORMATION process;
+
+    ExpandEnvironmentStringsW(LINUX_TOOLS L"\\busybox.exe", source, MAX_PATH);
+    ExpandEnvironmentStringsW(LINUX_BIN L"\\busybox.exe", tool, MAX_PATH);
+    if (!GetFileAttributesExW(source, GetFileExInfoStandard, &newest))
+        return;
+    if (GetFileAttributesExW(tool, GetFileExInfoStandard, &current))
+    {
+        if (current.nFileSizeLow == newest.nFileSizeLow && !CompareFileTime(&current.ftLastWriteTime, &newest.ftLastWriteTime))
+            return;
+        /* An update of the system brought another BusyBox */
+        swprintf(command, _countof(command), L"\"%ls\" --uninstall \"%ls\"", source, tool);
+        if (CreateProcessW(NULL, command, NULL, NULL, FALSE, CREATE_NO_WINDOW, NULL, NULL, &startup, &process))
+        {
+            WaitForSingleObject(process.hProcess, 10000);
+            CloseHandle(process.hThread);
+            CloseHandle(process.hProcess);
+        }
+        DeleteFileW(tool);
+    }
+    *wcsrchr(tool, L'\\') = UNICODE_NULL;
+    if (CreateDirectoryW(tool, NULL))
+        SetFileAttributesW(tool, FILE_ATTRIBUTE_HIDDEN);
+    swprintf(command, _countof(command), L"\"%ls\\busybox.exe\" --install \"%ls\"", tool, tool);
+    wcscat(tool, L"\\busybox.exe");
+    if (CopyFileW(source, tool, FALSE) &&
+        CreateProcessW(NULL, command, NULL, NULL, FALSE, CREATE_NO_WINDOW, NULL, NULL, &startup, &process))
+    {
+        CloseHandle(process.hThread);
+        CloseHandle(process.hProcess);
+    }
+}
+
 int WINAPI
 wWinMain(HINSTANCE instance, HINSTANCE previous, LPWSTR commandLine, int showCmd)
 {
@@ -200,6 +241,7 @@ wWinMain(HINSTANCE instance, HINSTANCE previous, LPWSTR commandLine, int showCmd
     if (argv)
         LocalFree(argv);
 
+    InstallLinuxTools();
     g_Settings = SettingsStore::Load(&error);
 
     {

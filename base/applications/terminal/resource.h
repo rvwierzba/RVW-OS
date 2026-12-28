@@ -96,6 +96,7 @@
 #define IDS_SET_SAVE                268
 #define IDS_SET_CANCEL              269
 #define IDS_SET_OPEN_JSON           270
+#define IDS_COMMAND_PROMPT          271
 
 #define IDD_ABOUT                   300
 #define IDD_RENAME                  301

@@ -7,6 +7,7 @@
 
 #include "settings.h"
 #include "json.h"
+#include "resource.h"
 
 #include <shlobj.h>
 #include <stdio.h>
@@ -518,6 +519,7 @@ DetectPrograms()
 
     found.WindowsPowerShell = FileExistsInSystem(L"WindowsPowerShell\\v1.0\\powershell.exe");
     found.PowerShell = FindPowerShell(PowerShellRoots());
+    found.LinuxTools = IsFile(ExpandText(LINUX_TOOLS L"\\busybox.exe"));
     found.Ubuntu = FileExistsInSystem(L"lxterm.exe");
     return found;
 }
@@ -541,7 +543,11 @@ MergeDetectedProfiles(Settings &settings, const Profile &base, const DetectedPro
             Profile powershell = base;
             powershell.Name = L"PowerShell";
             powershell.CommandLine = L"\"" + found.PowerShell + L"\"";
-            settings.Profiles.push_back(powershell);
+            if (IsFile(ExpandText(LINUX_TOOLS L"\\profile.ps1")))
+                powershell.CommandLine += L" -NoLogo -NoExit -File \"" LINUX_TOOLS L"\\profile.ps1\"";
+            settings.Profiles.insert(settings.Profiles.begin(), powershell);
+            /* It takes the commands of Windows and of Linux, so it opens first from the day it is installed */
+            settings.DefaultProfile = powershell.Name;
         }
         else if (existing)
         {
@@ -555,6 +561,14 @@ MergeDetectedProfiles(Settings &settings, const Profile &base, const DetectedPro
                 existing->CommandLine = L"\"" + found.PowerShell + L"\"" + arguments;
             }
         }
+    }
+    if (found.LinuxTools && ShouldAdd(settings, L"Linux"))
+    {
+        Profile linuxShell = base;
+        linuxShell.Name = L"Linux";
+        linuxShell.CommandLine = L"\"" LINUX_BIN L"\\busybox.exe\" env \"HOME=%USERPROFILE%\" "
+                                 L"\"ENV=" LINUX_TOOLS L"\\profile.sh\" sh -l";
+        settings.Profiles.push_back(linuxShell);
     }
     if (found.Ubuntu && ShouldAdd(settings, L"Ubuntu"))
     {
@@ -571,8 +585,9 @@ Defaults()
 {
     Settings settings;
     Profile cmd;
+    WCHAR name[64];
 
-    cmd.Name = L"Command Prompt";
+    cmd.Name = LoadStringW(GetModuleHandleW(NULL), IDS_COMMAND_PROMPT, name, ARRAYSIZE(name)) ? name : L"Command Prompt";
     cmd.CommandLine = L"%SystemRoot%\\System32\\cmd.exe";
     cmd.StartingDirectory = L"%USERPROFILE%";
     cmd.ColorScheme = L"Campbell";
@@ -580,12 +595,11 @@ Defaults()
     cmd.FontSize = 12;
     cmd.Padding = 8;
     settings.Profiles.push_back(cmd);
+    settings.DefaultProfile = cmd.Name;
     MergeDetectedProfiles(settings, cmd, DetectPrograms());
 
     for (const SchemeSource &source : BuiltInSchemes)
         settings.Schemes.push_back(SchemeFromSource(source));
-
-    settings.DefaultProfile = cmd.Name;
 
     AddBinding(settings, Action::NewTab, 0, L"ctrl+shift+t");
     AddBinding(settings, Action::DuplicateTab, 0, L"ctrl+shift+d");

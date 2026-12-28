@@ -121,10 +121,14 @@ struct Settings
     std::wstring KeysFor(Action command, int argument) const;
 };
 
+#define LINUX_TOOLS L"%SystemRoot%\\LinuxTools"
+#define LINUX_BIN L"%SystemDrive%\\bin"
+
 struct DetectedPrograms
 {
     bool WindowsPowerShell = false;
     std::wstring PowerShell;
+    bool LinuxTools = false;
     bool Ubuntu = false;
 };
 

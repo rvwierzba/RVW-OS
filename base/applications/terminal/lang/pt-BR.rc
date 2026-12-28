@@ -1,0 +1,125 @@
+/*
+ * PROJECT:     RVW OS Terminal
+ * LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
+ * PURPOSE:     Portuguese (Brazil) resources
+ * COPYRIGHT:   Copyright 2026 RVW OS
+ */
+
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE               "Terminal"
+    IDS_NEW_TAB                 "Nova aba"
+    IDS_SETTINGS                "Configurações"
+    IDS_ABOUT                   "Sobre"
+    IDS_CLOSE_ALL_TABS          "Esta janela tem várias abas. Fechar todas?"
+    IDS_CLOSE_ALL_TABS_TITLE    "Fechar todas as abas"
+    IDS_PROCESS_EXITED          "[O processo terminou com o código %lu. Pressione Enter para fechar esta aba.]"
+    IDS_START_FAILED            "Não foi possível iniciar este perfil.\r\n\r\n%s"
+    IDS_SETTINGS_ERROR          "Configurações do Terminal"
+    IDS_FIND_HINT               "Localizar"
+    IDS_FIND_COUNT              "%d de %d"
+    IDS_FIND_NONE               "Nenhum resultado"
+    IDS_RENAME_TAB              "Renomear aba"
+    IDS_OPEN_SETTINGS_FILE      "Abrir o arquivo de configurações"
+    IDS_DUPLICATE_TAB           "Duplicar aba"
+    IDS_CLOSE_TAB               "Fechar aba"
+    IDS_CLOSE_OTHER_TABS        "Fechar as outras abas"
+    IDS_CLOSE_TABS_RIGHT        "Fechar as abas à direita"
+    IDS_COPYRIGHT               "(C) Copyright 2026 LiberNT Team."
+    IDS_VERSION_LINE            "Versão 1.0"
+    IDS_DESCRIPTION             "Um terminal com abas para comandos do Windows e do Linux."
+    IDS_COPY                    "Copiar"
+    IDS_PASTE                   "Colar"
+    IDS_SELECT_ALL              "Selecionar tudo"
+    IDS_FIND                    "Localizar"
+    IDS_CLEAR_BUFFER            "Limpar a tela"
+    IDS_PROFILE_NEW             "Novo perfil"
+    IDS_SCHEME_NEW              "Novo esquema"
+    IDS_SETTINGS_SAVED          "As configurações foram salvas."
+    IDS_SETTINGS_SAVE_FAILED    "As configurações não foram salvas"
+
+    IDS_THEME_SYSTEM            "Usar a configuração do sistema"
+    IDS_THEME_LIGHT             "Claro"
+    IDS_THEME_DARK              "Escuro"
+    IDS_CURSOR_BAR              "Barra"
+    IDS_CURSOR_BLOCK            "Bloco"
+    IDS_CURSOR_UNDERLINE        "Sublinhado"
+    IDS_EXIT_GRACEFUL           "Fechar se terminar sem erro"
+    IDS_EXIT_ALWAYS             "Sempre fechar"
+    IDS_EXIT_NEVER              "Manter a aba aberta"
+    IDS_COLUMN_ACTION           "Ação"
+    IDS_COLUMN_KEYS             "Teclas"
+    IDS_COLOR_FOREGROUND        "Texto"
+    IDS_COLOR_BACKGROUND        "Fundo"
+    IDS_COLOR_CURSOR            "Cursor"
+    IDS_COLOR_SELECTION         "Seleção"
+
+    IDS_SETTINGS_WINDOW         "Configurações do Terminal"
+    IDS_SET_SECTION_PROFILES    "Perfis"
+    IDS_SET_SECTION_COLORS      "Cores"
+    IDS_SET_SECTION_WINDOW      "Janela"
+    IDS_SET_SECTION_KEYS        "Teclas"
+    IDS_SET_ADD                 "Novo"
+    IDS_SET_NAME                "Nome"
+    IDS_SET_COMMAND             "Linha de comando"
+    IDS_SET_DIRECTORY           "Pasta inicial"
+    IDS_SET_TAB_TITLE           "Título da aba"
+    IDS_SET_FONT                "Fonte e tamanho"
+    IDS_SET_BOLD                "Negrito"
+    IDS_SET_CURSOR              "Cursor"
+    IDS_SET_BLINK               "Piscar"
+    IDS_SET_HISTORY             "Linhas de histórico"
+    IDS_SET_PADDING             "Margem"
+    IDS_SET_ON_EXIT             "Quando o processo terminar"
+    IDS_SET_KEEP_TITLE          "Manter o título definido aqui"
+    IDS_SET_BELL_SOUND          "Tocar um som no alerta"
+    IDS_SET_HIDDEN              "Ocultar do menu de nova aba"
+    IDS_SET_SCHEME_NAME         "Nome do esquema"
+    IDS_SET_SCHEME_COLORS       "Texto e cursor"
+    IDS_SET_PALETTE             "Paleta"
+    IDS_SET_DEFAULT_PROFILE     "Perfil padrão"
+    IDS_SET_THEME               "Tema"
+    IDS_SET_WINDOW_SIZE         "Tamanho da nova janela"
+    IDS_SET_COLUMNS             "colunas"
+    IDS_SET_ROWS                "linhas"
+    IDS_SET_WORD_DELIMITERS     "Separadores de palavras"
+    IDS_SET_COPY_ON_SELECT      "Copiar o texto assim que for selecionado"
+    IDS_SET_CONFIRM_CLOSE       "Perguntar antes de fechar uma janela com várias abas"
+    IDS_SET_BELL_MARK           "Marcar as abas em segundo plano que derem alerta"
+    IDS_SET_DUPLICATE           "Duplicar"
+    IDS_SET_DELETE              "Excluir"
+    IDS_SET_BROWSE              "Procurar..."
+    IDS_SET_ASSIGN              "Atribuir"
+    IDS_SET_REMOVE              "Remover"
+    IDS_SET_RESET               "Redefinir tudo"
+    IDS_SET_SAVE                "Salvar"
+    IDS_SET_CANCEL              "Cancelar"
+    IDS_SET_OPEN_JSON           "Editar settings.json"
+    IDS_COMMAND_PROMPT          "Prompt de Comando"
+END
+
+IDD_ABOUT DIALOGEX 0, 0, 250, 104
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sobre o Terminal"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    ICON            "", IDC_ABOUT_ICON, 12, 12, 32, 32
+    LTEXT           "", IDC_ABOUT_NAME, 54, 12, 186, 10
+    LTEXT           "", IDC_ABOUT_VERSION, 54, 25, 186, 10
+    LTEXT           "", IDC_ABOUT_COPYRIGHT, 54, 38, 186, 10
+    LTEXT           "", IDC_ABOUT_DESCRIPTION, 54, 54, 186, 22
+    DEFPUSHBUTTON   "OK", IDOK, 190, 82, 50, 14
+END
+
+IDD_RENAME DIALOGEX 0, 0, 220, 58
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Renomear aba"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    EDITTEXT        IDC_RENAME_EDIT, 7, 9, 206, 14, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 108, 36, 50, 14
+    PUSHBUTTON      "Cancelar", IDCANCEL, 163, 36, 50, 14
+END
+
