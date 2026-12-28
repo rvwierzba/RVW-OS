@@ -8,128 +8,187 @@
 <meta property="og:title" content="RVW OS — leve, bonito e compatível com programas do Windows">
 <meta property="og:description" content="Sistema operacional livre em português, inglês e espanhol: Dock, tema escuro, sem bloatware e compatível com instaladores .exe e .msi. Baixe a ISO.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://rvwierzba.github.io/RVW-OS/assets/desktop.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/rvwierzba/RVW-OS/master/docs/assets/desktop.png">
 <meta name="theme-color" content="#0d0e14">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="alternate" hreflang="pt-BR" href="https://rvwierzba.github.io/RVW-OS/">
-<link rel="alternate" hreflang="en" href="https://rvwierzba.github.io/RVW-OS/en/">
-<link rel="alternate" hreflang="es" href="https://rvwierzba.github.io/RVW-OS/es/">
+<link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script>
+let theme = "dark";
+try { theme = localStorage.getItem("rvw-theme") || theme; } catch (error) {}
+document.documentElement.dataset.theme = theme;
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Ir para o conteúdo</a>
 
 <header class="top">
-  <a class="brand" href="#top" aria-label="RVW OS"><img src="assets/logo.svg" alt="" width="74" height="29"><span>OS</span></a>
-  <nav class="langs"><a href="./" hreflang="pt" aria-current="page">Português</a><a href="en/" hreflang="en">English</a><a href="es/" hreflang="es">Español</a></nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="RVW OS"><img src="assets/logo.svg" alt="" width="74" height="29"><span>OS</span></a>
+    <nav class="menu" aria-label="RVW OS">
+      <a href="#look">Visual</a>
+      <a href="#apps">Programas</a>
+      <a href="#install">Instalar</a>
+      <a href="#updates">Atualizações</a>
+      <a href="https://github.com/rvwierzba/RVW-OS">GitHub</a>
+    </nav>
+    <div class="tools">
+      <nav class="langs" aria-label="Idioma, language, idioma"><a href="./" hreflang="pt" title="Português" aria-current="page">PT</a><a href="en/" hreflang="en" title="English">EN</a><a href="es/" hreflang="es" title="Español">ES</a></nav>
+      <button class="theme" type="button" aria-label="Trocar entre tema claro e escuro" title="Trocar entre tema claro e escuro">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.300A8.300 8.300 0 0 1 9.700 4a8.300 8.300 0 1 0 10.300 10.300Z"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <h1>O seu PC sem o que você nunca pediu.</h1>
-  <p class="lead">O RVW OS é um sistema operacional livre que abre programas do Windows, vem no tema escuro e não traz propaganda, telemetria nem aplicativo empurrado.</p>
-  <div class="actions">
-    <a class="button" href="https://github.com/rvwierzba/RVW-OS/releases/latest/download/RVW-OS.iso">Baixar a ISO</a>
-    <a class="quiet" href="https://github.com/rvwierzba/RVW-OS/releases">Ver todas as versões</a>
+  <div class="wrap">
+    <h1>O seu PC sem o que você nunca pediu.</h1>
+    <p class="lead">O RVW OS é um sistema operacional livre que abre programas do Windows, vem no tema escuro e não traz propaganda, telemetria nem aplicativo empurrado.</p>
+    <div class="actions">
+      <a class="button" id="download" href="https://github.com/rvwierzba/RVW-OS/releases/latest/download/RVW-OS.iso">Baixar a ISO</a>
+      <a class="quiet" href="https://github.com/rvwierzba/RVW-OS/releases">Ver todas as versões</a>
+    </div>
+    <p class="note" id="release" aria-live="polite" data-ready="Versão %v, 64 bits, %s GB. Grátis e de código aberto." data-building="O GitHub está montando a primeira ISO. Assim que terminar, o download aparece neste botão." data-wait="Acompanhar a primeira ISO">64 bits, grátis e de código aberto</p>
+
+    <div class="viewer">
+      <img id="view" src="assets/desktop.png" alt="Área de trabalho do RVW OS com a Dock no centro" width="1280" height="800">
+      <div class="shots" role="group" aria-label="Telas do sistema">
+        <button type="button" aria-pressed="true" data-shot="desktop.png" data-alt="Área de trabalho do RVW OS com a Dock no centro">Área de trabalho</button>
+        <button type="button" aria-pressed="false" data-shot="start.png" data-alt="Menu Iniciar">Menu Iniciar</button>
+        <button type="button" aria-pressed="false" data-shot="settings.png" data-alt="Configurações">Configurações</button>
+        <button type="button" aria-pressed="false" data-shot="terminal.png" data-alt="Terminal">Terminal</button>
+        <button type="button" aria-pressed="false" data-shot="winrvw.png" data-alt="WinRVW com um arquivo aberto">WinRVW</button>
+      </div>
+    </div>
   </div>
-  <p class="note">64 bits · grátis · código aberto<br>* Projeto novo, em evolução. Faça backup antes de instalar em um disco com arquivos seus.</p>
-  <div class="screen"><img src="assets/desktop.png" alt="Área de trabalho do RVW OS com a Dock no centro" width="1280" height="800"></div>
 </section>
 
 <section id="look">
-  <div class="head"><h2>Feito para ficar aberto o dia todo</h2><p>Tudo que aparece na tela segue o mesmo desenho: cantos suaves, vidro escuro e cor só onde ela ajuda.</p></div>
-  <div class="feature wide">
-    <div><h3>A Dock se arruma sozinha</h3><p>Instalou um programa, o ícone aparece nela. Removeu um que não usa, ele não volta.</p></div>
-    <img src="assets/dock.png" alt="Área de trabalho do RVW OS com a Dock no centro" width="560" height="220" loading="lazy">
+  <div class="wrap">
+    <div class="head"><h2>Escuro por padrão, claro quando quiser</h2><p>Arraste a barra e compare. A troca vale para janelas, menus, Configurações e barras de título ao mesmo tempo.</p></div>
+    <div class="compare" style="--cut:50%">
+      <img src="assets/dark.png" alt="Tema escuro" width="1280" height="800" loading="lazy">
+      <img class="over" src="assets/light.png" alt="Tema claro" width="1280" height="800" loading="lazy">
+      <span class="bar" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar o tema escuro com o claro">
+    </div>
+    <div class="twins">
+      <figure><img src="assets/dock.png" alt="Dock com os programas instalados" width="560" height="220" loading="lazy"><figcaption><h3>A Dock se arruma sozinha</h3><p>Instalou um programa, o ícone aparece nela. Removeu um que não usa, ele não volta.</p></figcaption></figure>
+      <figure><img class="crop" src="assets/start.png" alt="Menu Iniciar" width="1280" height="800" loading="lazy"><figcaption><h3>Menu Iniciar que só mostra o que é seu</h3><p>Busca, seus programas e seus arquivos recentes. Nenhum anúncio.</p></figcaption></figure>
+    </div>
   </div>
-  <div class="feature">
-    <img src="assets/settings.png" alt="Configurações" width="1280" height="800" loading="lazy">
-    <div><h3>Configurações em um lugar só</h3><p>Tela, som, rede, idioma e atualização com busca, em português, inglês e espanhol.</p></div>
-  </div>
-  <div class="feature flip">
-    <img src="assets/light.png" alt="Tema claro" width="1280" height="800" loading="lazy">
-    <div><h3>Escuro por padrão, claro quando quiser</h3><p>A troca vale para janelas, menus, Configurações e barra de título ao mesmo tempo.</p></div>
-  </div>
-  <div class="pair">
-    <figure><img src="assets/start.png" alt="Menu Iniciar" width="1280" height="800" loading="lazy"><figcaption><h3>Menu Iniciar que só mostra o que é seu</h3><p>Busca, seus programas e seus arquivos recentes. Nenhum anúncio.</p></figcaption></figure>
-    <figure><img src="assets/terminal.png" alt="Terminal" width="1280" height="800" loading="lazy"><figcaption><h3>Um Terminal que fala Windows e Linux</h3><p><code>cls</code> ou <code>clear</code>, <code>dir</code> ou <code>ls -la</code>: digite do jeito que preferir. Tem abas, cores, atalhos configuráveis e modo administrador.</p></figcaption></figure>
-  </div>
-  <div class="feature">
-    <img src="assets/linux.png" alt="Contêiner do Docker aberto no Terminal" width="960" height="600" loading="lazy">
-    <div><h3>Linux e Docker com um comando</h3><p><code>wsl --install</code> traz o Ubuntu e <code>wsl --install docker</code> traz o Docker. Eles rodam ao lado dos seus programas, sem máquina virtual.</p></div>
+</section>
+
+<section class="band dusk" id="terminal">
+  <div class="wrap">
+    <div class="head"><h2>Um Terminal que fala Windows e Linux</h2><p><code>cls</code> ou <code>clear</code>, <code>dir</code> ou <code>ls -la</code>: digite do jeito que preferir. Tem abas, cores, atalhos configuráveis e modo administrador.</p></div>
+    <img class="big" src="assets/terminal.png" alt="Terminal" width="1280" height="800" loading="lazy">
+    <div class="split">
+      <div><h3>Linux e Docker com um comando</h3><p><code>wsl --install</code> traz o Ubuntu e <code>wsl --install docker</code> traz o Docker. Eles rodam ao lado dos seus programas, sem máquina virtual.</p></div>
+      <img src="assets/linux.png" alt="Contêiner do Docker aberto no Terminal" width="960" height="600" loading="lazy">
+    </div>
   </div>
 </section>
 
 <section id="apps">
-  <div class="head"><h2>Pronto para trabalhar no primeiro boot</h2><p>Tudo já vem na ISO e é instalado sozinho, no idioma do sistema. A única escolha é se você quer o Antigravity.</p></div>
-  <dl class="apps">
-    <div><dt>Firefox</dt><dd>O único navegador. Abre páginas, links e PDF.</dd></div>
-    <div><dt>OnlyOffice</dt><dd>Textos, planilhas e apresentações, salvos em .docx, .xlsx e .pptx.</dd></div>
-    <div><dt>Media Player Classic</dt><dd>Áudio e vídeo com o player do K-Lite Codec Pack.</dd></div>
-    <div><dt>WinRVW</dt><dd>O compactador do RVW OS. Abre .rar, .zip e .7z, põe senha, divide em partes e cria arquivos que se extraem sozinhos.</dd></div>
-    <div><dt>Google Antigravity</dt><dd>Opcional: inteligência artificial do Google para criar e programar.</dd></div>
-  </dl>
-  <div class="feature">
-    <img src="assets/winrvw.png" alt="WinRVW com um arquivo aberto" width="1280" height="800" loading="lazy">
-    <div><h3>Um compactador que você já sabe usar</h3><p>O WinRVW segue a organização do WinRAR: mesma lista, mesmos botões e os comandos no botão direito. É livre e feito para o RVW OS.</p></div>
+  <div class="wrap">
+    <div class="head"><h2>Pronto para trabalhar no primeiro boot</h2><p>Tudo já vem na ISO e é instalado sozinho, no idioma do sistema. A única escolha é se você quer o Antigravity.</p></div>
+    <dl class="apps">
+      <div><dt>Firefox</dt><dd>O único navegador. Abre páginas, links e PDF.</dd></div>
+      <div><dt>OnlyOffice</dt><dd>Textos, planilhas e apresentações, salvos em .docx, .xlsx e .pptx.</dd></div>
+      <div><dt>Media Player Classic</dt><dd>Áudio e vídeo com o player do K-Lite Codec Pack.</dd></div>
+      <div><dt>WinRVW</dt><dd>O compactador do RVW OS. Abre .rar, .zip e .7z, põe senha, divide em partes e cria arquivos que se extraem sozinhos.</dd></div>
+      <div><dt>Google Antigravity</dt><dd>Opcional: inteligência artificial do Google para criar e programar.</dd></div>
+    </dl>
+    <div class="split flip">
+      <img src="assets/winrvw.png" alt="WinRVW com um arquivo aberto" width="1280" height="800" loading="lazy">
+      <div><h3>Um compactador que você já sabe usar</h3><p>O WinRVW segue a organização do WinRAR: mesma lista, mesmos botões e os comandos no botão direito. É livre e feito para o RVW OS.</p></div>
+    </div>
+    <div class="split">
+      <div><h3>Conta local ou Google, você escolhe</h3><p>Use uma conta só deste computador, ou entre com o Google para trazer nome e foto e ter à mão o Drive, o Antigravity e a ligação com o celular Android. O login é na página do Google; o RVW OS não vê a sua senha.</p></div>
+      <img src="assets/google.png" alt="Escolha entre conta local e Google" width="1280" height="800" loading="lazy">
+    </div>
+    <div class="split flip">
+      <img src="assets/antivirus.png" alt="Antivírus" width="896" height="560" loading="lazy">
+      <div><h3>Protegido desde o primeiro dia</h3><p>O antivírus já vem instalado e ligado. Ele atualiza as vacinas e o motor, verifica o que chega em Downloads e na Área de Trabalho e isola ameaças, sem pedir nada a você. O motor é o ClamAV, livre e mantido pela Cisco.</p></div>
+    </div>
+    <div class="aside"><h3>Seus instaladores continuam funcionando</h3><p>Por baixo, o sistema segue a arquitetura NT 10.0. Por isso ele aceita instaladores .exe e .msi de 64 e 32 bits e drivers do Windows. Nem todo programa roda ainda: conte o que falhou para a gente corrigir.</p><a href="https://github.com/rvwierzba/RVW-OS/issues/new">Relatar um programa</a></div>
   </div>
-  <div class="feature flip">
-    <img src="assets/google.png" alt="Escolha entre conta local e Google" width="1280" height="800" loading="lazy">
-    <div><h3>Conta local ou Google, você escolhe</h3><p>Use uma conta só deste computador, ou entre com o Google para trazer nome e foto e ter à mão o Drive, o Antigravity e a ligação com o celular Android. O login é na página do Google; o RVW OS não vê a sua senha.</p></div>
-  </div>
-  <div class="feature guard">
-    <img src="assets/antivirus.png" alt="Antivírus" width="896" height="560" loading="lazy">
-    <div><h3>Protegido desde o primeiro dia</h3><p>O antivírus já vem instalado e ligado. Ele atualiza as vacinas e o motor, verifica o que chega em Downloads e na Área de Trabalho e isola ameaças, sem pedir nada a você. O motor é o ClamAV, livre e mantido pela Cisco.</p></div>
-  </div>
-  <div class="aside"><h3>Seus instaladores continuam funcionando</h3><p>Por baixo, o sistema segue a arquitetura NT 10.0. Por isso ele aceita instaladores .exe e .msi de 64 e 32 bits e drivers do Windows. Nem todo programa roda ainda: conte o que falhou para a gente corrigir.</p><a href="https://github.com/rvwierzba/RVW-OS/issues/new">Relatar um programa</a></div>
 </section>
 
-<section id="install">
-  <div class="head"><h2>Instale em três passos</h2></div>
-  <ol class="steps">
-    <li><h3>Baixe</h3><p>Pegue a ISO mais recente na página de versões.</p></li>
-    <li><h3>Grave ou monte</h3><p>Use o Rufus para gravar num pendrive, ou abra a ISO numa máquina virtual com UEFI, 4 GB de memória e 32 GB de disco.</p></li>
-    <li><h3>Escolha o idioma</h3><p>O instalador pergunta idioma, teclado, disco e o nome da sua conta. Em poucos minutos está pronto.</p></li>
-  </ol>
-  <img class="setup" src="assets/setup.png" alt="Escolha o idioma" width="630" height="430" loading="lazy">
-  <p class="more"><a href="https://github.com/rvwierzba/RVW-OS/blob/master/docs/manual/pt.md#instalar">Guia completo de instalação</a></p>
+<section class="band forest" id="install">
+  <div class="wrap">
+    <div class="head"><h2>Instale em três passos</h2></div>
+    <div class="split steps-row">
+      <ol class="steps">
+        <li><h3>Baixe</h3><p>Pegue a ISO mais recente na página de versões.</p></li>
+        <li><h3>Grave ou monte</h3><p>Use o Rufus para gravar num pendrive, ou abra a ISO numa máquina virtual com UEFI, 4 GB de memória e 32 GB de disco.</p></li>
+        <li><h3>Escolha o idioma</h3><p>O instalador pergunta idioma, teclado, disco e o nome da sua conta. Em poucos minutos está pronto.</p></li>
+      </ol>
+      <img src="assets/setup.png" alt="Instalador do RVW OS em português" width="630" height="430" loading="lazy">
+    </div>
+    <p class="more"><a href="https://github.com/rvwierzba/RVW-OS/blob/master/docs/manual/pt.md#instalar">Guia completo de instalação</a></p>
+  </div>
 </section>
 
 <section id="updates">
-  <div class="head"><h2>Atualizações que vêm daqui</h2><p>Cada mudança aprovada no repositório vira uma versão nova, e o seu computador a encontra em Configurações → Atualização.</p></div>
-  <div class="rows">
-    <div><h3>Conferidas antes de instalar</h3><p>O pacote só é aplicado se o SHA-256 bater com o publicado.</p></div>
-    <div><h3>Segurança acompanhada toda semana</h3><p>As correções de segurança do LiberNT, a base do sistema, são trazidas automaticamente para revisão, sem mexer no que é do RVW OS.</p></div>
-    <div><h3>Programas e antivírus também</h3><p>Uma vez por dia o sistema busca versões novas no site de cada fabricante. O antivírus renova as vacinas a cada 6 horas e troca o próprio motor quando sai um novo.</p></div>
+  <div class="wrap">
+    <div class="head"><h2>Atualizações que vêm daqui</h2><p>Cada mudança aprovada no repositório vira uma versão nova, e o seu computador a encontra em Configurações → Atualização.</p></div>
+    <div class="rows">
+      <div><h3>Conferidas antes de instalar</h3><p>O pacote só é aplicado se o SHA-256 bater com o publicado.</p></div>
+      <div><h3>Segurança acompanhada toda semana</h3><p>As correções de segurança do LiberNT, a base do sistema, são trazidas automaticamente para revisão, sem mexer no que é do RVW OS.</p></div>
+      <div><h3>Programas e antivírus também</h3><p>Uma vez por dia o sistema busca versões novas no site de cada fabricante. O antivírus renova as vacinas a cada 6 horas e troca o próprio motor quando sai um novo.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="close" id="code">
-  <h2>Aberto do kernel ao papel de parede</h2>
-  <p>Leia, compile, mude. A documentação explica onde fica cada parte e como testar.</p>
-  <div class="actions">
-    <a class="button" href="https://github.com/rvwierzba/RVW-OS">Abrir no GitHub</a>
-    <a class="quiet" href="https://github.com/rvwierzba/RVW-OS/blob/master/docs/manual/pt.md">Ler a documentação</a>
+  <div class="wrap">
+    <h2>Aberto do kernel ao papel de parede</h2>
+    <p>Leia, compile, mude. A documentação explica onde fica cada parte e como testar.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/rvwierzba/RVW-OS">Abrir no GitHub</a>
+      <a class="quiet" href="https://github.com/rvwierzba/RVW-OS/blob/master/docs/manual/pt.md">Ler a documentação</a>
+    </div>
   </div>
 </section>
 </main>
 
-<footer><p>RVW OS é software livre, baseado no LiberNT e no ReactOS, e mantém as licenças originais. Não tem vínculo com a Microsoft. Windows é marca da Microsoft Corporation.</p></footer>
+<footer><div class="wrap"><p>* Projeto novo, em evolução. Faça backup antes de instalar em um disco com arquivos seus.</p><p>RVW OS é software livre, baseado no LiberNT e no ReactOS, e mantém as licenças originais. Não tem vínculo com a Microsoft. Windows é marca da Microsoft Corporation.</p></div></footer>
 
-<nav class="dock">
-  <a class="home" href="#top" aria-label="RVW OS"><img src="assets/mark.svg" alt="" width="34" height="34"></a>
-  <a href="#look">Visual</a>
-  <a href="#apps">Programas</a>
-  <a href="#install">Instalar</a>
-  <a href="#updates">Atualizações</a>
-  <a href="#code">Código</a>
-</nav>
 <script>
-const links = [...document.querySelectorAll(".dock a")];
-const watch = new IntersectionObserver(seen => seen.forEach(entry => {
-  if (entry.isIntersecting) links.forEach(link => link.classList.toggle("on", link.hash === "#" + entry.target.id));
-}), { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll("section[id]").forEach(section => watch.observe(section));
+const page = document.documentElement, find = query => document.querySelector(query);
+
+find(".theme").onclick = () => {
+  page.dataset.theme = page.dataset.theme === "light" ? "dark" : "light";
+  try { localStorage.setItem("rvw-theme", page.dataset.theme); } catch (error) {}
+};
+
+const shots = document.querySelectorAll(".shots button"), view = find("#view");
+shots.forEach(button => button.onclick = () => {
+  shots.forEach(other => other.setAttribute("aria-pressed", other === button));
+  view.src = "assets/" + button.dataset.shot;
+  view.alt = button.dataset.alt;
+});
+
+find(".compare input").oninput = event => find(".compare").style.setProperty("--cut", event.target.value + "%");
+
+// The button promises a file only when the latest version has it
+const note = find("#release"), button = find("#download");
+fetch("https://api.github.com/repos/rvwierzba/RVW-OS/releases/latest").then(async answer => {
+  const release = answer.ok ? await answer.json() : null;
+  const iso = release && release.assets.find(file => file.name === "RVW-OS.iso");
+  if (iso) {
+    note.textContent = note.dataset.ready.replace("%v", release.tag_name.replace("v", "")).replace("%s", (iso.size / 1e9).toLocaleString(page.lang, { maximumFractionDigits: 1 }));
+  } else if (answer.ok || answer.status === 404) {
+    button.textContent = note.dataset.wait;
+    button.href = "https://github.com/rvwierzba/RVW-OS/actions";
+    note.textContent = note.dataset.building;
+  }
+}).catch(() => {});
 </script>
 </body>
 </html>

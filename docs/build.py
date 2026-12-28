@@ -14,30 +14,37 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LANGUAGES = (("pt", "", "Português"), ("en", "en", "English"), ("es", "es", "Español"))
+ROOT = os.path.dirname(HERE)
+LANGUAGES = (("pt", "", "PT", "Português"), ("en", "en/", "EN", "English"), ("es", "es/", "ES", "Español"))
+
+
+def write(template, texts, code, target, root):
+    """root is the way from the page to the docs folder."""
+    links = "".join('<a href="%s" hreflang="%s" title="%s"%s>%s</a>' % (
+        root + folder or "./", key, label, ' aria-current="page"' if key == code else "", short)
+        for key, folder, short, label in LANGUAGES)
+    values = dict(texts[code], languages=links, root=root)
+    page = re.sub(r"\{\{(\w+)\}\}", lambda found: values[found.group(1)], template)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "w", encoding="utf-8", newline="\n") as output:
+        output.write(page)
+    print(os.path.relpath(target, ROOT))
 
 
 def main():
     with open(os.path.join(HERE, "template.html"), encoding="utf-8") as source:
         template = source.read()
     texts = {}
-    for code, _, _ in LANGUAGES:
+    for code, _, _, _ in LANGUAGES:
         with open(os.path.join(HERE, "texts", code + ".json"), encoding="utf-8") as source:
             texts[code] = json.load(source)
         missing = set(texts["pt"]) ^ set(texts[code])
         if missing:
             raise SystemExit("%s.json differs from pt.json in: %s" % (code, ", ".join(sorted(missing))))
-    for code, folder, _ in LANGUAGES:
-        root = "../" if folder else ""
-        links = "".join('<a href="%s" hreflang="%s"%s>%s</a>' % (
-            root + (other + "/" if other else "") or "./", key, ' aria-current="page"' if key == code else "", label)
-            for key, other, label in LANGUAGES)
-        values = dict(texts[code], languages=links, root=root, lang=texts[code]["lang"])
-        page = re.sub(r"\{\{(\w+)\}\}", lambda found: values[found.group(1)], template)
-        os.makedirs(os.path.join(HERE, folder), exist_ok=True)
-        with open(os.path.join(HERE, folder, "index.html"), "w", encoding="utf-8", newline="\n") as target:
-            target.write(page)
-    print("index.html, en/index.html, es/index.html")
+    for code, folder, _, _ in LANGUAGES:
+        write(template, texts, code, os.path.join(HERE, folder, "index.html"), "../" if folder else "")
+    # GitHub Pages may publish the root of the repository instead of docs: the same page is there too
+    write(template, texts, "pt", os.path.join(ROOT, "index.html"), "docs/")
 
 
 if __name__ == "__main__":

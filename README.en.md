@@ -8,7 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rvwierzba/RVW-OS/releases/latest/download/RVW-OS.iso"><img src="https://img.shields.io/badge/Download_the_ISO-64_bit-1fbf8f?style=for-the-badge&labelColor=1f55e6" alt="Download the RVW OS ISO" height="44"></a>
+  <a href="https://github.com/rvwierzba/RVW-OS/releases/latest/download/RVW-OS.iso"><img src="https://img.shields.io/badge/Download_the_ISO-1f55e6?style=for-the-badge" alt="Download the RVW OS ISO" height="44"></a><br>
+  <sub>64-bit, free and open source</sub>
 </p>
 
 <p align="center">
