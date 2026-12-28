@@ -6310,7 +6310,7 @@ HKLM,"SOFTWARE\Microsoft\Cryptography\OID\EncodingType 1\CryptDllEncodeObject\1.
 HKCR,".ZFSendToTarget",,0x00000010
 HKCR,".ZFSendToTarget","",0x00000000,"CLSID\{888DCA60-FC0A-11CF-8F0F-00C04FD7D062}"
 HKCR,".zip",,0x00000010
-HKCR,".zip","",0x00000000,"CompressedFolder"
+HKCR,".zip","",0x00000000,"RVWOS.Archive"
 HKCR,".zip","Content Type",0x00000000,"application/x-zip-compressed"
 HKCR,".zip","PerceivedType",0x00000000,"compressed"
 HKCR,".zip\CompressedFolder",,0x00000010

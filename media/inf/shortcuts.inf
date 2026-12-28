@@ -13,6 +13,7 @@ QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 
 [ProgramShortcuts]
 %SystemRoot%\system32\rvwguard.exe, %GUARD_TITLE%, %GUARD_DESC%, 0
+%SystemRoot%\system32\winrvw.exe, %WINRVW_TITLE%, %WINRVW_DESC%, 0
 %SystemRoot%\explorer.exe, %EXPLORER_TITLE%, %EXPLORER_DESC%, 1, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\lntget.exe, %LNTGET_TITLE%, %LNTGET_DESC%, 0, %SystemRoot%\system32, gui
 
@@ -58,6 +59,8 @@ QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 [Strings]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accessories
 SYSTOOLS=System Tools
 ACCESSIBILITY=Accessibility
@@ -128,6 +131,8 @@ UTILMAN_DESC=Launch Accessibility Utility Manager
 [Strings.0402]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Принадлежности
 SYSTOOLS=Системни средства
 ACCESSIBILITY=Достъпност
@@ -181,6 +186,8 @@ SNDVOL_DESC=Пускане на упрвлението на силата на з
 [Strings.0404]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=附屬應用程式
 SYSTOOLS=系統管理工具
 ACCESSIBILITY=協助工具
@@ -251,6 +258,8 @@ CAMERA_DESC=相機
 [Strings.0405]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Příslušenství
 SYSTOOLS=Systémové nástroje
 ACCESSIBILITY=Usnadnění
@@ -304,6 +313,8 @@ SNDVOL_DESC=Spustit Ovládání hlasitosti
 [Strings.0407]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Zubehör
 SYSTOOLS=Systemprogramme
 ACCESSIBILITY=Eingabehilfen
@@ -362,6 +373,8 @@ UTILMAN_DESC=Eingabehilfen-Manager starten
 [Strings.0408]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Βοηθήματα
 SYSTOOLS=Εργαλεία Συστήματος
 ACCESSIBILITY=Για άτομα με ειδικές ανάγκες
@@ -415,6 +428,8 @@ SNDVOL_DESC=Launch Volume Control
 [Strings.0a]
 GUARD_TITLE=Antivirus
 GUARD_DESC=Ver la protección y analizar archivos
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accesorios
 SYSTOOLS=Herramientas del sistema
 ACCESSIBILITY=Accesibilidad
@@ -485,6 +500,8 @@ CAMERA_DESC=Cámara
 [Strings.0425]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Tarvikud
 SYSTOOLS=Süsteemi tööriistad
 ACCESSIBILITY=Ligipääsetavus
@@ -543,6 +560,8 @@ SNDVOL_DESC=Ava Helitugevuse Kontroll
 [Strings.040C]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accessoires
 SYSTOOLS=Outils système
 ACCESSIBILITY=Accessibilité
@@ -603,6 +622,8 @@ UTILMAN_DESC=Lance le gestionnaire d'utilitaires d'accessibilité
 [Strings.040D]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=עזרים
 SYSTOOLS=כלי מערכת
 ACCESSIBILITY=נגישות
@@ -660,6 +681,8 @@ UTILMAN_DESC=הפעל את מנהל כלי הנגישות
 [Strings.040E]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Kellékek
 SYSTOOLS=Rendszereszközök
 ACCESSIBILITY=Kisegítő lehetőségek
@@ -720,6 +743,8 @@ UTILMAN_DESC=Kisegítő lehetőségek kezelő indítása
 [Strings.0421]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Aksesoris
 SYSTOOLS=Alat Sistem
 ACCESSIBILITY=Aksesibilitas
@@ -773,6 +798,8 @@ SNDVOL_DESC=Jalankan Pengontrol Volume
 [Strings.0410]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accessori
 SYSTOOLS=Strumenti di sistema
 ACCESSIBILITY=Accessibilità
@@ -829,6 +856,8 @@ SNDVOL_DESC=Esegui Controllo Volume
 [Strings.0411]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=アクセサリ
 SYSTOOLS=システムツール
 ACCESSIBILITY=アクセシビリティ
@@ -882,6 +911,8 @@ SNDVOL_DESC=ボリューム コントロールを起動します
 [Strings.0413]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accessories
 SYSTOOLS=System Tools
 ACCESSIBILITY=Accessibility
@@ -938,6 +969,8 @@ SNDVOL_DESC=Launch Volume Control
 [Strings.0414]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Tilbehør
 SYSTOOLS=Systemverktøy
 ACCESSIBILITY=Tilgjengelighet
@@ -991,6 +1024,8 @@ SNDVOL_DESC=Start Volumkontroll
 [Strings.0415]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Akcesoria
 SYSTOOLS=Narzędzia systemowe
 ACCESSIBILITY=Ułatwienia dostępu
@@ -1051,6 +1086,8 @@ UTILMAN_DESC=Uruchom Menedżer narzędzi ułatwienia dostępu
 [Strings.0416]
 GUARD_TITLE=Antivírus
 GUARD_DESC=Ver a proteção e verificar arquivos
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Abre, extrai e cria arquivos compactados
 ACCESSORIES=Acessórios
 SYSTOOLS=Ferramentas de Sistema
 ACCESSIBILITY=Acessibilidade
@@ -1121,6 +1158,8 @@ UTILMAN_DESC=Iniciar o Gerenciador de Utilitários de Acessibilidade
 [Strings.0816]
 GUARD_TITLE=Antivírus
 GUARD_DESC=Ver a proteção e verificar ficheiros
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Abre, extrai e cria ficheiros comprimidos
 ACCESSORIES=Acessórios
 SYSTOOLS=Ferramentas de Sistema
 ACCESSIBILITY=Acessibilidade
@@ -1177,6 +1216,8 @@ SNDVOL_DESC=Iniciar Controle de Volume
 [Strings.0418]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accesorii
 SYSTOOLS=Instrumente de sistem
 ACCESSIBILITY=Accesibilitate
@@ -1235,6 +1276,8 @@ SNDVOL_DESC=Ajustare volum sistem
 [Strings.0419]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Стандартные
 SYSTOOLS=Служебные
 ACCESSIBILITY=Специальные возможности
@@ -1295,6 +1338,8 @@ UTILMAN_DESC=Обеспечивает запуск и настройку про�
 [Strings.041B]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Príslušenstvo
 SYSTOOLS=Systémové nástroje
 ACCESSIBILITY=Zjednodušenie ovládania
@@ -1348,6 +1393,8 @@ SNDVOL_DESC=Spustiť Ovládanie hlasitosti
 [Strings.041f]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Donatılar
 SYSTOOLS=Sistem Araçları
 ACCESSIBILITY=Erişilebilirlik
@@ -1406,6 +1453,8 @@ UTILMAN_DESC=Erişilebilirlik Araçları Yöneticisi'ni başlat
 [Strings.0422]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Стандартні
 SYSTOOLS=Службові
 ACCESSIBILITY=Спеціальні можливості
@@ -1464,6 +1513,8 @@ UTILMAN_DESC=Забезпечує запуск і настройку прогр�
 [Strings.042D]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Osagarriak
 SYSTOOLS=Sistemaren Tresnak
 ACCESSIBILITY=Irisgarritasuna
@@ -1524,6 +1575,8 @@ UTILMAN_DESC=Gestiona las Herramientas de Accesibilidad y su interacción con el
 [Strings.0804]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=附件
 SYSTOOLS=系统工具
 ACCESSIBILITY=辅助工具
@@ -1594,6 +1647,8 @@ UTILMAN_DESC=启动辅助工具管理器
 [Strings.0c04]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+WINRVW_TITLE=WinRVW
+WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=附屬應用程式
 SYSTOOLS=系統管理工具
 ACCESSIBILITY=協助工具
