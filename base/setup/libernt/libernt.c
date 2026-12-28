@@ -748,6 +748,14 @@ PrepareAndDoCopyThread(
     EnableSetupCancel(GetParent(hwndDlg), FALSE);
     Success = FALSE;
 
+    if (!pSetupData->bUpgrade)
+    {
+        SetDlgItemTextW(hwndDlg, IDC_ITEM, L"");
+        SetMarquee(TRUE);
+        HostCopyPackages(InstallVolume->Info.DeviceName);
+        SetMarquee(FALSE);
+    }
+
     SetActivity(IDS_CREATE_REGISTRY);
     SendMessageW(UiContext.hWndProgress, PBM_SETRANGE, 0, MAKELPARAM(0, 8));
     SendMessageW(UiContext.hWndProgress, PBM_SETSTEP, 1, 0);

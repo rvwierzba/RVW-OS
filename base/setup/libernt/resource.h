@@ -129,7 +129,6 @@
 
 #define IDD_READYPAGE        2240
 #define IDC_READY_SUMMARY    2241
-#define IDC_READY_WARNING    2242
 #define IDC_CONFIRM_INSTALL  2243
 
 #define IDD_RESIZE                  2140
@@ -496,3 +495,15 @@
 #define IDS_HOST_STEP_INSTALLBOOT    5955
 #define IDS_HOST_INSTALLEDTITLE      5956
 #define IDS_HOST_INSTALLED           5957
+#define IDD_SIGNINPAGE               2290
+#define IDC_SIGNIN_LOCAL             2391
+#define IDC_SIGNIN_GOOGLE            2392
+#define IDC_SIGNIN_LATER             2393
+#define IDS_SIGNINTITLE              6000
+#define IDS_SIGNINSUBTITLE           6001
+#define IDS_SIGNIN_LOCAL             6002
+#define IDS_SIGNIN_LOCAL_NOTE        6003
+#define IDS_SIGNIN_GOOGLE            6004
+#define IDS_SIGNIN_GOOGLE_NOTE       6005
+#define IDS_SIGNIN_LATER             6006
+

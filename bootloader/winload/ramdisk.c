@@ -238,7 +238,9 @@ RdCopyIsoDirectory(
 
         Offset += Record[0];
 
+        /* Setup reads the program packages from the medium itself; in memory they would only take a gigabyte */
         if (!RdGetIsoName(Record, Name) ||
+            (Path[0] == ANSI_NULL && _stricmp(Name, "packages") == 0) ||
             (RdSkipRootName && Path[0] == ANSI_NULL && _stricmp(Name, RdSkipRootName) == 0))
         {
             continue;

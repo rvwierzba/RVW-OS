@@ -58,6 +58,9 @@ ReadInventoryVersion(
     End = strpbrk(Line, "\r\n");
     if (End)
         *End = ANSI_NULL;
+    /* The inventory keeps the name of the base system, which the update server compares */
+    if (!strncmp(Line + 2, "LiberNT ", 8))
+        return SUCCEEDED(StringCchPrintfW(Version, cchVersion, L"RVW OS %S", Line + 10));
     return MultiByteToWideChar(CP_UTF8, 0, Line + 2, -1, Version, (int)cchVersion) > 1;
 }
 

@@ -7,6 +7,7 @@
 
 #define NOMINMAX
 #include <windows.h>
+#include <psapi.h>
 
 #include "arp.hpp"
 #include "portable.hpp"
@@ -38,6 +39,7 @@ struct CommandOptions
     std::size_t count = 20;
     bool hasCount = false;
     bool all = false;
+    bool idleOnly = false;
     SelectionOptions selection;
     bool hasDownloadDirectory = false;
     std::wstring downloadDirectory;
@@ -71,6 +73,7 @@ void PrintHelp()
         "  -v, --version <version>   Use this package version instead of the latest\n"
         "  -n, --count <count>       Limit search results (1-1000)\n"
         "  -r, --all                 Upgrade every package that has an available upgrade\n"
+        "      --idle                With --all, leave out programs that are running or that update themselves\n"
         "  -s, --source winget       Select the community source\n"
         "  -a, --architecture <arch> x86, x64, arm, or arm64\n"
         "  --installer-type <type>   Require an installer type\n"
@@ -230,6 +233,10 @@ Status ParseOptions(const std::vector<std::string> &arguments, std::size_t first
             const std::string *value = next();
             if (!value) return Status::Fail(ERROR_INVALID_PARAMETER, argument + " requires a value");
             if (!AsciiEquals(*value, "winget")) return Status::Fail(ERROR_NOT_SUPPORTED, "only the winget community source is currently supported");
+        }
+        else if (argument == "--idle")
+        {
+            options.idleOnly = true;
         }
         else if (argument == "--disable-interactivity")
         {
@@ -604,6 +611,75 @@ Status UninstallCommand(SourceManager &source, const CommandOptions &options)
     return Status::Ok();
 }
 
+/* These keep themselves current; their winget entry could also change the language of the installed copy */
+bool UpdatesItself(const std::string &id)
+{
+    static constexpr const char *Prefixes[] = { "Mozilla.Firefox", "Google.Antigravity", "Google.Chrome", "Microsoft.Edge" };
+    for (const char *prefix : Prefixes)
+    {
+        if (AsciiStartsWith(id, prefix))
+            return true;
+    }
+    return false;
+}
+
+std::vector<std::wstring> RunningPrograms()
+{
+    std::vector<std::wstring> programs;
+    std::vector<DWORD> ids(4096);
+    DWORD bytes = 0;
+    if (!EnumProcesses(ids.data(), static_cast<DWORD>(ids.size() * sizeof(DWORD)), &bytes))
+        return programs;
+    ids.resize(bytes / sizeof(DWORD));
+    for (DWORD id : ids)
+    {
+        HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, id);
+        if (!process)
+            continue;
+        wchar_t path[MAX_PATH];
+        DWORD length = MAX_PATH;
+        if (QueryFullProcessImageNameW(process, 0, path, &length))
+            programs.emplace_back(path, length);
+        CloseHandle(process);
+    }
+    return programs;
+}
+
+/* The folder of a program: where it says it is, or where its uninstaller is */
+std::wstring ProgramFolder(const ArpEntry &entry)
+{
+    std::wstring folder = entry.location;
+    if (folder.empty() && !entry.windowsInstaller)
+    {
+        const std::wstring &command = entry.uninstall;
+        folder = !command.empty() && command[0] == L'"' ? command.substr(1, command.find(L'"', 1) - 1) : command;
+        const std::size_t separator = folder.find_last_of(L'\\');
+        folder = separator == std::wstring::npos ? std::wstring() : folder.substr(0, separator);
+    }
+    while (!folder.empty() && (folder.back() == L'\\' || folder.back() == L'"'))
+        folder.pop_back();
+    if (!folder.empty() && folder[0] == L'"')
+        folder.erase(0, 1);
+    return folder;
+}
+
+bool IsRunning(const InstalledGroup &group, const std::vector<std::wstring> &programs)
+{
+    for (const InstalledPackage *package : group.entries)
+    {
+        const std::wstring folder = ProgramFolder(package->entry);
+        if (folder.size() < 4)
+            continue;
+        for (const std::wstring &program : programs)
+        {
+            if (program.size() > folder.size() && program[folder.size()] == L'\\' &&
+                _wcsnicmp(program.c_str(), folder.c_str(), folder.size()) == 0)
+                return true;
+        }
+    }
+    return false;
+}
+
 Status UpgradeCommand(SourceManager &source, const CommandOptions &options)
 {
     if (options.all && options.hasVersion)
@@ -625,6 +701,11 @@ Status UpgradeCommand(SourceManager &source, const CommandOptions &options)
         {
             if (group.available.empty())
                 continue;
+            if (options.idleOnly && (UpdatesItself(group.id) || IsRunning(group, RunningPrograms())))
+            {
+                std::printf("Skipping %s\n", group.id.c_str());
+                continue;
+            }
             CommandOptions install = options;
             install.query = group.id;
             install.field = SearchField::Id;

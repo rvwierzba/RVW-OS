@@ -382,6 +382,21 @@ add_custom_target(liberntiso ALL
     ${BOOTCD_HYBRID_COMMAND}
     DEPENDS ${BOOTCD_HYBRID_DEPENDS} native-mkisofs ${_bootcd_wim_depends} ${_livecd_overlay_deps}
     VERBATIM)
+
+# RVW-OS.iso: the same medium with the packages of scripts/rvw/bundle.py, which first-boot setup installs
+set(BUNDLED_PACKAGES "" CACHE PATH "Folder of the program packages that RVW-OS.iso carries")
+if(BUNDLED_PACKAGES)
+    string(REPLACE "${REACTOS_BINARY_DIR}/LiberNT.iso" "${REACTOS_BINARY_DIR}/RVW-OS.iso" _rvwiso_hybrid "${BOOTCD_HYBRID_COMMAND}")
+    add_custom_target(rvwiso
+        COMMAND native-mkisofs -quiet -o ${REACTOS_BINARY_DIR}/RVW-OS.iso
+            ${ISO_COMMON_OPTIONS} ${ISO_BOOT_OPTIONS} ${ISO_BOOT_FILES_OPTIONS} ${ISO_LAYOUT_OPTIONS}
+            -path-list ${CMAKE_CURRENT_BINARY_DIR}/bootcd.effective.lst packages=${BUNDLED_PACKAGES}
+        ${_rvwiso_hybrid}
+        DEPENDS ${BOOTCD_HYBRID_DEPENDS} native-mkisofs
+        VERBATIM)
+    add_dependencies(rvwiso liberntiso)
+endif()
+
 string(ASCII 27 _escape)
 add_custom_target(bootcd
     COMMAND ${CMAKE_COMMAND} -E echo "${_escape}[33mWarning bootcd is deprecated as ninja liberntiso now builds LiberNT.iso${_escape}[0m"

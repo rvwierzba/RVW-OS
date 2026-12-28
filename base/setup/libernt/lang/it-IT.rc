@@ -99,8 +99,7 @@ IDD_READYPAGE DIALOGEX 0, 0, 290, 160
 STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
 FONT 8, "MS Shell Dlg"
 BEGIN
-    EDITTEXT IDC_READY_SUMMARY, 0, 0, 290, 80, ES_MULTILINE | ES_READONLY | WS_VSCROLL | NOT WS_TABSTOP
-    LTEXT "RVW OS è in fase di sviluppo attivo. Usalo per valutazioni e test, non come sistema operativo principale. Può danneggiare i tuoi dati o il tuo hardware.", IDC_READY_WARNING, 0, 86, 290, 43
+    EDITTEXT IDC_READY_SUMMARY, 0, 0, 290, 124, ES_MULTILINE | ES_READONLY | WS_VSCROLL | NOT WS_TABSTOP
     AUTOCHECKBOX "Ho &capito e ho eseguito il backup dei dati che voglio conservare.", IDC_CONFIRM_INSTALL, 0, 132, 290, 20, BS_MULTILINE | BS_TOP | WS_TABSTOP
 END
 
@@ -275,8 +274,8 @@ BEGIN
     IDS_PKGQ_INSTALLED "Installed"
     IDS_PKGQ_FAILED "Could not install"
     IDS_PKGQ_CANCELLED "Skipped"
-    IDS_PKGQ_SUMMARY "%lu of %lu installed"
-    IDS_PKGQ_ACTIVE "%lu in progress"
+    IDS_PKGQ_SUMMARY "%lu di %lu installati"
+    IDS_PKGQ_ACTIVE "%lu in corso"
     IDS_OOBE_FINISHTITLE "Preparazione di RVW OS"
     IDS_OOBE_FINISHSUBTITLE "Potrebbero volerci alcuni minuti. Non spegnere il computer."
     IDS_OOBE_APPLY_REGION "Applicazione di lingua e tastiera..."

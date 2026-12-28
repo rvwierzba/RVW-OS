@@ -7,6 +7,10 @@
 
 #pragma once
 
+/* Folder of the Windows directory that holds the packages Setup found on the medium */
+#define OOBE_BUNDLE_FOLDER L"Packages"
+#define OOBE_INSTALLED_KEY L"SOFTWARE\\LiberNT\\Components"
+
 typedef struct _OOBE_APP
 {
     WCHAR Section[64];
@@ -14,6 +18,7 @@ typedef struct _OOBE_APP
     WCHAR Requires[64];
     WCHAR Name[128];
     WCHAR Url[512];
+    WCHAR NeutralUrl[512];
     WCHAR File[MAX_PATH];
     WCHAR Arguments[256];
     WCHAR Extract[64];
@@ -28,6 +33,7 @@ typedef struct _OOBE_APP
     BOOL Unattended;
     BOOL Selected;
     BOOL TermsAccepted;
+    BOOL Automatic;
     BOOL SoftwareGraphics;
     BOOL RestartRequired;
     DWORD Result;

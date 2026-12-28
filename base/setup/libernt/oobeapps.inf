@@ -1,4 +1,4 @@
-[Version]
+﻿[Version]
 Signature = "$Windows NT$"
 
 [Apps.amd64]
@@ -12,7 +12,6 @@ WineMono.x86
 Firefox.x64
 OnlyOffice.x64
 MPCHC.x64
-SevenZip.x64
 Antigravity.x64
 GJI.x64
 
@@ -39,11 +38,12 @@ Firefox.x86
 
 [VCRedist.x64]
 DetectVCRuntime = x64
+Automatic = "yes"
+Unattended = "yes"
 Name = "Microsoft Visual C++ Redistributable (x64)"
 Url = "https://aka.ms/vc14/vc_redist.x64.exe"
 File = "vc_redist.x64.exe"
 Type = "exe"
-Terms = "vcredist.rtf"
 Space = 62
 Arguments = "/install /quiet /norestart"
 Signer = "Microsoft Corporation"
@@ -51,17 +51,20 @@ DetectRegistry = "SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64", "Instal
 
 [VCRedist.x86]
 DetectVCRuntime = x86
+Automatic = "yes"
+Unattended = "yes"
 Name = "Microsoft Visual C++ Redistributable (x86)"
 Url = "https://aka.ms/vc14/vc_redist.x86.exe"
 File = "vc_redist.x86.exe"
 Type = "exe"
-Terms = "vcredist.rtf"
 Space = 20
 Arguments = "/install /quiet /norestart"
 Signer = "Microsoft Corporation"
 DetectRegistry = "SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x86", "Installed"
 
 [WineMono.x86]
+Automatic = "yes"
+Unattended = "yes"
 Name = "Wine Mono 11.3.0 for .NET Framework programs"
 Url = "https://dl.winehq.org/wine/wine-mono/11.3.0/wine-mono-11.3.0-x86.msi"
 File = "wine-mono-11.3.0-x86.msi"
@@ -72,6 +75,8 @@ Detect = "%10%\mono\mono-2.0\lib\mono\4.5\mscorlib.dll"
 ReplacedBy = NETFramework.x64
 
 [WineMono.arm64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "Wine Mono 11.3.0 for .NET Framework programs (ARM64)"
 Url = "https://dl.winehq.org/wine/wine-mono/11.3.0/wine-mono-11.3.0-arm64.msi"
 File = "wine-mono-11.3.0-arm64.msi"
@@ -84,6 +89,8 @@ Detect = "%10%\mono\mono-2.0\lib\mono\4.5\mscorlib.dll"
 Detect = "%10%\Microsoft.NET\Framework64\v4.0.30319\clr.dll", "%10%\Microsoft.NET\Framework64\v4.0.30319\mscoreei.dll"
 
 [FFmpeg.amd64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "FFmpeg codecs for H.264 and AAC (x64)"
 Url = "https://github.com/LiberNT/LiberNT/releases/download/ffmpeg-n8.1.3-1/libernt-ffmpeg-n8.1.3-1-amd64.msi"
 File = "libernt-ffmpeg-n8.1.3-1-amd64.msi"
@@ -93,6 +100,8 @@ Sha256 = "c84ece4b981a502ee962672a0efa88f5f644ae74a5c92214d095ef84ab559f96"
 Detect = "%11%\avcodec-62.dll"
 
 [FFmpeg.arm64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "FFmpeg codecs for H.264 and AAC (ARM64)"
 Url = "https://github.com/LiberNT/LiberNT/releases/download/ffmpeg-n8.1.3-1/libernt-ffmpeg-n8.1.3-1-arm64.msi"
 File = "libernt-ffmpeg-n8.1.3-1-arm64.msi"
@@ -102,6 +111,8 @@ Sha256 = "bd5e871ca61186a13684e4e0970720b7fd928f6e5236cbc11d6a9f2fca0bf7aa"
 Detect = "%11%\avcodec-62.dll"
 
 [ICU.amd64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "ICU Unicode support for .NET and Qt programs (x64)"
 Url = "https://github.com/LiberNT/LiberNT/releases/download/icu-72.1-1/libernt-icu-72.1-1-amd64.msi"
 File = "libernt-icu-72.1-1-amd64.msi"
@@ -112,6 +123,8 @@ Detect = "%10%\3rdParty\ICU-LICENSE"
 DetectFileVersion = "%11%\icu.dll", 72
 
 [ICU.arm64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "ICU Unicode support for .NET and Qt programs (ARM64)"
 Url = "https://github.com/LiberNT/LiberNT/releases/download/icu-72.1-1/libernt-icu-72.1-1-arm64.msi"
 File = "libernt-icu-72.1-1-arm64.msi"
@@ -122,6 +135,8 @@ Detect = "%10%\3rdParty\ICU-LICENSE"
 DetectFileVersion = "%11%\icu.dll", 72
 
 [ICU.x86]
+Automatic = "yes"
+Unattended = "yes"
 Name = "ICU Unicode support for .NET and Qt programs (x86)"
 Url = "https://github.com/LiberNT/LiberNT/releases/download/icu-72.1-1/libernt-icu-72.1-1-i386.msi"
 File = "libernt-icu-72.1-1-i386.msi"
@@ -132,6 +147,8 @@ Detect = "%10%\3rdParty\ICU-LICENSE-x86"
 DetectFileVersion = "%16425%\icu.dll", 72
 
 [PowerShell.x64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "PowerShell 7 (x64)"
 Url = "https://github.com/PowerShell/PowerShell/releases/download/v7.6.11/PowerShell-7.6.11-win-x64.msi"
 File = "PowerShell-7.6.11-win-x64.msi"
@@ -143,6 +160,8 @@ Requires = ICU.amd64
 Detect = "%16422%\PowerShell\7\pwsh.exe"
 
 [PowerShell.arm64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "PowerShell 7 (ARM64)"
 Url = "https://github.com/PowerShell/PowerShell/releases/download/v7.6.11/PowerShell-7.6.11-win-arm64.msi"
 File = "PowerShell-7.6.11-win-arm64.msi"
@@ -154,6 +173,8 @@ Requires = ICU.arm64
 Detect = "%16422%\PowerShell\7\pwsh.exe"
 
 [PowerShell.x86]
+Automatic = "yes"
+Unattended = "yes"
 Name = "PowerShell 7 (x86)"
 Url = "https://github.com/PowerShell/PowerShell/releases/download/v7.6.11/PowerShell-7.6.11-win-x86.msi"
 File = "PowerShell-7.6.11-win-x86.msi"
@@ -166,17 +187,20 @@ Detect = "%16422%\PowerShell\7\pwsh.exe"
 
 [VCRedist.arm64]
 DetectVCRuntime = arm64
+Automatic = "yes"
+Unattended = "yes"
 Name = "Microsoft Visual C++ Redistributable (ARM64)"
 Url = "https://aka.ms/vc14/vc_redist.arm64.exe"
 File = "vc_redist.arm64.exe"
 Type = "exe"
-Terms = "vcredist.rtf"
 Space = 41
 Arguments = "/install /quiet /norestart"
 Signer = "Microsoft Corporation"
 DetectRegistry = "SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\arm64", "Installed"
 
 [Firefox.x64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "Mozilla Firefox"
 Url = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=en-US"
 Url.0416 = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=pt-BR"
@@ -189,9 +213,12 @@ Space = 447
 Arguments = "/S"
 Signer = "Mozilla Corporation"
 Detect = "%16422%\Mozilla Firefox\firefox.exe"
+LanguagePacks = "%16422%\Mozilla Firefox"
 Defaults = Firefox.Defaults
 
 [Firefox.arm64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "Mozilla Firefox (ARM64)"
 Url = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64-aarch64&lang=en-US"
 Url.0416 = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64-aarch64&lang=pt-BR"
@@ -204,9 +231,12 @@ Space = 419
 Arguments = "/S"
 Signer = "Mozilla Corporation"
 Detect = "%16422%\Mozilla Firefox\firefox.exe"
+LanguagePacks = "%16422%\Mozilla Firefox"
 Defaults = Firefox.Defaults
 
 [Firefox.x86]
+Automatic = "yes"
+Unattended = "yes"
 Name = "Mozilla Firefox"
 Url = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win&lang=en-US"
 Url.0416 = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win&lang=pt-BR"
@@ -219,19 +249,28 @@ Space = 388
 Arguments = "/S"
 Signer = "Mozilla Corporation"
 Detect = "%16422%\Mozilla Firefox\firefox.exe"
+LanguagePacks = "%16422%\Mozilla Firefox"
 Defaults = Firefox.Defaults
 
 [OnlyOffice.x64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "ONLYOFFICE Desktop Editors 9.4.0"
 Url = "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v9.4.0/DesktopEditors_x64.msi"
 File = "DesktopEditors_x64-9.4.0.msi"
 Type = "msi"
 Space = 1850
 Sha256 = "1db1d01eaeea7c494aca9bc5b853d1aaa376792e05408faf2533e72a5c67eae9"
+Arguments = "LOCALE=en-US"
+Arguments.0416 = "LOCALE=pt-BR"
+Arguments.0816 = "LOCALE=pt-PT"
+Arguments.000a = "LOCALE=es-ES"
 Detect = "%16422%\ONLYOFFICE\DesktopEditors\DesktopEditors.exe"
 Defaults = OnlyOffice.Defaults
 
 [MPCHC.x64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "Media Player Classic - Home Cinema 2.8.7"
 Url = "https://github.com/clsid2/mpc-hc/releases/download/2.8.7.12/MPC-HC.2.8.7.12.x64.exe"
 File = "MPC-HC.2.8.7.12.x64.exe"
@@ -242,18 +281,11 @@ Sha256 = "bc970d2029d83e63c7e8ac1b7db216a73f39320efb186bd1ad6eae2d9917f929"
 Detect = "%16422%\MPC-HC\mpc-hc64.exe"
 Defaults = MPCHC.Defaults
 
-[SevenZip.x64]
-Name = "7-Zip 25.01"
-Url = "https://github.com/ip7z/7zip/releases/download/25.01/7z2501-x64.msi"
-File = "7z2501-x64.msi"
-Type = "msi"
-Space = 6
-Sha256 = "e7eb0b7ed5efa4e087b7b17f191797f7af5b7f442d1290c66f3a21777005ef57"
-Detect = "%16422%\7-Zip\7zFM.exe"
-Defaults = SevenZip.Defaults
-
 [Antigravity.x64]
-Name = "Google Antigravity (AI)"
+Preselected = "no"
+Name = "Google Antigravity (artificial intelligence)"
+Name.0416 = "Google Antigravity (inteligência artificial)"
+Name.000a = "Google Antigravity (inteligencia artificial)"
 Url = "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/windows-x64/Antigravity-x64.exe"
 File = "Antigravity-x64-2.43.1.exe"
 Type = "exe"
@@ -264,6 +296,8 @@ Signer = "Google LLC"
 Detect = "%16412%\Programs\Antigravity\Antigravity.exe"
 
 [GJI.x64]
+Automatic = "yes"
+Unattended = "yes"
 Name = "Google Japanese Input"
 Url = "https://dl.google.com/tag/s/appguid%%3D%%7BDDCCD2A9-025E-4142-BCEB-F467B88CF830%%7D%%26appname%%3DGoogle%%2520Japanese%%2520Input%%26needsadmin%%3Dtrue%%26ap%%3Dexternal-stable-universal/japanese-ime/GoogleJapaneseInputSetup.exe"
 File = "GoogleJapaneseInputSetup.exe"
@@ -298,6 +332,7 @@ HKLM,"SOFTWARE\Classes\https\DefaultIcon","",0x00020000,"%16422%\Mozilla Firefox
 AddReg = MPCHC.Defaults.Reg
 
 [MPCHC.Defaults.Reg]
+HKCU,"Software\MPC-HC\MPC-HC\Settings","UpdaterAutoCheck",0x00010001,0
 HKLM,"SOFTWARE\Classes\RVWOS.Audio","",0x00000000,"Audio"
 HKLM,"SOFTWARE\Classes\RVWOS.Audio\DefaultIcon","",0x00020000,"%11%\shell32.dll,-225"
 HKLM,"SOFTWARE\Classes\RVWOS.Audio\shell\open\command","",0x00020000,"""%16422%\MPC-HC\mpc-hc64.exe"" ""%%1"""
@@ -406,21 +441,3 @@ HKLM,"SOFTWARE\Classes\.ppsx","",0x00000000,"RVWOS.Presentation"
 HKLM,"SOFTWARE\Classes\.pot","",0x00000000,"RVWOS.Presentation"
 HKLM,"SOFTWARE\Classes\.potx","",0x00000000,"RVWOS.Presentation"
 HKLM,"SOFTWARE\Classes\.odp","",0x00000000,"RVWOS.Presentation"
-
-[SevenZip.Defaults]
-AddReg = SevenZip.Defaults.Reg
-
-[SevenZip.Defaults.Reg]
-HKLM,"SOFTWARE\Classes\RVWOS.Archive","",0x00000000,"Archive"
-HKLM,"SOFTWARE\Classes\RVWOS.Archive\DefaultIcon","",0x00020000,"%16422%\7-Zip\7zFM.exe,0"
-HKLM,"SOFTWARE\Classes\RVWOS.Archive\shell\open\command","",0x00020000,"""%16422%\7-Zip\7zFM.exe"" ""%%1"""
-HKLM,"SOFTWARE\Classes\.rar","",0x00000000,"RVWOS.Archive"
-HKLM,"SOFTWARE\Classes\.7z","",0x00000000,"RVWOS.Archive"
-HKLM,"SOFTWARE\Classes\.tar","",0x00000000,"RVWOS.Archive"
-HKLM,"SOFTWARE\Classes\.gz","",0x00000000,"RVWOS.Archive"
-HKLM,"SOFTWARE\Classes\.tgz","",0x00000000,"RVWOS.Archive"
-HKLM,"SOFTWARE\Classes\.bz2","",0x00000000,"RVWOS.Archive"
-HKLM,"SOFTWARE\Classes\.xz","",0x00000000,"RVWOS.Archive"
-HKLM,"SOFTWARE\Classes\.zst","",0x00000000,"RVWOS.Archive"
-HKLM,"SOFTWARE\Classes\.lzh","",0x00000000,"RVWOS.Archive"
-HKLM,"SOFTWARE\Classes\.arj","",0x00000000,"RVWOS.Archive"

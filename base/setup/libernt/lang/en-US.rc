@@ -62,7 +62,7 @@ FONT 8, "MS Shell Dlg"
 BEGIN
     CONTROL "", IDC_APPLIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 0, 0, 290, 88
     LTEXT "", IDC_APPSPACE, 0, 92, 290, 10, SS_NOPREFIX
-    LTEXT "Clear a box to skip a component. The downloads use your internet connection, and each package is checked against its publisher's signature or checksum before it is installed.", IDC_STATIC, 0, 106, 290, 34
+    LTEXT "Check what you want. RVW OS downloads it from its publisher and checks the signature before installing it. You can change your mind later in Settings.", IDC_STATIC, 0, 106, 290, 34
 END
 
 IDD_STORAGEPAGE DIALOGEX 0, 0, 290, 160
@@ -99,9 +99,8 @@ IDD_READYPAGE DIALOGEX 0, 0, 290, 160
 STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
 FONT 8, "MS Shell Dlg"
 BEGIN
-    EDITTEXT IDC_READY_SUMMARY, 0, 0, 290, 80, ES_MULTILINE | ES_READONLY | WS_VSCROLL | NOT WS_TABSTOP
-    LTEXT "RVW OS is under active development. Use it for evaluation and testing, not as your main operating system. It may corrupt your data or damage your hardware.", IDC_READY_WARNING, 0, 86, 290, 43
-    AUTOCHECKBOX "I &understand, and I have backed up the data I want to keep.", IDC_CONFIRM_INSTALL, 0, 132, 290, 20, BS_MULTILINE | BS_TOP | WS_TABSTOP
+    EDITTEXT IDC_READY_SUMMARY, 0, 0, 290, 124, ES_MULTILINE | ES_READONLY | WS_VSCROLL | NOT WS_TABSTOP
+    AUTOCHECKBOX "I have &backed up the files I want to keep.", IDC_CONFIRM_INSTALL, 0, 132, 290, 20, BS_MULTILINE | BS_TOP | WS_TABSTOP
 END
 
 IDD_PROCESSPAGE DIALOGEX 0, 0, 290, 160
@@ -262,9 +261,16 @@ STRINGTABLE
 BEGIN
     IDS_OOBE_REGIONTITLE "Choose your language and keyboard"
     IDS_OOBE_REGIONSUBTITLE "RVW OS uses this language, its format for dates, times, numbers and currency, and this keyboard for typing."
-    IDS_APPSTITLE "Choose your apps and components"
-    IDS_APPSSUBTITLE "RVW OS downloads them from their publishers and installs them for every account."
-    IDS_APPS_COL_NAME "Component"
+    IDS_SIGNINTITLE "How do you want to use RVW OS?"
+    IDS_SIGNINSUBTITLE "Both ways work without the internet once they are set up."
+    IDS_SIGNIN_LOCAL "Use an account on this computer"
+    IDS_SIGNIN_LOCAL_NOTE "Nothing else to do: the account you created is ready."
+    IDS_SIGNIN_GOOGLE "Sign in with Google"
+    IDS_SIGNIN_GOOGLE_NOTE "Your name and picture come with it, and RVW OS offers Google Drive, Antigravity and the link to your Android phone. The page of Google opens in Firefox when the installation ends."
+    IDS_SIGNIN_LATER "Not sure? Use the account on this computer. You can connect Google whenever you like in Settings, Accounts."
+    IDS_APPSTITLE "Would you like something else?"
+    IDS_APPSSUBTITLE "The browser, the office programs, the video player and the antivirus install by themselves."
+    IDS_APPS_COL_NAME "Optional program"
     IDS_APPS_COL_SOURCE "Downloaded from"
     IDS_APPS_INSTALLED "%s (installed)"
     IDS_PKGQ_QUEUED "Waiting"
@@ -274,7 +280,7 @@ BEGIN
     IDS_PKGQ_INSTALLING "Installing..."
     IDS_PKGQ_INSTALLED "Installed"
     IDS_PKGQ_FAILED "Could not install"
-    IDS_PKGQ_CANCELLED "Skipped"
+    IDS_PKGQ_CANCELLED "When there is internet"
     IDS_PKGQ_SUMMARY "%lu of %lu installed"
     IDS_PKGQ_ACTIVE "%lu in progress"
     IDS_OOBE_FINISHTITLE "Getting RVW OS ready"

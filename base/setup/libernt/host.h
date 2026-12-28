@@ -165,6 +165,10 @@ HostExtractImageFile(
     _In_z_ PCSTR ImagePath,
     _In_ PCWSTR OutPath);
 
+VOID
+HostCopyPackages(
+    _In_ PCWSTR DeviceName);
+
 DWORD
 HostApplyInstallImage(
     _In_ PCWSTR SourceRoot,

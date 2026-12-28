@@ -11,6 +11,7 @@
 #include <ntddstor.h>
 #include <bcrypt.h>
 #include <objbase.h>
+#include <shlobj.h>
 #include <ndk/setypes.h>
 #include <initguid.h>
 #include <wbemcli.h>
@@ -101,7 +102,7 @@ HostLog(
     {
         return;
     }
-    CreateDirectoryW(Path, NULL);
+    SHCreateDirectoryExW(NULL, Path, NULL);
     if (FAILED(StringCchCatW(Path, ARRAYSIZE(Path), HOST_LOG_FILE)))
         return;
     Bytes = WideCharToMultiByte(CP_UTF8, 0, Line, -1, Utf8, sizeof(Utf8), NULL, NULL);
@@ -2335,6 +2336,59 @@ ApplyEntry(
         return 1;
     }
     return 0;
+}
+
+static BOOL
+HostIsMedium(
+    _In_ WCHAR Drive)
+{
+    WCHAR Path[] = L"?:\\boot.wim";
+
+    Path[0] = Drive;
+    return GetFileAttributesW(Path) != INVALID_FILE_ATTRIBUTES;
+}
+
+/* The programs the medium carries; first-boot setup installs them and downloads the ones that are missing. The live system
+ * runs from memory, which leaves them out, so every drive is asked. */
+VOID
+HostCopyPackages(
+    _In_ PCWSTR DeviceName)
+{
+    WCHAR Pattern[] = L"?:\\packages\\*", Source[MAX_PATH], Folder[MAX_PATH], Path[MAX_PATH];
+    HANDLE Find = INVALID_HANDLE_VALUE;
+    DWORD Drives = GetLogicalDrives();
+    WIN32_FIND_DATAW Data;
+
+    if (!HostPath(DeviceName, L"\\Windows\\Packages", Folder))
+        return;
+    for (Pattern[0] = L'A'; Pattern[0] <= L'Z' && Find == INVALID_HANDLE_VALUE; Pattern[0]++)
+    {
+        if (!(Drives & (1u << (Pattern[0] - L'A'))) || !HostIsMedium(Pattern[0]))
+            continue;
+        Find = FindFirstFileW(Pattern, &Data);
+        if (Find != INVALID_HANDLE_VALUE)
+            break;
+    }
+    if (Find == INVALID_HANDLE_VALUE)
+    {
+        HostLog(L"The medium carries no program packages");
+        return;
+    }
+    CreateDirectoryW(Folder, NULL);
+    do
+    {
+        if ((Data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ||
+            FAILED(StringCchPrintfW(Source, ARRAYSIZE(Source), L"%c:\\packages\\%s", Pattern[0], Data.cFileName)) ||
+            FAILED(StringCchPrintfW(Path, ARRAYSIZE(Path), L"%s\\%s", Folder, Data.cFileName)))
+        {
+            continue;
+        }
+        if (!CopyFileW(Source, Path, FALSE))
+            HostLog(L"Package %s was not copied: error %lu", Data.cFileName, GetLastError());
+        else
+            SetFileAttributesW(Path, FILE_ATTRIBUTE_NORMAL);
+    } while (FindNextFileW(Find, &Data));
+    FindClose(Find);
 }
 
 DWORD

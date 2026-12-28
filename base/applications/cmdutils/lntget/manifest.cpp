@@ -446,6 +446,21 @@ Status ParsePackageAgreements(const YamlNode *node, std::vector<PackageAgreement
 }
 
 
+/* 0 for the language of the user, then English, any language, and one the user does not read */
+int LocaleRank(const std::string &locale)
+{
+    wchar_t name[LOCALE_NAME_MAX_LENGTH] = L"";
+    if (locale.empty())
+        return 1;
+    LCIDToLocaleName(MAKELCID(GetUserDefaultUILanguage(), SORT_DEFAULT), name, LOCALE_NAME_MAX_LENGTH, 0);
+    const std::string user = Utf8FromWide(name);
+    if (AsciiEquals(locale, user))
+        return 0;
+    if (user.size() >= 2 && AsciiStartsWith(locale, user.substr(0, 2)))
+        return 1;
+    return AsciiStartsWith(locale, "en") ? 2 : 3;
+}
+
 Status SelectInstallerForMachine(const Manifest &manifest, const SelectionOptions &options, MachineArchitecture machine, InstallerEntry &installer)
 {
     if (options.hasArchitecture && !options.skipArchitectureApplicability &&
@@ -453,7 +468,7 @@ Status SelectInstallerForMachine(const Manifest &manifest, const SelectionOption
         return Status::Fail(ERROR_NOT_SUPPORTED, "requested architecture " + options.architecture +
                             " cannot run on " + ArchitectureName(machine));
 
-    int bestRank = 1000;
+    int bestRank = 4000;
     const InstallerEntry *best = nullptr;
     bool constrained = false;
     bool unsupportedType = false;
@@ -482,7 +497,7 @@ Status SelectInstallerForMachine(const Manifest &manifest, const SelectionOption
             constrained = true;
             continue;
         }
-        const int rank = architectureRank * 10 + typeRank;
+        const int rank = (architectureRank * 10 + typeRank) * 4 + LocaleRank(candidate.locale);
         if (rank < bestRank)
         {
             bestRank = rank;

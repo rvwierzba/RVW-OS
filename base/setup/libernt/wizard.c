@@ -152,7 +152,6 @@ ReadyPageProc(
         case WM_INITDIALOG:
             pSetupData = (PSETUPDATA)lParam;
             SetWindowLongPtrW(hwndDlg, GWLP_USERDATA, (LONG_PTR)pSetupData);
-            SetDlgItemFont(hwndDlg, IDC_READY_WARNING, pSetupData->hBoldFont, FALSE);
             return FALSE;
 
         case WM_COMMAND:

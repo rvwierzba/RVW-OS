@@ -99,8 +99,7 @@ IDD_READYPAGE DIALOGEX 0, 0, 290, 160
 STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
 FONT 8, "MS Shell Dlg"
 BEGIN
-    EDITTEXT IDC_READY_SUMMARY, 0, 0, 290, 80, ES_MULTILINE | ES_READONLY | WS_VSCROLL | NOT WS_TABSTOP
-    LTEXT "RVW OS قيد التطوير النشط. استخدمه للتقييم والاختبار، وليس كنظام التشغيل الرئيسي لديك. قد يؤدي إلى تلف بياناتك أو إتلاف أجهزتك.", IDC_READY_WARNING, 0, 86, 290, 43
+    EDITTEXT IDC_READY_SUMMARY, 0, 0, 290, 124, ES_MULTILINE | ES_READONLY | WS_VSCROLL | NOT WS_TABSTOP
     AUTOCHECKBOX "أ&فهم ذلك، وقد نسخت احتياطيًا البيانات التي أريد الاحتفاظ بها.", IDC_CONFIRM_INSTALL, 0, 132, 290, 20, BS_MULTILINE | BS_TOP | WS_TABSTOP
 END
 

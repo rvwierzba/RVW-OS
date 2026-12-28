@@ -35,15 +35,19 @@ HANDLE ProcessHeap;
 SETUPDATA SetupData;
 
 static INT_PTR CALLBACK FinishPageProc(HWND, UINT, WPARAM, LPARAM);
+static BOOL GetAccountProgram(_Out_writes_(cchPath) PWSTR Path, _In_ SIZE_T cchPath);
+static INT_PTR CALLBACK SignInPageProc(HWND, UINT, WPARAM, LPARAM);
 static INT_PTR CALLBACK StoragePageProc(HWND, UINT, WPARAM, LPARAM);
 
 static const SETUP_PAGE_INFO ComponentPages[] =
 {
-    { IDD_APPSPAGE,     AppsPageProc,     IDS_APPSTITLE,        IDS_APPSSUBTITLE,        SETUP_PAGE_CLOSE },
+    { IDD_SIGNINPAGE,   SignInPageProc,   IDS_SIGNINTITLE,      IDS_SIGNINSUBTITLE,      SETUP_PAGE_CLOSE | SETUP_PAGE_OPTIONAL },
+    { IDD_APPSPAGE,     AppsPageProc,     IDS_APPSTITLE,        IDS_APPSSUBTITLE,        SETUP_PAGE_BACK | SETUP_PAGE_CLOSE | SETUP_PAGE_OPTIONAL },
     { IDD_PROCESSPAGE,  FinishPageProc,   IDS_OOBE_FINISHTITLE, IDS_OOBE_FINISHSUBTITLE, SETUP_PAGE_CLOSE },
 };
 
 static BOOL ComponentsOnly;
+static BOOL ConnectGoogle;
 /* oobe.exe /unattended: the first logon of an unattended install (target.c ScheduleFirstBootComponents) */
 static BOOL UnattendedComponents;
 static BOOL FirstBootRun;
@@ -54,6 +58,7 @@ static const SETUP_PAGE_INFO OobePages[] =
     { IDD_STORAGEPAGE,  StoragePageProc,  IDS_OOBE_STORAGETITLE, IDS_OOBE_STORAGESUBTITLE, SETUP_PAGE_CLOSE },
     { IDD_LANGUAGEPAGE, LanguagePageProc, IDS_OOBE_REGIONTITLE, IDS_OOBE_REGIONSUBTITLE, SETUP_PAGE_CLOSE },
     { IDD_ACCOUNTPAGE,  AccountPageProc,  IDS_ACCOUNTTITLE,     IDS_ACCOUNTZONESUBTITLE, SETUP_PAGE_BACK | SETUP_PAGE_CLOSE },
+    { IDD_SIGNINPAGE,   SignInPageProc,   IDS_SIGNINTITLE,      IDS_SIGNINSUBTITLE,      SETUP_PAGE_BACK | SETUP_PAGE_CLOSE | SETUP_PAGE_OPTIONAL },
     { IDD_APPSPAGE,     AppsPageProc,     IDS_APPSTITLE,        IDS_APPSSUBTITLE,        SETUP_PAGE_BACK | SETUP_PAGE_CLOSE | SETUP_PAGE_OPTIONAL },
     { IDD_PROCESSPAGE,  FinishPageProc,   IDS_OOBE_FINISHTITLE, IDS_OOBE_FINISHSUBTITLE, SETUP_PAGE_CLOSE },
 };
@@ -754,6 +759,9 @@ ReportFinish(
             RestartRequired = TRUE;
         if (App->Result == ERROR_SUCCESS)
             continue;
+        /* The update agent installs these as soon as there is a connection */
+        if (App->Automatic && App->Result == ERROR_NETWORK_UNREACHABLE)
+            continue;
         if (Substitute && Substitute->Result == ERROR_SUCCESS)
         {
             LoadPrintfW(Line, ARRAYSIZE(Line), IDS_OOBE_APP_SUBSTITUTED, App->Name, Substitute->Name);
@@ -854,6 +862,7 @@ FinishPageProc(
     _In_ LPARAM lParam)
 {
     static FINISH_CONTEXT Context;
+    WCHAR Path[MAX_PATH];
     HANDLE hThread;
 
     switch (uMsg)
@@ -922,10 +931,80 @@ FinishPageProc(
         case PM_INSTALL_DONE:
             KillTimer(hwndDlg, 1);
             ReportFinish(hwndDlg, (DWORD)wParam);
+            /* Before the first logon there is no user to connect yet, so the window waits for it */
+            if (ConnectGoogle && GetAccountProgram(Path, ARRAYSIZE(Path)) && SUCCEEDED(StringCchCatW(Path, ARRAYSIZE(Path), L" /connect")))
+            {
+                if (ComponentsOnly)
+                    ShellExecuteW(NULL, L"open", L"rvwaccount.exe", L"/connect", NULL, SW_SHOWNORMAL);
+                else
+                    RegSetKeyValueW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce", L"RVW OS Account",
+                                    REG_SZ, Path, (DWORD)((wcslen(Path) + 1) * sizeof(WCHAR)));
+            }
             EndDialog(GetParent(hwndDlg), IDOK);
             return TRUE;
     }
 
+    return FALSE;
+}
+
+static BOOL
+GetAccountProgram(
+    _Out_writes_(cchPath) PWSTR Path,
+    _In_ SIZE_T cchPath)
+{
+    return GetSystemDirectoryW(Path, (UINT)cchPath) && SUCCEEDED(StringCchCatW(Path, cchPath, L"\\rvwaccount.exe")) &&
+           GetFileAttributesW(Path) != INVALID_FILE_ATTRIBUTES;
+}
+
+/* Two ways to go on: with the account of this computer alone, or with Google on top of it */
+static INT_PTR
+CALLBACK
+SignInPageProc(
+    _In_ HWND hwndDlg,
+    _In_ UINT uMsg,
+    _In_ WPARAM wParam,
+    _In_ LPARAM lParam)
+{
+    WCHAR Text[512];
+
+    UNREFERENCED_PARAMETER(lParam);
+    switch (uMsg)
+    {
+        case WM_INITDIALOG:
+            LoadStringW(SetupData.hInstance, IDS_SIGNIN_LOCAL, Text, ARRAYSIZE(Text));
+            SetDlgItemTextW(hwndDlg, IDC_SIGNIN_LOCAL, Text);
+            LoadStringW(SetupData.hInstance, IDS_SIGNIN_LOCAL_NOTE, Text, ARRAYSIZE(Text));
+            SendDlgItemMessageW(hwndDlg, IDC_SIGNIN_LOCAL, BCM_SETNOTE, 0, (LPARAM)Text);
+            LoadStringW(SetupData.hInstance, IDS_SIGNIN_GOOGLE, Text, ARRAYSIZE(Text));
+            SetDlgItemTextW(hwndDlg, IDC_SIGNIN_GOOGLE, Text);
+            LoadStringW(SetupData.hInstance, IDS_SIGNIN_GOOGLE_NOTE, Text, ARRAYSIZE(Text));
+            SendDlgItemMessageW(hwndDlg, IDC_SIGNIN_GOOGLE, BCM_SETNOTE, 0, (LPARAM)Text);
+            LoadStringW(SetupData.hInstance, IDS_SIGNIN_LATER, Text, ARRAYSIZE(Text));
+            SetDlgItemTextW(hwndDlg, IDC_SIGNIN_LATER, Text);
+            return FALSE;
+
+        case SPN_QUERYSKIP:
+            SetWindowLongPtrW(hwndDlg, DWLP_MSGRESULT, (ComponentsOnly && !FirstBootRun) ||
+                              !GetAccountProgram(Text, ARRAYSIZE(Text)));
+            return TRUE;
+
+        case SPN_SETACTIVE:
+            SetFocus(GetDlgItem(hwndDlg, IDC_SIGNIN_LOCAL));
+            return TRUE;
+
+        case WM_COMMAND:
+            if (LOWORD(wParam) == IDC_SIGNIN_LOCAL || LOWORD(wParam) == IDC_SIGNIN_GOOGLE)
+            {
+                ConnectGoogle = LOWORD(wParam) == IDC_SIGNIN_GOOGLE;
+                PostMessageW(GetParent(hwndDlg), WM_COMMAND, IDC_FRAME_NEXT, 0);
+                return TRUE;
+            }
+            break;
+
+        case SPN_WIZNEXT:
+            SetWindowLongPtrW(hwndDlg, DWLP_MSGRESULT, 0);
+            return TRUE;
+    }
     return FALSE;
 }
 
@@ -1142,11 +1221,21 @@ static VOID
 InstallUnattendedComponents(VOID)
 {
     POOBE_APP Apps;
-    ULONG Count;
+    ULONG Count, Index;
     DWORD Error;
     HRESULT hrCom;
 
     Count = LoadOobeApps(&Apps, FALSE);
+    for (Index = 0; Index < Count; Index++)
+    {
+        DWORD Done = 0, Size = sizeof(Done);
+
+        if (RegGetValueW(HKEY_LOCAL_MACHINE, OOBE_INSTALLED_KEY, Apps[Index].Section, RRF_RT_REG_DWORD, NULL, &Done,
+                         &Size) == ERROR_SUCCESS && Done)
+        {
+            Apps[Index].Unattended = Apps[Index].Selected = FALSE;
+        }
+    }
     hrCom = CoInitializeEx(NULL, COINIT_MULTITHREADED);
     Error = InstallOobeApps(Apps, Count, TRUE, NULL);
     if (Error != ERROR_SUCCESS)

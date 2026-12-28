@@ -1005,7 +1005,6 @@ HostReadyPageProc(
         case WM_INITDIALOG:
             pSetupData = (PSETUPDATA)lParam;
             SetWindowLongPtrW(hwndDlg, GWLP_USERDATA, (LONG_PTR)pSetupData);
-            SetDlgItemFont(hwndDlg, IDC_READY_WARNING, pSetupData->hBoldFont, FALSE);
             return FALSE;
 
         case WM_COMMAND:
@@ -1163,6 +1162,8 @@ PrepareInstall(
         Error = HostStageBootStores(Host.SourceRoot, &Host.System, &Stores);
         if (Error == ERROR_SUCCESS)
             Error = HostApplyInstallImage(Host.SourceRoot, &Target, ReportProgress, NULL);
+        if (Error == ERROR_SUCCESS)
+            HostCopyPackages(Target.DeviceName);
         if (Error == ERROR_SUCCESS)
             Error = HostApplyInstallSecurity(&Target);
         if (Error == ERROR_SUCCESS)

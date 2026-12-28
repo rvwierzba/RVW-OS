@@ -27,6 +27,7 @@
 #define AGENT_INTERVAL          (12 * 60 * 60)
 #define AGENT_TIMER             1
 #define AGENT_ICON              1
+#define APPS_INTERVAL           (24 * 60 * 60)
 #define WM_AGENT_ICON           (WM_APP + 0x200)
 #define PM_CHECK_DONE           (WM_APP + 4)
 #define PM_STAGE_PROGRESS       (WM_APP + 5)
@@ -2066,6 +2067,84 @@ HideNotification(
     Shell_NotifyIconW(NIM_DELETE, &Icon);
 }
 
+#define OFFICE_KEY L"Software\\ONLYOFFICE\\DesktopEditors"
+
+static BOOL
+RunHidden(
+    _Inout_ PWSTR CommandLine,
+    _In_ PCWSTR Directory,
+    _Out_ PDWORD ExitCode)
+{
+    PROCESS_INFORMATION Process;
+    STARTUPINFOW Startup;
+
+    *ExitCode = ERROR_GEN_FAILURE;
+    ZeroMemory(&Startup, sizeof(Startup));
+    Startup.cb = sizeof(Startup);
+    if (!CreateProcessW(NULL, CommandLine, NULL, NULL, FALSE, CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS, NULL,
+                        Directory, &Startup, &Process))
+    {
+        return FALSE;
+    }
+    WaitForSingleObject(Process.hProcess, INFINITE);
+    GetExitCodeProcess(Process.hProcess, ExitCode);
+    CloseHandle(Process.hThread);
+    CloseHandle(Process.hProcess);
+    return TRUE;
+}
+
+/* Brings the installed programs up to date through the package manager, once a day and out of sight */
+static DWORD
+WINAPI
+AppsThread(
+    _In_ PVOID Context)
+{
+    static LONG Running;
+    WCHAR CommandLine[MAX_PATH + 80], Directory[MAX_PATH], Office[32], Current[32];
+    DWORD Size = sizeof(Office), CurrentSize = sizeof(Current), ExitCode = 0;
+    ULONGLONG Now;
+    BOOL HasOffice;
+
+    UNREFERENCED_PARAMETER(Context);
+
+    if (InterlockedExchange(&Running, 1))
+        return 0;
+
+    /* What Setup could not install without a connection comes first */
+    if (GetSystemDirectoryW(Directory, ARRAYSIZE(Directory)) &&
+        SUCCEEDED(StringCchPrintfW(CommandLine, ARRAYSIZE(CommandLine), L"\"%s\\oobe\\oobe.exe\" /unattended", Directory)))
+    {
+        RunHidden(CommandLine, Directory, &ExitCode);
+    }
+
+    /* A new version of ONLYOFFICE starts over in English */
+    HasOffice = RegGetValueW(HKEY_CURRENT_USER, OFFICE_KEY, L"locale", RRF_RT_REG_SZ, NULL, Office, &Size) == ERROR_SUCCESS;
+
+    if (GetSystemDirectoryW(Directory, ARRAYSIZE(Directory)) &&
+        SUCCEEDED(StringCchPrintfW(CommandLine, ARRAYSIZE(CommandLine),
+                                   L"\"%s\\lntget.exe\" upgrade --all --idle --silent --accept-package-agreements",
+                                   Directory)) &&
+        RunHidden(CommandLine, Directory, &ExitCode))
+    {
+        if (ExitCode == 0)
+        {
+            Now = CurrentTime();
+            WriteSetting(L"LastAppCheck", REG_QWORD, &Now, sizeof(Now));
+        }
+        DPRINT1("Program update ended with 0x%lx\n", ExitCode);
+    }
+
+    if (HasOffice &&
+        RegGetValueW(HKEY_CURRENT_USER, OFFICE_KEY, L"locale", RRF_RT_REG_SZ, NULL, Current, &CurrentSize) == ERROR_SUCCESS &&
+        wcscmp(Office, Current) != 0)
+    {
+        RegSetKeyValueW(HKEY_CURRENT_USER, OFFICE_KEY, L"locale", REG_SZ, Office,
+                        (DWORD)((wcslen(Office) + 1) * sizeof(WCHAR)));
+    }
+    InterlockedExchange(&Running, 0);
+    return 0;
+}
+
 static LRESULT
 CALLBACK
 AgentWindowProc(
@@ -2081,6 +2160,13 @@ AgentWindowProc(
         case WM_TIMER:
             KillTimer(hwnd, AGENT_TIMER);
             SetTimer(hwnd, AGENT_TIMER, AGENT_INTERVAL * 1000, NULL);
+            if (ReadSetting(L"Apps", 1) != 0 &&
+                CurrentTime() - ReadSettingTime(L"LastAppCheck") >= APPS_INTERVAL * 10000000ULL)
+            {
+                hThread = CreateThread(NULL, 0, AppsThread, NULL, 0, NULL);
+                if (hThread)
+                    CloseHandle(hThread);
+            }
             if (ReadSetting(L"Enabled", 0) == 0)
                 return 0;
             hThread = CreateThread(NULL, 0, CheckThread, hwnd, 0, NULL);

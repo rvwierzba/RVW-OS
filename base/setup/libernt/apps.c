@@ -181,22 +181,23 @@ IsOobeAppPresent(
                         NULL, &Installed, &Size) == ERROR_SUCCESS && Installed;
 }
 
-/* A publisher with one installer per language names them Url.<language>, a primary language standing for the others */
-static VOID
-GetLocalizedAppUrl(
+/* An installer that differs per language has <key>.<language> lines, a primary language standing for the others */
+static BOOL
+GetLocalizedInfString(
     _In_ HINF hInf,
-    _Inout_ POOBE_APP App)
+    _In_ PCWSTR Section,
+    _In_ PCWSTR Key,
+    _Out_writes_(cchValue) PWSTR Value,
+    _In_ DWORD cchValue)
 {
     LANGID Language = GetUserDefaultUILanguage();
-    WCHAR Key[16], Url[ARRAYSIZE(App->Url)];
+    WCHAR Name[24];
 
-    if ((SUCCEEDED(StringCchPrintfW(Key, ARRAYSIZE(Key), L"Url.%04x", Language)) &&
-         GetInfString(hInf, App->Section, Key, Url, ARRAYSIZE(Url))) ||
-        (SUCCEEDED(StringCchPrintfW(Key, ARRAYSIZE(Key), L"Url.%04x", PRIMARYLANGID(Language))) &&
-         GetInfString(hInf, App->Section, Key, Url, ARRAYSIZE(Url))))
-    {
-        StringCchCopyW(App->Url, ARRAYSIZE(App->Url), Url);
-    }
+    return (SUCCEEDED(StringCchPrintfW(Name, ARRAYSIZE(Name), L"%s.%04x", Key, Language)) &&
+            GetInfString(hInf, Section, Name, Value, cchValue)) ||
+           (SUCCEEDED(StringCchPrintfW(Name, ARRAYSIZE(Name), L"%s.%04x", Key, PRIMARYLANGID(Language))) &&
+            GetInfString(hInf, Section, Name, Value, cchValue)) ||
+           GetInfString(hInf, Section, Key, Value, cchValue);
 }
 
 static HINF
@@ -216,15 +217,70 @@ OpenAppList(VOID)
 }
 
 /* Makes the installed component the program that opens the files and links of its Defaults section */
+/* Firefox comes in English; a language pack beside it adds the language of the user, and the empty preference makes
+ * Firefox take the language of the system */
+static VOID
+AddBrowserLanguage(
+    _In_ PCWSTR Folder)
+{
+    static const CHAR Preferences[] = "pref(\"intl.locale.requested\", \"\");\r\n"
+                                      "pref(\"extensions.autoDisableScopes\", 14);\r\n";
+    WCHAR Locale[LOCALE_NAME_MAX_LENGTH], Windows[MAX_PATH], Source[MAX_PATH], Target[MAX_PATH];
+    PWSTR Region;
+    HANDLE File;
+    DWORD Written;
+
+    if (!LCIDToLocaleName(MAKELCID(GetUserDefaultUILanguage(), SORT_DEFAULT), Locale, ARRAYSIZE(Locale), 0) ||
+        !GetSystemWindowsDirectoryW(Windows, ARRAYSIZE(Windows)))
+    {
+        return;
+    }
+    for (;;)
+    {
+        if (SUCCEEDED(StringCchPrintfW(Source, ARRAYSIZE(Source), L"%s\\" OOBE_BUNDLE_FOLDER L"\\langpack-%s.xpi",
+                                       Windows, Locale)) &&
+            GetFileAttributesW(Source) != INVALID_FILE_ATTRIBUTES)
+        {
+            break;
+        }
+        Region = wcsrchr(Locale, L'-');
+        if (!Region)
+            return;
+        *Region = UNICODE_NULL;
+    }
+
+    StringCchPrintfW(Target, ARRAYSIZE(Target), L"%s\\distribution\\extensions", Folder);
+    SHCreateDirectoryExW(NULL, Target, NULL);
+    StringCchPrintfW(Target, ARRAYSIZE(Target), L"%s\\distribution\\extensions\\langpack-%s@firefox.mozilla.org.xpi",
+                     Folder, Locale);
+    if (!CopyFileW(Source, Target, FALSE))
+    {
+        DPRINT1("The browser stays in English: %lu\n", GetLastError());
+        return;
+    }
+    StringCchPrintfW(Target, ARRAYSIZE(Target), L"%s\\defaults\\pref\\rvwos-language.js", Folder);
+    File = CreateFileW(Target, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (File != INVALID_HANDLE_VALUE)
+    {
+        WriteFile(File, Preferences, sizeof(Preferences) - 1, &Written, NULL);
+        CloseHandle(File);
+    }
+}
+
 static VOID
 RegisterAppDefaults(
     _In_ POOBE_APP App)
 {
-    WCHAR Section[64];
+    WCHAR Section[64], Folder[MAX_PATH];
     HINF hInf = OpenAppList();
+    DWORD Done = 1;
 
     if (hInf == INVALID_HANDLE_VALUE)
         return;
+    if (GetInfString(hInf, App->Section, L"LanguagePacks", Folder, ARRAYSIZE(Folder)))
+        AddBrowserLanguage(Folder);
+    /* Tells a component that was never installed from one that the user removed */
+    RegSetKeyValueW(HKEY_LOCAL_MACHINE, OOBE_INSTALLED_KEY, App->Section, REG_DWORD, &Done, sizeof(Done));
     if (GetInfString(hInf, App->Section, L"Defaults", Section, ARRAYSIZE(Section)))
     {
         if (SetupInstallFromInfSectionW(NULL, hInf, Section, SPINST_REGISTRY, NULL, NULL, 0, NULL, NULL, NULL, NULL))
@@ -279,7 +335,7 @@ LoadOobeApps(
     WCHAR Language[8];
     INFCONTEXT Context, LangContext;
     POOBE_APP Items = NULL, NewItems;
-    ULONG Count = 0;
+    ULONG Count = 0, LanguageIndex;
     HINF hInf;
 
     *Apps = NULL;
@@ -307,16 +363,16 @@ LoadOobeApps(
             ZeroMemory(App, sizeof(*App));
 
             if (FAILED(StringCchCopyW(App->Section, ARRAYSIZE(App->Section), AppSection)) ||
-                !GetInfString(hInf, AppSection, L"Name", App->Name, ARRAYSIZE(App->Name)) ||
-                !GetInfString(hInf, AppSection, L"Url", App->Url, ARRAYSIZE(App->Url)) ||
+                !GetLocalizedInfString(hInf, AppSection, L"Name", App->Name, ARRAYSIZE(App->Name)) ||
+                !GetLocalizedInfString(hInf, AppSection, L"Url", App->Url, ARRAYSIZE(App->Url)) ||
                 !GetInfString(hInf, AppSection, L"File", App->File, ARRAYSIZE(App->File)) ||
                 !GetInfString(hInf, AppSection, L"Type", Type, ARRAYSIZE(Type)))
             {
                 DPRINT1("Component %S in oobeapps.inf is incomplete\n", AppSection);
                 continue;
             }
-            GetLocalizedAppUrl(hInf, App);
-            GetInfString(hInf, AppSection, L"Arguments", App->Arguments, ARRAYSIZE(App->Arguments));
+            GetInfString(hInf, AppSection, L"Url", App->NeutralUrl, ARRAYSIZE(App->NeutralUrl));
+            GetLocalizedInfString(hInf, AppSection, L"Arguments", App->Arguments, ARRAYSIZE(App->Arguments));
             if (GetInfString(hInf, AppSection, L"Requires", App->Requires, ARRAYSIZE(App->Requires)) &&
                 IsOobeAppPresent(hInf, App->Requires))
             {
@@ -330,6 +386,8 @@ LoadOobeApps(
             GetInfString(hInf, AppSection, L"Sha256", App->Sha256, ARRAYSIZE(App->Sha256));
             if (GetInfString(hInf, AppSection, L"Space", Space, ARRAYSIZE(Space)))
                 App->SpaceMb = wcstoul(Space, NULL, 10);
+            if (GetInfString(hInf, AppSection, L"Automatic", Unattended, ARRAYSIZE(Unattended)))
+                App->Automatic = (_wcsicmp(Unattended, L"yes") == 0);
             if (GetInfString(hInf, AppSection, L"Unattended", Unattended, ARRAYSIZE(Unattended)))
                 App->Unattended = (_wcsicmp(Unattended, L"yes") == 0);
             if (GetInfString(hInf, AppSection, L"SoftwareGraphics", SoftwareGraphics, ARRAYSIZE(SoftwareGraphics)))
@@ -344,6 +402,11 @@ LoadOobeApps(
                         App->Languages[App->LanguageCount++] = (LANGID)wcstoul(Language, NULL, 16);
                 }
             }
+            for (LanguageIndex = 0; LanguageIndex < App->LanguageCount &&
+                 App->Languages[LanguageIndex] != GetUserDefaultUILanguage(); LanguageIndex++)
+                ;
+            if (App->LanguageCount && LanguageIndex == App->LanguageCount)
+                continue;
             if (!App->Signer[0] && !App->Sha256[0])
             {
                 DPRINT1("Component %S has neither a signer nor a hash\n", AppSection);
@@ -454,6 +517,8 @@ FillAppList(
 
     for (Index = 0; Index < OobeAppCount; Index++)
     {
+        if (OobeApps[Index].Automatic)
+            continue;
         ZeroMemory(&Item, sizeof(Item));
         Item.mask = LVIF_TEXT | LVIF_PARAM;
         Item.iItem = (INT)Index;
@@ -607,9 +672,14 @@ GetSelectedSpace(
     _In_ HWND hList)
 {
     INT iItem, Items = ListView_GetItemCount(hList);
-    ULONG SpaceMb = 0;
+    ULONG Index, SpaceMb = 0;
     LVITEMW Item;
 
+    for (Index = 0; Index < OobeAppCount; Index++)
+    {
+        if (OobeApps[Index].Automatic && OobeApps[Index].Selected)
+            SpaceMb += OobeApps[Index].SpaceMb;
+    }
     for (iItem = 0; iItem < Items; iItem++)
     {
         ZeroMemory(&Item, sizeof(Item));
@@ -640,6 +710,19 @@ ShowAppSpace(
     SetDlgItemTextW(hwndDlg, IDC_APPSPACE, Text);
 }
 
+static BOOL
+HasOptionalApps(VOID)
+{
+    ULONG Index;
+
+    for (Index = 0; Index < OobeAppCount; Index++)
+    {
+        if (!OobeApps[Index].Automatic)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 INT_PTR
 CALLBACK
 AppsPageProc(
@@ -661,7 +744,7 @@ AppsPageProc(
         }
 
         case SPN_QUERYSKIP:
-            SetWindowLongPtrW(hwndDlg, DWLP_MSGRESULT, OobeAppCount == 0);
+            SetWindowLongPtrW(hwndDlg, DWLP_MSGRESULT, !HasOptionalApps());
             return TRUE;
 
         case WM_NOTIFY:
@@ -1199,6 +1282,32 @@ OobeAppTrusted(
     return App->Sha256[0] ? FileHashMatches(Path, App->Sha256) : FileSignedBy(Path, App->Signer);
 }
 
+/* Setup copies the packages of the medium to the disk; they pass the same check as a download */
+static BOOL
+TakeBundledPackage(
+    _In_ POOBE_APP App,
+    _In_ PCWSTR Path)
+{
+    WCHAR Bundled[MAX_PATH];
+
+    if (!GetSystemWindowsDirectoryW(Bundled, ARRAYSIZE(Bundled)) ||
+        FAILED(StringCchCatW(Bundled, ARRAYSIZE(Bundled), L"\\" OOBE_BUNDLE_FOLDER L"\\")) ||
+        FAILED(StringCchCatW(Bundled, ARRAYSIZE(Bundled), App->File)) ||
+        GetFileAttributesW(Bundled) == INVALID_FILE_ATTRIBUTES ||
+        !MoveFileExW(Bundled, Path, MOVEFILE_COPY_ALLOWED | MOVEFILE_REPLACE_EXISTING))
+    {
+        return FALSE;
+    }
+    if (!OobeAppTrusted(App, Path) || PkgqCacheCommit(Path) != ERROR_SUCCESS)
+    {
+        DPRINT1("The bundled package of %S is not used\n", App->Name);
+        DeleteFileW(Path);
+        return FALSE;
+    }
+    DPRINT1("Component %S comes from the installation medium\n", App->Name);
+    return TRUE;
+}
+
 /* Download stage: room, connection, transfer and the publisher check; the package waits for its install.
  * A package already in the shared download cache is used again once it passes the same check. */
 static DWORD
@@ -1236,6 +1345,12 @@ DownloadOobeApp(
     if (Error)
         return App->Result = Error;
 
+    if (TakeBundledPackage(App, Path))
+    {
+        PkgqReportProgress(Queue, Index, 100);
+        return App->Result = ERROR_SUCCESS;
+    }
+
     if (!WaitForInternet())
     {
         DPRINT1("No Internet connection, %S is not downloaded\n", App->Name);
@@ -1244,6 +1359,17 @@ DownloadOobeApp(
     }
 
     hr = DownloadFile(App, Path, Queue, Index);
+    if (FAILED(hr) && !PkgqIsCancelled(Queue) && App->NeutralUrl[0] && wcscmp(App->Url, App->NeutralUrl) != 0)
+    {
+        /* Translations of a new version may come out later than the version itself */
+        DPRINT1("No download of %S in the chosen language, hr 0x%08lx\n", App->Name, hr);
+        PkgqCacheDiscard(Path);
+        StringCchCopyW(App->Url, ARRAYSIZE(App->Url), App->NeutralUrl);
+        Error = PkgqCachePath(App->Url, App->File, Path, ARRAYSIZE(Path));
+        if (Error)
+            return App->Result = Error;
+        hr = DownloadFile(App, Path, Queue, Index);
+    }
     if (FAILED(hr))
     {
         DPRINT1("Download of %S failed, hr 0x%08lx\n", App->Url, hr);
@@ -1322,7 +1448,9 @@ OobeQueueChanged(
 {
     POOBE_QUEUE_CONTEXT Oobe = Context;
 
-    UNREFERENCED_PARAMETER(Result);
+    /* lntupdate.exe installs it at the next connection, so for the user nothing failed */
+    if (State == PkgqFailed && Result == ERROR_NETWORK_UNREACHABLE && Oobe->Apps[Oobe->Map[Index]].Automatic)
+        State = PkgqCancelled;
     if (Oobe->Notify)
         PostMessageW(Oobe->Notify, PM_COMPONENT_CHANGED, Index, MAKELPARAM(State, Percent > 100 ? 0xFFFF : Percent));
 }
