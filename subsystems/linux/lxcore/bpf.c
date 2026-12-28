@@ -27,6 +27,7 @@
 #define LX_BPF_OBJ_GET_INFO_BY_FD   15
 #define LX_BPF_PROG_QUERY           16
 
+#define LX_BPF_PROG_TYPE_CGROUP_SKB     8
 #define LX_BPF_PROG_TYPE_CGROUP_DEVICE  15
 #define LX_BPF_CGROUP_DEVICE            6
 
@@ -1148,7 +1149,8 @@ LxBpfProgLoad(
         RtlCopyMemory(&ExpectedAttach, Attr + 68, 4);
     UNREFERENCED_PARAMETER(LogSize);
 
-    if (Type != LX_BPF_PROG_TYPE_CGROUP_DEVICE)
+    /* runc loads an empty packet filter to learn whether programs can be attached at all; none of these can be */
+    if ((Type != LX_BPF_PROG_TYPE_CGROUP_DEVICE) && (Type != LX_BPF_PROG_TYPE_CGROUP_SKB))
         return -LX_EINVAL;
     if ((!LxCapable(Call->Process, LX_CAP_BPF) && !LxCapable(Call->Process, LX_CAP_SYS_ADMIN)) ||
         (!LxCapable(Call->Process, LX_CAP_NET_ADMIN) && !LxCapable(Call->Process, LX_CAP_SYS_ADMIN)))

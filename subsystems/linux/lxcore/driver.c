@@ -319,6 +319,7 @@ LxPicoProcessExit(
             ObDereferenceObject(Process->ExeDeny);
             Process->ExeDeny = NULL;
         }
+        LxProcessSetExeFile(Process, NULL);
         LxProcessDereference(Process);
         return;
     }
@@ -331,6 +332,7 @@ LxPicoProcessExit(
         ObDereferenceObject(Process->ExeDeny);
         Process->ExeDeny = NULL;
     }
+    LxProcessSetExeFile(Process, NULL);
     LxProcessUsage(Process, EProcess, &Process->ExitUsage);
     Process->ExitUsageValid = TRUE;
     LxProcessExited(Process, PsGetProcessExitStatus(EProcess));

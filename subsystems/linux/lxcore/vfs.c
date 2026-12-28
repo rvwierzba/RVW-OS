@@ -5079,6 +5079,9 @@ LxVfsReopen(
         PLX_TMPFS_INODE Inode = LxTmpfsFileInode(Source);
         ULONG Access = Flags & LX_O_ACCMODE;
 
+        /* runc waits for its start on a FIFO that it opens through /proc/self/fd */
+        if ((Source->Type == LX_S_IFIFO) && !(Flags & LX_O_PATH) && (Source->Mount != NULL) && (Source->Path != NULL))
+            return LxFifoOpenId(Source->Mount, (LONG64)LxTmpfsInodeId(Inode), Source->Path, Flags, File);
         if ((Source->Memfd != NULL) && (Flags & LX_O_TRUNC) && (Access != LX_O_RDONLY))
         {
             Error = LxMemfdCheckSize(Source, 0);

@@ -2764,6 +2764,12 @@ LX_SYSCALL(LxSysCopyFileRange)
         Result = -LX_EISDIR;
         goto Exit;
     }
+    /* A reader of a pipe tries this call first and takes the error as the hint to use splice */
+    if ((In->Type != LX_S_IFREG) || (Out->Type != LX_S_IFREG))
+    {
+        Result = -LX_EINVAL;
+        goto Exit;
+    }
     if (Call->Args[1] != 0)
     {
         Result = LxCopyFromUser(&InOffset, Call->Args[1], sizeof(InOffset));

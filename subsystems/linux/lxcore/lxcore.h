@@ -641,6 +641,7 @@ struct _LX_PROCESS
     UCHAR FdFlags[LX_MAX_FDS];
     PSTR Cwd;
     PSTR ExePath;
+    PLX_FILE ExeFile;                           /* Set when ExePath may not lead to the image any more */
     ULONG Umask;
     KEVENT MmLock;
     PKTHREAD MmLockOwner;
@@ -1307,6 +1308,7 @@ LONG LxVfsSetTimes(_In_opt_ PLX_NODE Node, _In_opt_ PLX_FILE File, _In_ PLX_TIME
 LONG LxVfsTruncate(_In_ PLX_NODE Node, _In_ LONG64 Length);
 LONG LxVfsReadlink(_In_ PLX_PROCESS Process, _In_ PLX_NODE Node, _Out_ PSTR *Target);
 LONG LxNtStatHandleType(_In_ HANDLE Handle, _Out_ PLX_STAT Stat);
+LONG LxFifoOpenId(_In_ PLX_MOUNT Mount, _In_ LONG64 Id, _In_ PCSTR Path, _In_ ULONG Flags, _Out_ PLX_FILE *Result);
 LONG LxFifoOpen(_In_ PLX_PROCESS Process, _In_ PLX_NODE Node, _In_ ULONG Flags, _Out_ PLX_FILE *Result);
 LONG LxFifoLookupNode(_In_ PLX_PROCESS Process, _In_ PLX_FILE File, _Out_ PLX_NODE Node);
 LONG LxPipeCreatePair(_In_opt_ PLX_PROCESS Process, _In_ ULONG Flags, _Out_ PLX_FILE *ReadEnd, _Out_ PLX_FILE *WriteEnd);
@@ -1606,6 +1608,7 @@ VOID LxPosixTimerDequeued(_In_ PLX_PROCESS Process, _Inout_ PLX_SIGINFO Info);
 VOID LxProcessRegister(_In_ PLX_PROCESS Process);
 VOID LxProcessUnregister(_In_ PLX_PROCESS Process);
 VOID LxProcessCloseFiles(_In_ PLX_PROCESS Process);
+VOID LxProcessSetExeFile(_In_ PLX_PROCESS Process, _In_opt_ PLX_FILE File);
 VOID LxProcessSetCommand(_In_ PLX_PROCESS Process, _In_ PCSTR Args, _In_ ULONG ArgLength, _In_ PCSTR Env, _In_ ULONG EnvLength, _In_ PCSTR ExePath, _In_ PCSTR CommPath);
 
 LONG64 LxMmMap(_In_ PLX_PROCESS Process, _In_ ULONG64 Address, _In_ ULONG64 Length, _In_ ULONG Prot, _In_ ULONG Flags, _In_opt_ PLX_FILE File, _In_ ULONG64 Offset);

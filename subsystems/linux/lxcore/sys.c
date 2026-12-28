@@ -2368,7 +2368,8 @@ LX_SYSCALL(LxSysExit)
     Call->Thread->ExitCode = ((LONG)Call->Args[0] & 0xFF) << 8;
     LxPtraceEvent(Call->Thread, Call->TrapFrame, Call->ExceptionFrame, LX_PTRACE_EVENT_EXIT, Call->Thread->ExitCode,
                   FALSE);
-    if (Call->Process->ThreadCount <= 1)
+    /* A vfork child runs on the thread of its parent, which must survive it. The thread of a failed exec may still count. */
+    if ((Call->Process->ThreadCount <= 1) || (Call->Thread->VforkParent != NULL))
         LxProcessExitGroup(Call->Process, ((LONG)Call->Args[0] & 0xFF) << 8);
     if (Call->Thread->VforkExited)
         return 0;
@@ -4026,6 +4027,7 @@ LxPrctlSetExeFile(
     Process->ExePath = Path;
     ExReleaseFastMutex(&Process->Lock);
     LxFree(Old);
+    LxProcessSetExeFile(Process, NULL);
     return 0;
 }
 

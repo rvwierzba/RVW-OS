@@ -43,6 +43,7 @@ typedef enum _LX_SYNTH_ID
     LxProcTaskDir,
     LxProcFdDir,
     LxProcFdLink,
+    LxProcExeLink,
     LxProcFdinfoDir,
     LxProcFdinfoFile,
     LxProcMapFilesDir,
@@ -4653,7 +4654,14 @@ LxResolvePidEntry(
             if (strcmp(Components[0], "cwd") == 0)
                 Raw = LxStrDup(Process->Cwd);
             else if (strcmp(Components[0], "exe") == 0)
+            {
                 Raw = LxStrDup((Process->ExePath != NULL) ? Process->ExePath : "/");
+                if (Process->ExeFile != NULL)
+                {
+                    Synth->Id = LxProcExeLink;
+                    Synth->Magic = TRUE;
+                }
+            }
             else
                 Raw = LxStrDup((Process->Root != NULL) ? Process->Root : "/");
             ExReleaseFastMutex(&Process->Lock);
@@ -5431,6 +5439,24 @@ LxSynthFollowPath(
     return Path;
 }
 
+static
+PLX_FILE
+LxSynthFdFile(
+    _In_ PLX_PROCESS Target,
+    _In_ PLX_SYNTH Synth)
+{
+    PLX_FILE File;
+
+    if (Synth->Id != LxProcExeLink)
+        return LxFdGet(Target, Synth->Fd);
+    ExAcquireFastMutex(&Target->Lock);
+    File = Target->ExeFile;
+    if (File != NULL)
+        LxFileReference(File);
+    ExReleaseFastMutex(&Target->Lock);
+    return File;
+}
+
 PSTR
 LxSynthFdPath(
     _In_ PLX_PROCESS Process,
@@ -5446,10 +5472,10 @@ LxSynthFdPath(
     if (LxSynthResolve(Process, Node->Mount, Node->Relative, &Synth) != 0)
         return NULL;
     LxFree(Synth.LinkTarget);
-    if (Synth.Id != LxProcFdLink)
+    if ((Synth.Id != LxProcFdLink) && (Synth.Id != LxProcExeLink))
         return NULL;
     Target = LxProcessLookup(Process->Instance, Synth.Pid);
-    File = (Target != NULL) ? LxFdGet(Target, Synth.Fd) : NULL;
+    File = (Target != NULL) ? LxSynthFdFile(Target, &Synth) : NULL;
     if (Target != NULL)
         LxProcessDereference(Target);
     if (File == NULL)
@@ -6515,7 +6541,7 @@ LxSynthOpen(
     }
     else if (Synth.Type == LX_S_IFLNK)
     {
-        if (((Synth.Id == LxProcFdLink) || (Synth.Id == LxProcMapFileLink)) && !(Flags & LX_O_NOFOLLOW))
+        if (((Synth.Id == LxProcFdLink) || (Synth.Id == LxProcExeLink) || (Synth.Id == LxProcMapFileLink)) && !(Flags & LX_O_NOFOLLOW))
         {
             PLX_PROCESS Target = LxProcessLookup(Process->Instance, Synth.Pid);
             if ((Synth.Id == LxProcMapFileLink) && !LxCapable(Process, LX_CAP_CHECKPOINT_RESTORE) &&
@@ -6529,7 +6555,7 @@ LxSynthOpen(
             if (Synth.Id == LxProcMapFileLink)
                 File = (Target != NULL) ? LxMmFileAt(Target, Synth.MapStart, Synth.MapEnd) : NULL;
             else
-                File = (Target != NULL) ? LxFdGet(Target, Synth.Fd) : NULL;
+                File = (Target != NULL) ? LxSynthFdFile(Target, &Synth) : NULL;
             if (Target != NULL)
                 LxProcessDereference(Target);
             if (File == NULL)

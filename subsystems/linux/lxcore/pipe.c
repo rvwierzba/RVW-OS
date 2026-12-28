@@ -659,26 +659,20 @@ LxFifoHasPeer(
 }
 
 LONG
-LxFifoOpen(
-    _In_ PLX_PROCESS Process,
-    _In_ PLX_NODE Node,
+LxFifoOpenId(
+    _In_ PLX_MOUNT Mount,
+    _In_ LONG64 Id,
+    _In_ PCSTR Path,
     _In_ ULONG Flags,
     _Out_ PLX_FILE *Result)
 {
     PLX_PIPE Pipe = NULL, Created = NULL;
     PLIST_ENTRY Entry;
     ULONG Access = Flags & LX_O_ACCMODE;
-    LONG64 Id;
     PLX_FILE File;
     KIRQL Irql;
-    LONG Error;
-
-    UNREFERENCED_PARAMETER(Process);
 
     *Result = NULL;
-    Error = LxFifoNodeId(Node, &Id);
-    if (Error != 0)
-        return Error;
 
     for (;;)
     {
@@ -687,7 +681,7 @@ LxFifoOpen(
         {
             PLX_PIPE Candidate = CONTAINING_RECORD(Entry, LX_PIPE, FifoLink);
 
-            if ((Candidate->FifoMount == Node->Mount) && (Candidate->FifoId == Id))
+            if ((Candidate->FifoMount == Mount) && (Candidate->FifoId == Id))
             {
                 InterlockedIncrement(&Candidate->RefCount);
                 Pipe = Candidate;
@@ -696,7 +690,7 @@ LxFifoOpen(
         }
         if ((Pipe == NULL) && (Created != NULL))
         {
-            Created->FifoMount = Node->Mount;
+            Created->FifoMount = Mount;
             Created->FifoId = Id;
             InsertTailList(&LxFifoList, &Created->FifoLink);
             Pipe = Created;
@@ -723,8 +717,8 @@ LxFifoOpen(
     LxPipeDereference(Pipe);
     if (File == NULL)
         return -LX_ENOMEM;
-    File->Path = LxStrDup(Node->Path);
-    File->Mount = Node->Mount;
+    File->Path = LxStrDup(Path);
+    File->Mount = Mount;
 
     if ((Access != LX_O_RDWR) && !(Flags & LX_O_NONBLOCK))
     {
@@ -751,6 +745,22 @@ LxFifoOpen(
 
     *Result = File;
     return 0;
+}
+
+LONG
+LxFifoOpen(
+    _In_ PLX_PROCESS Process,
+    _In_ PLX_NODE Node,
+    _In_ ULONG Flags,
+    _Out_ PLX_FILE *Result)
+{
+    LONG64 Id;
+    LONG Error = LxFifoNodeId(Node, &Id);
+
+    UNREFERENCED_PARAMETER(Process);
+
+    *Result = NULL;
+    return (Error != 0) ? Error : LxFifoOpenId(Node->Mount, Id, Node->Path, Flags, Result);
 }
 
 VOID

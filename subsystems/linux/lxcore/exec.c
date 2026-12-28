@@ -975,6 +975,8 @@ LxExecImage(
         Thread->ClearChildTid = 0;
         Thread->SetChildTid = 0;
 
+        /* An image run through a descriptor, as runc runs its sealed copy of itself, may have no name to open it by */
+        LxProcessSetExeFile(Process, ((Request->File != NULL) || (strncmp(FileName, "/proc/", 6) == 0)) ? Main.File : NULL);
         LxProcessSetCommand(Process, Request->Args, Request->ArgLength, Request->Env, Request->EnvLength, ExecPath, Request->FileName);
         LxPosixTimersRelease(Process, TRUE);
         Process->Execed = TRUE;

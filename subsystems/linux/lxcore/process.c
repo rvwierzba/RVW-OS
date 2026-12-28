@@ -441,6 +441,11 @@ LxProcessFork(
     Process->Cwd = LxStrDup(Parent->Cwd);
     Process->Root = (Parent->Root != NULL) ? LxStrDup(Parent->Root) : NULL;
     Process->ExePath = (Parent->ExePath != NULL) ? LxStrDup(Parent->ExePath) : NULL;
+    if (Parent->ExeFile != NULL)
+    {
+        LxFileReference(Parent->ExeFile);
+        Process->ExeFile = Parent->ExeFile;
+    }
     if (Parent->CmdlineLength != 0)
     {
         Process->Cmdline = LxAlloc(Parent->CmdlineLength);
@@ -554,6 +559,7 @@ LxProcessDereference(
     LxMmRelease(Process);
     if (Process->ExeDeny != NULL)
         ObDereferenceObject(Process->ExeDeny);
+    LxProcessSetExeFile(Process, NULL);
     if (Process->Tty != NULL)
         LxTtyDereference(Process->Tty);
     LxNsReleaseProcess(Process);
@@ -915,6 +921,23 @@ LxSharedVmExited(
     Process->OwnerGone = TRUE;
     LxProcessExited(Process, 0);
     InterlockedDecrement((PLONG)&Process->Instance->ProcessCount);
+}
+
+VOID
+LxProcessSetExeFile(
+    _In_ PLX_PROCESS Process,
+    _In_opt_ PLX_FILE File)
+{
+    PLX_FILE Old;
+
+    if (File != NULL)
+        LxFileReference(File);
+    ExAcquireFastMutex(&Process->Lock);
+    Old = Process->ExeFile;
+    Process->ExeFile = File;
+    ExReleaseFastMutex(&Process->Lock);
+    if (Old != NULL)
+        LxFileDereference(Old);
 }
 
 VOID
