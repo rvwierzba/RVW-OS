@@ -124,6 +124,7 @@ typedef struct _LNT_FRAME_MARGINS
 #define LNT_THEME_VALUE_COLORS L"ColorScheme"
 #define LNT_THEME_VALUE_WIDGETS L"WidgetTheme"
 #define LNT_THEME_VALUE_GLOBAL L"GlobalTheme"
+#define LNT_THEME_VALUE_FIRSTGLOBAL L"FirstGlobalTheme"
 #define LNT_THEME_VALUE_WIDGETSTYLE L"WidgetStyle"
 #define LNT_THEME_VALUE_DECORATION L"Decoration"
 #define LNT_THEME_VALUE_SAVEDCOLORS L"SavedSystemColors"
@@ -278,6 +279,8 @@ typedef struct _LNT_FRAME_GLASS
     BYTE Alpha;
 } LNT_FRAME_GLASS, *PLNT_FRAME_GLASS;
 
+/* S_OK when [LiberNT:Caption] Dark=true: DWM frames every window as a dark one, whatever the window asked for */
+HRESULT WINAPI LntThemeWidgetCaptionsDark(HLNTWIDGETSTYLE Style);
 HRESULT WINAPI LntThemeGetWidgetFrameGlass(HLNTWIDGETSTYLE Style, BOOL Active, PLNT_FRAME_GLASS Glass);
 HRESULT WINAPI LntThemeGetWidgetCaptionMetrics(HLNTWIDGETSTYLE Style, const LOGFONTW *TitleFont, UINT Dpi,
                                                PLNT_CAPTION_METRICS Metrics);
@@ -362,6 +365,7 @@ typedef struct _LNT_PANEL_LAYOUT
 
 #define LNT_PANEL_THEME_DOCK 0x1
 #define LNT_PANEL_CUSTOMIZED 0x2
+#define LNT_PANEL_FLOATS_ALWAYS 0x4
 
 static inline BOOL
 LntPanelIsDock(const LNT_PANEL_LAYOUT *Layout)

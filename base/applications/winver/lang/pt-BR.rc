@@ -1,0 +1,14 @@
+/*
+ * PROJECT:     LiberNT Version Program
+ * LICENSE:     MIT (https://spdx.org/licenses/MIT)
+ * PURPOSE:     Portuguese (Brazil) resource file
+ * COPYRIGHT:   Copyright 2026 RVW OS
+ */
+
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_OSINFO_COMPAT_FORMAT "Informando NT %s (compilação %s%s)"
+    IDS_OSINFO_SPK_FORMAT ": %s"
+END

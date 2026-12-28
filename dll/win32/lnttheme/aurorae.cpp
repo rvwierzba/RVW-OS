@@ -44,6 +44,7 @@ struct AuroraeDecoration
     double GlassOpacity;
     double ChromeBarHeight;
     double ChromeButtonHeight;
+    bool CaptionsDark;
 };
 
 static int
@@ -116,6 +117,7 @@ OpenAurorae(const std::wstring &Name)
     }
     Result->ChromeBarHeight = Rc.Number("LiberNT:ChromeBar", "BarHeight", 0);
     Result->ChromeButtonHeight = Rc.Number("LiberNT:ChromeBar", "ButtonHeight", 0);
+    Result->CaptionsDark = Rc.String("LiberNT:Caption", "Dark", "false") == "true";
     return Result.release();
 }
 
@@ -167,6 +169,12 @@ AuroraeChromeBarMetrics(AuroraeDecoration *Decoration, UINT Dpi, PINT BarHeight,
     *BarHeight = Scaled(Decoration->ChromeBarHeight, Dpi);
     *ButtonSize = Scaled(Decoration->ChromeButtonHeight, Dpi);
     return S_OK;
+}
+
+HRESULT
+AuroraeCaptionsDark(AuroraeDecoration *Decoration)
+{
+    return Decoration->CaptionsDark ? S_OK : S_FALSE;
 }
 
 static PCWSTR

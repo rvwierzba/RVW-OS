@@ -393,6 +393,26 @@ PointerDirectory()
     return std::wstring(path) + L"\\Microsoft\\Windows\\Cursors";
 }
 
+/* The black pointers of the default size ship as files, with the glow and the animations a recolored one loses */
+static std::wstring
+ShippedBlackPointer(LPCWSTR file)
+{
+    static const LPCWSTR Extensions[] = { L".cur", L".ani" };
+
+    for (LPCWSTR extension : Extensions)
+    {
+        std::wstring path = std::wstring(L"%SystemRoot%\\cursors\\rvw_") + file + extension;
+        WCHAR expanded[MAX_PATH];
+
+        if (ExpandEnvironmentStringsW(path.c_str(), expanded, _countof(expanded)) &&
+            GetFileAttributesW(expanded) != INVALID_FILE_ATTRIBUTES)
+        {
+            return path;
+        }
+    }
+    return std::wstring();
+}
+
 static void
 SetCursorValue(HKEY key, LPCWSTR name, const std::wstring &path)
 {
@@ -432,7 +452,7 @@ CurrentPointerSize()
 bool
 ApplyPointer(PointerStyle style, COLORREF color, int size)
 {
-    static const LPCWSTR Schemes[] = { L"LiberNT Default", L"LiberNT Black", L"LiberNT Inverted", L"LiberNT Default" };
+    static const LPCWSTR Schemes[] = { L"RVW OS White", L"RVW OS Black", L"RVW OS Inverted", L"RVW OS White" };
     bool generate, ok = true;
     std::wstring directory;
     HMODULE user32 = GetModuleHandleW(L"user32.dll");
@@ -456,7 +476,9 @@ ApplyPointer(PointerStyle style, COLORREF color, int size)
         PointerImage source;
         std::wstring path;
 
-        if (generate)
+        if (style == PointerStyle::Black && size == 1)
+            path = ShippedBlackPointer(role.File);
+        if (generate && path.empty())
         {
             path = directory + L"\\" + role.File + L"_eoa.cur";
             if (!LoadPointerSource(user32, role.Resource, source) ||

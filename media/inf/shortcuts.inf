@@ -12,8 +12,8 @@ CommunicationsShortcuts=23, %ACCESSORIES%\%COMMUNICATIONS%
 QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 
 [ProgramShortcuts]
+%SystemRoot%\system32\rvwguard.exe, %GUARD_TITLE%, %GUARD_DESC%, 0
 %SystemRoot%\explorer.exe, %EXPLORER_TITLE%, %EXPLORER_DESC%, 1, %HOMEDRIVE%%HOMEPATH%
-%SystemRoot%\system32\terminal.exe, %LXTERM_TITLE%, %LXTERM_DESC%, 0, %HOMEDRIVE%%HOMEPATH%, -p Ubuntu, %SystemRoot%\system32\lxterm.exe
 %SystemRoot%\system32\lntget.exe, %LNTGET_TITLE%, %LNTGET_DESC%, 0, %SystemRoot%\system32, gui
 
 [AdminToolsShortcuts]
@@ -31,7 +31,6 @@ QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 [AccessoriesShortcuts]
 %SystemRoot%\system32\calc.exe, %CALC_TITLE%, %CALC_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\terminal.exe, %TERMINAL_TITLE%, %TERMINAL_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
-%SystemRoot%\system32\cmd.exe, %CMD_TITLE%, %CMD_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\notepad.exe, %NOTEPAD_TITLE%, %NOTEPAD_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\mspaint.exe, %MSPAINT_TITLE%, %MSPAINT_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
 
@@ -57,13 +56,15 @@ QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 ;-------------------------------- STRINGS -------------------------------
 
 [Strings]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Accessories
 SYSTOOLS=System Tools
 ACCESSIBILITY=Accessibility
 COMMUNICATIONS=Communications
 
 README_TITLE=Read Me
-README_DESC=LiberNT Read-Me file
+README_DESC=RVW OS Read-Me file
 
 CMD_TITLE=Command Prompt
 CMD_DESC=Open command prompt
@@ -71,7 +72,7 @@ TERMINAL_TITLE=Terminal
 TERMINAL_DESC=Open the command prompt and other shells in tabs
 LXTERM_TITLE=Linux Terminal
 LXTERM_DESC=Open a Linux shell
-EXPLORER_TITLE=LiberNT Explorer
+EXPLORER_TITLE=File Explorer
 EXPLORER_DESC=Launch Explorer
 SERVMAN_TITLE=Service Manager
 SERVMAN_DESC=Launch Service Manager
@@ -84,12 +85,12 @@ DFRGUI_DESC=Optimizes files and fragments on your volumes so that your computer 
 DWMSETTINGS_TITLE=DWM Settings
 DWMSETTINGS_DESC=Customize desktop window effects
 NETASSIST_TITLE=Network Assistance
-NETASSIST_DESC=Show the network assistance key for a LiberNT developer
+NETASSIST_DESC=Show the network assistance key for a RVW OS developer
 LNTGET_TITLE=LntGet
 LNTGET_DESC=Search, download, and install software
 COMPONENTS_TITLE=Optional Components
-COMPONENTS_DESC=Download and install optional LiberNT components
-LNTDRV_TITLE=LiberNT Driver Installer
+COMPONENTS_DESC=Download and install optional RVW OS components
+LNTDRV_TITLE=RVW OS Driver Installer
 LNTDRV_DESC=Install drivers from the Microsoft Update Catalog
 EVENTVWR_TITLE=Event Viewer
 EVENTVWR_DESC=Launch Event Viewer
@@ -125,6 +126,8 @@ UTILMAN_TITLE=Accessibility Utility Manager
 UTILMAN_DESC=Launch Accessibility Utility Manager
 
 [Strings.0402]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Принадлежности
 SYSTOOLS=Системни средства
 ACCESSIBILITY=Достъпност
@@ -176,6 +179,8 @@ SNDVOL_TITLE=Сила на звука
 SNDVOL_DESC=Пускане на упрвлението на силата на звука
 
 [Strings.0404]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=附屬應用程式
 SYSTOOLS=系統管理工具
 ACCESSIBILITY=協助工具
@@ -244,6 +249,8 @@ CAMERA_TITLE=相機
 CAMERA_DESC=相機
 
 [Strings.0405]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Příslušenství
 SYSTOOLS=Systémové nástroje
 ACCESSIBILITY=Usnadnění
@@ -295,6 +302,8 @@ SNDVOL_TITLE=Ovládání hlasitosti
 SNDVOL_DESC=Spustit Ovládání hlasitosti
 
 [Strings.0407]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Zubehör
 SYSTOOLS=Systemprogramme
 ACCESSIBILITY=Eingabehilfen
@@ -351,6 +360,8 @@ UTILMAN_TITLE=Eingabehilfen-Manager
 UTILMAN_DESC=Eingabehilfen-Manager starten
 
 [Strings.0408]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Βοηθήματα
 SYSTOOLS=Εργαλεία Συστήματος
 ACCESSIBILITY=Για άτομα με ειδικές ανάγκες
@@ -402,33 +413,35 @@ SNDVOL_TITLE=Volume Control
 SNDVOL_DESC=Launch Volume Control
 
 [Strings.0a]
+GUARD_TITLE=Antivirus
+GUARD_DESC=Ver la protección y analizar archivos
 ACCESSORIES=Accesorios
 SYSTOOLS=Herramientas del sistema
 ACCESSIBILITY=Accesibilidad
 COMMUNICATIONS=Comunicaciones
 
 README_TITLE=Léame
-README_DESC=Documento Léame de LiberNT
+README_DESC=Documento Léame de RVW OS
 
-CMD_TITLE=Consola
+CMD_TITLE=Símbolo del sistema
 CMD_DESC=Abre una consola de comandos
-EXPLORER_TITLE=Explorador de LiberNT
+EXPLORER_TITLE=Explorador de archivos
 EXPLORER_DESC=Ejecuta una nueva ventana del explorador de archivos
 SERVMAN_TITLE=Administrador de servicios
 SERVMAN_DESC=Ejecuta el administrador de servicios
 DEVMGMT_TITLE=Administrador de dispositivos
 DEVMGMT_DESC=Ejecuta el administrador de dispositivos
-DISKMGMT_TITLE=Disk Management
-DISKMGMT_DESC=Launch Disk Management
-DFRGUI_TITLE=Defragment and Optimize Drives
-DFRGUI_DESC=Optimizes files and fragments on your volumes so that your computer runs faster and more efficiently.
+DISKMGMT_TITLE=Administración de discos
+DISKMGMT_DESC=Iniciar Administración de discos
+DFRGUI_TITLE=Desfragmentar y optimizar unidades
+DFRGUI_DESC=Optimiza archivos y fragmentos en los volúmenes para que el equipo funcione de forma más rápida y eficiente.
 LNTGET_TITLE=LntGet
-LNTGET_DESC=Search, download, and install software
+LNTGET_DESC=Buscar, descargar e instalar programas
 COMPONENTS_TITLE=Componentes opcionales
-COMPONENTS_DESC=Descargar e instalar componentes opcionales de LiberNT
-LNTDRV_TITLE=Instalador de controladores de LiberNT
+COMPONENTS_DESC=Descargar e instalar componentes opcionales de RVW OS
+LNTDRV_TITLE=Instalador de controladores de RVW OS
 LNTDRV_DESC=Instala controladores desde el Catálogo de Microsoft Update
-EVENTVWR_TITLE=Visor de sucesos
+EVENTVWR_TITLE=Visor de eventos
 EVENTVWR_DESC=Ejecuta el visor de sucesos
 MSCONFIG_TITLE=Configuración del sistema
 MSCONFIG_DESC=Ejecuta la utilidad de configuración del sistema
@@ -436,19 +449,19 @@ CALC_TITLE=Calculadora
 CALC_DESC=Ejecuta la calculadora
 NOTEPAD_TITLE=Bloc de notas
 NOTEPAD_DESC=Ejecuta un editor de texto simple
-MSTSC_TITLE=Escritorio remoto
-MSTSC_DESC=Ejecuta una conexión de escritorio remoto
+MSTSC_TITLE=Conexión a Escritorio remoto
+MSTSC_DESC=Iniciar la Conexión a Escritorio remoto
 MSPAINT_TITLE=Paint
 MSPAINT_DESC=Ejecuta un sencillo programa de edición de imágenes
 CHARMAP_TITLE=Mapa de caracteres
 CHARMAP_DESC=Ejecuta el mapa de caracteres
-KBSWITCH_TITLE=Ajustes de distribución de teclado
+KBSWITCH_TITLE=Selector de distribución de teclado
 KBSWITCH_DESC=Cambia la distribución de teclas del equipo
 REGEDIT_TITLE=Editor del Registro
 REGEDIT_DESC=Ejecuta la utilidad de configuración del Registro del sistema operativo
 TASKMGR_TITLE=Administrador de tareas
-TASKMGR_DESC=Administre y gestione las tareas y procesos en funcionamiento
-DXDIAG_TITLE=Diagnósticos de LiberX
+TASKMGR_DESC=Iniciar el Administrador de tareas
+DXDIAG_TITLE=Diagnóstico de LiberX
 DXDIAG_DESC=Ejecuta el programa de diagnóstico de LiberX
 MAGNIFY_TITLE=Lupa
 MAGNIFY_DESC=Amplía secciones de la pantalla y mejora su accesibilidad
@@ -456,10 +469,22 @@ OSK_TITLE=Teclado en pantalla
 OSK_DESC=Ejecuta un teclado virtual, útil para escribir en otras aplicaciones
 SNDVOL_TITLE=Control de volumen
 SNDVOL_DESC=Ejecuta una utilidad con la que controlar la salida de audio
-UTILMAN_TITLE=Herramientas de Accesibilidad
-UTILMAN_DESC=Gestiona las Herramientas de Accesibilidad y su interacción con el sistema
+UTILMAN_TITLE=Administrador de utilidades de accesibilidad
+UTILMAN_DESC=Iniciar el Administrador de utilidades de accesibilidad
+TERMINAL_TITLE=Terminal
+TERMINAL_DESC=Abrir el símbolo del sistema y otros shells en pestañas
+LXTERM_TITLE=Terminal de Linux
+LXTERM_DESC=Abrir un shell de Linux
+DWMSETTINGS_TITLE=Configuración de DWM
+DWMSETTINGS_DESC=Personalizar los efectos de las ventanas del escritorio
+NETASSIST_TITLE=Asistencia por red
+NETASSIST_DESC=Mostrar la clave de asistencia por red para un desarrollador
+CAMERA_TITLE=Cámara
+CAMERA_DESC=Cámara
 
 [Strings.0425]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Tarvikud
 SYSTOOLS=Süsteemi tööriistad
 ACCESSIBILITY=Ligipääsetavus
@@ -516,6 +541,8 @@ SNDVOL_TITLE=Volume Control
 SNDVOL_DESC=Ava Helitugevuse Kontroll
 
 [Strings.040C]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Accessoires
 SYSTOOLS=Outils système
 ACCESSIBILITY=Accessibilité
@@ -574,6 +601,8 @@ UTILMAN_TITLE=Gestionnaire d'utilitaires d'accessibilité
 UTILMAN_DESC=Lance le gestionnaire d'utilitaires d'accessibilité
 
 [Strings.040D]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=עזרים
 SYSTOOLS=כלי מערכת
 ACCESSIBILITY=נגישות
@@ -629,6 +658,8 @@ UTILMAN_TITLE=מנהל כלי הנגישות
 UTILMAN_DESC=הפעל את מנהל כלי הנגישות
 
 [Strings.040E]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Kellékek
 SYSTOOLS=Rendszereszközök
 ACCESSIBILITY=Kisegítő lehetőségek
@@ -687,6 +718,8 @@ UTILMAN_TITLE=Kisegítő lehetőségek kezelő
 UTILMAN_DESC=Kisegítő lehetőségek kezelő indítása
 
 [Strings.0421]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Aksesoris
 SYSTOOLS=Alat Sistem
 ACCESSIBILITY=Aksesibilitas
@@ -738,6 +771,8 @@ SNDVOL_TITLE=Pengontrol Volume
 SNDVOL_DESC=Jalankan Pengontrol Volume
 
 [Strings.0410]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Accessori
 SYSTOOLS=Strumenti di sistema
 ACCESSIBILITY=Accessibilità
@@ -792,6 +827,8 @@ SNDVOL_TITLE=Controllo Volume
 SNDVOL_DESC=Esegui Controllo Volume
 
 [Strings.0411]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=アクセサリ
 SYSTOOLS=システムツール
 ACCESSIBILITY=アクセシビリティ
@@ -843,6 +880,8 @@ SNDVOL_TITLE=ボリューム コントロール
 SNDVOL_DESC=ボリューム コントロールを起動します
 
 [Strings.0413]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Accessories
 SYSTOOLS=System Tools
 ACCESSIBILITY=Accessibility
@@ -897,6 +936,8 @@ SNDVOL_TITLE=Volume Control
 SNDVOL_DESC=Launch Volume Control
 
 [Strings.0414]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Tilbehør
 SYSTOOLS=Systemverktøy
 ACCESSIBILITY=Tilgjengelighet
@@ -948,6 +989,8 @@ SNDVOL_TITLE=Volume Control
 SNDVOL_DESC=Start Volumkontroll
 
 [Strings.0415]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Akcesoria
 SYSTOOLS=Narzędzia systemowe
 ACCESSIBILITY=Ułatwienia dostępu
@@ -1006,60 +1049,78 @@ UTILMAN_TITLE=Menedżer narzędzi ułatwienia dostępu
 UTILMAN_DESC=Uruchom Menedżer narzędzi ułatwienia dostępu
 
 [Strings.0416]
+GUARD_TITLE=Antivírus
+GUARD_DESC=Ver a proteção e verificar arquivos
 ACCESSORIES=Acessórios
 SYSTOOLS=Ferramentas de Sistema
 ACCESSIBILITY=Acessibilidade
-COMMUNICATIONS=Communications
+COMMUNICATIONS=Comunicações
 
 README_TITLE=Leia-Me
-README_DESC=Arquivo de informações para LiberNT
+README_DESC=Arquivo de informações para RVW OS
 
-CMD_TITLE=Command Prompt
+CMD_TITLE=Prompt de Comando
 CMD_DESC=Abrir prompt de comando
-EXPLORER_TITLE=LiberNT Explorer
+EXPLORER_TITLE=Explorador de Arquivos
 EXPLORER_DESC=Iniciar Explorer
-SERVMAN_TITLE=Service Manager
+SERVMAN_TITLE=Gerenciador de Serviços
 SERVMAN_DESC=Iniciar Gerenciador de Serviços
-DEVMGMT_TITLE=Device Manager
+DEVMGMT_TITLE=Gerenciador de Dispositivos
 DEVMGMT_DESC=Iniciar Gerenciador de Dispositivos
-DISKMGMT_TITLE=Disk Management
-DISKMGMT_DESC=Launch Disk Management
-DFRGUI_TITLE=Defragment and Optimize Drives
-DFRGUI_DESC=Optimizes files and fragments on your volumes so that your computer runs faster and more efficiently.
+DISKMGMT_TITLE=Gerenciamento de Disco
+DISKMGMT_DESC=Iniciar o Gerenciamento de Disco
+DFRGUI_TITLE=Desfragmentar e Otimizar Unidades
+DFRGUI_DESC=Otimiza arquivos e fragmentos nos volumes para o computador funcionar com mais rapidez e eficiência.
 LNTGET_TITLE=LntGet
-LNTGET_DESC=Search, download, and install software
+LNTGET_DESC=Pesquisar, baixar e instalar programas
 COMPONENTS_TITLE=Componentes opcionais
-COMPONENTS_DESC=Baixar e instalar componentes opcionais do LiberNT
-LNTDRV_TITLE=Instalador de Drivers do LiberNT
+COMPONENTS_DESC=Baixar e instalar componentes opcionais do RVW OS
+LNTDRV_TITLE=Instalador de Drivers do RVW OS
 LNTDRV_DESC=Instalar drivers do Catálogo do Microsoft Update
-EVENTVWR_TITLE=Event Viewer
+EVENTVWR_TITLE=Visualizador de Eventos
 EVENTVWR_DESC=Iniciar Visualizador de Eventos
-MSCONFIG_TITLE=System Configuration
+MSCONFIG_TITLE=Configuração do Sistema
 MSCONFIG_DESC=Iniciar Software de Configuração do Sistema
-CALC_TITLE=Calculator
+CALC_TITLE=Calculadora
 CALC_DESC=Iniciar Calculadora
-NOTEPAD_TITLE=Notepad
+NOTEPAD_TITLE=Bloco de Notas
 NOTEPAD_DESC=Iniciar Editor de Texto
-MSTSC_TITLE=Remote Desktop Connection
-MSTSC_DESC=Launch Remote Desktop Connection
+MSTSC_TITLE=Conexão de Área de Trabalho Remota
+MSTSC_DESC=Iniciar a Conexão de Área de Trabalho Remota
 MSPAINT_TITLE=Paint
 MSPAINT_DESC=Iniciar Paint
-CHARMAP_TITLE=Character Map
+CHARMAP_TITLE=Mapa de Caracteres
 CHARMAP_DESC=Mapa de Caracteres
-KBSWITCH_TITLE=Keyboard Layout Switcher
-KBSWITCH_DESC=Alterador de Layout de Teclado
+KBSWITCH_TITLE=Alternador de Layout de Teclado
+KBSWITCH_DESC=Alternador de Layout de Teclado
 REGEDIT_TITLE=Editor do Registro
 REGEDIT_DESC=Iniciar Editor do Registro
-DXDIAG_TITLE=LiberX Diagnostic
+DXDIAG_TITLE=Diagnóstico do LiberX
 DXDIAG_DESC=Iniciar o LiberX-Diagnostic
-MAGNIFY_TITLE=Magnify
+MAGNIFY_TITLE=Lupa
 MAGNIFY_DESC=Ampliar
-OSK_TITLE=Teclado no ecrã
-OSK_DESC=Iniciar o Teclado no ecrã
-SNDVOL_TITLE=Volume Control
+OSK_TITLE=Teclado virtual
+OSK_DESC=Iniciar o Teclado virtual
+SNDVOL_TITLE=Controle de Volume
 SNDVOL_DESC=Iniciar Controle de Volume
+TERMINAL_TITLE=Terminal
+TERMINAL_DESC=Abrir o prompt de comando e outros shells em guias
+LXTERM_TITLE=Terminal Linux
+LXTERM_DESC=Abrir um shell do Linux
+DWMSETTINGS_TITLE=Configurações do DWM
+DWMSETTINGS_DESC=Personalizar os efeitos das janelas da área de trabalho
+NETASSIST_TITLE=Assistência pela Rede
+NETASSIST_DESC=Mostrar a chave de assistência pela rede para um desenvolvedor
+CAMERA_TITLE=Câmera
+CAMERA_DESC=Câmera
+TASKMGR_TITLE=Gerenciador de Tarefas
+TASKMGR_DESC=Iniciar o Gerenciador de Tarefas
+UTILMAN_TITLE=Gerenciador de Utilitários de Acessibilidade
+UTILMAN_DESC=Iniciar o Gerenciador de Utilitários de Acessibilidade
 
 [Strings.0816]
+GUARD_TITLE=Antivírus
+GUARD_DESC=Ver a proteção e verificar ficheiros
 ACCESSORIES=Acessórios
 SYSTOOLS=Ferramentas de Sistema
 ACCESSIBILITY=Acessibilidade
@@ -1114,6 +1175,8 @@ SNDVOL_TITLE=Control de Volume
 SNDVOL_DESC=Iniciar Controle de Volume
 
 [Strings.0418]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Accesorii
 SYSTOOLS=Instrumente de sistem
 ACCESSIBILITY=Accesibilitate
@@ -1170,6 +1233,8 @@ SNDVOL_TITLE=Ajustare volum sistem
 SNDVOL_DESC=Ajustare volum sistem
 
 [Strings.0419]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Стандартные
 SYSTOOLS=Служебные
 ACCESSIBILITY=Специальные возможности
@@ -1228,6 +1293,8 @@ UTILMAN_TITLE=Диспетчер служебных программ
 UTILMAN_DESC=Обеспечивает запуск и настройку программ поддержки специальных возможностей
 
 [Strings.041B]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Príslušenstvo
 SYSTOOLS=Systémové nástroje
 ACCESSIBILITY=Zjednodušenie ovládania
@@ -1279,6 +1346,8 @@ SNDVOL_TITLE=Ovládanie hlasitosti //Volume Control
 SNDVOL_DESC=Spustiť Ovládanie hlasitosti
 
 [Strings.041f]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Donatılar
 SYSTOOLS=Sistem Araçları
 ACCESSIBILITY=Erişilebilirlik
@@ -1335,6 +1404,8 @@ UTILMAN_TITLE=Erişilebilirlik Araçları Yöneticisi
 UTILMAN_DESC=Erişilebilirlik Araçları Yöneticisi'ni başlat
 
 [Strings.0422]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Стандартні
 SYSTOOLS=Службові
 ACCESSIBILITY=Спеціальні можливості
@@ -1391,6 +1462,8 @@ UTILMAN_TITLE=Диспетчер службових програм
 UTILMAN_DESC=Забезпечує запуск і настройку програм підтримки спеціальних можливостей
 
 [Strings.042D]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=Osagarriak
 SYSTOOLS=Sistemaren Tresnak
 ACCESSIBILITY=Irisgarritasuna
@@ -1449,6 +1522,8 @@ UTILMAN_TITLE=Irisgarritasun tresnak
 UTILMAN_DESC=Gestiona las Herramientas de Accesibilidad y su interacción con el sistema
 
 [Strings.0804]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=附件
 SYSTOOLS=系统工具
 ACCESSIBILITY=辅助工具
@@ -1517,6 +1592,8 @@ UTILMAN_TITLE=辅助工具管理器
 UTILMAN_DESC=启动辅助工具管理器
 
 [Strings.0c04]
+GUARD_TITLE=Antivirus
+GUARD_DESC=See the protection and scan files
 ACCESSORIES=附屬應用程式
 SYSTOOLS=系統管理工具
 ACCESSIBILITY=協助工具

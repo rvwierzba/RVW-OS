@@ -78,8 +78,13 @@ HBITMAP CreateStartOrbBitmap(INT Size, UINT ResourceId, BOOL White)
         {
             for (INT i = 0; i < Size * Size; ++i)
             {
+                INT Least = min(Bits[i * 4 + 0], min(Bits[i * 4 + 1], Bits[i * 4 + 2]));
+
                 if (!Bits[i * 4 + 3])
                     continue;
+                /* The white strokes of the artwork become cuts in its silhouette */
+                if (Least > 128)
+                    Bits[i * 4 + 3] = (BYTE)(Bits[i * 4 + 3] * (255 - Least) / 127);
                 Bits[i * 4 + 0] = 255;
                 Bits[i * 4 + 1] = 255;
                 Bits[i * 4 + 2] = 255;

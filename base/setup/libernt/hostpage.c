@@ -28,7 +28,7 @@
 #define HOST_ESP_MARGIN         (256ULL * 1024ULL)
 #define HOST_RESTART_STEPS      300
 #define HOST_RESTART_TIMER      1
-#define HOST_PARTITION_LABEL    L"LiberNT"
+#define HOST_PARTITION_LABEL    L"RVW OS"
 #define HOST_STORAGE_VOLUME_ERRORS 42008
 #define PM_HOST_STEP            (WM_APP + 0x300)
 #define PM_HOST_PROGRESS        (WM_APP + 0x301)

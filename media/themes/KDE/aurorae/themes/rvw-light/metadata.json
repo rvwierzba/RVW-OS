@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Decoration",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "RVW OS"
+            }
+        ],
+        "Category": "",
+        "Description": "RVW OS window decoration",
+        "Id": "rvw-light",
+        "License": "GPL-2.0-or-later",
+        "Name": "RVW Light",
+        "Version": "1.0"
+    }
+}

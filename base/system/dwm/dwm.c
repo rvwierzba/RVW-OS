@@ -1765,6 +1765,8 @@ DwmComposeLoop(HANDLE hStopEvent)
             for (i = 0; i < hdr->Count; ++i)
             {
                 DwmSettingsApplyWindow(&Settings, &wins[i]);
+                if (DwmFrameCaptionsAreDark())
+                    wins[i].LayerFlags |= DWM_WINDOW_DARK;
                 DwmScaleWindowBlur(&wins[i]);
             }
 

@@ -32,6 +32,9 @@ BOOL
 DwmFrameCaptionLayout(const DWM_WIN *Window, PLNT_CAPTION_METRICS Metrics);
 
 BOOL
+DwmFrameCaptionsAreDark(VOID);
+
+BOOL
 DwmFrameOutlineColor(const DWM_WIN *Window, ULONG *Rgb);
 
 ULONG

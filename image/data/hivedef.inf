@@ -98,7 +98,7 @@ HKCU,"Control Panel\Desktop","ScreenSaverIsSecure",2,"0"
 HKCU,"Control Panel\Desktop","ScreenSaveTimeOut",2,"600"
 HKCU,"Control Panel\Desktop","WaitToKillAppTimeout",2,"20000"
 HKCU,"Control Panel\Desktop","Pattern",2,"(None)"
-HKCU,"Control Panel\Desktop","Wallpaper",0x00020000,"%SystemRoot%\Web\Wallpaper\BlueHorizon.png"
+HKCU,"Control Panel\Desktop","Wallpaper",0x00020000,"%SystemRoot%\Web\Wallpaper\RVW Dark.png"
 HKCU,"Control Panel\Desktop","TileWallpaper",2,"0"
 HKCU,"Control Panel\Desktop","WallpaperStyle",2,"10"
 HKCU,"Control Panel\Desktop","FontSmoothing",2,"2"
@@ -193,7 +193,23 @@ HKCU,"Control Panel\International\Geo",,0x00000012
 HKCU,"Control Panel\International\Geo","Nation",0x00000000,"244"
 
 ; Cursors Schemes
-HKCU,"Control Panel\Cursors",,,"LiberNT Default"
+HKCU,"Control Panel\Cursors",,,"RVW OS Black"
+HKCU,"Control Panel\Cursors","Arrow",0x00020000,"%SystemRoot%\cursors\rvw_arrow.cur"
+HKCU,"Control Panel\Cursors","Help",0x00020000,"%SystemRoot%\cursors\rvw_helpsel.cur"
+HKCU,"Control Panel\Cursors","AppStarting",0x00020000,"%SystemRoot%\cursors\rvw_busy.ani"
+HKCU,"Control Panel\Cursors","Wait",0x00020000,"%SystemRoot%\cursors\rvw_wait.ani"
+HKCU,"Control Panel\Cursors","Crosshair",0x00020000,"%SystemRoot%\cursors\rvw_cross.cur"
+HKCU,"Control Panel\Cursors","IBeam",0x00020000,"%SystemRoot%\cursors\rvw_ibeam.cur"
+HKCU,"Control Panel\Cursors","NWPen",0x00020000,"%SystemRoot%\cursors\rvw_pen.cur"
+HKCU,"Control Panel\Cursors","No",0x00020000,"%SystemRoot%\cursors\rvw_unavail.cur"
+HKCU,"Control Panel\Cursors","SizeNS",0x00020000,"%SystemRoot%\cursors\rvw_ns.cur"
+HKCU,"Control Panel\Cursors","SizeWE",0x00020000,"%SystemRoot%\cursors\rvw_ew.cur"
+HKCU,"Control Panel\Cursors","SizeNWSE",0x00020000,"%SystemRoot%\cursors\rvw_nwse.cur"
+HKCU,"Control Panel\Cursors","SizeNESW",0x00020000,"%SystemRoot%\cursors\rvw_nesw.cur"
+HKCU,"Control Panel\Cursors","SizeAll",0x00020000,"%SystemRoot%\cursors\rvw_move.cur"
+HKCU,"Control Panel\Cursors","UpArrow",0x00020000,"%SystemRoot%\cursors\rvw_up.cur"
+HKCU,"Control Panel\Cursors","Hand",0x00020000,"%SystemRoot%\cursors\rvw_link.cur"
+HKCU,"Software\Microsoft\Accessibility","CursorType",0x00010001,0x00000004
 HKCU,"Control Panel\Cursors","Scheme Source",0x00010001,0x00000002
 HKCU,"Control Panel\Cursors","CursorBaseSize",0x00010001,0x00000020
 
@@ -1956,6 +1972,8 @@ HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\ThemeManager","DllName",0x000200
 HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\ThemeManager","ColorName",2,"Normal Color"
 HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\ThemeManager","SizeName",2,"Normal Size"
 HKCU,"SOFTWARE\LiberNT\Theme","DefaultThemeEngine",0x00010001,1
+; Global theme that Explorer applies once, at the first logon of each user
+HKCU,"SOFTWARE\LiberNT\Theme","FirstGlobalTheme",0x00000000,"org.rvwos.dark"
 
 ; ComDlg32
 HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ComDlg32",,0x00000012

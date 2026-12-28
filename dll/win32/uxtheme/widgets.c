@@ -41,6 +41,7 @@ static HRESULT (WINAPI *pWidgetCaptionMetrics)(HLNTWIDGETSTYLE, const LOGFONTW *
 static PFN_WIDGET_PART_TRANSPARENT pWidgetPartTransparent;
 static HRESULT (WINAPI *pWidgetFrameGlass)(HLNTWIDGETSTYLE, BOOL, PLNT_FRAME_GLASS);
 static HRESULT (WINAPI *pWidgetChromeBar)(HLNTWIDGETSTYLE, UINT, PINT, PINT);
+static HRESULT (WINAPI *pWidgetCaptionsDark)(HLNTWIDGETSTYLE);
 
 static BOOL
 SelectionSet(PCWSTR Value)
@@ -89,6 +90,8 @@ LoadWidgetsLocked(VOID)
         GetProcAddress(Engine, "LntThemeGetWidgetFrameGlass");
     pWidgetChromeBar = (HRESULT (WINAPI *)(HLNTWIDGETSTYLE, UINT, PINT, PINT))
         GetProcAddress(Engine, "LntThemeGetWidgetChromeBarMetrics");
+    pWidgetCaptionsDark = (HRESULT (WINAPI *)(HLNTWIDGETSTYLE))
+        GetProcAddress(Engine, "LntThemeWidgetCaptionsDark");
     if (!pOpenWidgetStyle || !pCloseWidgetStyle || !pDrawWidgetPart || !pWidgetPartColor || !pWidgetPartSize ||
         !pWidgetPartTransparent ||
         pOpenWidgetStyle(&WidgetStyle) != S_OK)
@@ -174,6 +177,19 @@ UXTHEME_WidgetStyleIsDark(VOID)
     if (!Style)
         return FALSE;
     Dark = WidgetsDark;
+    LeaveCriticalSection(&WidgetLock);
+    return Dark;
+}
+
+BOOL WINAPI
+ThemeDwmCaptionsAreDark(VOID)
+{
+    HLNTWIDGETSTYLE Style = AcquireWidgetStyle();
+    BOOL Dark;
+
+    if (!Style)
+        return FALSE;
+    Dark = pWidgetCaptionsDark && pWidgetCaptionsDark(Style) == S_OK;
     LeaveCriticalSection(&WidgetLock);
     return Dark;
 }

@@ -1,13 +1,15 @@
 
-file(GLOB WALLPAPER_FILES CONFIGURE_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/*.bmp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/*.jpg"
-    "${CMAKE_CURRENT_SOURCE_DIR}/*.png"
-    "${CMAKE_CURRENT_SOURCE_DIR}/*.txt"
-)
-
-list(REMOVE_ITEM WALLPAPER_FILES "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt")
+# Only the images whose redistribution rights are recorded in README.txt and LICENSE.txt go into the system
+set(WALLPAPER_FILES
+    "Fog Ridge.jpg"
+    LICENSE.txt
+    "Misty Forest.jpg"
+    README.txt
+    "RVW Dark.png"
+    "RVW Dusk.png"
+    "RVW Forest.png"
+    "RVW Light.png")
 
 foreach(f ${WALLPAPER_FILES})
-    add_cd_file(FILE "${f}" DESTINATION reactos/Web/Wallpaper FOR all)
+    add_cd_file(FILE "${CMAKE_CURRENT_SOURCE_DIR}/${f}" DESTINATION reactos/Web/Wallpaper FOR all)
 endforeach()

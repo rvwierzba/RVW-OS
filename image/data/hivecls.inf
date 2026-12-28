@@ -61,6 +61,17 @@ HKCR,"Directory\shell\cmd","",0x00020000,"@%SystemRoot%\system32\shell32.dll,-30
 ; HKCR,"Directory\shell\cmd","Extended",0x00000000,""
 HKCR,"Directory\shell\cmd\command","",0x00000000,"terminal.exe -d ""%V\."""
 
+; Antivirus
+HKCR,"*\shell\RVWGuard","MUIVerb",0x00020000,"@%SystemRoot%\system32\rvwguard.exe,-123"
+HKCR,"*\shell\RVWGuard","Icon",0x00020000,"%SystemRoot%\system32\rvwguard.exe,0"
+HKCR,"*\shell\RVWGuard\command","",0x00020000,"""%SystemRoot%\system32\rvwguard.exe"" /scan ""%1"""
+HKCR,"Directory\shell\RVWGuard","MUIVerb",0x00020000,"@%SystemRoot%\system32\rvwguard.exe,-123"
+HKCR,"Directory\shell\RVWGuard","Icon",0x00020000,"%SystemRoot%\system32\rvwguard.exe,0"
+HKCR,"Directory\shell\RVWGuard\command","",0x00020000,"""%SystemRoot%\system32\rvwguard.exe"" /scan ""%1"""
+HKCR,"Drive\shell\RVWGuard","MUIVerb",0x00020000,"@%SystemRoot%\system32\rvwguard.exe,-123"
+HKCR,"Drive\shell\RVWGuard","Icon",0x00020000,"%SystemRoot%\system32\rvwguard.exe,0"
+HKCR,"Drive\shell\RVWGuard\command","",0x00020000,"""%SystemRoot%\system32\rvwguard.exe"" /scan ""%1"""
+
 ; DesktopBackground
 HKCR,"DesktopBackground\Shell\Display","MUIVerb",0x00020000,"@%SystemRoot%\system32\shell32.dll,-4615"
 HKCR,"DesktopBackground\Shell\Display\command","",0x00020000,"""%SystemRoot%\ImmersiveControlPanel\SystemSettings.exe"" ms-settings:display"
@@ -102,7 +113,7 @@ HKCR,"anifile\DefaultIcon","",0x00000000,"%1"
 
 ; ReactOS Batch Files
 HKCR,".bat","",0x00000000,"batfile"
-HKCR,"batfile","",0x00000000,"LiberNT Batch File"
+HKCR,"batfile","",0x00000000,"RVW OS Batch File"
 HKCR,"batfile","EditFlags",0x00010001,0x00000010
 HKCR,"batfile","FriendlyTypeName",0x00020000,"@%SystemRoot%\system32\shell32.dll,-201"
 HKCR,"batfile\DefaultIcon","",0x00020000,"%SystemRoot%\system32\shell32.dll,-153"
@@ -120,7 +131,7 @@ HKCR,"cerfile\shell\open\command","",0x00020000,"%SystemRoot%\system32\rundll32.
 
 ; ReactOS Command Script Files
 HKCR,".cmd","",0x00000000,"cmdfile"
-HKCR,"cmdfile","",0x00000000,"LiberNT Command Script"
+HKCR,"cmdfile","",0x00000000,"RVW OS Command Script"
 HKCR,"cmdfile","EditFlags",0x00010001,0x00000010
 HKCR,"cmdfile","FriendlyTypeName",0x00020000,"@%SystemRoot%\system32\shell32.dll,-202"
 HKCR,"cmdfile\DefaultIcon","",0x00020000,"%SystemRoot%\system32\shell32.dll,-153"
@@ -287,7 +298,6 @@ HKCR,"htmlfile","FriendlyTypeName",0x00020000,"@%SystemRoot%\system32\mshtml.dll
 HKCR,"CLSID\{25336920-03F9-11CF-8FD0-00AA00686F13}\BrowseInPlace","",0x00000000,""
 HKCR,"htmlfile\DefaultIcon","",0x00020000,"%SystemRoot%\system32\ieframe.dll,0"
 HKCR,"htmlfile\shell","",0x00000000,"open"
-HKCR,"htmlfile\shell\open\command","",0x00020000,"""%ProgramFiles%\Internet Explorer\iexplore.exe"" %1"
 
 ; FIXME: Windows takes the image type icons from imageres.dll and opens images in a viewer; these use the shell32 picture icon and Paint
 ; Icons
@@ -479,7 +489,7 @@ HKCR,"mscfile\shell\open\command","",0x00020000,"%SystemRoot%\system32\mmc.exe "
 
 ; MSI files
 HKCR,".msi","",0x00000000,"Msi.Package"
-HKCR,"Msi.Package","",0x00000000,"LiberNT Installer Package"
+HKCR,"Msi.Package","",0x00000000,"RVW OS Installer Package"
 HKCR,"Msi.Package","FriendlyTypeName",0x00020000,"@%SystemRoot%\system32\msi.dll,-34"
 HKCR,"Msi.Package\DefaultIcon","",0x00000000,"msiexec.exe"
 HKCR,"Msi.Package\shell\Open","",0x00000000,"&Install"
@@ -494,7 +504,7 @@ HKCR,"Msi.Package\shell\Uninstall\command","",0x00020000,"""%SystemRoot%\system3
 
 ; MSP files
 HKCR,".msp","",0x00000000,"Msi.Patch"
-HKCR,"Msi.Patch","",0x00000000,"LiberNT Installer Patch"
+HKCR,"Msi.Patch","",0x00000000,"RVW OS Installer Patch"
 HKCR,"Msi.Patch","FriendlyTypeName",0x00020000,"@%SystemRoot%\system32\msi.dll,-35"
 HKCR,"Msi.Patch\DefaultIcon","",0x00000000,"msiexec.exe"
 HKCR,"Msi.Patch\shell\Open","",0x00000000,"&Apply Patch"
@@ -951,7 +961,7 @@ MP4FILE="MP4 Video"
 ;; Misc file types without friendly (localized in .dll resources) name
 CSSFILE="Cascading Style Sheet"
 MSCFILE="Management Console Document"
-SCFFILE="LiberNT Explorer Command"
+SCFFILE="RVW OS Explorer Command"
 WMZFILE="Compressed Enhanced Metafile"
 WSFFILE="Windows Script File"
 
@@ -1030,7 +1040,7 @@ MP4FILE="Vídeo MP4"
 
 ;; Misc file types without friendly (localized in .dll resources) name
 CSSFILE="Hoja de estilos en cascada"
-SCFFILE="Órden del explorador de LiberNT"
+SCFFILE="Orden del explorador de RVW OS"
 WMZFILE="Metarchivo mejorado comprimido"
 
 ;; For .reg files, right-click menu
@@ -1187,7 +1197,7 @@ MP4FILE="Vídeo MP4"
 
 ;; Misc file types without friendly (localized in .dll resources) name
 CSSFILE="Folha de estilos em cascada"
-SCFFILE="Comando do Explorador LiberNT"
+SCFFILE="Comando do Explorador do RVW OS"
 WMZFILE="Metarquivo aprimorado compactado"
 
 ;; For .reg files, right-click menu

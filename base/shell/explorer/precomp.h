@@ -48,6 +48,7 @@
 #include <ui/rosctrls.h>
 #include <ui/rosdlgs.h>
 #include <shellutils.h>
+#include <libernt/branding.h>
 #include <libernt/trayicons.h>
 
 typedef HRESULT(WINAPI *PFN_LNT_OPEN_ACTIVE_STYLE)(DWORD, HLNTSTYLE *);
@@ -152,6 +153,8 @@ VOID ShellDrawPlasmaDialog(HLNTSTYLE Style, HWND hwnd, HDC hdc, const RECT *prc)
 VOID ShellClosePlasmaStyle(HLNTSTYLE *Style);
 VOID ShellClearBackdrop(HWND hwnd);
 #define SHELL_GLASS_LUMA_PROP L"LiberNT.Shell.GlassLuma"
+PCWSTR ShellText(UINT Id);
+VOID ShellApplyFirstGlobalTheme(VOID);
 VOID ShellPublishDesktopEffects(VOID);
 BOOL ShellAdaptiveLuma(HLNTSTYLE Style, PCWSTR Image, const RECT *Screen, ULONG *Luma);
 BOOL ShellAdaptiveGlass(HWND hwnd, HLNTSTYLE Style, PCWSTR Image, ULONG Luma);

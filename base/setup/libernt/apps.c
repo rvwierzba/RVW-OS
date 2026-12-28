@@ -17,6 +17,7 @@
 #include <wincrypt.h>
 #include <bcrypt.h>
 #include <msi.h>
+#include <shlobj.h>
 #include <winver.h>
 
 #include <libernt/pkgqueue.h>
@@ -180,6 +181,60 @@ IsOobeAppPresent(
                         NULL, &Installed, &Size) == ERROR_SUCCESS && Installed;
 }
 
+/* A publisher with one installer per language names them Url.<language>, a primary language standing for the others */
+static VOID
+GetLocalizedAppUrl(
+    _In_ HINF hInf,
+    _Inout_ POOBE_APP App)
+{
+    LANGID Language = GetUserDefaultUILanguage();
+    WCHAR Key[16], Url[ARRAYSIZE(App->Url)];
+
+    if ((SUCCEEDED(StringCchPrintfW(Key, ARRAYSIZE(Key), L"Url.%04x", Language)) &&
+         GetInfString(hInf, App->Section, Key, Url, ARRAYSIZE(Url))) ||
+        (SUCCEEDED(StringCchPrintfW(Key, ARRAYSIZE(Key), L"Url.%04x", PRIMARYLANGID(Language))) &&
+         GetInfString(hInf, App->Section, Key, Url, ARRAYSIZE(Url))))
+    {
+        StringCchCopyW(App->Url, ARRAYSIZE(App->Url), Url);
+    }
+}
+
+static HINF
+OpenAppList(VOID)
+{
+    WCHAR Path[MAX_PATH];
+    PWSTR Name;
+    DWORD Length;
+
+    Length = GetModuleFileNameW(NULL, Path, ARRAYSIZE(Path));
+    if (Length == 0 || Length >= ARRAYSIZE(Path) || !(Name = wcsrchr(Path, L'\\')))
+        return INVALID_HANDLE_VALUE;
+    *Name = UNICODE_NULL;
+    if (FAILED(StringCchCatW(Path, ARRAYSIZE(Path), L"\\oobeapps.inf")))
+        return INVALID_HANDLE_VALUE;
+    return SetupOpenInfFileW(Path, NULL, INF_STYLE_WIN4, NULL);
+}
+
+/* Makes the installed component the program that opens the files and links of its Defaults section */
+static VOID
+RegisterAppDefaults(
+    _In_ POOBE_APP App)
+{
+    WCHAR Section[64];
+    HINF hInf = OpenAppList();
+
+    if (hInf == INVALID_HANDLE_VALUE)
+        return;
+    if (GetInfString(hInf, App->Section, L"Defaults", Section, ARRAYSIZE(Section)))
+    {
+        if (SetupInstallFromInfSectionW(NULL, hInf, Section, SPINST_REGISTRY, NULL, NULL, 0, NULL, NULL, NULL, NULL))
+            SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, NULL, NULL);
+        else
+            DPRINT1("Component %S did not become a default program: %lu\n", App->Name, GetLastError());
+    }
+    SetupCloseInfFile(hInf);
+}
+
 static BOOL
 IsOobeAppPreselected(
     _In_ HINF hInf,
@@ -215,7 +270,6 @@ LoadOobeApps(
     _Out_ POOBE_APP* Apps,
     _In_ BOOL IncludePresent)
 {
-    WCHAR Path[MAX_PATH];
     WCHAR Section[64];
     WCHAR AppSection[128];
     WCHAR Type[16];
@@ -226,20 +280,11 @@ LoadOobeApps(
     INFCONTEXT Context, LangContext;
     POOBE_APP Items = NULL, NewItems;
     ULONG Count = 0;
-    PWSTR Name;
     HINF hInf;
-    DWORD Length;
 
     *Apps = NULL;
 
-    Length = GetModuleFileNameW(NULL, Path, ARRAYSIZE(Path));
-    if (Length == 0 || Length >= ARRAYSIZE(Path) || !(Name = wcsrchr(Path, L'\\')))
-        return 0;
-    *Name = UNICODE_NULL;
-    if (FAILED(StringCchCatW(Path, ARRAYSIZE(Path), L"\\oobeapps.inf")))
-        return 0;
-
-    hInf = SetupOpenInfFileW(Path, NULL, INF_STYLE_WIN4, NULL);
+    hInf = OpenAppList();
     if (hInf == INVALID_HANDLE_VALUE)
         return 0;
 
@@ -267,9 +312,10 @@ LoadOobeApps(
                 !GetInfString(hInf, AppSection, L"File", App->File, ARRAYSIZE(App->File)) ||
                 !GetInfString(hInf, AppSection, L"Type", Type, ARRAYSIZE(Type)))
             {
-                DPRINT1("Component %S in %S is incomplete\n", AppSection, Path);
+                DPRINT1("Component %S in oobeapps.inf is incomplete\n", AppSection);
                 continue;
             }
+            GetLocalizedAppUrl(hInf, App);
             GetInfString(hInf, AppSection, L"Arguments", App->Arguments, ARRAYSIZE(App->Arguments));
             if (GetInfString(hInf, AppSection, L"Requires", App->Requires, ARRAYSIZE(App->Requires)) &&
                 IsOobeAppPresent(hInf, App->Requires))
@@ -1233,6 +1279,7 @@ InstallDownloadedOobeApp(
 
     if (App->Result == ERROR_SUCCESS)
     {
+        RegisterAppDefaults(App);
         PkgqCacheDiscard(Path);
         DPRINT1("Component %S installed\n", App->Name);
     }

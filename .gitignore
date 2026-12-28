@@ -28,3 +28,4 @@ feeds.conf
 /submodules/openh264/
 /submodules/openssl/
 /submodules/winui/
+__pycache__/

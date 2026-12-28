@@ -68,7 +68,7 @@ MCIERR_MISSING_PARAMETER, 	"指定されたコマンドにはパラメータが�
 MCIERR_UNSUPPORTED_FUNCTION, 	"使用しているMCIデバイスは指定されたコマンドをサポートしていません。"
 MCIERR_FILE_NOT_FOUND, 		"指定されたファイルは見つかりません。ファイル名とパスを確認して下さい。"
 MCIERR_DEVICE_NOT_READY, 	"デバイスドライバの準備ができていません。"
-MCIERR_INTERNAL, 		"MCIの初期化中に問題が発生しました。LiberNTを再起動して下さい。"
+MCIERR_INTERNAL, 		"MCIの初期化中に問題が発生しました。RVW OSを再起動して下さい。"
 MCIERR_DRIVER, 			"デバイスドライバに問題が発生しました。ドライバはクローズされています。エラーにアクセスできません。"
 MCIERR_CANNOT_USE_ALL, 		"指定されたコマンドは「all」をデバイス名として使用することができません。"
 MCIERR_MULTIPLE, 		"複数のデバイスでエラーが発生しました。どのデバイスでエラーが発生したか確認するには、コマンドとデバイスを別個に指定して下さい。"

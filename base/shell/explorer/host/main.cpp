@@ -187,6 +187,7 @@ RunShell(VOID)
     g_TaskbarSettings.Load();
     Autostart_RunMachineOnce();
 
+    ShellApplyFirstGlobalTheme();
     if (FAILED(CreateTrayWindow(&Tray)) || !Tray)
     {
         OleUninitialize();
@@ -197,6 +198,7 @@ RunShell(VOID)
     ShellDDEInit(TRUE);
     RegisterShellWindows();
     SignalShellReady();
+    ShellStartAutoPin();
     Autostart_Begin();
 
     TrayMessageLoop(Tray);

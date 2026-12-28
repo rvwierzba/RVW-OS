@@ -24,14 +24,14 @@ END
 
 IDD_SYSSHUTDOWN DIALOGEX 50, 50, 180, 140
 STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_VISIBLE | WS_CAPTION | WS_POPUP
-CAPTION "System Shutdown"
+CAPTION "Desligamento do sistema"
 FONT 8, "MS Shell Dlg"
 BEGIN
     ICON IDI_WARNING, IDC_SYSSHUTDOWNICON, 6, 7, 18, 20
-    LTEXT "A system shutdown has been initiated. Please save all your work and terminate your session. All unsaved work will be lost when the system shuts down.", IDC_STATIC, 38, 7, 135, 40
-    LTEXT "The system shuts down in:", IDC_STATIC, 38, 50, 90, 8
+    LTEXT "O desligamento do sistema foi iniciado. Salve todo o seu trabalho e encerre sua sessão. Todo trabalho não salvo será perdido quando o sistema for desligado.", IDC_STATIC, 38, 7, 135, 40
+    LTEXT "O sistema será desligado em:", IDC_STATIC, 38, 50, 90, 8
     LTEXT "00:00:00", IDC_SYSSHUTDOWNTIMELEFT, 132, 50, 41, 8
-    LTEXT "Message:", IDC_STATIC, 38, 65, 135, 8
+    LTEXT "Mensagem:", IDC_STATIC, 38, 65, 135, 8
     EDITTEXT IDC_SYSSHUTDOWNMESSAGE, 34, 75, 139, 58, ES_LEFT | ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP, WS_EX_STATICEDGE
 END
 
@@ -46,13 +46,13 @@ BEGIN
     IDS_RUNNINGLOGONSCRIPTS "Executando scripts de logon"
     IDS_LOADINGYOURPERSONALSETTINGS "Carregando suas configurações pessoais"
     IDS_CLOSINGNETWORKCONNECTIONS "Terminando conexões de rede"
-    IDS_REACTOSISRESTARTING "Restarting"
-    IDS_REACTOSISSHUTTINGDOWN "Shutting down"
+    IDS_REACTOSISRESTARTING "Reiniciando"
+    IDS_REACTOSISSHUTTINGDOWN "Desligando"
     IDS_PREPARETOSTANDBY "Preparando para entrar em Modo de Espera"
     IDS_PREPARETOHIBERNATE "Preparando para Hibernar"
     IDS_SAVEYOURSETTINGS "Salvando suas configurações"
-    IDS_REACTOSISSTARTINGUP "LiberNT está iniciando"
-    IDS_LOGGINGOFF "Logging off"
+    IDS_REACTOSISSTARTINGUP "RVW OS está iniciando"
+    IDS_LOGGINGOFF "Saindo"
     IDS_TIMEOUTSHORTFORMAT "%02d:%02d:%02d"
     IDS_TIMEOUTLONGFORMAT "%d days"
 END
@@ -60,4 +60,15 @@ END
 STRINGTABLE
 BEGIN
     IDS_FAILEDACTIVATEUSERSHELL "Winlogon falhou ao ativer user shell!"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_CONSOLE_CONTENTION "Outros usuários estão conectados. Se você continuar, eles serão desconectados. Deseja entrar?"
+    IDS_CONSOLE_CONTENTION_TITLE "Entrar"
+    IDS_CONSOLE_CONTENTION_WAIT "Aguardando a resposta de %s."
+    IDS_REMOTE_CONTENTION_ASK "Deseja permitir que %s se conecte a este computador?\n\nClique em OK para desconectar sua sessão imediatamente ou em Cancelar para permanecer conectado.\n\nSe você não fizer nada, sua sessão será desconectada em 30 segundos."
+    IDS_REMOTE_CONTENTION_TITLE "Conexão de Área de Trabalho Remota"
+    IDS_CONTENTION_REFUSED "%s recusou a solicitação de desconexão."
+    IDS_SESSION_BUSY "Não é possível entrar porque você já está em outra sessão que está bloqueada.\nSessão bloqueada por: Gerenciador de Sessão Local\nMinutos bloqueada: %s\n\nDeseja sair dessa sessão para poder continuar?"
 END

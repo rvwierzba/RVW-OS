@@ -1,0 +1,5 @@
+add_executable(rvwguard engine.c guard.c panel.c rvwguard.rc)
+set_module_type(rvwguard win32gui UNICODE)
+target_link_libraries(rvwguard uuid)
+add_importlibs(rvwguard advapi32 user32 shell32 shlwapi ole32 comctl32 wininet msvcrt kernel32)
+add_cd_file(TARGET rvwguard DESTINATION reactos/system32 FOR all)

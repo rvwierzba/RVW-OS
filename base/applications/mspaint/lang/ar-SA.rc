@@ -237,7 +237,7 @@ STRINGTABLE
 BEGIN
     IDS_PROGRAMNAME "الرسام"
     IDS_WINDOWTITLE "%s - الرسام"
-    IDS_INFOTITLE "الرسام لـ LiberNT"
+    IDS_INFOTITLE "الرسام لـ RVW OS"
     IDS_INFOTEXT "متوفر بموجب رخصة جنو العمومية الصغرى (LGPL، راجع www.gnu.org)"
     IDS_SAVEPROMPTTEXT "هل تريد حفظ التغييرات على %s؟"
     IDS_DEFAULTFILENAME "بلا اسم"

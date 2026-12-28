@@ -2493,7 +2493,7 @@ public:
         {
             SelectObject(hdc, m_hFontSmall);
             SetTextColor(hdc, m_Pal.DimText);
-            DrawTextW(hdc, L"No upcoming events", -1, &m_rcAgenda,
+            DrawTextW(hdc, ShellText(IDS_TF_NO_UPCOMING), -1, &m_rcAgenda,
                       DT_SINGLELINE | DT_VCENTER | DT_CENTER | DT_NOPREFIX);
             return;
         }
@@ -2553,7 +2553,7 @@ public:
             SelectObject(hdc, m_hFontSmall);
             SetTextColor(hdc, m_Pal.DimText);
             if (m_Rows[idx].ev.nMinutes == TFY_CAL_ALLDAY)
-                StringCchCopyW(szBuf, _countof(szBuf), L"All day");
+                StringCchCopyW(szBuf, _countof(szBuf), ShellText(IDS_TF_ALL_DAY));
             else
                 FormatRowMinutes(m_Rows[idx].date, m_Rows[idx].ev.nMinutes, szBuf,
                                  _countof(szBuf));
@@ -2594,7 +2594,7 @@ public:
             RECT rcHeaderText = m_rcHeader;
 
             rcHeaderText.left += Sc(4);
-            DrawTextW(hdc, L"Schedule", -1, &rcHeaderText,
+            DrawTextW(hdc, ShellText(IDS_TF_SCHEDULE), -1, &rcHeaderText,
                       DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
         }
         DrawAgendaList(hdc);
@@ -2612,7 +2612,7 @@ public:
         TfyDrawFluent(hdc, &rcIcon, IDI_FLU_ADD);
         SelectObject(hdc, m_hFont);
         SetTextColor(hdc, m_iHotNav == NAV_ADD ? m_Pal.HotBorder : m_Pal.AccentBg);
-        DrawTextW(hdc, L"Add an event or reminder", -1, &rcText,
+        DrawTextW(hdc, ShellText(IDS_TF_ADD_EVENT), -1, &rcText,
                   DT_SINGLELINE | DT_VCENTER | DT_LEFT | DT_NOPREFIX | DT_END_ELLIPSIS);
     }
 
@@ -2769,7 +2769,7 @@ public:
             rcEmpty.left += TimeColW();
             SelectObject(hdc, m_hFontSmall);
             SetTextColor(hdc, m_Pal.DimText);
-            DrawTextW(hdc, L"No events", -1, &rcEmpty,
+            DrawTextW(hdc, ShellText(IDS_TF_NO_EVENTS), -1, &rcEmpty,
                       DT_SINGLELINE | DT_VCENTER | DT_CENTER | DT_NOPREFIX);
         }
         DrawAddRow(hdc);
@@ -2924,7 +2924,7 @@ public:
 
         SelectObject(hdcMem, m_hFont);
         SetTextColor(hdcMem, m_iHotNav == NAV_LINK ? m_Pal.HotBorder : m_Pal.AccentBg);
-        DrawTextW(hdcMem, L"Date and time settings", -1, &m_rcLink,
+        DrawTextW(hdcMem, ShellText(IDS_TF_DATETIME_SETTINGS), -1, &m_rcLink,
                   DT_SINGLELINE | DT_VCENTER | DT_LEFT | DT_NOPREFIX);
 
         SelectObject(hdcMem, hFontOld);
@@ -4138,8 +4138,8 @@ TfyConnectionIsHotspot(INetworkConnection *pConnection)
 static VOID
 TfyOpenPortalSignIn(VOID)
 {
-    WCHAR szHost[256] = L"www.msftconnecttest.com", szUrl[300], szBrowser[MAX_PATH];
-    DWORD cbHost = sizeof(szHost) - sizeof(WCHAR), cbBrowser = sizeof(szBrowser);
+    WCHAR szHost[256] = L"www.msftconnecttest.com", szUrl[300];
+    DWORD cbHost = sizeof(szHost) - sizeof(WCHAR);
 
     if (RegGetValueW(HKEY_LOCAL_MACHINE, NLA_SERVICE_KEY L"\\Parameters\\Internet", L"ActiveWebProbeHost",
                      RRF_RT_REG_SZ, NULL, szHost, &cbHost) != ERROR_SUCCESS ||
@@ -4147,14 +4147,8 @@ TfyOpenPortalSignIn(VOID)
     {
         StringCchCopyW(szHost, _countof(szHost), L"www.msftconnecttest.com");
     }
-    if (RegGetValueW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\IEXPLORE.EXE", NULL,
-                     RRF_RT_REG_SZ, NULL, szBrowser, &cbBrowser) != ERROR_SUCCESS ||
-        !szBrowser[0])
-    {
-        StringCchCopyW(szBrowser, _countof(szBrowser), L"iexplore.exe");
-    }
     if (SUCCEEDED(StringCchPrintfW(szUrl, _countof(szUrl), L"http://%s/redirect", szHost)))
-        ShellExecuteW(NULL, L"open", szBrowser, szUrl, NULL, SW_SHOWNORMAL);
+        ShellExecuteW(NULL, L"open", szUrl, NULL, NULL, SW_SHOWNORMAL);
 }
 
 static DWORD WINAPI
@@ -4237,7 +4231,7 @@ static VOID
 TfyGetDeviceFriendlyName(IMMDevice *pDevice, LPWSTR pszName, SIZE_T cchName)
 {
     CComPtr<IPropertyStore> pProps;
-    StringCchCopyW(pszName, cchName, L"Speakers");
+    StringCchCopyW(pszName, cchName, ShellText(IDS_TF_SPEAKERS));
     if (!pDevice || FAILED(pDevice->OpenPropertyStore(STGM_READ, &pProps)))
         return;
     PROPVARIANT var;
@@ -5037,12 +5031,12 @@ TfyShotMakePath(LPWSTR pszPath)
     {
         if (n == 1)
         {
-            StringCchPrintfW(szName, _countof(szName), L"Screenshot %04u-%02u-%02u %02u%02u%02u.png",
+            StringCchPrintfW(szName, _countof(szName), ShellText(IDS_TF_SCREENSHOT),
                              st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
         }
         else
         {
-            StringCchPrintfW(szName, _countof(szName), L"Screenshot %04u-%02u-%02u %02u%02u%02u (%u).png",
+            StringCchPrintfW(szName, _countof(szName), ShellText(IDS_TF_SCREENSHOT_NEXT),
                              st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond, n);
         }
         if (!PathCombineW(pszPath, szDir, szName))
@@ -5361,15 +5355,15 @@ public:
         SetTextColor(hdcMem, m_Pal.PanelText);
         SetRect(&rcText, m_rcStatus.left + Sc(8) + cyGlyph + Sc(10), m_rcStatus.top + Sc(4),
                 m_rcStatus.right - Sc(4), (m_rcStatus.top + m_rcStatus.bottom) / 2);
-        DrawTextW(hdcMem, bCopied ? L"Copied to clipboard" : L"Copy to clipboard (Ctrl+C)", -1, &rcText,
+        DrawTextW(hdcMem, bCopied ? ShellText(IDS_TF_COPIED) : ShellText(IDS_TF_COPY), -1, &rcText,
                   DT_SINGLELINE | DT_BOTTOM | DT_END_ELLIPSIS | DT_NOPREFIX);
 
         if (m_SaveState == TFY_SHOT_SAVED)
-            pszSaved = L"Saved to Desktop";
+            pszSaved = ShellText(IDS_TF_SAVED);
         else if (m_SaveState == TFY_SHOT_SAVING)
-            pszSaved = L"Saving to Desktop...";
+            pszSaved = ShellText(IDS_TF_SAVING);
         else
-            pszSaved = L"Could not save to Desktop";
+            pszSaved = ShellText(IDS_TF_SAVE_FAILED);
         SelectObject(hdcMem, m_hFontSmall);
         SetTextColor(hdcMem, m_Pal.DimText);
         rcText.top = rcText.bottom;
@@ -5866,7 +5860,7 @@ public:
         ZeroMemory(&m_size, sizeof(m_size));
         m_nMaster = (int)InterlockedCompareExchange(&g_TfyAudioPercent, 0, 0);
         m_bMasterMute = InterlockedCompareExchange(&g_TfyAudioMute, 0, 0) != 0;
-        StringCchCopyW(m_szDevice, _countof(m_szDevice), L"Speakers");
+        StringCchCopyW(m_szDevice, _countof(m_szDevice), ShellText(IDS_TF_SPEAKERS));
     }
 
     int Sc(int v) const { return ShellScaleForDpi(v); }
@@ -5921,7 +5915,7 @@ public:
         m_pDevice.Release();
         m_pEnum.Release();
         m_bComVolume = FALSE;
-        StringCchCopyW(m_szDevice, _countof(m_szDevice), L"Speakers");
+        StringCchCopyW(m_szDevice, _countof(m_szDevice), ShellText(IDS_TF_SPEAKERS));
 
         if (SUCCEEDED(CoCreateInstance(CLSID_MMDeviceEnumerator, NULL, CLSCTX_INPROC_SERVER,
                                        IID_PPV_ARG(IMMDeviceEnumerator, &m_pEnum))) &&
@@ -6252,7 +6246,7 @@ public:
 
         SelectObject(hdcMem, m_hFontSmall);
         SetTextColor(hdcMem, m_bHotMixer ? m_Pal.HotBorder : m_Pal.DimText);
-        DrawTextW(hdcMem, L"Open volume mixer", -1, &m_rcMixerLink,
+        DrawTextW(hdcMem, ShellText(IDS_TF_OPEN_MIXER), -1, &m_rcMixerLink,
                   DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
 
         SelectObject(hdcMem, hFontOld);
@@ -6645,7 +6639,7 @@ public:
         ZeroMemory(&m_rcMasterMeter, sizeof(m_rcMasterMeter));
         m_nMaster = (int)InterlockedCompareExchange(&g_TfyAudioPercent, 0, 0);
         m_bMasterMute = InterlockedCompareExchange(&g_TfyAudioMute, 0, 0) != 0;
-        StringCchCopyW(m_szDevice, _countof(m_szDevice), L"Speakers");
+        StringCchCopyW(m_szDevice, _countof(m_szDevice), ShellText(IDS_TF_SPEAKERS));
     }
 
     int Sc(int v) const { return ShellScaleForDpi(v); }
@@ -6711,7 +6705,7 @@ public:
         m_pDevice.Release();
         m_pEnum.Release();
         m_fMasterPeak = 0.0f;
-        StringCchCopyW(m_szDevice, _countof(m_szDevice), L"Speakers");
+        StringCchCopyW(m_szDevice, _countof(m_szDevice), ShellText(IDS_TF_SPEAKERS));
         m_Devices.SetCount(0);
         if (SUCCEEDED(CoCreateInstance(CLSID_MMDeviceEnumerator, NULL, CLSCTX_INPROC_SERVER,
                                        IID_PPV_ARG(IMMDeviceEnumerator, &m_pEnum))))
@@ -7060,15 +7054,15 @@ public:
         SetBkMode(hdcMem, TRANSPARENT);
 
         WCHAR szHeader[192];
-        StringCchPrintfW(szHeader, _countof(szHeader), L"Volume Mixer - %s", m_szDevice);
+        StringCchPrintfW(szHeader, _countof(szHeader), ShellText(IDS_TF_MIXER_TITLE), m_szDevice);
         RECT rcHeader = { Sc(14), Sc(8), rc.right - Sc(14), Sc(30) };
         SelectObject(hdcMem, m_hFont);
         SetTextColor(hdcMem, m_Pal.PanelText);
         DrawTextW(hdcMem, szHeader, -1, &rcHeader,
                   DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
 
-        DrawGroup(hdcMem, &m_rcDeviceGroup, L"Device");
-        DrawGroup(hdcMem, &m_rcAppsGroup, L"Applications");
+        DrawGroup(hdcMem, &m_rcDeviceGroup, ShellText(IDS_TF_DEVICE));
+        DrawGroup(hdcMem, &m_rcAppsGroup, ShellText(IDS_TF_APPLICATIONS));
 
         if (m_Cols.GetCount())
         {
@@ -7611,7 +7605,7 @@ typedef VOID (WINAPI *PFN_WLANFREEMEMORY)(PVOID);
 #define TFY_WM_WLANNOTIFY (WM_APP + 41)
 #define TFY_WM_NETREFRESH TRAY_WM_NETREFRESH
 #define TFY_WM_WLANCONNECTFAIL (WM_APP + 47)
-#define TFY_WLAN_WRONG_KEY_TEXT L"The network security key isn't correct. Please try again."
+#define TFY_WLAN_WRONG_KEY_TEXT ShellText(IDS_TF_WRONG_KEY)
 #define TFY_TIMER_SCAN 9
 #define TFY_TIMER_POLL 10
 #define TFY_TIMER_RESCAN 12
@@ -7732,11 +7726,11 @@ TfyCollectAdapterRows(TFYNETCACHE *pCache)
             }
         }
         StringCchCopyW(pRow->szName, _countof(pRow->szName),
-                       pCurrent->FriendlyName ? pCurrent->FriendlyName : L"Network adapter");
+                       pCurrent->FriendlyName ? pCurrent->FriendlyName : ShellText(IDS_TF_NETWORK_ADAPTER));
         if (pCurrent->OperStatus == IfOperStatusUp)
         {
             pRow->bConnected = TRUE;
-            StringCchCopyW(pRow->szStatus, _countof(pRow->szStatus), L"Connected");
+            StringCchCopyW(pRow->szStatus, _countof(pRow->szStatus), ShellText(IDS_TF_CONNECTED));
             for (PIP_ADAPTER_UNICAST_ADDRESS pAddr = pCurrent->FirstUnicastAddress;
                  pAddr != NULL; pAddr = pAddr->Next)
             {
@@ -7745,7 +7739,7 @@ TfyCollectAdapterRows(TFYNETCACHE *pCache)
                 {
                     BYTE *ip = (BYTE *)&((struct sockaddr_in *)pAddr->Address.lpSockaddr)->sin_addr;
                     StringCchPrintfW(pRow->szStatus, _countof(pRow->szStatus),
-                                     L"Connected \x2014 %u.%u.%u.%u",
+                                     ShellText(IDS_TF_CONNECTED_ADDRESS),
                                      ip[0], ip[1], ip[2], ip[3]);
                     break;
                 }
@@ -7753,7 +7747,7 @@ TfyCollectAdapterRows(TFYNETCACHE *pCache)
         }
         else
         {
-            StringCchCopyW(pRow->szStatus, _countof(pRow->szStatus), L"Not connected");
+            StringCchCopyW(pRow->szStatus, _countof(pRow->szStatus), ShellText(IDS_TF_NOT_CONNECTED));
         }
     }
     HeapFree(hProcessHeap, 0, pAddresses);
@@ -7891,7 +7885,7 @@ TfyCollectWlanRows(TFYNETCACHE *pCache, BOOL bScan)
             if (pRow->bHasProfile)
                 StringCchCopyW(pRow->szProfile, _countof(pRow->szProfile), pNet->strProfileName);
             if (pRow->bConnected)
-                StringCchCopyW(pRow->szStatus, _countof(pRow->szStatus), L"Connected");
+                StringCchCopyW(pRow->szStatus, _countof(pRow->szStatus), ShellText(IDS_TF_CONNECTED));
             if (pCache->nWlan < _countof(pCache->Wlan))
             {
                 pCache->Wlan[pCache->nWlan++] = Row;
@@ -8394,7 +8388,7 @@ public:
             nWireUp += !!g_NetCache.Adapters[k].bConnected;
         if (nWlanUp || nWireUp)
         {
-            AddSection(L"Currently connected to:");
+            AddSection(ShellText(IDS_TF_CONNECTED_TO));
             for (DWORD k = 0; k < g_NetCache.nWlan; k++)
             {
                 if (g_NetCache.Wlan[k].bConnected)
@@ -8410,13 +8404,13 @@ public:
         {
             TFYNETROW row;
             ZeroMemory(&row, sizeof(row));
-            StringCchCopyW(row.szName, _countof(row.szName), L"No connection");
+            StringCchCopyW(row.szName, _countof(row.szName), ShellText(IDS_TF_NO_CONNECTION));
             m_Rows.Add(row);
         }
         m_iWlanFirst = (int)m_Rows.GetCount();
         if (g_NetCache.nWlan > nWlanUp)
         {
-            AddSection(L"Wireless Network Connection");
+            AddSection(ShellText(IDS_TF_WIRELESS_CONNECTION));
             m_iWlanFirst = (int)m_Rows.GetCount();
             for (DWORD k = 0; k < g_NetCache.nWlan; k++)
             {
@@ -8431,10 +8425,10 @@ public:
         if (m_nIfaces > 0 && !m_bScanning)
         {
             if (m_bAirplane)
-                StringCchCopyW(m_szBanner, _countof(m_szBanner), L"Airplane mode is on");
+                StringCchCopyW(m_szBanner, _countof(m_szBanner), ShellText(IDS_TF_AIRPLANE_ON));
             else if (!m_bWifiOn)
-                StringCchCopyW(m_szBanner, _countof(m_szBanner), L"Wi-Fi is turned off");
-            else if (!wcscmp(m_szBanner, L"Airplane mode is on") || !wcscmp(m_szBanner, L"Wi-Fi is turned off"))
+                StringCchCopyW(m_szBanner, _countof(m_szBanner), ShellText(IDS_TF_WIFI_OFF));
+            else if (!wcscmp(m_szBanner, ShellText(IDS_TF_AIRPLANE_ON)) || !wcscmp(m_szBanner, ShellText(IDS_TF_WIFI_OFF)))
                 m_szBanner[0] = 0;
         }
         m_iSel = -1;
@@ -8460,7 +8454,7 @@ public:
             for (SIZE_T i = 0; i < m_Rows.GetCount(); i++)
             {
                 if (m_Rows[i].nType == 2 && !wcscmp(m_Rows[i].szName, szKeep) && !m_Rows[i].bConnected)
-                    StringCchCopyW(m_Rows[i].szStatus, _countof(m_Rows[i].szStatus), L"Connecting...");
+                    StringCchCopyW(m_Rows[i].szStatus, _countof(m_Rows[i].szStatus), ShellText(IDS_TF_CONNECTING));
             }
         }
     }
@@ -8471,7 +8465,7 @@ public:
             return;
         m_bScanning = TRUE;
         if (!bQuiet)
-            StringCchCopyW(m_szBanner, _countof(m_szBanner), L"Searching for networks...");
+            StringCchCopyW(m_szBanner, _countof(m_szBanner), ShellText(IDS_TF_SEARCHING));
         if (TfyQueueNetworkRefresh(m_hWnd, TRUE))
         {
             m_bScanPending = FALSE;
@@ -8492,7 +8486,7 @@ public:
         m_bScanPending = FALSE;
         KillTimer(TFY_TIMER_SCAN);
         KillTimer(TFY_TIMER_RESCAN);
-        if (!wcscmp(m_szBanner, L"Searching for networks..."))
+        if (!wcscmp(m_szBanner, ShellText(IDS_TF_SEARCHING)))
             m_szBanner[0] = 0;
     }
 
@@ -8897,8 +8891,8 @@ public:
     LPCWSTR RowButtonText(const TFYNETROW &row) const
     {
         if (row.bConnected)
-            return L"Disconnect";
-        return IsConnectingRow(row) ? L"Cancel" : L"Connect";
+            return ShellText(IDS_TF_DISCONNECT);
+        return IsConnectingRow(row) ? ShellText(IDS_TF_CANCEL) : ShellText(IDS_TF_CONNECT);
     }
 
     VOID ShowEdit()
@@ -8962,7 +8956,7 @@ public:
             return;
         if (IsEnterprise(row) && !row.bHasProfile)
         {
-            SetRowFailed(row, L"Enterprise networks are not supported");
+            SetRowFailed(row, ShellText(IDS_TF_ENTERPRISE));
             InvalidateRect(NULL, FALSE);
             return;
         }
@@ -8985,7 +8979,7 @@ public:
             {
                 if (!SaveProfile(row, pszKey))
                 {
-                    SetRowFailed(row, L"Can't save the network profile");
+                    SetRowFailed(row, ShellText(IDS_TF_PROFILE_FAILED));
                     m_bPassMode = FALSE;
                     HideEdit();
                     Relayout();
@@ -9009,12 +9003,12 @@ public:
         if (m_pfnConnect(m_hWlan, &row.ifGuid, &params, NULL) == ERROR_SUCCESS)
         {
             m_bConnecting = TRUE;
-            StringCchCopyW(row.szStatus, _countof(row.szStatus), L"Connecting...");
+            StringCchCopyW(row.szStatus, _countof(row.szStatus), ShellText(IDS_TF_CONNECTING));
             SetTimer(TFY_TIMER_POLL, 2000, NULL);
         }
         else
         {
-            SetRowFailed(row, L"Can't connect to this network");
+            SetRowFailed(row, ShellText(IDS_TF_CONNECT_FAILED));
         }
         Relayout();
     }
@@ -9058,7 +9052,7 @@ public:
             m_pfnDisconnect(m_hWlan, &row.ifGuid, NULL);
         if (m_pfnDeleteProfile(m_hWlan, &row.ifGuid, row.szProfile[0] ? row.szProfile : row.szName, NULL) != ERROR_SUCCESS)
         {
-            StringCchCopyW(row.szStatus, _countof(row.szStatus), L"Can't forget this network");
+            StringCchCopyW(row.szStatus, _countof(row.szStatus), ShellText(IDS_TF_FORGET_FAILED));
             Relayout();
             return;
         }
@@ -9079,7 +9073,7 @@ public:
             return;
         m_pfnDisconnect(m_hWlan, &row.ifGuid, NULL);
         row.bConnected = FALSE;
-        StringCchCopyW(row.szStatus, _countof(row.szStatus), L"Disconnecting...");
+        StringCchCopyW(row.szStatus, _countof(row.szStatus), ShellText(IDS_TF_DISCONNECTING));
         SetTimer(TFY_TIMER_POLL, 1500, NULL);
         Relayout();
     }
@@ -9093,7 +9087,7 @@ public:
         ::GetWindowTextW(m_hwndEdit, szKey, _countof(szKey));
         if (wcslen(szKey) < 8)
         {
-            StringCchCopyW(m_szBanner, _countof(m_szBanner), L"The security key must be at least 8 characters");
+            StringCchCopyW(m_szBanner, _countof(m_szBanner), ShellText(IDS_TF_KEY_SHORT));
             Relayout();
             return;
         }
@@ -9108,7 +9102,7 @@ public:
     {
         m_bPassMode = FALSE;
         HideEdit();
-        if (!wcscmp(m_szBanner, L"The security key must be at least 8 characters") ||
+        if (!wcscmp(m_szBanner, ShellText(IDS_TF_KEY_SHORT)) ||
             !wcscmp(m_szBanner, TFY_WLAN_WRONG_KEY_TEXT))
             m_szBanner[0] = 0;
         Relayout();
@@ -9229,7 +9223,7 @@ public:
         TfyDrawFluent(hdc, &rcArrow, IDI_FLU_ARROWLEFT);
         hFontOld = SelectObject(hdc, m_hFontHeader);
         SetTextColor(hdc, m_Pal.PanelText);
-        DrawTextW(hdc, L"Wi-Fi", -1, &rcTitle, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
+        DrawTextW(hdc, ShellText(IDS_TF_WIFI), -1, &rcTitle, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
         TfyDrawSwitch(hdc, &m_rcWifi, m_bWifiOn && !m_bAirplane, m_iHot == TFY_NETHIT_WIFI,
                       !m_bAirplane && m_nIfaces > 0, &m_Pal);
 
@@ -9301,10 +9295,10 @@ public:
                 rcStatus.top = cyMid + Sc(1);
                 rcStatus.bottom = cyMid + Sc(20);
                 DrawTextW(hdc, row.szName, -1, &rcName, DT_SINGLELINE | DT_BOTTOM | DT_END_ELLIPSIS | DT_NOPREFIX);
-                if (row.bConnected && (!pszStatus[0] || !wcsncmp(pszStatus, L"Connected", 9)))
-                    pszStatus = row.bSecure ? L"Connected, secured" : L"Connected";
+                if (row.bConnected && (!pszStatus[0] || !wcsncmp(pszStatus, ShellText(IDS_TF_CONNECTED), wcslen(ShellText(IDS_TF_CONNECTED)))))
+                    pszStatus = row.bSecure ? ShellText(IDS_TF_CONNECTED_SECURED) : ShellText(IDS_TF_CONNECTED);
                 else if (!pszStatus[0])
-                    pszStatus = row.bSecure ? (IsEnterprise(row) ? L"Secured (enterprise)" : L"Secured") : L"Open";
+                    pszStatus = row.bSecure ? (IsEnterprise(row) ? ShellText(IDS_TF_SECURED_ENTERPRISE) : ShellText(IDS_TF_SECURED)) : ShellText(IDS_TF_OPEN);
                 SelectObject(hdc, m_hFontSmall);
                 SetTextColor(hdc, m_Pal.DimText);
                 DrawTextW(hdc, pszStatus, -1, &rcStatus, DT_SINGLELINE | DT_TOP | DT_END_ELLIPSIS | DT_NOPREFIX);
@@ -9326,19 +9320,19 @@ public:
 
                 SelectObject(hdc, m_hFontSmall);
                 SetTextColor(hdc, m_Pal.PanelText);
-                DrawTextW(hdc, L"Enter the network security key", -1, &rcPrompt, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
+                DrawTextW(hdc, ShellText(IDS_TF_ENTER_KEY), -1, &rcPrompt, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
                 TfyFillRound(hdc, &rcEditFrame, Sc(4), TfyMix(m_Pal.PanelBg, m_Pal.PanelText, 70), crRow);
                 InflateRect(&rcEditFrame, -1, -1);
                 TfyFillRound(hdc, &rcEditFrame, Sc(3), TfyMix(m_Pal.PanelBg, m_Pal.PanelText, 20),
                              TfyMix(m_Pal.PanelBg, m_Pal.PanelText, 70));
                 DrawRevealButton(hdc, &row.rcReveal, TfyMix(m_Pal.PanelBg, m_Pal.PanelText, 20));
-                DrawButton(hdc, &row.rcButton, L"Next", m_iHotBtn == 1, TRUE);
-                DrawButton(hdc, &row.rcButton2, L"Cancel", m_iHotBtn == 2, FALSE);
+                DrawButton(hdc, &row.rcButton, ShellText(IDS_TF_NEXT), m_iHotBtn == 1, TRUE);
+                DrawButton(hdc, &row.rcButton2, ShellText(IDS_TF_CANCEL), m_iHotBtn == 2, FALSE);
             }
             else
             {
                 if (!row.bConnected)
-                    DrawCheck(hdc, &row.rcCheck, m_bAutoConnect, L"Connect automatically", m_iHotBtn == 3);
+                    DrawCheck(hdc, &row.rcCheck, m_bAutoConnect, ShellText(IDS_TF_CONNECT_AUTO), m_iHotBtn == 3);
                 DrawButton(hdc, &row.rcButton, RowButtonText(row),
                            m_iHotBtn == 1, !row.bConnected && !IsConnectingRow(row));
                 if (!IsRectEmpty(&row.rcForget))
@@ -9364,7 +9358,7 @@ public:
         {
             SelectObject(hdc, m_hFontSmall);
             SetTextColor(hdc, m_Pal.DimText);
-            DrawTextW(hdc, L"No Wi-Fi adapter was found", -1, &m_rcWlanArea,
+            DrawTextW(hdc, ShellText(IDS_TF_NO_WIFI_ADAPTER), -1, &m_rcWlanArea,
                       DT_SINGLELINE | DT_VCENTER | DT_CENTER | DT_NOPREFIX);
         }
         else if (m_bWifiOn && !m_bAirplane)
@@ -9377,7 +9371,7 @@ public:
             {
                 SelectObject(hdc, m_hFontSmall);
                 SetTextColor(hdc, m_Pal.DimText);
-                DrawTextW(hdc, L"No Wi-Fi networks found", -1, &m_rcWlanArea,
+                DrawTextW(hdc, ShellText(IDS_TF_NO_WIFI_NETWORKS), -1, &m_rcWlanArea,
                           DT_SINGLELINE | DT_VCENTER | DT_CENTER | DT_NOPREFIX);
             }
         }
@@ -9396,7 +9390,7 @@ public:
             rcLinkText.left += Sc(4);
             SelectObject(hdc, m_hFontRow);
             SetTextColor(hdc, m_Pal.PanelText);
-            DrawTextW(hdc, L"More Wi-Fi settings", -1, &rcLinkText, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
+            DrawTextW(hdc, ShellText(IDS_TF_MORE_WIFI), -1, &rcLinkText, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
             if (m_nIfaces > 0)
             {
                 if (m_iHot == TFY_NETHIT_REFRESH)
@@ -9497,7 +9491,7 @@ public:
             TfyDrawFluent(hdcMem, &rcArrow, IDI_FLU_ARROWLEFT);
         }
         SetTextColor(hdcMem, m_Pal.PanelText);
-        DrawTextW(hdcMem, L"Networks", -1, &rcTitle,
+        DrawTextW(hdcMem, ShellText(IDS_TF_NETWORKS), -1, &rcTitle,
                   DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
         if (m_nIfaces > 0)
         {
@@ -9521,9 +9515,9 @@ public:
         }
         if (m_nIfaces > 0)
         {
-            DrawToggle(hdcMem, &m_rcAirplane, L"Airplane mode", m_bAirplane,
+            DrawToggle(hdcMem, &m_rcAirplane, ShellText(IDS_TF_AIRPLANE), m_bAirplane,
                        m_iHot == TFY_NETHIT_AIRPLANE, TRUE, IDI_FLU_AIRPLANE, TRUE);
-            DrawToggle(hdcMem, &m_rcWifi, L"Wi-Fi", m_bWifiOn && !m_bAirplane,
+            DrawToggle(hdcMem, &m_rcWifi, ShellText(IDS_TF_WIFI), m_bWifiOn && !m_bAirplane,
                        m_iHot == TFY_NETHIT_WIFI, !m_bAirplane, WifiToggleIcon(), TRUE);
         }
         for (SIZE_T i = 0; i < m_Rows.GetCount(); i++)
@@ -9601,7 +9595,7 @@ public:
                     RECT rcInfo = { rcSsid.left, rcSsid.bottom, rcRow.right - Sc(8), rcRow.top + nHeadH };
                     SelectObject(hdcMem, m_hFontSmall);
                     SetTextColor(hdcMem, m_Pal.DimText);
-                    LPCWSTR pszInfo = row.bSecure ? (IsEnterprise(row) ? L"Secured (enterprise)" : L"Secured") : L"Open";
+                    LPCWSTR pszInfo = row.bSecure ? (IsEnterprise(row) ? ShellText(IDS_TF_SECURED_ENTERPRISE) : ShellText(IDS_TF_SECURED)) : ShellText(IDS_TF_OPEN);
                     DrawTextW(hdcMem, pszInfo, -1, &rcInfo,
                               DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 }
@@ -9620,7 +9614,7 @@ public:
                         RECT rcPrompt = { rcRow.left + Sc(40), rcRow.top + nHeadH, rcRow.right - Sc(8), rcRow.top + nHeadH + Sc(22) };
                         SelectObject(hdcMem, m_hFontSmall);
                         SetTextColor(hdcMem, m_Pal.PanelText);
-                        DrawTextW(hdcMem, L"Enter the network security key", -1, &rcPrompt,
+                        DrawTextW(hdcMem, ShellText(IDS_TF_ENTER_KEY), -1, &rcPrompt,
                                   DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
                         HBRUSH hbrEditEdge = CreateSolidBrush(m_Pal.DimText);
                         RECT rcEditFrame = row.rcEdit;
@@ -9628,13 +9622,13 @@ public:
                         FrameRect(hdcMem, &rcEditFrame, hbrEditEdge);
                         DeleteObject(hbrEditEdge);
                         DrawRevealButton(hdcMem, &row.rcReveal, m_Pal.PanelBg);
-                        DrawButton(hdcMem, &row.rcButton, L"Next", m_iHotBtn == 1, TRUE);
-                        DrawButton(hdcMem, &row.rcButton2, L"Cancel", m_iHotBtn == 2, FALSE);
+                        DrawButton(hdcMem, &row.rcButton, ShellText(IDS_TF_NEXT), m_iHotBtn == 1, TRUE);
+                        DrawButton(hdcMem, &row.rcButton2, ShellText(IDS_TF_CANCEL), m_iHotBtn == 2, FALSE);
                     }
                     else
                     {
                         if (!row.bConnected)
-                            DrawCheck(hdcMem, &row.rcCheck, m_bAutoConnect, L"Connect automatically", m_iHotBtn == 3);
+                            DrawCheck(hdcMem, &row.rcCheck, m_bAutoConnect, ShellText(IDS_TF_CONNECT_AUTO), m_iHotBtn == 3);
                         DrawButton(hdcMem, &row.rcButton, RowButtonText(row),
                                    m_iHotBtn == 1, !row.bConnected && !IsConnectingRow(row));
                         if (!IsRectEmpty(&row.rcForget))
@@ -9670,7 +9664,7 @@ public:
             RECT rcNone = { Sc(16), Sc(84), rc.right - Sc(16), Sc(114) };
             SelectObject(hdcMem, m_hFontSmall);
             SetTextColor(hdcMem, m_Pal.DimText);
-            DrawTextW(hdcMem, L"No networks found", -1, &rcNone,
+            DrawTextW(hdcMem, ShellText(IDS_TF_NO_NETWORKS), -1, &rcNone,
                       DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
         }
         {
@@ -9683,7 +9677,7 @@ public:
         rcLinkText.left += Sc(32);
         SelectObject(hdcMem, m_hFontSmall);
         SetTextColor(hdcMem, m_iHot == TFY_NETHIT_LINK ? m_Pal.HotBorder : m_Pal.DimText);
-        DrawTextW(hdcMem, L"Network & internet settings", -1, &rcLinkText,
+        DrawTextW(hdcMem, ShellText(IDS_TF_NETWORK_SETTINGS), -1, &rcLinkText,
                   DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
         {
             RECT rcEdge = { 0, 0, 1, rc.bottom };
@@ -9731,7 +9725,7 @@ public:
                 continue;
             if (!bWrongKey)
             {
-                StringCchCopyW(m_Rows[i].szStatus, _countof(m_Rows[i].szStatus), L"Can't connect");
+                StringCchCopyW(m_Rows[i].szStatus, _countof(m_Rows[i].szStatus), ShellText(IDS_TF_CANT_CONNECT));
                 continue;
             }
             m_Rows[i].szStatus[0] = 0;
@@ -10264,12 +10258,12 @@ static const GUID g_TfyBalancedScheme = { 0x381B4222, 0xF694, 0x41F0, { 0x96, 0x
 static const struct
 {
     GUID Overlay;
-    LPCWSTR pszName;
+    UINT uName;
 } g_TfyPowerModes[] =
 {
-    { { 0x961CC777, 0x2547, 0x4F9D, { 0x81, 0x74, 0x7D, 0x86, 0x18, 0x1B, 0x8A, 0x7A } }, L"Best power efficiency" },
-    { { 0x00000000, 0x0000, 0x0000, { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } }, L"Balanced" },
-    { { 0xDED574B5, 0x45A0, 0x4F42, { 0x87, 0x37, 0x46, 0x34, 0x5C, 0x09, 0xC2, 0x38 } }, L"Best performance" }
+    { { 0x961CC777, 0x2547, 0x4F9D, { 0x81, 0x74, 0x7D, 0x86, 0x18, 0x1B, 0x8A, 0x7A } }, IDS_TF_BEST_EFFICIENCY },
+    { { 0x00000000, 0x0000, 0x0000, { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } }, IDS_TF_BALANCED },
+    { { 0xDED574B5, 0x45A0, 0x4F42, { 0x87, 0x37, 0x46, 0x34, 0x5C, 0x09, 0xC2, 0x38 } }, IDS_TF_BEST_PERFORMANCE }
 };
 
 static BOOL TfyLoadPowrProf()
@@ -10408,30 +10402,30 @@ public:
         pszSub[0] = 0;
         if (!HasBattery())
         {
-            StringCchCopyW(pszHeader, cchHeader, L"No battery is detected");
-            StringCchCopyW(pszSub, cchSub, m_sps.ACLineStatus == 1 ? L"Plugged in" : L"");
+            StringCchCopyW(pszHeader, cchHeader, ShellText(IDS_TF_NO_BATTERY));
+            StringCchCopyW(pszSub, cchSub, m_sps.ACLineStatus == 1 ? ShellText(IDS_TF_PLUGGED_IN) : L"");
             return;
         }
         int p = m_sps.BatteryLifePercent;
         if (m_sps.ACLineStatus == 1)
         {
             if (p >= 100)
-                StringCchCopyW(pszHeader, cchHeader, L"Fully charged (100%)");
+                StringCchCopyW(pszHeader, cchHeader, ShellText(IDS_TF_FULLY_CHARGED));
             else if (m_sps.BatteryFlag & 8)
-                StringCchPrintfW(pszHeader, cchHeader, L"%d%% available (plugged in, charging)", p);
+                StringCchPrintfW(pszHeader, cchHeader, ShellText(IDS_TF_CHARGING), p);
             else
-                StringCchPrintfW(pszHeader, cchHeader, L"%d%% available (plugged in, not charging)", p);
+                StringCchPrintfW(pszHeader, cchHeader, ShellText(IDS_TF_NOT_CHARGING), p);
         }
         else
         {
-            StringCchPrintfW(pszHeader, cchHeader, L"%d%% remaining", p);
+            StringCchPrintfW(pszHeader, cchHeader, ShellText(IDS_TF_REMAINING), p);
             if (m_sps.BatteryLifeTime != (DWORD)-1)
             {
                 DWORD mins = m_sps.BatteryLifeTime / 60;
                 if (mins >= 60)
-                    StringCchPrintfW(pszSub, cchSub, L"%u hr %02u min remaining", mins / 60, mins % 60);
+                    StringCchPrintfW(pszSub, cchSub, ShellText(IDS_TF_HOURS_REMAINING), mins / 60, mins % 60);
                 else
-                    StringCchPrintfW(pszSub, cchSub, L"%u min remaining", mins);
+                    StringCchPrintfW(pszSub, cchSub, ShellText(IDS_TF_MINUTES_REMAINING), mins);
             }
         }
     }
@@ -10542,7 +10536,7 @@ public:
 
         SelectObject(hdcMem, m_hFontSmall);
         SetTextColor(hdcMem, m_Pal.DimText);
-        DrawTextW(hdcMem, L"Power mode", -1, &m_rcPlanLabel, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
+        DrawTextW(hdcMem, ShellText(IDS_TF_POWER_MODE), -1, &m_rcPlanLabel, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
         for (UINT i = 0; i < _countof(m_rcModes); i++)
         {
             BOOL bHot = (m_iHot == (int)i);
@@ -10557,7 +10551,7 @@ public:
             DrawRadio(hdcMem, &m_rcModes[i], m_iActive == (int)i, bHot);
             SelectObject(hdcMem, m_hFont);
             SetTextColor(hdcMem, m_Pal.PanelText);
-            DrawTextW(hdcMem, g_TfyPowerModes[i].pszName, -1, &rcText,
+            DrawTextW(hdcMem, ShellText(g_TfyPowerModes[i].uName), -1, &rcText,
                       DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
         }
         {
@@ -10575,7 +10569,7 @@ public:
         rcLinkText.left += Sc(26);
         SelectObject(hdcMem, m_hFontSmall);
         SetTextColor(hdcMem, m_iHot == TFY_PWRHIT_LINK ? m_Pal.HotBorder : m_Pal.DimText);
-        DrawTextW(hdcMem, L"Power & battery settings", -1, &rcLinkText, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
+        DrawTextW(hdcMem, ShellText(IDS_TF_POWER_SETTINGS), -1, &rcLinkText, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX);
 
         SelectObject(hdcMem, hFontOld);
         BitBlt(hdc, 0, 0, rc.right, rc.bottom, hdcMem, 0, 0, SRCCOPY);
@@ -11818,7 +11812,7 @@ TfyQsActivePowerPlan(LPWSTR pszName, DWORD cchName)
 
     pszName[0] = UNICODE_NULL;
     if (iMode >= 0)
-        return SUCCEEDED(StringCchCopyW(pszName, cchName, g_TfyPowerModes[iMode].pszName));
+        return SUCCEEDED(StringCchCopyW(pszName, cchName, ShellText(g_TfyPowerModes[iMode].uName)));
     hPowrProf = LoadLibraryW(L"powrprof.dll");
     if (!hPowrProf)
         return FALSE;
@@ -11964,7 +11958,7 @@ public:
 
     VOID WifiStatus(LPWSTR pszStatus, SIZE_T cchStatus)
     {
-        StringCchCopyW(pszStatus, cchStatus, m_bWifiOn ? L"On" : L"Off");
+        StringCchCopyW(pszStatus, cchStatus, m_bWifiOn ? ShellText(IDS_TF_ON) : ShellText(IDS_TF_OFF));
         if (!m_bWifiOn)
             return;
         AcquireSRWLockShared(&g_NetCacheLock);
@@ -12018,14 +12012,14 @@ public:
         ZeroMemory(m_Tiles, sizeof(m_Tiles));
         WifiStatus(szStatus, _countof(szStatus));
         AddTile(TFY_QSTILE_WIFI, TRUE, TRUE, m_bHasWlan && m_bWifiOn,
-                m_bHasWlan ? szStatus : L"Not available")->bEnabled = m_bHasWlan;
+                m_bHasWlan ? szStatus : ShellText(IDS_TF_NOT_AVAILABLE))->bEnabled = m_bHasWlan;
         bOn = TfyDevicesOn(&m_Radios);
         AddTile(TFY_QSTILE_BLUETOOTH, TRUE, TRUE, bOn,
-                !m_Radios.cDevices ? L"Not available" : bOn ? L"On" : L"Off")->bEnabled = m_Radios.cDevices != 0;
+                !m_Radios.cDevices ? ShellText(IDS_TF_NOT_AVAILABLE) : bOn ? ShellText(IDS_TF_ON) : ShellText(IDS_TF_OFF))->bEnabled = m_Radios.cDevices != 0;
         bOn = TfyDevicesOn(&m_Wired);
         AddTile(TFY_QSTILE_ETHERNET, TRUE, TRUE, bOn,
-                !m_Wired.cDevices ? L"Not available" : !bOn ? L"Off" : NetworkConnected() ? L"Connected" :
-                L"Not connected")->bEnabled = m_Wired.cDevices != 0;
+                !m_Wired.cDevices ? ShellText(IDS_TF_NOT_AVAILABLE) : !bOn ? ShellText(IDS_TF_OFF) : NetworkConnected() ? ShellText(IDS_TF_CONNECTED) :
+                ShellText(IDS_TF_NOT_CONNECTED))->bEnabled = m_Wired.cDevices != 0;
         m_bAirplane = CTrayNetworkWnd::LoadAirplane(&bRestore);
         AddTile(TFY_QSTILE_POWER, FALSE, TRUE, FALSE, m_szPowerPlan);
     }
@@ -12364,8 +12358,8 @@ public:
             }
             EzOrb(canvas, m_rcEzOrb[0], m_Ez.Tile, L"wifi_1_20_regular", pWifi->bOn && pWifi->bEnabled && !m_bAirplane,
                   pWifi->bEnabled);
-            EzLines(canvas, m_rcEzOrb[0].right + Sc(10), m_rcEzRow[0].top + Sc(6), rcChevron.left, L"Wi-Fi",
-                    m_bAirplane ? L"Airplane mode" : pWifi->szStatus, pWifi->bEnabled);
+            EzLines(canvas, m_rcEzOrb[0].right + Sc(10), m_rcEzRow[0].top + Sc(6), rcChevron.left, ShellText(IDS_TF_WIFI),
+                    m_bAirplane ? ShellText(IDS_TF_AIRPLANE) : pWifi->szStatus, pWifi->bEnabled);
             canvas.Icon(L"chevron_right_16_regular", rcChevron, m_Ez.Text3);
         }
         if (pBluetooth)
@@ -12378,7 +12372,7 @@ public:
             EzOrb(canvas, m_rcEzOrb[1], m_Ez.Tile, L"bluetooth_20_regular",
                   pBluetooth->bOn && pBluetooth->bEnabled && !m_bAirplane, pBluetooth->bEnabled);
             EzLines(canvas, m_rcEzOrb[1].right + Sc(10), m_rcEzRow[1].top + Sc(6), m_rcEzRow[1].right - Sc(6),
-                    L"Bluetooth", pBluetooth->szStatus, pBluetooth->bEnabled);
+                    ShellText(IDS_TF_BLUETOOTH), pBluetooth->szStatus, pBluetooth->bEnabled);
         }
         if (m_iHot == TFY_QSHIT_EZAIRPLANE)
         {
@@ -12387,7 +12381,7 @@ public:
         }
         EzOrb(canvas, m_rcEzOrb[2], m_Ez.Tile, L"airplane_20_regular", m_bAirplane, TRUE);
         EzLines(canvas, m_rcEzOrb[2].right + Sc(10), m_rcEzRow[2].top + Sc(6), m_rcEzRow[2].right - Sc(6),
-                L"Airplane mode", m_bAirplane ? L"On" : L"Off", TRUE);
+                ShellText(IDS_TF_AIRPLANE), m_bAirplane ? ShellText(IDS_TF_ON) : ShellText(IDS_TF_OFF), TRUE);
 
         EzCard(canvas, m_rcEzFocus, m_iHot == TFY_QSHIT_EZFOCUS);
         {
@@ -12396,8 +12390,8 @@ public:
             SetRect(&rc, m_rcEzFocus.left + Sc(12), cy - Sc(16), m_rcEzFocus.left + Sc(44), cy + Sc(16));
             EzOrb(canvas, rc, m_iHot == TFY_QSHIT_EZFOCUS ? m_Ez.TileHover : m_Ez.Tile, L"timer_20_regular", bFocus,
                   TRUE);
-            EzLines(canvas, rc.right + Sc(10), cy - Sc(17), m_rcEzFocus.right - Sc(12), L"Focus",
-                    bFocus ? L"On" : L"Off", TRUE);
+            EzLines(canvas, rc.right + Sc(10), cy - Sc(17), m_rcEzFocus.right - Sc(12), ShellText(IDS_TF_FOCUS),
+                    bFocus ? ShellText(IDS_TF_ON) : ShellText(IDS_TF_OFF), TRUE);
         }
         for (int i = 0; i < 2; i++)
         {
@@ -12412,21 +12406,21 @@ public:
             /* TODO: night light has no LiberNT backend; its tile stays unavailable */
             EzOrb(canvas, rcOrb, bHot ? m_Ez.TileHover : m_Ez.Tile,
                   i ? L"dark_theme_20_regular" : L"weather_moon_20_regular", i == 1 && m_Ez.Dark, i == 1);
-            canvas.Text(i ? L"Dark mode" : L"Night light", rcLabel, m_hFontEzMini, i ? m_Ez.Text1 : m_Ez.Text3,
+            canvas.Text(i ? ShellText(IDS_TF_DARK_MODE) : ShellText(IDS_TF_NIGHT_LIGHT), rcLabel, m_hFontEzMini, i ? m_Ez.Text1 : m_Ez.Text3,
                         DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
         }
 
         if (m_nBrightness >= 0)
         {
             StringCchPrintfW(szValue, _countof(szValue), L"%d%%", m_nBrightness);
-            EzSliderCard(canvas, m_rcBright, m_rcBrightTitle, m_rcBrightSlider, L"Display", szValue, NULL,
+            EzSliderCard(canvas, m_rcBright, m_rcBrightTitle, m_rcBrightSlider, ShellText(IDS_TF_DISPLAY), szValue, NULL,
                          m_nBrightness, L"brightness_high_20_filled");
         }
         if (m_szEzDevice[0])
             StringCchCopyW(szValue, _countof(szValue), m_szEzDevice);
         else
             StringCchPrintfW(szValue, _countof(szValue), L"%d%%", m_nMaster);
-        EzSliderCard(canvas, m_rcSound, m_rcSoundTitle, m_rcSlider, L"Sound", szValue,
+        EzSliderCard(canvas, m_rcSound, m_rcSoundTitle, m_rcSlider, ShellText(IDS_TF_SOUND), szValue,
                      m_szEzDevice[0] ? L"headphones_20_regular" : NULL, m_bMute ? 0 : m_nMaster,
                      (m_bMute || m_nMaster == 0) ? L"speaker_mute_20_filled" : L"speaker_2_20_filled");
         if (m_pDevice)
@@ -12947,7 +12941,7 @@ public:
                 if (m_bAirplane)
                 {
                     *ppszGlyph = L"airplane_20_regular";
-                    return L"Airplane mode";
+                    return ShellText(IDS_TF_AIRPLANE);
                 }
                 if (!m_bLoaded)
                 {
@@ -12958,12 +12952,12 @@ public:
                 {
                     *ppszGlyph = m_bWifiOn ? L"wifi_1_20_regular" : L"wifi_off_20_regular";
                     if (!m_bWifiOn)
-                        return L"Unavailable";
+                        return ShellText(IDS_TF_UNAVAILABLE);
                     WifiStatus(pszBuf, cchBuf);
-                    return wcscmp(pszBuf, L"On") ? pszBuf : L"Available";
+                    return wcscmp(pszBuf, ShellText(IDS_TF_ON)) ? pszBuf : ShellText(IDS_TF_AVAILABLE);
                 }
                 *ppszGlyph = L"plug_connected_20_regular";
-                return NetworkConnected() ? L"Connected" : L"Unavailable";
+                return NetworkConnected() ? ShellText(IDS_TF_CONNECTED) : ShellText(IDS_TF_UNAVAILABLE);
             }
             case TFY_PANE_VOLUME:
                 if (m_bMute)
@@ -12975,22 +12969,22 @@ public:
                 else
                     *ppszGlyph = L"speaker_2_20_regular";
                 if (m_bMute)
-                    return L"Mute";
+                    return ShellText(IDS_TF_MUTE);
                 StringCchPrintfW(pszBuf, cchBuf, L"%d", m_nMaster);
                 return pszBuf;
             case TFY_PANE_BRIGHTNESS:
                 *ppszGlyph = L"brightness_high_20_regular";
                 *pbEnabled = m_nBrightness >= 0;
-                return L"Brightness";
+                return ShellText(IDS_TF_BRIGHTNESS);
             case TFY_PANE_NOTIFICATIONS:
                 *ppszGlyph = L"alert_20_regular";
-                return TrayNotifications_IsHidden() ? L"Hidden" : L"Notifications";
+                return TrayNotifications_IsHidden() ? ShellText(IDS_TF_HIDDEN) : ShellText(IDS_TF_NOTIFICATIONS);
             case TFY_PANE_POWER:
                 *ppszGlyph = L"power_20_regular";
-                return L"Power";
+                return ShellText(IDS_TF_POWER);
             default:
                 *ppszGlyph = L"keyboard_20_regular";
-                return m_szLang[0] ? m_szLang : L"Keyboard";
+                return m_szLang[0] ? m_szLang : ShellText(IDS_TF_KEYBOARD);
         }
     }
 
@@ -13002,15 +12996,15 @@ public:
 
     VOID PaintPane(ShellFrame::Canvas &canvas, const RECT &rc)
     {
-        static const LPCWSTR s_Links[TFY_PANE_LINKS] = { L"Control Panel", L"Personalization", L"PC info", L"Help" };
+        static const LPCWSTR s_Links[TFY_PANE_LINKS] = { ShellText(IDS_TF_CONTROL_PANEL), ShellText(IDS_TF_PERSONALIZATION), ShellText(IDS_TF_PC_INFO), ShellText(IDS_TF_HELP) };
         COLORREF crActive = TfyMix(m_Pal.PanelBg, m_Pal.PanelText, 36);
         RECT rcText;
         int i;
 
         canvas.Fill(rc, m_Pal.PanelBg);
         DrawCanvasDialog(canvas, rc);
-        canvas.Text(L"Settings", m_rcPaneTitle, m_hFontPaneTitle, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-        canvas.Text(L"Desktop", m_rcPaneSection, m_hFontTitle, m_Pal.DimText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        canvas.Text(ShellText(IDS_TF_SETTINGS), m_rcPaneTitle, m_hFontPaneTitle, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        canvas.Text(ShellText(IDS_TF_DESKTOP), m_rcPaneSection, m_hFontTitle, m_Pal.DimText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
         for (i = 0; i < TFY_PANE_LINKS; i++)
         {
             PaneHover(canvas, &m_rcPaneLinks[i], TFY_QSHIT_PANELINK + i);
@@ -13073,7 +13067,7 @@ public:
         rcText = m_rcPaneChange;
         rcText.left = m_rcPaneTitle.left;
         rcText.right = m_rcPaneTitle.right;
-        canvas.Text(L"Change PC settings", rcText, m_hFontPane, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        canvas.Text(ShellText(IDS_TF_CHANGE_SETTINGS), rcText, m_hFontPane, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
         canvas.Line(0, 0, 0, rc.bottom, m_Pal.Border);
     }
 
@@ -13095,13 +13089,13 @@ public:
             return;
         if (TrayNotifications_IsHidden())
         {
-            AppendMenuW(hMenu, MF_STRING, 1, L"Show notifications");
+            AppendMenuW(hMenu, MF_STRING, 1, ShellText(IDS_TF_SHOW_NOTIFICATIONS));
         }
         else
         {
-            AppendMenuW(hMenu, MF_STRING, 60, L"Hide for 1 hour");
-            AppendMenuW(hMenu, MF_STRING, 180, L"Hide for 3 hours");
-            AppendMenuW(hMenu, MF_STRING, 480, L"Hide for 8 hours");
+            AppendMenuW(hMenu, MF_STRING, 60, ShellText(IDS_TF_HIDE_HOUR));
+            AppendMenuW(hMenu, MF_STRING, 180, ShellText(IDS_TF_HIDE_THREE_HOURS));
+            AppendMenuW(hMenu, MF_STRING, 480, ShellText(IDS_TF_HIDE_EIGHT_HOURS));
         }
         ShellFrame::SetMenuGlyph(hMenu, 1, FALSE, L"alert_16_regular");
         ShellFrame::SetMenuGlyph(hMenu, 60, FALSE, L"alert_snooze_16_regular");
@@ -13124,11 +13118,11 @@ public:
         if (!hMenu)
             return;
         if (StartMenu2_IsPowerCommandAllowed(SM2F_SLEEP))
-            AppendMenuW(hMenu, MF_STRING, SM2F_SLEEP, L"Sleep");
+            AppendMenuW(hMenu, MF_STRING, SM2F_SLEEP, ShellText(IDS_TF_SLEEP));
         if (StartMenu2_IsPowerCommandAllowed(SM2F_HIBERNATE))
-            AppendMenuW(hMenu, MF_STRING, SM2F_HIBERNATE, L"Hibernate");
-        AppendMenuW(hMenu, MF_STRING, SM2F_SHUTDOWN, L"Shut down");
-        AppendMenuW(hMenu, MF_STRING, SM2F_RESTART, L"Restart");
+            AppendMenuW(hMenu, MF_STRING, SM2F_HIBERNATE, ShellText(IDS_TF_HIBERNATE));
+        AppendMenuW(hMenu, MF_STRING, SM2F_SHUTDOWN, ShellText(IDS_TF_SHUT_DOWN));
+        AppendMenuW(hMenu, MF_STRING, SM2F_RESTART, ShellText(IDS_TF_RESTART));
         ShellFrame::SetMenuGlyph(hMenu, SM2F_SLEEP, FALSE, L"weather_moon_16_regular");
         ShellFrame::SetMenuGlyph(hMenu, SM2F_HIBERNATE, FALSE, L"sleep_20_regular");
         ShellFrame::SetMenuGlyph(hMenu, SM2F_SHUTDOWN, FALSE, L"power_20_regular");
@@ -13306,10 +13300,10 @@ public:
     {
         switch (pTile->Kind)
         {
-            case TFY_QSTILE_WIFI: return L"Wi-Fi";
-            case TFY_QSTILE_ETHERNET: return L"Ethernet";
-            case TFY_QSTILE_BLUETOOTH: return L"Bluetooth";
-            default: return L"Power mode";
+            case TFY_QSTILE_WIFI: return ShellText(IDS_TF_WIFI);
+            case TFY_QSTILE_ETHERNET: return ShellText(IDS_TF_ETHERNET);
+            case TFY_QSTILE_BLUETOOTH: return ShellText(IDS_TF_BLUETOOTH);
+            default: return ShellText(IDS_TF_POWER_MODE);
         }
     }
 
@@ -13420,7 +13414,7 @@ public:
         if (m_nBrightness < 0)
             return;
         canvas.FillRound(m_rcBright, (float)Sc(18), CardFill(FALSE, FALSE));
-        canvas.Text(L"Brightness", m_rcBrightTitle, m_hFontTitle, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        canvas.Text(ShellText(IDS_TF_BRIGHTNESS), m_rcBrightTitle, m_hFontTitle, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
         CenterGlyph(canvas, &m_rcBrightIcon, Sc(20), L"brightness_high_20_regular", m_Pal.PanelText);
         DrawSliderAt(canvas, m_rcBrightSlider, m_nBrightness, m_iHot == TFY_QSHIT_BRIGHTNESS || m_bDragBrightness);
         SetRect(&rcValue, m_rcBrightSlider.right + Sc(8), m_rcBrightIcon.top, m_rcBright.right - Sc(8), m_rcBrightIcon.bottom);
@@ -13433,7 +13427,7 @@ public:
         LPCWSTR pszSpeaker;
 
         canvas.FillRound(m_rcSound, (float)Sc(18), CardFill(FALSE, FALSE));
-        canvas.Text(L"Sound", m_rcSoundTitle, m_hFontTitle, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        canvas.Text(ShellText(IDS_TF_SOUND), m_rcSoundTitle, m_hFontTitle, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
         if (m_bMute)
             pszSpeaker = L"speaker_mute_20_regular";
         else if (m_nMaster == 0)
@@ -14121,11 +14115,11 @@ public:
         LPCWSTR pszEmpty = NULL;
 
         if (!m_Radios.cDevices)
-            pszEmpty = L"No Bluetooth adapter was found";
+            pszEmpty = ShellText(IDS_TF_NO_BLUETOOTH);
         else if (!TfyDevicesOn(&m_Radios))
-            pszEmpty = L"Bluetooth is turned off";
+            pszEmpty = ShellText(IDS_TF_BLUETOOTH_OFF);
         else if (!m_cDevices)
-            pszEmpty = L"No devices are paired with this PC.";
+            pszEmpty = ShellText(IDS_TF_NO_DEVICES);
         if (pszEmpty)
         {
             canvas.Text(pszEmpty, m_rcList, m_hFontSmall, m_Pal.DimText, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
@@ -14147,7 +14141,7 @@ public:
                         pDevice->bConnected ? m_Pal.AccentText : m_Pal.PanelText);
             canvas.Text(pDevice->szName, rcName, m_hFontRow, m_Pal.PanelText,
                         DT_LEFT | DT_BOTTOM | DT_SINGLELINE | DT_END_ELLIPSIS);
-            canvas.Text(pDevice->bConnected ? L"Connected" : pDevice->bAuthenticated ? L"Paired" : L"Remembered",
+            canvas.Text(pDevice->bConnected ? ShellText(IDS_TF_CONNECTED) : pDevice->bAuthenticated ? ShellText(IDS_TF_PAIRED) : ShellText(IDS_TF_REMEMBERED),
                         rcStatus, m_hFontSmall, m_Pal.DimText, DT_LEFT | DT_TOP | DT_SINGLELINE | DT_END_ELLIPSIS);
         }
     }
@@ -14169,13 +14163,13 @@ public:
             canvas.Fill(rc, m_Pal.PanelBg);
             if (m_iHot == TFY_BTHIT_BACK)
                 canvas.FillRound(m_rcBack, (float)Sc(4), TfyMix(m_Pal.PanelBg, m_Pal.PanelText, 24));
-            canvas.Text(L"Bluetooth", rcTitle, m_hFontHeader, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+            canvas.Text(ShellText(IDS_TF_BLUETOOTH), rcTitle, m_hFontHeader, m_Pal.PanelText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
             PaintDevices(canvas);
             canvas.Fill(rcSep, TfyMix(m_Pal.PanelBg, m_Pal.Border, 140));
             if (m_iHot == TFY_BTHIT_LINK)
                 canvas.FillRound(m_rcLink, (float)Sc(4), TfyMix(m_Pal.PanelBg, m_Pal.PanelText, 24));
             rcLinkText.left += Sc(4);
-            canvas.Text(L"More Bluetooth settings", rcLinkText, m_hFontRow, m_Pal.PanelText,
+            canvas.Text(ShellText(IDS_TF_MORE_BLUETOOTH), rcLinkText, m_hFontRow, m_Pal.PanelText,
                         DT_LEFT | DT_VCENTER | DT_SINGLELINE);
             canvas.Graphics().Flush(Gdiplus::FlushIntentionSync);
             TfyDrawFluent(canvas.Dc(), &rcArrow, IDI_FLU_ARROWLEFT);
@@ -14771,7 +14765,7 @@ public:
         {
             HGDIOBJ hOld = SelectObject(hdc, m_hFont);
 
-            GetTextExtentPoint32W(hdc, L"Clear all", 9, &size);
+            GetTextExtentPoint32W(hdc, ShellText(IDS_TF_CLEAR_ALL), lstrlenW(ShellText(IDS_TF_CLEAR_ALL)), &size);
             if (GetTextMetricsW(hdc, &tm) && tm.tmHeight > 0)
                 lineH = tm.tmHeight;
             SelectObject(hdc, hOld);
@@ -14831,7 +14825,7 @@ public:
             ShellDrawPlasmaDialog(m_PlasmaStyle, m_hWnd, canvas.Dc(), &rc);
         }
         SetRect(&rcText, pad + Sc(6), pad, m_rcClearAll.left - Sc(8), pad + Sc(24));
-        canvas.Text(L"Notifications", rcText, m_hFontEzStrong, m_Ez.Text1, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        canvas.Text(ShellText(IDS_TF_NOTIFICATIONS), rcText, m_hFontEzStrong, m_Ez.Text1, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
         if (g_cTfyNotifs)
         {
             if (m_bHotClear)
@@ -14839,13 +14833,13 @@ public:
                 canvas.FillRound(m_rcClearAll, (float)Sc(4), crHover);
                 TfyEzGlassFill(canvas, m_rcClearAll);
             }
-            canvas.Text(L"Clear all", m_rcClearAll, m_hFont, m_Ez.Text1, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+            canvas.Text(ShellText(IDS_TF_CLEAR_ALL), m_rcClearAll, m_hFont, m_Ez.Text1, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
         }
         else
         {
             SetRect(&rcText, 0, pad + Sc(26) + Sc(6) + Sc(2) + Sc(20), rc.right,
                     pad + Sc(26) + Sc(6) + Sc(2) + Sc(20) + Sc(16));
-            canvas.Text(L"No new notifications", rcText, m_hFont, m_Ez.Text3, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+            canvas.Text(ShellText(IDS_TF_NO_NOTIFICATIONS), rcText, m_hFont, m_Ez.Text3, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
         }
         for (UINT i = 0; i < m_cCards && i < g_cTfyNotifs; i++)
         {
@@ -15056,21 +15050,21 @@ public:
 
         SetTextColor(hdc, m_Pal.PanelText);
         SetRect(&rcText, Sc(16), 0, rc.right - Sc(100), Sc(TFY_NC_HEADER));
-        DrawTextW(hdc, L"Notifications", -1, &rcText, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+        DrawTextW(hdc, ShellText(IDS_TF_NOTIFICATIONS), -1, &rcText, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
 
         if (g_cTfyNotifs)
         {
             if (m_bHotClear)
                 ShellDrawTrayPill(hdc, &m_rcClearAll, TRAY_PILL_HOT);
             SelectObject(hdc, m_hFont);
-            DrawTextW(hdc, L"Clear all", -1, &m_rcClearAll, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+            DrawTextW(hdc, ShellText(IDS_TF_CLEAR_ALL), -1, &m_rcClearAll, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
         }
         else
         {
             SelectObject(hdc, m_hFont);
             SetTextColor(hdc, m_Pal.DimText);
             SetRect(&rcText, 0, Sc(TFY_NC_HEADER), rc.right, Sc(TFY_NC_HEADER) + Sc(56));
-            DrawTextW(hdc, L"No new notifications", -1, &rcText, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
+            DrawTextW(hdc, ShellText(IDS_TF_NO_NOTIFICATIONS), -1, &rcText, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
         }
 
         for (UINT i = 0; i < m_cCards && i < g_cTfyNotifs; i++)

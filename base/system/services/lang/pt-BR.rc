@@ -1,0 +1,17 @@
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_SERVICE_START "iniciar"
+    IDS_SERVICE_STOP "parar"
+    IDS_SERVICE_PAUSE "pausar"
+    IDS_SERVICE_RESUME "continuar"
+    IDS_SERVICE_RUNNING "Em execução"
+    IDS_SERVICE_STOPPED "Parado"
+    IDS_SERVICE_PAUSED "Em pausa"
+    IDS_RECOVERY_NONE "Nenhuma ação"
+    IDS_RECOVERY_RESTART "Reiniciar o serviço"
+    IDS_RECOVERY_REBOOT "Reiniciar o computador"
+    IDS_RECOVERY_RUN_COMMAND "Executar o programa de recuperação configurado"
+    IDS_BOOT_DRIVER_DISABLED "O RVW OS não conseguiu iniciar da última vez porque o driver %s o interrompeu (código de parada 0x%08lX).\n\nO RVW OS desabilitou o serviço %s para poder iniciar. Os dispositivos que usam este driver não funcionam até que ele seja atualizado ou removido.\n\nPara tentar o driver novamente, volte o valor Start do serviço para %lu."
+END

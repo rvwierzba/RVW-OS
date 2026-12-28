@@ -366,9 +366,9 @@ TestRows(HMODULE Engine)
     ShowsRows(L"Themes | Theme\nThemes | Theme mode\nTheme options | Surface tint\n"
               L"Theme options | Blur strength\nTheme options | Animation speed\nVisual effects | Transparency effects\n"
               L"Visual effects | Animation effects\nVisual effects | Window shadows\n"
-              L"Visual effects | Blur behind content\nTaskbar & desktop | Taskbar style\n");
+              L"Visual effects | Blur behind content\nDock & desktop | Dock style\n");
     ok(!wcsstr(Dump, L" | Accent color | "), "Personalization still offers an accent colour:%ls\n", Dump);
-    ok_shows(L"Taskbar & desktop | Taskbar style | Follow theme");
+    ok_shows(L"Dock & desktop | Dock style | Follow theme");
     ok(wcsstr(Dump, L"\nVisual effects | Transparency effects | ") != NULL,
        "Transparency effects are not in the Visual effects group; Personalization shows:%ls\n", Dump);
 
@@ -394,15 +394,15 @@ TestRows(HMODULE Engine)
     ok(DumpPersonalization(), "The Settings rows could not be listed\n");
     ok_shows(L"Themes | Theme mode | Dark (disabled)");
 
-    ChooseOnly(L"Taskbar style", L"Classic", PART_LAYOUT, "The Classic taskbar style");
+    ChooseOnly(L"Dock style", L"Classic", PART_LAYOUT, "The Classic taskbar style");
     ReadSelection(&After);
     ok(!lstrcmpW(After.Value[7], L"classic"), "The Classic taskbar style wrote '%ls'\n", After.Value[7]);
-    ChooseOnly(L"Taskbar style", L"Earzu", PART_LAYOUT, "The Earzu taskbar style");
+    ChooseOnly(L"Dock style", L"Earzu", PART_LAYOUT, "The Earzu taskbar style");
     ReadSelection(&After);
     ok(!lstrcmpW(After.Value[7], L"org.libernt.earzu"), "The Earzu taskbar style wrote '%ls'\n", After.Value[7]);
     ok(DumpPersonalization(), "The Settings rows could not be listed\n");
-    ok_shows(L"Taskbar & desktop | Taskbar style | Earzu");
-    ChooseOnly(L"Taskbar style", L"Follow theme", PART_LAYOUT, "Following the theme's taskbar");
+    ok_shows(L"Dock & desktop | Dock style | Earzu");
+    ChooseOnly(L"Dock style", L"Follow theme", PART_LAYOUT, "Following the theme's taskbar");
     ReadSelection(&After);
     ok(!After.Value[7][0], "Following the theme's taskbar left '%ls'\n", After.Value[7]);
 

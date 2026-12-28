@@ -33,7 +33,6 @@
 #define PM_STAGE_DONE           (WM_APP + 6)
 #define REMIND_DELAY            (24 * 60 * 60)
 #define FILETIME_SECOND         10000000ULL
-#define DEFAULT_SERVER          L"https://libernt.com/api/update/"
 #define BITS_POLL               500
 #define BITS_NO_PROGRESS        (120 * 1000)
 #define STAGE_SPACE_MARGIN      (64ULL * 1024 * 1024)
@@ -55,7 +54,7 @@
 #define PM_COMPLETE_DONE        (WM_APP + 8)
 #define UPDATE_NOTES_MAX        (64 * 1024)
 #define UPDATE_RESPONSE_MAX     (256 * 1024)
-#define UPDATE_DESCRIPTION      L"LiberNT Setup"
+#define UPDATE_DESCRIPTION      L"RVW OS Setup"
 
 typedef enum _UPDATE_PAGE
 {
@@ -724,8 +723,10 @@ CheckForUpdate(
     if (!LocalBuild)
         return ERROR_INVALID_DATA;
 
-    if (RegGetValueW(HKEY_LOCAL_MACHINE, UPDATE_KEY, L"Server", RRF_RT_REG_SZ, NULL, Server, &Size) != ERROR_SUCCESS)
-        StringCchCopyW(Server, ARRAYSIZE(Server), DEFAULT_SERVER);
+    /* The LiberNT server is never a fallback: its image would replace this system with LiberNT */
+    if (RegGetValueW(HKEY_LOCAL_MACHINE, UPDATE_KEY, L"Server", RRF_RT_REG_SZ, NULL, Server, &Size) != ERROR_SUCCESS ||
+        !Server[0])
+        return ERROR_SERVICE_DISABLED;
     if (FAILED(StringCchPrintfW(Url, ARRAYSIZE(Url), L"%s?arch=%s&build=%lu&package=iso", Server,
                                 GetArchitectureName(), LocalBuild)) ||
         !GetTempPathW(ARRAYSIZE(TempPath), TempPath) ||
@@ -2080,7 +2081,7 @@ AgentWindowProc(
         case WM_TIMER:
             KillTimer(hwnd, AGENT_TIMER);
             SetTimer(hwnd, AGENT_TIMER, AGENT_INTERVAL * 1000, NULL);
-            if (ReadSetting(L"Enabled", 1) == 0)
+            if (ReadSetting(L"Enabled", 0) == 0)
                 return 0;
             hThread = CreateThread(NULL, 0, CheckThread, hwnd, 0, NULL);
             if (hThread)

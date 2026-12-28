@@ -22,11 +22,11 @@ typedef char *PSTR;
 #define ERROR_SUCCESS 0
 #define ERROR_INVALID_DATA 13
 #define ERROR_BUFFER_OVERFLOW 111
+#define ERROR_SERVICE_DISABLED 1058
 #define FAILED(hr) ((hr) < 0)
 #define ZeroMemory(ptr, size) memset(ptr, 0, size)
 #define HeapFree(heap, flags, ptr) ((void)(ptr))
-#define RegGetValueW(root, key, name, flags, type, data, size) ((void)(size), ERROR_SUCCESS)
-#define StringCchCopyW(...) ((void)0)
+#define RegGetValueW(root, key, name, flags, type, data, size) ((void)(size), (data)[0] = ServerSet ? L'h' : 0, ServerValue)
 #define StringCchPrintfW(dst, ...) ((void)(dst), ERROR_SUCCESS)
 #define GetTempPathW(length, dst) ((void)(dst), 1)
 #define DownloadFile(...) (++Requests, ERROR_SUCCESS)
@@ -45,7 +45,8 @@ typedef char *PSTR;
 
 static ULONG LocalBuild;
 static int Requests, Writes;
-static BOOL Offered;
+static BOOL Offered, ServerSet = 1;
+static DWORD ServerValue;
 
 #include "update_check.h"
 
@@ -69,9 +70,32 @@ Check(ULONG Installed, BOOL Published, BOOL Expected)
     return 1;
 }
 
+static int
+CheckNoServer(DWORD Value, BOOL Set)
+{
+    UPDATE_INFO Info = { .Available = 1, .Staged = 1, .TagId = 42 };
+    DWORD Error;
+
+    LocalBuild = 56;
+    Offered = 1;
+    ServerValue = Value;
+    ServerSet = Set;
+    Requests = Writes = 0;
+    Error = CheckForUpdate(&Info);
+    ServerValue = ERROR_SUCCESS;
+    ServerSet = 1;
+    if (Error == ERROR_SERVICE_DISABLED && !Info.Available && Requests == 0 && Writes == 0)
+        return 0;
+
+    fprintf(stderr, "no server (%u, %d): error %u, available %d, requests %d\n", Value, Set, Error, Info.Available, Requests);
+    return 1;
+}
+
 int main(void)
 {
     int Failures = Check(0, 1, 0);
+    Failures += CheckNoServer(2, 1);
+    Failures += CheckNoServer(ERROR_SUCCESS, 0);
     Failures += Check(56, 1, 1);
     Failures += Check(57, 1, 0);
     Failures += Check(58, 1, 0);

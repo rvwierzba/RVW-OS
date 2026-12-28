@@ -19,7 +19,10 @@ static const ULONG InfLines;
 static PCWSTR Files[3];
 static PCWSTR VersionedFile;
 static VS_FIXEDFILEINFO FixedVersion;
+static LANGID UiLanguage = MAKELANGID(LANG_ENGLISH, SUBLANG_ENGLISH_US);
 HANDLE ProcessHeap;
+
+LANGID WINAPI GetUserDefaultUILanguage(VOID) { return UiLanguage; }
 
 VOID WINAPI GetNativeSystemInfo(LPSYSTEM_INFO Info) { Info->wProcessorArchitecture = PROCESSOR_ARCHITECTURE_AMD64; }
 DWORD WINAPI GetModuleFileNameW(HMODULE Module, LPWSTR Path, DWORD Count)

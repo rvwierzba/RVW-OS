@@ -11,6 +11,7 @@
 
 #define NDEBUG
 #include <debug.h>
+#include <libernt/branding.h>
 
 #define SCM_BOOT_STATE      L"EFI\\LiberNT\\Boot\\boot.state"
 #define SCM_BOOT_STATE_GOOD "Starts=0\r\n"
@@ -93,7 +94,7 @@ ScmShowDisabledDriver(
 {
     PWSTR Text = Parameter;
 
-    MessageBoxW(NULL, Text, L"LiberNT", MB_OK | MB_ICONWARNING | MB_SERVICE_NOTIFICATION | MB_SETFOREGROUND);
+    MessageBoxW(NULL, Text, OS_BRAND_NAME_W, MB_OK | MB_ICONWARNING | MB_SERVICE_NOTIFICATION | MB_SETFOREGROUND);
     HeapFree(GetProcessHeap(), 0, Text);
     return 0;
 }
@@ -104,7 +105,7 @@ VOID
 ScmReportDisabledDriver(VOID)
 {
     static const PCWSTR Values[] = { L"DisabledService", L"DisabledDriver", L"PreviousStart", L"BugCheckCode" };
-    WCHAR Service[64], Driver[64];
+    WCHAR Service[64], Driver[64], Format[512];
     DWORD PreviousStart = 0, BugCheckCode = 0;
     DWORD Size, Type, i;
     HANDLE Thread;
@@ -142,13 +143,8 @@ ScmReportDisabledDriver(VOID)
     Text = HeapAlloc(GetProcessHeap(), 0, 1024 * sizeof(WCHAR));
     if (Text == NULL)
         return;
-    if (FAILED(StringCchPrintfW(Text, 1024,
-                                L"LiberNT could not start last time because the driver %s stopped it "
-                                L"(stop code 0x%08lX).\n\n"
-                                L"LiberNT disabled the %s service so it could start. The devices that use "
-                                L"this driver do not work until it is updated or removed.\n\n"
-                                L"To try the driver again, set the Start value of the service back to %lu.",
-                                Driver, BugCheckCode, Service, PreviousStart)))
+    if (!LoadStringW(GetModuleHandleW(NULL), IDS_BOOT_DRIVER_DISABLED, Format, ARRAYSIZE(Format)) ||
+        FAILED(StringCchPrintfW(Text, 1024, Format, Driver, BugCheckCode, Service, PreviousStart)))
     {
         HeapFree(GetProcessHeap(), 0, Text);
         return;

@@ -143,7 +143,7 @@ static void TestMerge(void)
     Settings settings;
 
     base.StartingDirectory = L"%USERPROFILE%";
-    base.ColorScheme = L"LiberNT Dark";
+    base.ColorScheme = L"RVW OS Dark";
     all.WindowsPowerShell = true;
     all.PowerShell = pwsh;
     all.Ubuntu = true;
@@ -164,7 +164,7 @@ static void TestMerge(void)
         ok(settings.Profiles[2].CommandLine == quoted, "PowerShell runs %ls\n", settings.Profiles[2].CommandLine.c_str());
         ok(settings.Profiles[2].StartingDirectory == L"%USERPROFILE%", "PowerShell starts in %ls\n",
            settings.Profiles[2].StartingDirectory.c_str());
-        ok(settings.Profiles[2].ColorScheme == L"LiberNT Dark", "PowerShell uses %ls\n",
+        ok(settings.Profiles[2].ColorScheme == L"RVW OS Dark", "PowerShell uses %ls\n",
            settings.Profiles[2].ColorScheme.c_str());
         ok(settings.Profiles[3].Name == L"Ubuntu" && settings.Profiles[3].StartingDirectory.empty(),
            "profile 3 is %ls in %ls\n", settings.Profiles[3].Name.c_str(), settings.Profiles[3].StartingDirectory.c_str());

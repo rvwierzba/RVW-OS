@@ -106,7 +106,7 @@ public:
             return NULL;
 
         if (!LoadStringW(hExplorerInstance, IDS_TRAYCHEVRON_TOOLTIP, m_szTip, _countof(m_szTip)))
-            StringCchCopyW(m_szTip, _countof(m_szTip), L"Show hidden icons");
+            StringCchCopyW(m_szTip, _countof(m_szTip), ShellText(IDS_TF_HIDDEN_ICONS));
         m_Tooltip.Create(m_hWnd, WS_POPUP | TTS_NOPREFIX | TTS_ALWAYSTIP);
         TTTOOLINFOW ti = { 0 };
         ti.cbSize = TTTOOLINFOW_V1_SIZE;
@@ -320,7 +320,7 @@ public:
 
         m_bFrameStarted = ShellFrame::Startup();
         if (!LoadStringW(hExplorerInstance, IDS_TRAYQUICKSETTINGS_TOOLTIP, m_szTip, _countof(m_szTip)))
-            StringCchCopyW(m_szTip, _countof(m_szTip), L"Quick settings");
+            StringCchCopyW(m_szTip, _countof(m_szTip), ShellText(IDS_TF_QUICK_SETTINGS));
         m_Tooltip.Create(m_hWnd, WS_POPUP | TTS_NOPREFIX | TTS_ALWAYSTIP);
         TTTOOLINFOW ti = { 0 };
         ti.cbSize = TTTOOLINFOW_V1_SIZE;

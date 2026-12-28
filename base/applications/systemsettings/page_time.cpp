@@ -6,13 +6,17 @@
  */
 
 #include "settings.h"
+#include <winternl.h>
 #include <algorithm>
 
 #define W32TIME_KEY L"SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters"
 #define SERVERS_KEY L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DateTime\\Servers"
 #define ZONES_KEY L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones"
 #define PRELOAD_KEY L"Keyboard Layout\\Preload"
+#define LANGUAGES_KEY L"Control Panel\\International\\User Profile"
 #define LAYOUTS_KEY L"SYSTEM\\CurrentControlSet\\Control\\Keyboard Layouts"
+
+extern "C" NTSTATUS NTAPI NtSetDefaultUILanguage(LANGID);
 
 typedef DWORD (WINAPI *PFN_W32TIMESYNCNOW)(LPCWSTR, UINT, UINT);
 extern "C" BOOL WINAPI EnumTimeFormatsEx(TIMEFMT_ENUMPROCEX lpTimeFmtEnumProcEx, LPCWSTR lpLocaleName,
@@ -392,22 +396,90 @@ NationProc(GEOID id)
     return TRUE;
 }
 
+static BOOL CALLBACK
+DisplayLanguageProc(HMODULE, LPCWSTR, LPCWSTR, WORD language, LONG_PTR param)
+{
+    std::vector<LANGID> &languages = *(std::vector<LANGID> *)param;
+    WCHAR name[LOCALE_NAME_MAX_LENGTH];
+
+    if (SUBLANGID(language) == SUBLANG_NEUTRAL)
+        language = PRIMARYLANGID(language) == LANG_SPANISH ? MAKELANGID(LANG_SPANISH, SUBLANG_SPANISH_MODERN)
+                                                           : MAKELANGID(PRIMARYLANGID(language), SUBLANG_DEFAULT);
+    if (LCIDToLocaleName(MAKELCID(language, SORT_DEFAULT), name, _countof(name), 0) &&
+        std::find(languages.begin(), languages.end(), language) == languages.end())
+        languages.push_back(language);
+    return TRUE;
+}
+
+/* The languages this program is translated into; the other modules fall back to English for a missing one */
+static void
+AddDisplayLanguage(PageBuilder &page)
+{
+    SettingsHost *host = page.Host;
+    std::vector<LANGID> languages;
+    std::vector<std::wstring> names;
+    int selected = -1;
+
+    if (!page.Indexing)
+    {
+        const LANGID current = GetUserDefaultUILanguage();
+
+        EnumResourceLanguagesW(GetModuleHandleW(NULL), (LPCWSTR)RT_STRING, MAKEINTRESOURCEW(IDS_APP_TITLE / 16 + 1),
+                               DisplayLanguageProc, (LONG_PTR)&languages);
+        if (std::find(languages.begin(), languages.end(), current) == languages.end())
+            languages.insert(languages.begin(), current);
+        for (size_t i = 0; i < languages.size(); i++)
+        {
+            WCHAR locale[LOCALE_NAME_MAX_LENGTH] = L"", display[256] = L"";
+
+            LCIDToLocaleName(MAKELCID(languages[i], SORT_DEFAULT), locale, _countof(locale), 0);
+            GetLocaleInfoEx(locale, LOCALE_SNATIVEDISPLAYNAME, display, _countof(display));
+            names.push_back(display[0] ? display : locale);
+            if (languages[i] == current)
+                selected = (int)i;
+        }
+    }
+    page.Choice(Str(IDS_DISPLAY_LANGUAGE), Str(IDS_DISPLAY_LANGUAGE_DESC), L"local_language_20_regular", names, selected,
+                [host, languages](int index)
+                {
+                    WCHAR list[LOCALE_NAME_MAX_LENGTH + 1] = L"";
+                    HRESULT result;
+                    LSTATUS status;
+                    int length;
+
+                    if (index < 0 || index >= (int)languages.size() || languages[index] == GetUserDefaultUILanguage())
+                        return;
+                    /* The windows already open keep their language until the restart */
+                    if (LCIDToLocaleName(MAKELCID(GetThreadUILanguage(), SORT_DEFAULT), list, LOCALE_NAME_MAX_LENGTH, 0))
+                        SetThreadPreferredUILanguages(MUI_LANGUAGE_NAME, list, NULL);
+                    ZeroMemory(list, sizeof(list));
+                    length = LCIDToLocaleName(MAKELCID(languages[index], SORT_DEFAULT), list, LOCALE_NAME_MAX_LENGTH, 0);
+                    if (length <= 0)
+                        return;
+                    status = RegSetKeyValueW(HKEY_CURRENT_USER, LANGUAGES_KEY, L"Languages", REG_MULTI_SZ, list,
+                                             (length + 1) * sizeof(WCHAR));
+                    result = status == ERROR_SUCCESS ? NtSetDefaultUILanguage(languages[index]) : HRESULT_FROM_WIN32(status);
+                    if (FAILED(result))
+                    {
+                        ShowError(host->Window(), status == ERROR_SUCCESS ? RtlNtStatusToDosError(result) : status);
+                        return;
+                    }
+                    PromptRestart(host->Window(), Str(IDS_RESTART_LANGUAGE));
+                });
+}
+
 void
 BuildLanguage(PageBuilder &page)
 {
     SettingsHost *host = page.Host;
     std::vector<std::wstring> layouts = page.Indexing ? std::vector<std::wstring>() : PreloadList();
-    WCHAR uiName[LOCALE_NAME_MAX_LENGTH] = L"", display[256] = L"";
     std::vector<std::pair<std::wstring, GEOID>> nations;
     std::vector<std::wstring> nationNames;
     GEOID geo = GetUserGeoID(GEOCLASS_NATION);
     int geoIndex = -1;
 
-    if (!page.Indexing && LCIDToLocaleName(MAKELCID(GetUserDefaultUILanguage(), SORT_DEFAULT), uiName,
-                                           _countof(uiName), 0))
-        GetLocaleInfoEx(uiName, LOCALE_SLOCALIZEDDISPLAYNAME, display, _countof(display));
     page.Group(Str(IDS_LANGUAGE));
-    page.Info(Str(IDS_DISPLAY_LANGUAGE), display, L"local_language_20_regular");
+    AddDisplayLanguage(page);
 
     page.Group(Str(IDS_REGION));
     if (!page.Indexing)

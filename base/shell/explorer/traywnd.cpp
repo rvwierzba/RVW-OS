@@ -2172,6 +2172,7 @@ class CTrayWindow :
     LNT_PANEL_ALIGNMENT m_DockAlign;
     BOOL m_DockFill;
     BOOL m_DockCustom;
+    BOOL m_DockFloatsAlways;
     BOOL m_TrayLeft;
     BOOL m_DockGlass;
     COLORREF m_DockTint;
@@ -2263,6 +2264,7 @@ public:
         m_DockAlign(LntPanelAlignCenter),
         m_DockFill(FALSE),
         m_DockCustom(FALSE),
+        m_DockFloatsAlways(FALSE),
         m_TrayLeft(FALSE),
         m_DockGlass(FALSE),
         m_DockTint(0),
@@ -4421,7 +4423,7 @@ ChangePos:
         m_Dock = FALSE;
         m_DockHeight = 0;
         m_DockAlign = LntPanelAlignCenter;
-        m_DockFill = m_DockCustom = m_TrayLeft = FALSE;
+        m_DockFill = m_DockCustom = m_DockFloatsAlways = m_TrayLeft = FALSE;
         if (m_PlasmaStyle && ShellActiveDock(&Layout))
         {
             m_Dock = TRUE;
@@ -4429,6 +4431,7 @@ ChangePos:
             m_DockAlign = Layout.Alignment;
             m_DockFill = Layout.LengthMode != LntPanelLengthFit;
             m_DockCustom = (Layout.Flags & LNT_PANEL_CUSTOMIZED) != 0;
+            m_DockFloatsAlways = (Layout.Flags & LNT_PANEL_FLOATS_ALWAYS) != 0;
         }
         m_TraySplit = m_Dock && ShellTrayPanelSplit();
         if (m_TraySplit && Engine->ActiveWidgetPanel(L"org.kde.plasma.systemtray", &Layout, &Panel) == S_OK)
@@ -4491,6 +4494,8 @@ ChangePos:
             return FALSE;
         if (m_DockFill)
             return TRUE;
+        if (m_DockFloatsAlways)
+            return FALSE;
         Touch.rcMonitor = m_TrayRects[m_Position];
         GetScreenRect(m_Monitor, &Touch.rcMonitor);
         Touch.Threshold = Touch.rcMonitor.bottom - DockScale(m_DockHeight) - 2 * DockGap();

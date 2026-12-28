@@ -91,7 +91,7 @@ function(bootloader_bcd_store _directory)
 ${_object}\\Description\",\"Type\",0x00010001,0x10200003
 ${_object}\\Elements\\11000001\",\"Element\",0x1,${BCD_LOADER_DEVICE}
 ${_object}\\Elements\\12000002\",\"Element\",,\"${BCD_LOADER_PATH}\"
-${_object}\\Elements\\12000004\",\"Element\",,\"LiberNT (screen boot log)\"
+${_object}\\Elements\\12000004\",\"Element\",,\"RVW OS (screen boot log)\"
 ${_object}\\Elements\\12000005\",\"Element\",,\"en-US\"
 ${_object}\\Elements\\16000009\",\"Element\",0x1,00
 ${_object}\\Elements\\16000060\",\"Element\",0x1,01
@@ -269,7 +269,7 @@ function(bootloader_media _target _directory _image)
             -P ${CMAKE_CURRENT_SOURCE_DIR}/medialist.cmake
         COMMAND native-mkisofs -quiet -o ${_image}
             -iso-level 4 -relaxed-filenames
-            -publisher "LiberNT Project" -preparer "LiberNT Project" -volid LiberNT -volset LiberNT
+            -publisher "RVW OS" -preparer "RVW OS" -volid RVW_OS -volset RVW_OS
             ${_bios_boot_options}
             -eltorito-platform efi -eltorito-boot efi/efisys.bin -no-emul-boot
             -hide boot.catalog
@@ -419,7 +419,7 @@ if(_standard_signature)
 ${_object}\\Description\",\"Type\",0x00010001,0x10200003
 ${_object}\\Elements\\11000001\",\"Element\",0x1,${BCD_BOOT_DEVICE}
 ${_object}\\Elements\\12000002\",\"Element\",,\"\\EFI\\LiberNT\\Boot\\${BOOTLOADER_OS_LOADER}\"
-${_object}\\Elements\\12000004\",\"Element\",,\"LiberNT (HTTP disk image)\"
+${_object}\\Elements\\12000004\",\"Element\",,\"RVW OS (HTTP disk image)\"
 ${_object}\\Elements\\12000005\",\"Element\",,\"en-US\"
 ${_object}\\Elements\\14000006\",\"Element\",0x10000,\"{6efb52bf-1766-41db-a6b3-0ee5eff72bd7}\"
 ${_object}\\Elements\\16000009\",\"Element\",0x1,00

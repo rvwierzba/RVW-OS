@@ -13,7 +13,7 @@
 #include <shobjidl.h>
 
 #define DIP(x) MulDiv((x), (int)Dpi, 96)
-#define GALLERY L"LiberNT wallpapers"
+#define GALLERY L"RVW OS wallpapers"
 #define CELL 121
 #define MAX_IMAGES 48
 

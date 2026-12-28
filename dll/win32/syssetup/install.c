@@ -62,7 +62,7 @@ FatalError(char *pszFmt,...)
     strcat(szBuffer, "\nRebooting now!");
     MessageBoxA(NULL,
                 szBuffer,
-                "LiberNT Setup",
+                "RVW OS Setup",
                 MB_OK);
 }
 

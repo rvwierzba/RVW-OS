@@ -5969,6 +5969,17 @@ TestGlobalThemePanel(VOID)
            Layout.Alignment == LntPanelAlignCenter && Layout.Height == 60,
        "The dock panel is location %d length %d alignment %d height %d\n", Layout.Location, Layout.LengthMode,
        Layout.Alignment, Layout.Height);
+    ok(!(Layout.Flags & LNT_PANEL_FLOATS_ALWAYS), "A dock that names no floating mode always floats\n");
+    WriteLayoutTheme(Root, L"org.lnttest.floats",
+                     "var dock = new Panel\ndock.location = \"bottom\"\ndock.lengthMode = \"fit\"\n"
+                     "dock.floating = \"always\"\ndock.height = 60\n");
+    SetGlobalThemeValue(L"org.lnttest.floats");
+    ZeroMemory(&Layout, sizeof(Layout));
+    Result = pPanel(&Layout);
+    ok(Result == S_OK && (Layout.Flags & LNT_PANEL_FLOATS_ALWAYS) && Layout.LengthMode == LntPanelLengthFit &&
+           Layout.Height == 60,
+       "The always floating dock gave 0x%lx flags 0x%lx length %d height %d\n", Result, Layout.Flags, Layout.LengthMode,
+       Layout.Height);
     SetGlobalThemeValue(L"org.lnttest.kickoff");
     ZeroMemory(&Layout, sizeof(Layout));
     Layout.Height = -1;
@@ -6047,6 +6058,88 @@ TestGlobalThemePanel(VOID)
                "A global theme without a layout script reported the system tray\n");
         }
     }
+    SetGlobalThemeValue(Had ? Saved : NULL);
+}
+
+static VOID SetSelectionValue(PCWSTR Name, PCWSTR Value);
+
+static VOID
+TestShippedRvw(VOID)
+{
+    typedef HRESULT(WINAPI * PFN_PANEL)(PLNT_PANEL_LAYOUT);
+    typedef HRESULT(WINAPI * PFN_MODE)(BOOL, PWSTR, UINT);
+    typedef HRESULT(WINAPI * PFN_OPEN)(PCWSTR, HLNTDECORATION *);
+    typedef VOID(WINAPI * PFN_CLOSE)(HLNTDECORATION);
+    typedef HRESULT(WINAPI * PFN_OPEN_WIDGETS)(HLNTWIDGETSTYLE *);
+    typedef VOID(WINAPI * PFN_CLOSE_WIDGETS)(HLNTWIDGETSTYLE);
+    typedef HRESULT(WINAPI * PFN_DARK)(HLNTWIDGETSTYLE);
+    static const struct
+    {
+        PCWSTR Theme;
+        PCWSTR Decoration;
+    } Themes[] = { { L"org.rvwos.light", L"rvw-light" }, { L"org.rvwos.dark", L"rvw-dark" } };
+    static const PCWSTR Buttons[] = { L"close", L"maximize", L"minimize", L"restore" };
+    HMODULE Engine = GetModuleHandleW(L"lnttheme.dll");
+    PFN_PANEL pPanel = (PFN_PANEL)GetProcAddress(Engine, "LntThemeGetActivePanelLayout");
+    PFN_MODE pMode = (PFN_MODE)GetProcAddress(Engine, "LntThemeGetModeTheme");
+    PFN_OPEN pOpen = (PFN_OPEN)GetProcAddress(Engine, "LntThemeOpenDecoration");
+    PFN_CLOSE pClose = (PFN_CLOSE)GetProcAddress(Engine, "LntThemeCloseDecoration");
+    PFN_OPEN_WIDGETS pOpenWidgets = (PFN_OPEN_WIDGETS)GetProcAddress(Engine, "LntThemeOpenActiveWidgetStyle");
+    PFN_CLOSE_WIDGETS pCloseWidgets = (PFN_CLOSE_WIDGETS)GetProcAddress(Engine, "LntThemeCloseWidgetStyle");
+    PFN_DARK pDark = (PFN_DARK)GetProcAddress(Engine, "LntThemeWidgetCaptionsDark");
+    WCHAR Saved[MAX_PATH], SavedDecoration[MAX_PATH], Path[MAX_PATH], Id[MAX_PATH];
+    LNT_PANEL_LAYOUT Layout;
+    HLNTDECORATION Decoration;
+    HLNTWIDGETSTYLE Style;
+    HRESULT Result;
+    BOOL Had, HadDecoration;
+
+    ok(pPanel && pMode && pOpen && pClose && pOpenWidgets && pCloseWidgets && pDark,
+       "lnttheme.dll misses a function\n");
+    if (!pPanel || !pMode || !pOpen || !pClose || !pOpenWidgets || !pCloseWidgets || !pDark)
+        return;
+    HadDecoration = ReadSelectionValue(LNT_THEME_VALUE_DECORATION, SavedDecoration, sizeof(SavedDecoration));
+    Had = ReadSelectionValue(LNT_THEME_VALUE_GLOBAL, Saved, sizeof(Saved));
+    for (UINT i = 0; i < _countof(Themes); i++)
+    {
+        SetGlobalThemeValue(Themes[i].Theme);
+        ZeroMemory(&Layout, sizeof(Layout));
+        Result = pPanel(&Layout);
+        ok(Result == S_OK && Layout.Location == LntPanelBottom && Layout.Alignment == LntPanelAlignCenter &&
+               Layout.LengthMode == LntPanelLengthFit && (Layout.Flags & LNT_PANEL_FLOATS_ALWAYS),
+           "The %ls dock gave 0x%lx location %d alignment %d length %d flags 0x%lx\n", Themes[i].Theme, Result,
+           Layout.Location, Layout.Alignment, Layout.LengthMode, Layout.Flags);
+        for (UINT Dark = 0; Dark < _countof(Themes); Dark++)
+        {
+            Id[0] = 0;
+            Result = pMode(Dark, Id, _countof(Id));
+            ok(Result == S_OK && !lstrcmpW(Id, Themes[Dark].Theme), "Mode %u of %ls gave 0x%lx '%ls'\n", Dark,
+               Themes[i].Theme, Result, Id);
+        }
+        for (UINT Button = 0; Button < _countof(Buttons); Button++)
+        {
+            wsprintfW(Id, L"%%SystemRoot%%\\Resources\\Themes\\KDE\\aurorae\\themes\\%s\\%s.svg",
+                      Themes[i].Decoration, Buttons[Button]);
+            ExpandEnvironmentStringsW(Id, Path, _countof(Path));
+            ok(GetFileAttributesW(Path) != INVALID_FILE_ATTRIBUTES, "The system misses %ls\n", Path);
+        }
+        Decoration = NULL;
+        Result = pOpen(Themes[i].Decoration, &Decoration);
+        ok(Result == S_OK && Decoration, "The %ls decoration returned 0x%lx\n", Themes[i].Decoration, Result);
+        if (Decoration)
+            pClose(Decoration);
+        SetSelectionValue(LNT_THEME_VALUE_DECORATION, Themes[i].Decoration);
+        Style = NULL;
+        Result = pOpenWidgets(&Style);
+        ok(Result == S_OK && Style, "No widget style opened for %ls: 0x%lx\n", Themes[i].Decoration, Result);
+        if (Style)
+        {
+            Result = pDark(Style);
+            ok(Result == (i ? S_OK : S_FALSE), "The dark captions of %ls gave 0x%lx\n", Themes[i].Decoration, Result);
+            pCloseWidgets(Style);
+        }
+    }
+    SetSelectionValue(LNT_THEME_VALUE_DECORATION, HadDecoration ? SavedDecoration : NULL);
     SetGlobalThemeValue(Had ? Saved : NULL);
 }
 
@@ -11164,6 +11257,7 @@ START_TEST(lnttheme)
     TestGlobalThemeLauncher();
     TestShellColors();
     TestGlobalThemePanel();
+    TestShippedRvw();
     TestLayoutChoice();
     TestSelectionChangeInRunningProcess();
     TestBreezeCaptionLayout();

@@ -15,4 +15,5 @@ BEGIN
     IDS_RECOVERY_RESTART     "Restart the service"
     IDS_RECOVERY_REBOOT      "Restart the computer"
     IDS_RECOVERY_RUN_COMMAND "Run the configured recovery program"
+    IDS_BOOT_DRIVER_DISABLED "RVW OS could not start last time because the driver %s stopped it (stop code 0x%08lX).\n\nRVW OS disabled the %s service so it could start. The devices that use this driver do not work until it is updated or removed.\n\nTo try the driver again, set the Start value of the service back to %lu."
 END

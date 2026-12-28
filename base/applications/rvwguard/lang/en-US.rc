@@ -1,0 +1,30 @@
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Antivirus"
+    IDS_PROTECTED "Your computer is protected"
+    IDS_DISABLED "Protection is off"
+    IDS_PREPARING "Getting your protection ready"
+    IDS_PREPARING_TEXT "RVW OS is downloading the virus signatures. It starts by itself as soon as there is an internet connection and takes a few minutes.\n\nSignatures updated: %s\nLast full scan: %s"
+    IDS_STATUS "New files in Downloads and on the desktop are checked automatically.\n\nSignatures updated: %s\nLast full scan: %s"
+    IDS_NEVER "never"
+    IDS_SCAN_FILES "Scan my files now"
+    IDS_SCAN_FOLDER "Scan a folder"
+    IDS_UPDATE "Update the signatures now"
+    IDS_TURN_OFF "Turn protection off"
+    IDS_TURN_ON "Turn protection on"
+    IDS_QUARANTINE "Open the quarantine"
+    IDS_SCANNING "Looking for viruses..."
+    IDS_UPDATING "Updating the signatures..."
+    IDS_CLEAN "No virus found"
+    IDS_FOUND "%lu threat(s) found and isolated"
+    IDS_FOUND_TEXT "%s\n\nThreat: %s\n\nIsolated files are in the quarantine and can no longer run."
+    IDS_FAILED "The scan could not finish"
+    IDS_FAILED_TEXT "Check your internet connection, so that RVW OS can download the signatures, and try again."
+    IDS_UPDATED "The signatures are up to date"
+    IDS_UPDATE_FAILED "The signatures could not be updated. Check your internet connection."
+    IDS_CHOOSE_FOLDER "Choose the folder to scan"
+    IDS_CONTEXT "Scan for viruses"
+    IDS_KEPT "%lu threat(s) found, but not every file could be isolated"
+END

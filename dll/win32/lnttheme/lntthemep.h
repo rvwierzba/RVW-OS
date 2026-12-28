@@ -72,6 +72,7 @@ HRESULT AuroraeChromeBarMetrics(AuroraeDecoration *Decoration, UINT Dpi, PINT Ba
 HRESULT AuroraeDrawPart(AuroraeDecoration *Decoration, HDC Dc, const LNT_MSSTYLES_PART *Part, const RECT *Rect,
                         const RECT *Clip);
 HRESULT AuroraeTextColor(AuroraeDecoration *Decoration, const LNT_MSSTYLES_PART *Part, COLORREF *Color);
+HRESULT AuroraeCaptionsDark(AuroraeDecoration *Decoration);
 HRESULT AuroraeFrameGlass(AuroraeDecoration *Decoration, BOOL Active, PLNT_FRAME_GLASS Glass);
 
 class Config

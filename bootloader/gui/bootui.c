@@ -12,6 +12,7 @@
 #include "bootui_font.h"
 #include "bootui_icons.h"
 #include "bootui_logo.h"
+#include <libernt/branding.h>
 
 #define BOOTUI_TEXT 0xF3F6F8
 #define BOOTUI_MUTED 0x9EABC3
@@ -358,12 +359,12 @@ BootUiBrand(VOID)
     ULONG Scale = BootUiHeight < 600 ? 2 : 1;
     ULONG Width = 48 / Scale, Height = 42 / Scale;
     ULONG Size = BootUiHeight < 600 ? 20 : 26;
-    ULONG TextWidth = BootUiTextWidth("LiberNT", Size, MAXULONG);
+    ULONG TextWidth = BootUiTextWidth(OS_BRAND_NAME_A, Size, MAXULONG);
     ULONG Left = (BootUiWidth - Width - 14 - TextWidth) / 2;
     ULONG Top = BootUiHeight < 600 ? 12 : 28;
     BootUiLogo(Left, Top, Scale);
     BootUiText(Left + Width + 14, Top + (Height - min(Height, Size)) / 2 - 1,
-               "LiberNT", Size, BOOTUI_TEXT, TextWidth, MAXULONG);
+               OS_BRAND_NAME_A, Size, BOOTUI_TEXT, TextWidth, MAXULONG);
 }
 
 static VOID

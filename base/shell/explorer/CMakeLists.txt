@@ -6,6 +6,7 @@ endif()
 
 list(APPEND SOURCE
     appbar.cpp
+    autopin.cpp
     host/autostart.cpp
     host/desktophost.cpp
     host/main.cpp

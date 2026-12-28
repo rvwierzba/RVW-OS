@@ -3764,13 +3764,13 @@ public:
             WCHAR Reason[256] = L"";
             DWORD Error = HRESULT_FACILITY(hr) == FACILITY_WIN32 ? HRESULT_CODE(hr) : ERROR_GEN_FAILURE;
             FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, NULL, Error, 0, Reason, _countof(Reason), NULL);
-            CStringW Message = L"The application could not be started.";
+            CStringW Message = ShellText(IDS_TF_START_FAILED);
             if (Reason[0])
             {
                 Message += L"\n\n";
                 Message += Reason;
             }
-            MessageBoxW(Message, L"Taskbar", MB_OK | MB_ICONERROR);
+            MessageBoxW(Message, ShellText(IDS_TF_TASKBAR), MB_OK | MB_ICONERROR);
         }
     }
 
@@ -4136,14 +4136,14 @@ public:
         {
             if (GetMenuItemCount(hMenu) > 0)
                 AppendMenuW(hMenu, MF_SEPARATOR, 0, NULL);
-            AppendMenuW(hMenu, MF_STRING, bPinned ? IDM_JUMP_UNPIN : IDM_JUMP_PIN, bPinned ? L"Unpin this program from taskbar" : L"Pin this program to taskbar");
+            AppendMenuW(hMenu, MF_STRING, bPinned ? IDM_JUMP_UNPIN : IDM_JUMP_PIN, bPinned ? ShellText(IDS_TF_UNPIN) : ShellText(IDS_TF_PIN));
         }
 
         if (Windows.GetCount() > 0)
         {
             if (GetMenuItemCount(hMenu) > 0)
                 AppendMenuW(hMenu, MF_SEPARATOR, 0, NULL);
-            AppendMenuW(hMenu, MF_STRING, IDM_JUMP_CLOSE, Windows.GetCount() > 1 ? L"Close all windows" : L"Close window");
+            AppendMenuW(hMenu, MF_STRING, IDM_JUMP_CLOSE, Windows.GetCount() > 1 ? ShellText(IDS_TF_CLOSE_WINDOWS) : ShellText(IDS_TF_CLOSE_WINDOW));
         }
         ShellFrame::SetMenuGlyph(hMenu, IDM_JUMP_PIN, FALSE, L"pin_16_regular");
         ShellFrame::SetMenuGlyph(hMenu, IDM_JUMP_UNPIN, FALSE, L"pin_off_16_regular");
@@ -4183,7 +4183,7 @@ public:
             else
             {
                 ERR("Taskbar %s failed for %S: %08lx\n", cmd == IDM_JUMP_PIN ? "pin" : "unpin", Target.GetString(), hr);
-                MessageBoxW(cmd == IDM_JUMP_PIN ? L"The app could not be pinned to the taskbar." : L"The app could not be unpinned from the taskbar.", L"Taskbar", MB_OK | MB_ICONERROR);
+                MessageBoxW(cmd == IDM_JUMP_PIN ? ShellText(IDS_TF_PIN_FAILED) : ShellText(IDS_TF_UNPIN_FAILED), ShellText(IDS_TF_TASKBAR), MB_OK | MB_ICONERROR);
             }
         }
         else if (cmd == IDM_JUMP_CLOSE)
@@ -4206,12 +4206,12 @@ public:
             return;
         TaskPreview_Hide();
         cWindows = CollectGroupWindows(TaskGroup, ahWnd, _countof(ahWnd));
-        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_CASCADE, L"Cascade");
-        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_STACKED, L"Show windows stacked");
-        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_SIDEBYSIDE, L"Show windows side by side");
-        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_MINIMIZE, L"Minimize all windows");
+        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_CASCADE, ShellText(IDS_TF_CASCADE));
+        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_STACKED, ShellText(IDS_TF_STACKED));
+        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_SIDEBYSIDE, ShellText(IDS_TF_SIDE_BY_SIDE));
+        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_MINIMIZE, ShellText(IDS_TF_MINIMIZE_ALL));
         AppendMenuW(hMenu, MF_SEPARATOR, 0, NULL);
-        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_CLOSE, L"Close all windows");
+        AppendMenuW(hMenu, MF_STRING, IDM_GROUP_CLOSE, ShellText(IDS_TF_CLOSE_WINDOWS));
         ShellFrame::SetMenuGlyph(hMenu, IDM_GROUP_CASCADE, FALSE, L"window_multiple_16_regular");
         ShellFrame::SetMenuGlyph(hMenu, IDM_GROUP_STACKED, FALSE, L"layout_row_two_16_regular");
         ShellFrame::SetMenuGlyph(hMenu, IDM_GROUP_SIDEBYSIDE, FALSE, L"layout_column_two_16_regular");

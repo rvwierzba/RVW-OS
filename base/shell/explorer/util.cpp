@@ -666,3 +666,33 @@ ShellDrawTrayGlyph(IN HDC hdc, IN const RECT *prc, IN UINT nIconId)
 {
     ShellDrawTrayGlyphEx(hdc, prc, nIconId, ShellTaskbarIsLight(), FALSE);
 }
+
+PCWSTR
+ShellText(UINT Id)
+{
+    static PWSTR Texts[IDS_TF_LAST - IDS_TF_FIRST + 1];
+    PWSTR *Slot, Text, Known;
+    PCWSTR Resource = NULL;
+    INT Length;
+
+    ATLASSERT(Id >= IDS_TF_FIRST && Id <= IDS_TF_LAST);
+    if (Id < IDS_TF_FIRST || Id > IDS_TF_LAST)
+        return L"";
+    Slot = &Texts[Id - IDS_TF_FIRST];
+    Known = (PWSTR)ReadPointerAcquire((PVOID const volatile *)Slot);
+    if (Known)
+        return Known;
+    Length = LoadStringW(hExplorerInstance, Id, (PWSTR)&Resource, 0);
+    if (Length <= 0)
+        return L"";
+    Text = (PWSTR)HeapAlloc(GetProcessHeap(), 0, (Length + 1) * sizeof(WCHAR));
+    if (!Text)
+        return L"";
+    CopyMemory(Text, Resource, Length * sizeof(WCHAR));
+    Text[Length] = UNICODE_NULL;
+    Known = (PWSTR)InterlockedCompareExchangePointer((PVOID volatile *)Slot, Text, NULL);
+    if (!Known)
+        return Text;
+    HeapFree(GetProcessHeap(), 0, Text);
+    return Known;
+}

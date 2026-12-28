@@ -1,0 +1,30 @@
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Antivírus"
+    IDS_PROTECTED "Seu computador está protegido"
+    IDS_DISABLED "A proteção está desligada"
+    IDS_PREPARING "Preparando a sua proteção"
+    IDS_PREPARING_TEXT "O RVW OS está baixando as vacinas. Isso começa sozinho assim que houver internet e leva alguns minutos.\n\nVacinas atualizadas: %s\nÚltima verificação completa: %s"
+    IDS_STATUS "Os arquivos novos em Downloads e na Área de Trabalho são verificados automaticamente.\n\nVacinas atualizadas: %s\nÚltima verificação completa: %s"
+    IDS_NEVER "nunca"
+    IDS_SCAN_FILES "Verificar meus arquivos agora"
+    IDS_SCAN_FOLDER "Verificar uma pasta"
+    IDS_UPDATE "Atualizar as vacinas agora"
+    IDS_TURN_OFF "Desligar a proteção"
+    IDS_TURN_ON "Ligar a proteção"
+    IDS_QUARANTINE "Abrir a quarentena"
+    IDS_SCANNING "Procurando vírus..."
+    IDS_UPDATING "Atualizando as vacinas..."
+    IDS_CLEAN "Nenhum vírus encontrado"
+    IDS_FOUND "%lu ameaça(s) encontrada(s) e isolada(s)"
+    IDS_FOUND_TEXT "%s\n\nAmeaça: %s\n\nOs arquivos isolados ficam na quarentena e não podem mais ser executados."
+    IDS_FAILED "A verificação não terminou"
+    IDS_FAILED_TEXT "Confira a conexão com a internet, para o RVW OS baixar as vacinas, e tente de novo."
+    IDS_UPDATED "As vacinas estão em dia"
+    IDS_UPDATE_FAILED "Não foi possível atualizar as vacinas. Confira a conexão com a internet."
+    IDS_CHOOSE_FOLDER "Escolha a pasta a verificar"
+    IDS_CONTEXT "Verificar se há vírus"
+    IDS_KEPT "%lu ameaça(s) encontrada(s), mas nem todos os arquivos puderam ser isolados"
+END

@@ -417,7 +417,9 @@ static const WCHAR *get_string_subst( const struct inf_file *file, const WCHAR *
     }
     if (j == strings_section->nb_lines || !line->nb_fields) goto not_found;
     field = &file->fields[line->first_field];
-    GetLocaleInfo(LOCALE_SYSTEM_DEFAULT, LOCALE_ILANGUAGE, Lang, sizeof(Lang)/sizeof(TCHAR)); // get the current system locale for translated strings
+    /* Setup configures an installed system from a running one whose language can differ */
+    if (GetEnvironmentVariable(TEXT("LIBERNT_INF_LANGUAGE"), Lang, sizeof(Lang)/sizeof(TCHAR)) != 4)
+        GetLocaleInfo(LOCALE_SYSTEM_DEFAULT, LOCALE_ILANGUAGE, Lang, sizeof(Lang)/sizeof(TCHAR)); // get the current system locale for translated strings
 
     strcpyW(StringLangId + 8, Lang + 2);
     // now you have e.g. Strings.07 for german neutral translations

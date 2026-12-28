@@ -9,9 +9,11 @@ PowerShell.x64
 VCRedist.x64
 VCRedist.x86
 WineMono.x86
-Chrome.x64
 Firefox.x64
-Steam.x64
+OnlyOffice.x64
+MPCHC.x64
+SevenZip.x64
+Antigravity.x64
 GJI.x64
 
 [Apps.arm64]
@@ -23,7 +25,6 @@ VCRedist.arm64
 VCRedist.x64
 VCRedist.x86
 WineMono.arm64
-Chrome.arm64
 Firefox.arm64
 GJI.x64
 
@@ -34,7 +35,6 @@ ICU.x86
 PowerShell.x86
 VCRedist.x86
 WineMono.x86
-Chrome.x86
 Firefox.x86
 
 [VCRedist.x64]
@@ -176,75 +176,92 @@ Arguments = "/install /quiet /norestart"
 Signer = "Microsoft Corporation"
 DetectRegistry = "SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\arm64", "Installed"
 
-[Chrome.x64]
-Name = "Google Chrome"
-Url = "https://dl.google.com/tag/s/appguid%%3D%%7B8A69D345-D564-463C-AFF1-A69D9E530F96%%7D%%26appname%%3DGoogle%%2520Chrome%%26needsadmin%%3Dprefers/chrome/install/ChromeStandaloneSetup64.exe"
-File = "ChromeStandaloneSetup64.exe"
-Type = "exe"
-Space = 1784
-Arguments = "/silent /install"
-Signer = "Google LLC"
-Detect = "%16422%\Google\Chrome\Application\chrome.exe"
-
-[Chrome.arm64]
-Name = "Google Chrome (ARM64)"
-Url = "https://dl.google.com/tag/s/appguid%%3D%%7B8A69D345-D564-463C-AFF1-A69D9E530F96%%7D%%26appname%%3DGoogle%%2520Chrome%%26needsadmin%%3Dprefers/chrome/install/ChromeStandaloneSetupArm64.exe"
-File = "ChromeStandaloneSetupArm64.exe"
-Type = "exe"
-Space = 1757
-Arguments = "/silent /install"
-Signer = "Google LLC"
-Detect = "%16422%\Google\Chrome\Application\chrome.exe"
-
-[Chrome.x86]
-Name = "Google Chrome"
-Url = "https://dl.google.com/tag/s/appguid%%3D%%7B8A69D345-D564-463C-AFF1-A69D9E530F96%%7D%%26appname%%3DGoogle%%2520Chrome%%26needsadmin%%3Dprefers/chrome/install/ChromeStandaloneSetup.exe"
-File = "ChromeStandaloneSetup.exe"
-Type = "exe"
-Space = 1584
-Arguments = "/silent /install"
-Signer = "Google LLC"
-Detect = "%16422%\Google\Chrome\Application\chrome.exe"
-
 [Firefox.x64]
 Name = "Mozilla Firefox"
 Url = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=en-US"
+Url.0416 = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=pt-BR"
+Url.0816 = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=pt-PT"
+Url.000a = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=es-ES"
+Url.080a = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=es-MX"
 File = "FirefoxSetup.exe"
 Type = "exe"
 Space = 447
 Arguments = "/S"
 Signer = "Mozilla Corporation"
 Detect = "%16422%\Mozilla Firefox\firefox.exe"
+Defaults = Firefox.Defaults
 
 [Firefox.arm64]
 Name = "Mozilla Firefox (ARM64)"
 Url = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64-aarch64&lang=en-US"
+Url.0416 = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64-aarch64&lang=pt-BR"
+Url.0816 = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64-aarch64&lang=pt-PT"
+Url.000a = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64-aarch64&lang=es-ES"
+Url.080a = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64-aarch64&lang=es-MX"
 File = "FirefoxSetup.exe"
 Type = "exe"
 Space = 419
 Arguments = "/S"
 Signer = "Mozilla Corporation"
 Detect = "%16422%\Mozilla Firefox\firefox.exe"
+Defaults = Firefox.Defaults
 
 [Firefox.x86]
 Name = "Mozilla Firefox"
 Url = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win&lang=en-US"
+Url.0416 = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win&lang=pt-BR"
+Url.0816 = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win&lang=pt-PT"
+Url.000a = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win&lang=es-ES"
+Url.080a = "https://download.mozilla.org/?product=firefox-latest-ssl&os=win&lang=es-MX"
 File = "FirefoxSetup.exe"
 Type = "exe"
 Space = 388
 Arguments = "/S"
 Signer = "Mozilla Corporation"
 Detect = "%16422%\Mozilla Firefox\firefox.exe"
+Defaults = Firefox.Defaults
 
-[Steam.x64]
-Name = "Steam"
-Url = "https://cdn.fastly.steamstatic.com/client/installer/SteamSetup.exe"
-File = "SteamSetup.exe"
+[OnlyOffice.x64]
+Name = "ONLYOFFICE Desktop Editors 9.4.0"
+Url = "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v9.4.0/DesktopEditors_x64.msi"
+File = "DesktopEditors_x64-9.4.0.msi"
+Type = "msi"
+Space = 1850
+Sha256 = "1db1d01eaeea7c494aca9bc5b853d1aaa376792e05408faf2533e72a5c67eae9"
+Detect = "%16422%\ONLYOFFICE\DesktopEditors\DesktopEditors.exe"
+Defaults = OnlyOffice.Defaults
+
+[MPCHC.x64]
+Name = "Media Player Classic - Home Cinema 2.8.7"
+Url = "https://github.com/clsid2/mpc-hc/releases/download/2.8.7.12/MPC-HC.2.8.7.12.x64.exe"
+File = "MPC-HC.2.8.7.12.x64.exe"
 Type = "exe"
-Space = 10
-Arguments = "/S"
-Signer = "Valve Corp."
-Detect = "%16422%\Steam\steam.exe"
+Space = 100
+Arguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+Sha256 = "bc970d2029d83e63c7e8ac1b7db216a73f39320efb186bd1ad6eae2d9917f929"
+Detect = "%16422%\MPC-HC\mpc-hc64.exe"
+Defaults = MPCHC.Defaults
+
+[SevenZip.x64]
+Name = "7-Zip 25.01"
+Url = "https://github.com/ip7z/7zip/releases/download/25.01/7z2501-x64.msi"
+File = "7z2501-x64.msi"
+Type = "msi"
+Space = 6
+Sha256 = "e7eb0b7ed5efa4e087b7b17f191797f7af5b7f442d1290c66f3a21777005ef57"
+Detect = "%16422%\7-Zip\7zFM.exe"
+Defaults = SevenZip.Defaults
+
+[Antigravity.x64]
+Name = "Google Antigravity (AI)"
+Url = "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.43.1-4643048328658944/windows-x64/Antigravity-x64.exe"
+File = "Antigravity-x64-2.43.1.exe"
+Type = "exe"
+Space = 900
+; The switches of both installer kinds that Google has used; each one ignores those of the other
+Arguments = "/S /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /MERGETASKS=!runcode"
+Signer = "Google LLC"
+Detect = "%16412%\Programs\Antigravity\Antigravity.exe"
 
 [GJI.x64]
 Name = "Google Japanese Input"
@@ -256,3 +273,154 @@ Arguments = "/silent /install"
 Signer = "Google LLC"
 Detect = "%16426%\Google\Google Japanese Input\GoogleIMEJaConverter.exe"
 Languages = 0411
+
+; What each program opens once it is installed. The commands hold the program path, not a class the installer writes.
+[Firefox.Defaults]
+AddReg = Firefox.Defaults.Reg
+
+[Firefox.Defaults.Reg]
+HKLM,"SOFTWARE\Classes\RVWOS.Web","",0x00000000,"Web page"
+HKLM,"SOFTWARE\Classes\RVWOS.Web\DefaultIcon","",0x00020000,"%16422%\Mozilla Firefox\firefox.exe,0"
+HKLM,"SOFTWARE\Classes\RVWOS.Web\shell\open\command","",0x00020000,"""%16422%\Mozilla Firefox\firefox.exe"" -osint -url ""%%1"""
+HKLM,"SOFTWARE\Classes\.htm","",0x00000000,"RVWOS.Web"
+HKLM,"SOFTWARE\Classes\.html","",0x00000000,"RVWOS.Web"
+HKLM,"SOFTWARE\Classes\.xhtml","",0x00000000,"RVWOS.Web"
+HKLM,"SOFTWARE\Classes\.shtml","",0x00000000,"RVWOS.Web"
+HKLM,"SOFTWARE\Classes\.webp","",0x00000000,"RVWOS.Web"
+HKLM,"SOFTWARE\Classes\.svg","",0x00000000,"RVWOS.Web"
+HKLM,"SOFTWARE\Classes\.pdf","",0x00000000,"RVWOS.Web"
+HKLM,"SOFTWARE\Classes\http\shell\open\command","",0x00020000,"""%16422%\Mozilla Firefox\firefox.exe"" -osint -url ""%%1"""
+HKLM,"SOFTWARE\Classes\http\DefaultIcon","",0x00020000,"%16422%\Mozilla Firefox\firefox.exe,0"
+HKLM,"SOFTWARE\Classes\https\shell\open\command","",0x00020000,"""%16422%\Mozilla Firefox\firefox.exe"" -osint -url ""%%1"""
+HKLM,"SOFTWARE\Classes\https\DefaultIcon","",0x00020000,"%16422%\Mozilla Firefox\firefox.exe,0"
+
+[MPCHC.Defaults]
+AddReg = MPCHC.Defaults.Reg
+
+[MPCHC.Defaults.Reg]
+HKLM,"SOFTWARE\Classes\RVWOS.Audio","",0x00000000,"Audio"
+HKLM,"SOFTWARE\Classes\RVWOS.Audio\DefaultIcon","",0x00020000,"%11%\shell32.dll,-225"
+HKLM,"SOFTWARE\Classes\RVWOS.Audio\shell\open\command","",0x00020000,"""%16422%\MPC-HC\mpc-hc64.exe"" ""%%1"""
+HKLM,"SOFTWARE\Classes\RVWOS.Video","",0x00000000,"Video"
+HKLM,"SOFTWARE\Classes\RVWOS.Video\DefaultIcon","",0x00020000,"%11%\shell32.dll,-224"
+HKLM,"SOFTWARE\Classes\RVWOS.Video\shell\open\command","",0x00020000,"""%16422%\MPC-HC\mpc-hc64.exe"" ""%%1"""
+HKLM,"SOFTWARE\Classes\.mp3","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.mp3","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.wav","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.wav","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.wma","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.wma","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.m4a","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.m4a","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.aac","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.aac","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.flac","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.flac","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.ogg","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.ogg","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.oga","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.oga","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.opus","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.opus","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.mid","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.mid","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.midi","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.midi","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.ape","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.ape","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.ac3","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.ac3","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.dts","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.dts","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.mka","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.mka","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.aif","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.aif","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.aiff","",0x00000000,"RVWOS.Audio"
+HKLM,"SOFTWARE\Classes\.aiff","PerceivedType",0x00000000,"audio"
+HKLM,"SOFTWARE\Classes\.mp4","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.mp4","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.mkv","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.mkv","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.avi","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.avi","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.wmv","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.wmv","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.mov","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.mov","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.mpg","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.mpg","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.mpeg","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.mpeg","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.m4v","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.m4v","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.webm","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.webm","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.flv","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.flv","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.ts","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.ts","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.m2ts","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.m2ts","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.vob","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.vob","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.3gp","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.3gp","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.ogv","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.ogv","PerceivedType",0x00000000,"video"
+HKLM,"SOFTWARE\Classes\.divx","",0x00000000,"RVWOS.Video"
+HKLM,"SOFTWARE\Classes\.divx","PerceivedType",0x00000000,"video"
+
+[OnlyOffice.Defaults]
+AddReg = OnlyOffice.Defaults.Reg
+
+[OnlyOffice.Defaults.Reg]
+HKLM,"SOFTWARE\Classes\RVWOS.Document","",0x00000000,"Document"
+HKLM,"SOFTWARE\Classes\RVWOS.Document\DefaultIcon","",0x00020000,"%16422%\ONLYOFFICE\DesktopEditors\DesktopEditors.exe,0"
+HKLM,"SOFTWARE\Classes\RVWOS.Document\shell\open\command","",0x00020000,"""%16422%\ONLYOFFICE\DesktopEditors\DesktopEditors.exe"" ""%%1"""
+HKLM,"SOFTWARE\Classes\.doc","",0x00000000,"RVWOS.Document"
+HKLM,"SOFTWARE\Classes\.docx","",0x00000000,"RVWOS.Document"
+HKLM,"SOFTWARE\Classes\.docm","",0x00000000,"RVWOS.Document"
+HKLM,"SOFTWARE\Classes\.dot","",0x00000000,"RVWOS.Document"
+HKLM,"SOFTWARE\Classes\.dotx","",0x00000000,"RVWOS.Document"
+HKLM,"SOFTWARE\Classes\.odt","",0x00000000,"RVWOS.Document"
+HKLM,"SOFTWARE\Classes\.rtf","",0x00000000,"RVWOS.Document"
+HKLM,"SOFTWARE\Classes\RVWOS.Spreadsheet","",0x00000000,"Spreadsheet"
+HKLM,"SOFTWARE\Classes\RVWOS.Spreadsheet\DefaultIcon","",0x00020000,"%16422%\ONLYOFFICE\DesktopEditors\DesktopEditors.exe,0"
+HKLM,"SOFTWARE\Classes\RVWOS.Spreadsheet\shell\open\command","",0x00020000,"""%16422%\ONLYOFFICE\DesktopEditors\DesktopEditors.exe"" ""%%1"""
+HKLM,"SOFTWARE\Classes\.xls","",0x00000000,"RVWOS.Spreadsheet"
+HKLM,"SOFTWARE\Classes\.xlsx","",0x00000000,"RVWOS.Spreadsheet"
+HKLM,"SOFTWARE\Classes\.xlsm","",0x00000000,"RVWOS.Spreadsheet"
+HKLM,"SOFTWARE\Classes\.xlt","",0x00000000,"RVWOS.Spreadsheet"
+HKLM,"SOFTWARE\Classes\.xltx","",0x00000000,"RVWOS.Spreadsheet"
+HKLM,"SOFTWARE\Classes\.ods","",0x00000000,"RVWOS.Spreadsheet"
+HKLM,"SOFTWARE\Classes\.csv","",0x00000000,"RVWOS.Spreadsheet"
+HKLM,"SOFTWARE\Classes\RVWOS.Presentation","",0x00000000,"Presentation"
+HKLM,"SOFTWARE\Classes\RVWOS.Presentation\DefaultIcon","",0x00020000,"%16422%\ONLYOFFICE\DesktopEditors\DesktopEditors.exe,0"
+HKLM,"SOFTWARE\Classes\RVWOS.Presentation\shell\open\command","",0x00020000,"""%16422%\ONLYOFFICE\DesktopEditors\DesktopEditors.exe"" ""%%1"""
+HKLM,"SOFTWARE\Classes\.ppt","",0x00000000,"RVWOS.Presentation"
+HKLM,"SOFTWARE\Classes\.pptx","",0x00000000,"RVWOS.Presentation"
+HKLM,"SOFTWARE\Classes\.pptm","",0x00000000,"RVWOS.Presentation"
+HKLM,"SOFTWARE\Classes\.pps","",0x00000000,"RVWOS.Presentation"
+HKLM,"SOFTWARE\Classes\.ppsx","",0x00000000,"RVWOS.Presentation"
+HKLM,"SOFTWARE\Classes\.pot","",0x00000000,"RVWOS.Presentation"
+HKLM,"SOFTWARE\Classes\.potx","",0x00000000,"RVWOS.Presentation"
+HKLM,"SOFTWARE\Classes\.odp","",0x00000000,"RVWOS.Presentation"
+
+[SevenZip.Defaults]
+AddReg = SevenZip.Defaults.Reg
+
+[SevenZip.Defaults.Reg]
+HKLM,"SOFTWARE\Classes\RVWOS.Archive","",0x00000000,"Archive"
+HKLM,"SOFTWARE\Classes\RVWOS.Archive\DefaultIcon","",0x00020000,"%16422%\7-Zip\7zFM.exe,0"
+HKLM,"SOFTWARE\Classes\RVWOS.Archive\shell\open\command","",0x00020000,"""%16422%\7-Zip\7zFM.exe"" ""%%1"""
+HKLM,"SOFTWARE\Classes\.rar","",0x00000000,"RVWOS.Archive"
+HKLM,"SOFTWARE\Classes\.7z","",0x00000000,"RVWOS.Archive"
+HKLM,"SOFTWARE\Classes\.tar","",0x00000000,"RVWOS.Archive"
+HKLM,"SOFTWARE\Classes\.gz","",0x00000000,"RVWOS.Archive"
+HKLM,"SOFTWARE\Classes\.tgz","",0x00000000,"RVWOS.Archive"
+HKLM,"SOFTWARE\Classes\.bz2","",0x00000000,"RVWOS.Archive"
+HKLM,"SOFTWARE\Classes\.xz","",0x00000000,"RVWOS.Archive"
+HKLM,"SOFTWARE\Classes\.zst","",0x00000000,"RVWOS.Archive"
+HKLM,"SOFTWARE\Classes\.lzh","",0x00000000,"RVWOS.Archive"
+HKLM,"SOFTWARE\Classes\.arj","",0x00000000,"RVWOS.Archive"

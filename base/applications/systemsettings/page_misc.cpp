@@ -950,7 +950,7 @@ BuildUpdate(PageBuilder &page)
 
     page.Group(Str(IDS_UPDATE_OPTIONS));
     page.Toggle(Str(IDS_UPDATE_AUTOMATIC), Str(IDS_UPDATE_AUTOMATIC_DESC), L"arrow_sync_20_regular",
-                ReadDword(HKEY_LOCAL_MACHINE, UPDATE_KEY, L"Enabled", 1) != 0,
+                ReadDword(HKEY_LOCAL_MACHINE, UPDATE_KEY, L"Enabled", 0) != 0,
                 [host](int on)
                 {
                     if (!WriteDword(HKEY_LOCAL_MACHINE, UPDATE_KEY, L"Enabled", on != 0))

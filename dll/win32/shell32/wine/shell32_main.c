@@ -2329,8 +2329,8 @@ INT_PTR CALLBACK AboutAuthorsDlgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM
 }
 
 #ifdef __LIBERNT__
-#define ABOUT_BAND_EDGE  RGB(198, 212, 223)
-#define ABOUT_BAND_NOTE  RGB(58, 64, 66)
+#define ABOUT_BAND_EDGE RGB(16, 20, 30)
+#define ABOUT_BAND_NOTE RGB(166, 178, 196)
 
 static HFONT AboutCreateBandFont(HDC hdc, INT CapHeight, INT Weight)
 {

@@ -11,7 +11,7 @@ BEGIN
     BEGIN
         MENUITEM "", -1, MFT_SEPARATOR
         MENUITEM "Auto organi&zar", FCIDM_SHVIEW_AUTOARRANGE
-        MENUITEM "Align to &Grid", FCIDM_SHVIEW_ALIGNTOGRID
+        MENUITEM "Alinhar à &grade", FCIDM_SHVIEW_ALIGNTOGRID
     END
 END
 
@@ -32,7 +32,7 @@ BEGIN
         BEGIN
             MENUITEM "", -1, MFT_SEPARATOR
             MENUITEM "Auto organi&zar", FCIDM_SHVIEW_AUTOARRANGE
-            MENUITEM "Align to &Grid", FCIDM_SHVIEW_ALIGNTOGRID
+            MENUITEM "Alinhar à &grade", FCIDM_SHVIEW_ALIGNTOGRID
         END
         MENUITEM "&Atualizar", FCIDM_SHVIEW_REFRESH
         MENUITEM "", -1, MFT_SEPARATOR
@@ -51,11 +51,11 @@ BEGIN
     MENUITEM "Co&lar\tCtrl+V", FCIDM_SHVIEW_INSERT
     MENUITEM "C&olar atalho", FCIDM_SHVIEW_INSERTLINK // FIXME: accelerator might not match with Windows
     MENUITEM SEPARATOR
-    MENUITEM "Copy to &folder...", FCIDM_SHVIEW_COPYTO
+    MENUITEM "Copiar para a &pasta...", FCIDM_SHVIEW_COPYTO
     MENUITEM "Mo&ve to folder...", FCIDM_SHVIEW_MOVETO
     MENUITEM SEPARATOR
     MENUITEM "Select &all\tCtrl+A", FCIDM_SHVIEW_SELECTALL
-    MENUITEM "&Invert Selection", FCIDM_SHVIEW_INVERTSELECTION
+    MENUITEM "&Inverter seleção", FCIDM_SHVIEW_INVERTSELECTION
 END
 
 /* shellview item menu */
@@ -66,7 +66,7 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "C&ortar", IDM_CUT
         MENUITEM "&Copiar", IDM_COPY
-        MENUITEM "Paste", IDM_INSERT
+        MENUITEM "Colar", IDM_INSERT
         MENUITEM SEPARATOR
         MENUITEM "Criar a&talho", IDM_CREATELINK
         MENUITEM "E&xcluir", IDM_DELETE
@@ -80,11 +80,11 @@ IDM_DRAGFILE MENU
 BEGIN
     POPUP ""
     BEGIN
-        MENUITEM "&Copy here", IDM_COPYHERE
-        MENUITEM "&Move here", IDM_MOVEHERE
-        MENUITEM "Create &shortcuts here", IDM_LINKHERE
+        MENUITEM "&Copiar aqui", IDM_COPYHERE
+        MENUITEM "&Mover para cá", IDM_MOVEHERE
+        MENUITEM "Criar &atalhos aqui", IDM_LINKHERE
         MENUITEM SEPARATOR
-        MENUITEM "Cancel", 0
+        MENUITEM "Cancelar", 0
     END
 END
 
@@ -102,11 +102,11 @@ BEGIN
     BEGIN
         POPUP "&View", IDM_VIEW_MENU
         BEGIN
-            MENUITEM "&Large Icons", IDM_LARGE_ICONS
-            MENUITEM "&Small Icons", IDM_SMALL_ICONS
+            MENUITEM "Ícones &grandes", IDM_LARGE_ICONS
+            MENUITEM "Ícones &pequenos", IDM_SMALL_ICONS
         END
-        MENUITEM "&Open Folder", IDM_OPEN_FOLDER
-        MENUITEM "&Show Text", IDM_SHOW_TEXT
+        MENUITEM "&Abrir pasta", IDM_OPEN_FOLDER
+        MENUITEM "&Mostrar texto", IDM_SHOW_TEXT
     END
 END
 
@@ -159,7 +159,7 @@ BEGIN
     LTEXT "", IDC_ABOUT_VERSION, 35, 65, 250, 10, SS_NOPREFIX
     LTEXT "Copyright 2026 LiberNT Team", IDC_STATIC, 35, 75, 200, 10
     LTEXT "", IDC_ABOUT_OTHERSTUFF, 35, 90, 180, 20, SS_NOPREFIX
-    LTEXT "Esta versão do LiberNT está registrado para:", IDC_ABOUT_REG_TO, 35, 115, 180, 10
+    LTEXT "Esta versão do RVW OS está registrado para:", IDC_ABOUT_REG_TO, 35, 115, 180, 10
     LTEXT "", IDC_ABOUT_REG_USERNAME, 45, 125, 180, 10, SS_NOPREFIX
     LTEXT "", IDC_ABOUT_REG_ORGNAME, 45, 135, 180, 10, SS_NOPREFIX
     LTEXT "", IDC_STATIC, 35, 147, 235, 1, SS_ETCHEDHORZ
@@ -173,7 +173,7 @@ IDD_ABOUT_AUTHORS DIALOGEX 35, 90, 235, 85
 STYLE DS_SHELLFONT | WS_CHILD
 FONT 8, "MS Shell Dlg"
 BEGIN
-    LTEXT "LiberNT foi disponibilizado por:", IDC_STATIC, 0, 0, 180, 10
+    LTEXT "RVW OS foi disponibilizado por:", IDC_STATIC, 0, 0, 180, 10
     LISTBOX IDC_ABOUT_AUTHORS_LISTBOX, 0, 10, 165, 75
 END
 
@@ -183,7 +183,7 @@ CAPTION "Run"
 FONT 8, "MS Shell Dlg"
 BEGIN
     ICON "", IDC_RUNDLG_ICON, 7, 11, 18, 20, WS_VISIBLE
-    LTEXT "Digite o nome do programa, pasta, documento, ou endereço Internet, que o LiberNT irá abrí-lo para você.", 12289, 36, 11, 185, 18
+    LTEXT "Digite o nome do programa, pasta, documento, ou endereço Internet, que o RVW OS irá abrí-lo para você.", 12289, 36, 11, 185, 18
     LTEXT "&Abrir:", 12305, 7, 39, 24, 10
     CONTROL "", IDC_RUNDLG_EDITPATH, "COMBOBOX", WS_TABSTOP | WS_GROUP | WS_VSCROLL | WS_VISIBLE | CBS_AUTOHSCROLL | CBS_DROPDOWN, 36, 37, 184, 100
     DEFPUSHBUTTON "OK", IDOK, 62, 70, 50, 14
@@ -307,7 +307,7 @@ BEGIN
     EDITTEXT 14001, 77, 10, 152, 10, ES_LEFT | ES_READONLY | NOT WS_BORDER
     LTEXT "Descrição:", 14002, 10, 27, 45, 10
     EDITTEXT 14003, 77, 27, 152, 10, ES_LEFT | ES_READONLY | NOT WS_BORDER
-    LTEXT "Copyright:", 14004, 10, 46, 66, 10
+    LTEXT "Direitos autorais:", 14004, 10, 46, 66, 10
     EDITTEXT 14005, 77, 46, 152, 10, ES_LEFT | ES_READONLY | NOT WS_BORDER
     GROUPBOX "Outras informações de versão", 14006, 6, 70, 222, 115
     LTEXT "Nome do item:", 14007, 13, 82, 50, 10
@@ -342,7 +342,7 @@ BEGIN
     EDITTEXT 14007, 110, 103, 86, 10, ES_LEFT | ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP | ES_AUTOHSCROLL
     EDITTEXT 14008, 197, 103, 33, 10, ES_LEFT | ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP | ES_AUTOHSCROLL
     CONTROL "", 14015, "Static", SS_OWNERDRAW, 70, 116, 100, 40
-    CTEXT "Drive %c", 14009, 95, 162, 50, 10
+    CTEXT "Unidade %c", 14009, 95, 162, 50, 10
     PUSHBUTTON "Limpeza de &Disco", 14010, 160, 159, 70, 15
     LTEXT "", -1, 8, 176, 223, 1, SS_ETCHEDHORZ | WS_CHILD | WS_VISIBLE
     CHECKBOX "Comprimir drive para ganhar espaço em disco", 14011, 8, 190, 222, 10, WS_DISABLED
@@ -383,7 +383,7 @@ BEGIN
     ICON IDI_SHELL_SECURITY, -1, 7, 7, 21, 20
     LTEXT "Qual conta de usuário você deseja usar para executar este programa?", -1, 32, 12, 200, 16
     AUTORADIOBUTTON "Usuário Atual %s", IDC_RUNAS_CURRENT, 7, 35, 226, 10, WS_GROUP
-    AUTOCHECKBOX "&Protect my computer and data from unauthorized program activity\n\nThis option can prevent computer viruses from harming your computer or personal data, but selecting it might cause the program to function improperly.", IDC_RUNAS_SAFER, 18, 50, 210, 62, WS_DISABLED | WS_TABSTOP | BS_MULTILINE | BS_TOP
+    AUTOCHECKBOX "&Proteger meu computador e meus dados contra atividades de programas não autorizadas\n\nEsta opção pode impedir que vírus danifiquem o computador ou seus dados pessoais, mas selecioná-la pode fazer o programa funcionar incorretamente.", IDC_RUNAS_SAFER, 18, 50, 210, 62, WS_DISABLED | WS_TABSTOP | BS_MULTILINE | BS_TOP
     AUTORADIOBUTTON "O seguinte usuário:", IDC_RUNAS_OTHER, 7, 110, 226, 10
     LTEXT "Nome do usuário:", -1, 18, 124, 54, 10
     COMBOBOX IDC_RUNAS_NAME, 75, 122, 134, 40, CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_VISIBLE | WS_TABSTOP
@@ -432,16 +432,16 @@ BEGIN
     GROUPBOX "Tarefas", -1, 7, 10, 249, 40
     CONTROL "", IDC_FOLDER_OPTIONS_TASKICON, "Static", SS_ICON | WS_CHILD | WS_VISIBLE, 14, 20, 21, 20
     AUTORADIOBUTTON "Exibir tarefas comuns em &pastas", IDC_FOLDER_OPTIONS_COMMONTASKS, 40, 20, 210, 10, WS_TABSTOP | WS_GROUP //FIXME: accelerator collision &P
-    AUTORADIOBUTTON "Usar pastas cláss&icas do LiberNT", IDC_FOLDER_OPTIONS_CLASSICFOLDERS, 40, 32, 210, 10
-    GROUPBOX "Browse folders", -1, 7, 60, 249, 40, WS_TABSTOP
+    AUTORADIOBUTTON "Usar pastas cláss&icas do RVW OS", IDC_FOLDER_OPTIONS_CLASSICFOLDERS, 40, 32, 210, 10
+    GROUPBOX "Procurar pastas", -1, 7, 60, 249, 40, WS_TABSTOP
     CONTROL "", IDC_FOLDER_OPTIONS_FOLDERICON, "Static", SS_ICON | WS_CHILD | WS_VISIBLE, 14, 70, 21, 20
     AUTORADIOBUTTON "Abrir novas pastas na mes&ma janela", IDC_FOLDER_OPTIONS_SAMEWINDOW, 40, 70, 210, 10, WS_TABSTOP | WS_GROUP
     AUTORADIOBUTTON "Abrir novas pastas em &janelas independentes", IDC_FOLDER_OPTIONS_OWNWINDOW, 40, 82, 210, 10
-    GROUPBOX "Click items as follows", -1, 7, 110, 249, 64
+    GROUPBOX "Clicar em itens da seguinte forma", -1, 7, 110, 249, 64
     CONTROL "", IDC_FOLDER_OPTIONS_CLICKICON, "Static", SS_ICON | WS_CHILD | WS_VISIBLE, 14, 120, 21, 20
     AUTORADIOBUTTON "Clique único para abrir um item (apontar para &selecionar)", IDC_FOLDER_OPTIONS_SINGLECLICK, 40, 120, 210, 10, WS_TABSTOP | WS_GROUP
     AUTORADIOBUTTON "Clique &duplo para abrir um item (clique único para selecionar)", IDC_FOLDER_OPTIONS_DOUBLECLICK, 40, 156, 210, 10
-    AUTORADIOBUTTON "Underline icon titles consistent with my &browser", IDC_FOLDER_OPTIONS_ULBROWSER, 50, 132, 200, 10, WS_TABSTOP | WS_GROUP
+    AUTORADIOBUTTON "Sublinhar títulos de ícones conforme o meu na&vegador", IDC_FOLDER_OPTIONS_ULBROWSER, 50, 132, 200, 10, WS_TABSTOP | WS_GROUP
     AUTORADIOBUTTON "Sublinhar títulos de ícones somente quando a&pontados", IDC_FOLDER_OPTIONS_ULPOINT, 50, 144, 200, 10 //FIXME: accelerator collision &P
     PUSHBUTTON "&Restaurar Padrões", IDC_FOLDER_OPTIONS_RESTORE, 167, 178, 90, 14
 END
@@ -481,31 +481,31 @@ END
 
 IDD_CONFIRM_FILE_REPLACE DIALOGEX 0, 0, 282, 143
 STYLE DS_SHELLFONT | DS_MODALFRAME | DS_SETFOREGROUND | DS_CENTER | WS_POPUPWINDOW | WS_VISIBLE | WS_CAPTION
-CAPTION "Confirm File Replace"
+CAPTION "Confirmar substituição de arquivo"
 FONT 8, "MS Shell Dlg"
 BEGIN
     DEFPUSHBUTTON "&Yes", IDYES, 20, 122, 60, 14
-    PUSHBUTTON "Yes to &All", 12807, 85, 122, 60, 14
+    PUSHBUTTON "Sim para &todos", 12807, 85, 122, 60, 14
     PUSHBUTTON "&No", IDNO, 150, 122, 60, 14
-    PUSHBUTTON "Cancel", IDCANCEL, 215, 122, 60, 14
+    PUSHBUTTON "Cancelar", IDCANCEL, 215, 122, 60, 14
     ICON 146, -1, 11, 10, 21, 20, SS_REALSIZECONTROL
-    LTEXT "This folder already contains a file named '%2'.", 12291, 44, 10, 231, 22, SS_NOPREFIX
-    LTEXT "This folder already contains a read-only file named '%2'.", 12292, 41, 10, 222, 22, SS_NOPREFIX
-    LTEXT "This folder already contains a system file named '%2'.", 12293, 41, 10, 222, 22, SS_NOPREFIX
-    LTEXT "Would you like to replace the existing file", -1, 44, 35, 228, 10, SS_NOPREFIX
-    LTEXT "(unknown date and size)", 12302, 79, 51, 198, 20, SS_NOPREFIX
+    LTEXT "Esta pasta já contém um arquivo chamado '%2'.", 12291, 44, 10, 231, 22, SS_NOPREFIX
+    LTEXT "Esta pasta já contém um arquivo somente leitura chamado '%2'.", 12292, 41, 10, 222, 22, SS_NOPREFIX
+    LTEXT "Esta pasta já contém um arquivo de sistema chamado '%2'.", 12293, 41, 10, 222, 22, SS_NOPREFIX
+    LTEXT "Deseja substituir o arquivo existente", -1, 44, 35, 228, 10, SS_NOPREFIX
+    LTEXT "(data e tamanho desconhecidos)", 12302, 79, 51, 198, 20, SS_NOPREFIX
     ICON "", 12300, 50, 49, 21, 20, SS_REALSIZECONTROL
-    LTEXT "with this one?", -1, 44, 75, 228, 10, SS_NOPREFIX
-    LTEXT "(unknown date and size)", 12303, 79, 91, 198, 20, SS_NOPREFIX
+    LTEXT "por este?", -1, 44, 75, 228, 10, SS_NOPREFIX
+    LTEXT "(data e tamanho desconhecidos)", 12303, 79, 91, 198, 20, SS_NOPREFIX
     ICON "", 12301, 50, 89, 21, 20, SS_REALSIZECONTROL
 END
 
 IDD_AUTOPLAY1 DIALOGEX 0, 0, 227, 218
 STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUPWINDOW | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CAPTION
-CAPTION "AutoPlay"
+CAPTION "Reprodução Automática"
 FONT 8, "MS Shell Dlg"
 BEGIN
-    LTEXT "&Selecione um tipo de conteúdo e escolha uma ação para o LiberNT executar automaticamente, quando esse tipo for usado neste dispositivo:", 1000, 7, 7, 215, 20
+    LTEXT "&Selecione um tipo de conteúdo e escolha uma ação para o RVW OS executar automaticamente, quando esse tipo for usado neste dispositivo:", 1000, 7, 7, 215, 20
     CONTROL "", 1001, "COMBOBOXEX32", WS_TABSTOP | 0x00000043, 7, 27, 212, 200
     GROUPBOX "Acções", -1, 7, 45, 212, 146
     AUTORADIOBUTTON "Selecione uma ação &para efetuar:", 1005, 14, 54, 202, 10, WS_GROUP
@@ -516,64 +516,64 @@ END
 
 IDD_MIXED_CONTENT1 DIALOGEX 0, 0, 227, 207
 STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUPWINDOW | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CAPTION
-CAPTION "Mixed Content"
+CAPTION "Conteúdo misto"
 FONT 8, "MS Shell Dlg"
 BEGIN
     ICON "", 1000, 5, 7, 21, 20
-    LTEXT "This disk or device contains more than one type of content.", 1001, 32, 7, 191, 20
-    LTEXT "What do you want LiberNT to do?", 1002, 32, 31, 188, 8
+    LTEXT "Este disco ou dispositivo contém mais de um tipo de conteúdo.", 1001, 32, 7, 191, 20
+    LTEXT "O que você deseja que o RVW OS faça?", 1002, 32, 31, 188, 8
     CONTROL "", 1003, "SYSLISTVIEW32", WS_BORDER | WS_TABSTOP | 0x0000C04D, 32, 43, 188, 139
     DEFPUSHBUTTON "OK", IDOK, 96, 186, 60, 14
-    PUSHBUTTON "Cancel", IDCANCEL, 160, 186, 60, 14
+    PUSHBUTTON "Cancelar", IDCANCEL, 160, 186, 60, 14
 END
 
 IDD_MIXED_CONTENT2 DIALOGEX 0, 0, 227, 206
 STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUPWINDOW | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CAPTION
-CAPTION "Mixed Content"
+CAPTION "Conteúdo misto"
 FONT 8, "MS Shell Dlg"
 BEGIN
     ICON "", 1000, 5, 7, 21, 20
-    LTEXT "LiberNT can perform the same action each time you insert a disk or connect a device with this kind of file:", 1001, 30, 7, 193, 20
+    LTEXT "O RVW OS pode executar a mesma ação sempre que você inserir um disco ou conectar um dispositivo com este tipo de arquivo:", 1001, 30, 7, 193, 20
     ICON "", 1005, 32, 27, 11, 10, SS_REALSIZECONTROL
     EDITTEXT 1006, 49, 28, 177, 14, ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP
-    LTEXT "What do you want LiberNT to do?", 1002, 32, 41, 190, 8
+    LTEXT "O que você deseja que o RVW OS faça?", 1002, 32, 41, 190, 8
     CONTROL "", 1003, "SYSLISTVIEW32", WS_BORDER | WS_TABSTOP | 0x0000C04D, 32, 55, 188, 112
-    AUTOCHECKBOX "Always do the selected action.", 1004, 32, 171, 190, 10
+    AUTOCHECKBOX "Sempre executar a ação selecionada.", 1004, 32, 171, 190, 10
     DEFPUSHBUTTON "OK", IDOK, 96, 185, 60, 14
     PUSHBUTTON "Cancelar", IDCANCEL, 160, 185, 60, 14
 END
 
 IDD_AUTOPLAY2 DIALOGEX 0, 0, 227, 181
 STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUPWINDOW | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CAPTION
-CAPTION "Autoplay"
+CAPTION "Reprodução Automática"
 FONT 8, "MS Shell Dlg"
 BEGIN
     ICON "", 1000, 5, 7, 21, 20
-    LTEXT "LiberNT can perform the same action each time you connect this device.", 1001, 32, 7, 190, 22
-    LTEXT "&What do you want LiberNT to do?", 1002, 32, 31, 190, 8
+    LTEXT "O RVW OS pode executar a mesma ação sempre que você conectar este dispositivo.", 1001, 32, 7, 190, 22
+    LTEXT "&O que você deseja que o RVW OS faça?", 1002, 32, 31, 190, 8
     CONTROL "", 1003, "SYSLISTVIEW32", WS_BORDER | WS_TABSTOP | 0x0000C04D, 32, 43, 187, 96
-    AUTOCHECKBOX "&Always perform the selected action", 1004, 32, 143, 190, 8
+    AUTOCHECKBOX "&Sempre executar a ação selecionada", 1004, 32, 143, 190, 8
     DEFPUSHBUTTON "OK", IDOK, 94, 160, 60, 14
     PUSHBUTTON "Cancelar", IDCANCEL, 159, 160, 60, 14
 END
 
 IDD_FORMAT_DRIVE DIALOGEX 50, 50, 184, 218
 STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CONTEXTHELP | WS_POPUPWINDOW | WS_VISIBLE | WS_CAPTION
-CAPTION "Format"
+CAPTION "Formatar"
 FONT 8, "MS Shell Dlg"
 BEGIN
     DEFPUSHBUTTON "&Iniciar", IDOK, 53, 198, 60, 14
     PUSHBUTTON "&Fechar", IDCANCEL, 118, 198, 60, 14
     LTEXT "Ca&pacidade:", -1, 7, 6, 169, 9
     COMBOBOX 28673, 7, 17, 170, 200, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-    LTEXT "&File system", -1, 7, 35, 170, 9
+    LTEXT "Sistema de &arquivos", -1, 7, 35, 170, 9
     COMBOBOX 28677, 7, 46, 170, 200, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     CONTROL "", 28678, "MSCTLS_PROGRESS32", 0, 7, 181, 170, 8
-    LTEXT "&Allocation unit size", -1, 7, 64, 170, 9
+    LTEXT "&Tamanho da unidade de alocação", -1, 7, 64, 170, 9
     COMBOBOX 28680, 7, 75, 170, 200, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-    LTEXT "Volume &label", -1, 7, 93, 170, 9
+    LTEXT "&Rótulo do volume", -1, 7, 93, 170, 9
     EDITTEXT 28679, 7, 103, 170, 13, ES_AUTOHSCROLL
-    GROUPBOX "Format &options", 4610, 7, 121, 170, 49
+    GROUPBOX "&Opções de formatação", 4610, 7, 121, 170, 49
     AUTOCHECKBOX "Forma&tação Rápida", 28674, 16, 135, 155, 10
     AUTOCHECKBOX "&Habilitar Compressão", 28675, 16, 152, 155, 10
     CONTROL "", 30000, "STATIC", SS_ICON | WS_TABSTOP | SS_CENTERIMAGE | SS_NOTIFY, 7, 198, 15, 14
@@ -598,10 +598,10 @@ STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CONTEXTHELP | WS_POPUPWINDOW | WS_VISIBL
 CAPTION "Alterar Ícone"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
-    LTEXT "Look for icons in this file:", -1, 7, 7, 179, 10
+    LTEXT "Procurar ícones neste arquivo:", -1, 7, 7, 179, 10
     EDITTEXT IDC_EDIT_PATH, 7, 17, 123, 14, ES_AUTOHSCROLL
     PUSHBUTTON "Procurar...", IDC_BUTTON_PATH, 135, 17, 50, 14
-    LTEXT "Select an icon from the list below:", -1, 7, 36, 179, 10
+    LTEXT "Selecione um ícone na lista abaixo:", -1, 7, 36, 179, 10
     LISTBOX IDC_PICKICON_LIST, 7, 47, 181, 122, LBS_OWNERDRAWFIXED | LBS_NOINTEGRALHEIGHT | LBS_MULTICOLUMN | LBS_DISABLENOSCROLL | WS_HSCROLL | WS_TABSTOP
     DEFPUSHBUTTON "OK", IDOK, 81, 179, 50, 14
     PUSHBUTTON "Cancelar", IDCANCEL, 135, 179, 50, 14
@@ -609,7 +609,7 @@ END
 
 IDD_NOOPEN DIALOGEX 0, 0, 240, 75
 STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
-CAPTION "Caution"
+CAPTION "Cuidado"
 FONT 8, "MS Shell Dlg"
 BEGIN
     ICON IDI_SHELL_SYSTEM_FILE, IDI_SHELL_SYSTEM_FILE, 5, 5, 21, 20
@@ -622,88 +622,88 @@ Are you sure you want to open this file?", IDC_STATIC, 35, 5, 230, 60
 END
 
 IDD_NEWEXTENSION DIALOGEX 0, 0, 260, 75
-CAPTION "Create New Extension"
+CAPTION "Criar nova extensão"
 STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 FONT 8, "MS Shell Dlg"
 BEGIN
-    LTEXT "&File Extension:", -1, 10, 10, 85, 14
+    LTEXT "&Extensão do arquivo:", -1, 10, 10, 85, 14
     EDITTEXT IDC_NEWEXT_EDIT, 105, 8, 60, 14
     PUSHBUTTON "<< Ad&vanced", IDC_NEWEXT_ADVANCED, 185, 8, 65, 15
-    LTEXT "&Associated File Type:", IDC_NEWEXT_ASSOC, 10, 34, 85, 14
+    LTEXT "&Tipo de arquivo associado:", IDC_NEWEXT_ASSOC, 10, 34, 85, 14
     COMBOBOX IDC_NEWEXT_COMBOBOX, 105, 32, 145, 120, CBS_AUTOHSCROLL | CBS_DROPDOWNLIST | WS_VSCROLL | WS_GROUP | WS_TABSTOP
     DEFPUSHBUTTON "OK", IDOK, 125, 55, 60, 14
-    PUSHBUTTON "Cancel", IDCANCEL, 190, 55, 60, 14
+    PUSHBUTTON "Cancelar", IDCANCEL, 190, 55, 60, 14
 END
 
 IDD_EDITTYPE DIALOG 0, 0, 225, 190
-CAPTION "Edit File Type"
+CAPTION "Editar tipo de arquivo"
 STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 FONT 8, "MS Shell Dlg"
 BEGIN
     ICON "", IDC_EDITTYPE_ICON, 5, 8, 20, 20
     EDITTEXT IDC_EDITTYPE_TEXT, 30, 10, 115, 14, ES_AUTOHSCROLL
-    PUSHBUTTON "Change &Icon...", IDC_EDITTYPE_CHANGE_ICON, 150, 10, 70, 14
-    LTEXT "&Actions:", -1, 5, 37, 70, 10
+    PUSHBUTTON "Alterar í&cone...", IDC_EDITTYPE_CHANGE_ICON, 150, 10, 70, 14
+    LTEXT "&Ações:", -1, 5, 37, 70, 10
     LISTBOX IDC_EDITTYPE_LISTBOX, 5, 50, 140, 60, LBS_NOINTEGRALHEIGHT | LBS_HASSTRINGS | LBS_OWNERDRAWFIXED | LBS_NOTIFY | WS_VSCROLL | WS_TABSTOP
     PUSHBUTTON "&New...", IDC_EDITTYPE_NEW, 150, 50, 70, 14
     PUSHBUTTON "&Edit...", IDC_EDITTYPE_EDIT_BUTTON, 150, 65, 70, 14
     PUSHBUTTON "&Remove", IDC_EDITTYPE_REMOVE, 150, 80, 70, 14
-    PUSHBUTTON "&Set Default", IDC_EDITTYPE_SET_DEFAULT, 150, 95, 70, 14
-    AUTOCHECKBOX "Confirm &open after download", IDC_EDITTYPE_CONFIRM_OPEN, 5, 115, 150, 14
-    AUTOCHECKBOX "Al&ways show extension", IDC_EDITTYPE_SHOW_EXT, 5, 130, 150, 14
-    AUTOCHECKBOX "&Browse in same window", IDC_EDITTYPE_SAME_WINDOW, 5, 145, 150, 14
+    PUSHBUTTON "&Definir padrão", IDC_EDITTYPE_SET_DEFAULT, 150, 95, 70, 14
+    AUTOCHECKBOX "Confirmar &abertura após o download", IDC_EDITTYPE_CONFIRM_OPEN, 5, 115, 150, 14
+    AUTOCHECKBOX "Sempre mostrar a e&xtensão", IDC_EDITTYPE_SHOW_EXT, 5, 130, 150, 14
+    AUTOCHECKBOX "&Procurar na mesma janela", IDC_EDITTYPE_SAME_WINDOW, 5, 145, 150, 14
     DEFPUSHBUTTON "OK", IDOK, 95, 170, 60, 14
-    PUSHBUTTON "Cancel", IDCANCEL, 160, 170, 60, 14
+    PUSHBUTTON "Cancelar", IDCANCEL, 160, 170, 60, 14
 END
 
 IDD_ACTION DIALOG 0, 0, 225, 95
-CAPTION "New Action"
+CAPTION "Nova ação"
 STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 FONT 8, "MS Shell Dlg"
 BEGIN
-    LTEXT "&Action:", -1, 5, 7, 150, 10
+    LTEXT "&Ação:", -1, 5, 7, 150, 10
     EDITTEXT IDC_ACTION_ACTION, 5, 20, 150, 14, ES_AUTOHSCROLL
-    LTEXT "App&lication used to perform action:", -1, 5, 42, 150, 10
+    LTEXT "Aplicativo usado para e&xecutar a ação:", -1, 5, 42, 150, 10
     EDITTEXT IDC_ACTION_APP, 5, 55, 150, 14, ES_AUTOHSCROLL
     PUSHBUTTON "B&rowse...", IDC_ACTION_BROWSE, 160, 60, 60, 14
-    AUTOCHECKBOX "&Use DDE", IDC_ACTION_USE_DDE, 10, 75, 103, 14
+    AUTOCHECKBOX "&Usar DDE", IDC_ACTION_USE_DDE, 10, 75, 103, 14
     DEFPUSHBUTTON "OK", IDOK, 160, 20, 60, 14
-    PUSHBUTTON "Cancel", IDCANCEL, 160, 40, 60, 14
+    PUSHBUTTON "Cancelar", IDCANCEL, 160, 40, 60, 14
 END
 
 IDD_FOLDER_CUSTOMIZE DIALOGEX 0, 0, 240, 220
-CAPTION "Customize"
+CAPTION "Personalizar"
 STYLE DS_SHELLFONT | WS_CHILD | WS_CAPTION
 FONT 8, "MS Shell Dlg"
 BEGIN
-    GROUPBOX "What kind of folder do you want?", IDC_STATIC, 5, 5, 230, 65, WS_TABSTOP
-    LTEXT "Use this &folder type as a template:", IDC_STATIC, 15, 20, 210, 12
+    GROUPBOX "Que tipo de pasta você deseja?", IDC_STATIC, 5, 5, 230, 65, WS_TABSTOP
+    LTEXT "Usar este tipo de &pasta como modelo:", IDC_STATIC, 15, 20, 210, 12
     COMBOBOX IDC_FOLDERCUST_COMBOBOX, 15, 35, 210, 300, CBS_HASSTRINGS | CBS_AUTOHSCROLL | CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-    AUTOCHECKBOX "Also apply this template to all &subfolders", IDC_FOLDERCUST_CHECKBOX, 15, 50, 210, 15
-    GROUPBOX "Folder pictures", IDC_STATIC, 5, 75, 230, 85, WS_TABSTOP
-    LTEXT "For Thumbnails view, you can put a picture on this folder to remind you of the contents.", IDC_STATIC, 15, 87, 115, 33
-    PUSHBUTTON "Choose &Picture...", IDC_FOLDERCUST_CHOOSE_PIC, 15, 120, 115, 15
-    PUSHBUTTON "&Restore Default", IDC_FOLDERCUST_RESTORE_DEFAULTS, 15, 139, 115, 15
-    LTEXT "Preview:", IDC_STATIC, 139, 85, 81, 11
+    AUTOCHECKBOX "Aplicar também este modelo a todas as &subpastas", IDC_FOLDERCUST_CHECKBOX, 15, 50, 210, 15
+    GROUPBOX "Imagens da pasta", IDC_STATIC, 5, 75, 230, 85, WS_TABSTOP
+    LTEXT "No modo Miniaturas, você pode colocar uma imagem nesta pasta para lembrar o conteúdo dela.", IDC_STATIC, 15, 87, 115, 33
+    PUSHBUTTON "Escolher &imagem...", IDC_FOLDERCUST_CHOOSE_PIC, 15, 120, 115, 15
+    PUSHBUTTON "&Restaurar padrão", IDC_FOLDERCUST_RESTORE_DEFAULTS, 15, 139, 115, 15
+    LTEXT "Visualização:", IDC_STATIC, 139, 85, 81, 11
     CONTROL "", IDC_FOLDERCUST_PREVIEW_BITMAP, "STATIC", SS_BITMAP | WS_GROUP, 150, 100, 60, 60
-    GROUPBOX "Folder icons", IDC_STATIC, 5, 165, 230, 50, WS_TABSTOP
-    LTEXT "For all views except Thumbnails, you can change the standard ""folder"" icon to another icon.", IDC_STATIC, 15, 175, 210, 25
+    GROUPBOX "Ícones da pasta", IDC_STATIC, 5, 165, 230, 50, WS_TABSTOP
+    LTEXT "Em todos os modos, exceto Miniaturas, você pode trocar o ícone ""pasta"" padrão por outro ícone.", IDC_STATIC, 15, 175, 210, 25
     ICON 0, IDC_FOLDERCUST_ICON, 175, 194, 32, 30
-    PUSHBUTTON "Change &Icon...", IDC_FOLDERCUST_CHANGE_ICON, 15, 195, 75, 15
+    PUSHBUTTON "Alterar í&cone...", IDC_FOLDERCUST_CHANGE_ICON, 15, 195, 75, 15
 END
 
 IDD_LINK_PROBLEM DIALOGEX 0, 0, 250, 140
-CAPTION "Problem with Shortcut"
+CAPTION "Problema com o atalho"
 STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 FONT 8, "MS Shell Dlg"
 BEGIN
     ICON 0, IDC_LINK_PROBLEM_ICON, 5, 5, 0, 0
-    LTEXT "The item '%s' that this shortcut refers to has been changed or moved, so this shortcut will no longer work properly.", IDC_LINK_PROBLEM_LABEL1, 35, 5, 210, 35
-    LTEXT "Nearest match based on name, type, size, and date:", IDC_LINK_PROBLEM_LABEL2, 35, 45, 210, 35
-    LTEXT "Do you want to fix this shortcut to point to this target or do you just want to delete it?", -1, 35, 85, 210, 30
-    DEFPUSHBUTTON "&Fix it", IDOK, 55, 120, 60, 15, WS_DISABLED
-    PUSHBUTTON "&Delete it", IDYES, 120, 120, 60, 15
-    PUSHBUTTON "Cancel", IDCANCEL, 185, 120, 60, 15
+    LTEXT "O item '%s' a que este atalho se refere foi alterado ou movido, portanto o atalho não funcionará mais corretamente.", IDC_LINK_PROBLEM_LABEL1, 35, 5, 210, 35
+    LTEXT "Correspondência mais próxima com base em nome, tipo, tamanho e data:", IDC_LINK_PROBLEM_LABEL2, 35, 45, 210, 35
+    LTEXT "Deseja corrigir este atalho para apontar para este destino ou apenas excluí-lo?", -1, 35, 85, 210, 30
+    DEFPUSHBUTTON "&Corrigir", IDOK, 55, 120, 60, 15, WS_DISABLED
+    PUSHBUTTON "&Excluir", IDYES, 120, 120, 60, 15
+    PUSHBUTTON "Cancelar", IDCANCEL, 185, 120, 60, 15
 END
 
 STRINGTABLE
@@ -722,9 +722,9 @@ BEGIN
     IDS_SHV_COLUMN_CATEGORY "Categoria"
     IDS_SHV_COLUMN_DELFROM "Local de origem"
     IDS_SHV_COLUMN_DELDATE "Data apagado"
-    IDS_SHV_COLUMN_FONTTYPE "Fonttype"
+    IDS_SHV_COLUMN_FONTTYPE "Tipo de fonte"
     IDS_SHV_COLUMN_WORKGROUP "Grupo de Trabalho"
-    IDS_SHV_COLUMN_NETLOCATION "Network Location"
+    IDS_SHV_COLUMN_NETLOCATION "Local de Rede"
     IDS_FILETYPE_JPG "Arquivo JPG"
     IDS_FILETYPE_PNG "Arquivo PNG"
     IDS_SHV_COLUMN_DOCUMENTS "Documentos"
@@ -739,16 +739,16 @@ BEGIN
 
     /* special folders */
     IDS_DESKTOP "Área de Trabalho"
-    IDS_MYCOMPUTER "Meu Computador"
+    IDS_MYCOMPUTER "Este Computador"
     IDS_RECYCLEBIN_FOLDER_NAME "Lixeira"
     IDS_CONTROLPANEL "Painel de Controle"
     IDS_ADMINISTRATIVETOOLS "Ferramentas Administrativas"
 
     /* special folders descriptions */
-    IDS_ADMINISTRATIVETOOLS_DESCRIPTION "Configure administrative settings for your computer."
-    IDS_FOLDER_OPTIONS_DESCRIPTION "Customize the display of files and folders and change file associations."
-    IDS_FONTS_DESCRIPTION "Add, change, and manage fonts on your computer."
-    IDS_PRINTERS_DESCRIPTION "Shows installed printers and fax printers and helps you add new ones."
+    IDS_ADMINISTRATIVETOOLS_DESCRIPTION "Define configurações administrativas do computador."
+    IDS_FOLDER_OPTIONS_DESCRIPTION "Personaliza a exibição de arquivos e pastas e altera associações de arquivos."
+    IDS_FONTS_DESCRIPTION "Adiciona, altera e gerencia as fontes do computador."
+    IDS_PRINTERS_DESCRIPTION "Mostra as impressoras e os aparelhos de fax instalados e ajuda a adicionar novos."
 
     /* About shell dialog version string */
     IDS_ABOUT_VERSION_STRING "Versão %S (%S)"
@@ -765,75 +765,75 @@ BEGIN
     IDS_DELETE "E&xcluir"
     IDS_PROPERTIES "Propriedades"
     IDS_CUT "C&ortar"
-    IDS_RESTORE "Restore"
+    IDS_RESTORE "Restaurar"
     IDS_FORMATDRIVE "Formatar..."
     IDS_RENAME "Renomear"
     IDS_PASTE "Inserir"
-    IDS_EJECT "Eject"
-    IDS_DISCONNECT "Disconnect"
-    IDS_OPENFILELOCATION "Open f&ile location"
+    IDS_EJECT "Ejetar"
+    IDS_DISCONNECT "Desconectar"
+    IDS_OPENFILELOCATION "Abrir &local do arquivo"
     IDS_SENDTO_MENU "Se&nd To"
     IDS_COPYASPATHMENU "Copiar como caminho"
 
-    IDS_MOVEERRORTITLE "Error Moving File or Folder"
-    IDS_COPYERRORTITLE "Error Copying File or Folder"
-    IDS_MOVEERRORSAMEFOLDER "Cannot move '%s': The destination folder is the same as the source folder."
-    IDS_MOVEERRORSAME "Cannot move '%s': The source and destination file names are the same."
-    IDS_COPYERRORSAME "Cannot copy '%s': The source and destination file names are the same."
-    IDS_MOVEERRORSUBFOLDER "Cannot move '%s': The destination folder is a subfolder of the source folder."
-    IDS_COPYERRORSUBFOLDER "Cannot copy '%s': The destination folder is a subfolder of the source folder."
-    IDS_MOVEERROR "Cannot move '%s': %s"
-    IDS_COPYERROR "Cannot copy '%s': %s"
+    IDS_MOVEERRORTITLE "Erro ao mover arquivo ou pasta"
+    IDS_COPYERRORTITLE "Erro ao copiar arquivo ou pasta"
+    IDS_MOVEERRORSAMEFOLDER "Não é possível mover '%s': a pasta de destino é a mesma que a pasta de origem."
+    IDS_MOVEERRORSAME "Não é possível mover '%s': os nomes de arquivo de origem e de destino são iguais."
+    IDS_COPYERRORSAME "Não é possível copiar '%s': os nomes de arquivo de origem e de destino são iguais."
+    IDS_MOVEERRORSUBFOLDER "Não é possível mover '%s': a pasta de destino é uma subpasta da pasta de origem."
+    IDS_COPYERRORSUBFOLDER "Não é possível copiar '%s': a pasta de destino é uma subpasta da pasta de origem."
+    IDS_MOVEERROR "Não é possível mover '%s': %s"
+    IDS_COPYERROR "Não é possível copiar '%s': %s"
 
     IDS_CREATEFILE_DENIED "Não foi possível criar o ficheiro %1"
     IDS_CREATEFILE_CAPTION "Erro ao criar o ficheiro"
-    IDS_CREATEFOLDER_DENIED "Unable to create the folder '%1'"
-    IDS_CREATEFOLDER_CAPTION "Unable to create folder"
+    IDS_CREATEFOLDER_DENIED "Não é possível criar a pasta '%1'"
+    IDS_CREATEFOLDER_CAPTION "Não é possível criar a pasta"
     IDS_DELETEITEM_CAPTION "Confirmar exclusão de arquivo"
     IDS_DELETEFOLDER_CAPTION "Confirmar exclusão de pasta"
     IDS_DELETEITEM_TEXT "Você tem certeza que deseja excluir '%1'?"
     IDS_DELETEMULTIPLE_TEXT "Você tem certeza que deseja excluir estes %1 arquivos?"
     IDS_DELETESELECTED_TEXT "Você tem certeza que deseja excluir o(s) arquivo(s) selecionado(s)?"
-    IDS_TRASHITEM_TEXT "Are you sure that you want to send '%1' to the Recycle Bin?"
-    IDS_TRASHFOLDER_TEXT "Are you sure that you want to send '%1' and all its contents to the Recycle Bin?"
-    IDS_TRASHMULTIPLE_TEXT "Are you sure that you want to send these %1 items to the Recycle Bin?"
-    IDS_CANTTRASH_TEXT "The item '%1' can't be sent to Recycle Bin. Do you want to delete it instead?"
-    IDS_OVERWRITEFILE_TEXT "This folder already contains a file called '%1'.\n\nDo you want to replace it?"
+    IDS_TRASHITEM_TEXT "Tem certeza de que deseja enviar '%1' para a Lixeira?"
+    IDS_TRASHFOLDER_TEXT "Tem certeza de que deseja enviar '%1' e todo o seu conteúdo para a Lixeira?"
+    IDS_TRASHMULTIPLE_TEXT "Tem certeza de que deseja enviar estes %1 itens para a Lixeira?"
+    IDS_CANTTRASH_TEXT "O item '%1' não pode ser enviado para a Lixeira. Deseja excluí-lo?"
+    IDS_OVERWRITEFILE_TEXT "Esta pasta já contém um arquivo chamado '%1'.\n\nDeseja substituí-lo?"
     IDS_OVERWRITEFILE_CAPTION "Confirmar sobreescrever arquivo"
-    IDS_OVERWRITEFOLDER_TEXT "This folder already contains a folder named '%1'.\n\nIf the files in the destination folder have the same names as files in the\nselected folder they will be replaced. Do you still want to move or copy\nthe folder?"
+    IDS_OVERWRITEFOLDER_TEXT "Esta pasta já contém uma pasta chamada '%1'.\n\nSe os arquivos na pasta de destino tiverem os mesmos nomes dos arquivos da\npasta selecionada, eles serão substituídos. Ainda deseja mover ou copiar\na pasta?"
 
-    IDS_FILEOOP_COPYING "Copying..."
-    IDS_FILEOOP_MOVING "Moving..."
-    IDS_FILEOOP_DELETING "Deleting..."
-    IDS_FILEOOP_FROM_TO "From %1 to %2"
-    IDS_FILEOOP_FROM "From %1"
-    IDS_FILEOOP_PREFLIGHT "Preflight"
+    IDS_FILEOOP_COPYING "Copiando..."
+    IDS_FILEOOP_MOVING "Movendo..."
+    IDS_FILEOOP_DELETING "Excluindo..."
+    IDS_FILEOOP_FROM_TO "De %1 para %2"
+    IDS_FILEOOP_FROM "De %1"
+    IDS_FILEOOP_PREFLIGHT "Preparando"
 
     /* message box strings */
     IDS_RESTART_TITLE "Reiniciar"
-    IDS_RESTART_PROMPT "Você quer simular a reinicialização do LiberNT?"
+    IDS_RESTART_PROMPT "Você quer simular a reinicialização do RVW OS?"
     IDS_SHUTDOWN_TITLE "Desligar"
     IDS_SHUTDOWN_PROMPT "Você quer finalizar a sessão?"
 
     /* Format Dialog Strings */
-    IDS_FORMAT_TITLE "Format Local Disk"
-    IDS_FORMAT_WARNING "WARNING: Formatting will erase ALL data on this disk.\nTo format the disk, click OK. To quit, click CANCEL."
-    IDS_FORMAT_COMPLETE "Format Complete."
+    IDS_FORMAT_TITLE "Formatar disco local"
+    IDS_FORMAT_WARNING "AVISO: a formatação apagará TODOS os dados deste disco.\nPara formatar o disco, clique em OK. Para sair, clique em CANCELAR."
+    IDS_FORMAT_COMPLETE "Formatação concluída."
 
     /* Warning format system drive dialog strings */
-    IDS_NO_FORMAT_TITLE "Cannot format this volume"
-    IDS_NO_FORMAT "This volume cannot be formatted! It contains important system files in order for LiberNT to run."
+    IDS_NO_FORMAT_TITLE "Não é possível formatar este volume"
+    IDS_NO_FORMAT "Este volume não pode ser formatado! Ele contém arquivos de sistema importantes para que o RVW OS funcione."
 
     /* Run File dialog */
-    IDS_RUNDLG_ERROR "Unable to display Run File dialog box (internal error)"
-    IDS_RUNDLG_BROWSE_ERROR "Unable to display Browse dialog box (internal error)"
+    IDS_RUNDLG_ERROR "Não é possível exibir a caixa de diálogo Executar (erro interno)"
+    IDS_RUNDLG_BROWSE_ERROR "Não é possível exibir a caixa de diálogo Procurar (erro interno)"
     IDS_RUNDLG_BROWSE_CAPTION "Procurar"
     IDS_RUNDLG_BROWSE_FILTER "Arquivos Executáveis (*.exe)\0*.exe\0Todos os arquivos (*.*)\0*.*\0"
 
     /* Shortcut property sheet */
-    IDS_SHORTCUT_RUN_NORMAL "Normal window"
-    IDS_SHORTCUT_RUN_MIN "Minimized"
-    IDS_SHORTCUT_RUN_MAX "Maximized"
+    IDS_SHORTCUT_RUN_NORMAL "Janela normal"
+    IDS_SHORTCUT_RUN_MIN "Minimizada"
+    IDS_SHORTCUT_RUN_MAX "Maximizada"
 
     /* Shell folder path default values. See also: dll/win32/userenv/lang */
     IDS_PROGRAMS "Menu Iniciar\\Programas"
@@ -847,8 +847,8 @@ BEGIN
     IDS_MYVIDEO "Meus Vídeos"
     IDS_DESKTOPDIRECTORY "Área de Trabalho"
     IDS_NETHOOD "NetHood"
-    IDS_TEMPLATES "Templates"
-    IDS_APPDATA "Application Data"
+    IDS_TEMPLATES "Modelos"
+    IDS_APPDATA "Dados de Aplicativos"
     IDS_PRINTHOOD "PrintHood"
     IDS_LOCAL_APPDATA "Configurações locais\\Dados de aplicativos"
     IDS_INTERNET_CACHE "Configurações locais\\Temporary Internet Files"
@@ -863,17 +863,17 @@ BEGIN
     IDS_COMMON_PICTURES "Documentos\\Minhas Imagens"
     IDS_COMMON_VIDEO "Documentos\\Meus Vídeos"
     IDS_CDBURN_AREA "Configurações locais\\Dados de aplicativos\\Microsoft\\CD Burning"
-    IDS_NETWORKPLACE "Meus Locais de Rede"
+    IDS_NETWORKPLACE "Rede"
 
     IDS_NEWFOLDER "Nova Pasta"
-    IDS_NEWITEMFORMAT "New %s"
+    IDS_NEWITEMFORMAT "Novo(a) %s"
 
     IDS_DRIVE_FIXED "Disco Local"
     IDS_DRIVE_CDROM "CD Drive"
     IDS_DRIVE_NETWORK "Disco de Rede"
     IDS_DRIVE_FLOPPY "3.5 Floppy"
-    IDS_DRIVE_REMOVABLE "Removable Disk"
-    IDS_FS_UNKNOWN "Unknown"
+    IDS_DRIVE_REMOVABLE "Disco Removível"
+    IDS_FS_UNKNOWN "Desconhecido"
     IDS_FOLDER_DOWNLOADS "Downloads"
     IDS_FOLDER_MUSIC "Músicas"
     IDS_FOLDER_PICTURES "Imagens"
@@ -891,8 +891,8 @@ BEGIN
     FCIDM_SHVIEW_NEWFOLDER "&Pasta"
     FCIDM_SHVIEW_NEWLINK "&Atalho"
     IDS_FOLDER_OPTIONS "Opções de Pasta"
-    IDS_TASKBAR_OPTIONS "Taskbar and Start Menu"
-    IDS_TASKBAR_OPTIONS_INFOTIP "Customize the Start Menu and the taskbar, such as the types of items to be displayed and how they should appear."
+    IDS_TASKBAR_OPTIONS "Dock e menu Iniciar"
+    IDS_TASKBAR_OPTIONS_INFOTIP "Personaliza o menu Iniciar e a Dock, como os tipos de itens a exibir e como devem aparecer."
     IDS_RECYCLEBIN_LOCATION "Local da Lixeira"
     IDS_RECYCLEBIN_DISKSPACE "Espaço Disponível"
     IDS_EMPTY_BITBUCKET "Esvaziar Lixeira"
@@ -900,57 +900,57 @@ BEGIN
     IDS_PICK_ICON_FILTER "Arquivos de Ícone (*.ico, *.icl, *.exe, *.dll)\0*.ico;*.icl;*.exe;*.dll\0All Files (*.*)\0*.*\0"
     IDS_OPEN_WITH_FILTER "Arquivos Executáveis (*.exe)\0*.exe\0Todos os arquivos (*.*)\0*.*\0"
 
-    IDS_CANTLOCKVOLUME "Unable to lock volume (Error Code: %lu)."
-    IDS_CANTDISMOUNTVOLUME "Unable to dismount volume (Error Code: %lu)."
-    IDS_CANTEJECTMEDIA "Unable to eject media (Error Code: %lu)."
-    IDS_CANTSHOWPROPERTIES "Unable to show properties (Error Code: %lu)."
-    IDS_CANTDISCONNECT "Unable to disconnect (Error Code: %lu)."
+    IDS_CANTLOCKVOLUME "Não é possível bloquear o volume (código de erro: %lu)."
+    IDS_CANTDISMOUNTVOLUME "Não é possível desmontar o volume (código de erro: %lu)."
+    IDS_CANTEJECTMEDIA "Não é possível ejetar a mídia (código de erro: %lu)."
+    IDS_CANTSHOWPROPERTIES "Não é possível mostrar as propriedades (código de erro: %lu)."
+    IDS_CANTDISCONNECT "Não é possível desconectar (código de erro: %lu)."
     IDS_NONE "(None)"
 
     IDS_EXPAND "Exp&and"
-    IDS_COLLAPSE "Coll&apse"
+    IDS_COLLAPSE "Reco&lher"
 
     /* Friendly File Type Names */
     IDS_DIRECTORY "Pasta"
-    IDS_BAT_FILE "LiberNT Batch File"
-    IDS_CMD_FILE "LiberNT Command Script"
-    IDS_COM_FILE "DOS Application"
-    IDS_CPL_FILE "Control Panel Item"
+    IDS_BAT_FILE "Arquivo em Lotes do RVW OS"
+    IDS_CMD_FILE "Script de Comandos do RVW OS"
+    IDS_COM_FILE "Aplicativo DOS"
+    IDS_CPL_FILE "Item do Painel de Controle"
     IDS_CUR_FILE "Cursor"
-    IDS_DB__FILE "Database File"
-    IDS_DLL_FILE "Application Extension"
-    IDS_DRV_FILE "Device Driver"
-    IDS_EFI_FILE "Extensible Firmware Interface Executable"
-    IDS_EXE_FILE "Application"
-    IDS_NLS_FILE "National Language Support File"
-    IDS_OCX_FILE "ActiveX Control"
-    IDS_TLB_FILE "Type Library"
-    IDS_FON_FILE "Font file"
-    IDS_TTF_FILE "TrueType Font file"
-    IDS_OTF_FILE "OpenType Font file"
+    IDS_DB__FILE "Arquivo de Banco de Dados"
+    IDS_DLL_FILE "Extensão de Aplicativo"
+    IDS_DRV_FILE "Driver de Dispositivo"
+    IDS_EFI_FILE "Executável da Interface de Firmware Extensível"
+    IDS_EXE_FILE "Aplicativo"
+    IDS_NLS_FILE "Arquivo de Suporte a Idioma Nacional"
+    IDS_OCX_FILE "Controle ActiveX"
+    IDS_TLB_FILE "Biblioteca de Tipos"
+    IDS_FON_FILE "Arquivo de fonte"
+    IDS_TTF_FILE "Arquivo de fonte TrueType"
+    IDS_OTF_FILE "Arquivo de fonte OpenType"
     IDS_HLP_FILE "Arquivo de Ajuda"
-    IDS_ICO_FILE "Icon"
-    IDS_INI_FILE "Configuration Settings"
+    IDS_ICO_FILE "Ícone"
+    IDS_INI_FILE "Definições de Configuração"
     IDS_LNK_FILE "Atalho"
-    IDS_NT__FILE "NT DOS32 Configuration File"
-    IDS_PIF_FILE "NT VDM Program Information File"
-    IDS_SCR_FILE "Screen Saver"
+    IDS_NT__FILE "Arquivo de Configuração do DOS32 do NT"
+    IDS_PIF_FILE "Arquivo de Informações de Programa da VDM do NT"
+    IDS_SCR_FILE "Proteção de Tela"
     IDS_SYS_FILE "Arquivo do sistema"
     IDS_VXD_FILE "Dispositivo de Driver Virtual"
     IDS_ANY_FILE "%s-file"
 
     IDS_OPEN_VERB "&Abrir"
-    IDS_OPEN_NEW_WINDOW_VERB "Open in n&ew window"
+    IDS_OPEN_NEW_WINDOW_VERB "Abrir em nova &janela"
     IDS_FOLDER_EMPTY "Esta pasta está vazia."
     IDS_EXPLORE_VERB "E&xplorar"
     IDS_RUNAS_VERB "Executar como..."
     IDS_EDIT_VERB "Editar"
     IDS_FIND_VERB "Procurar"
     IDS_PRINT_VERB "Imprimir"
-    IDS_CMD_VERB "Command Prompt here"
+    IDS_CMD_VERB "Prompt de comando aqui"
 
-    IDS_MULTIPLETYPES   "Multiple Types"
-    IDS_VARIOUSFOLDERS  "Various Folders"
+    IDS_MULTIPLETYPES   "Vários tipos"
+    IDS_VARIOUSFOLDERS  "Várias pastas"
     IDS_FILE_FOLDER "%u Arquivos, %u Pastas"
 
     IDS_PRINTERS "Impressoras"
@@ -961,11 +961,11 @@ BEGIN
     IDS_COPY_OF "Copiar de"
     IDS_COPY_NAME "%s - Copy"
 
-    IDS_SHLEXEC_NOASSOC "Não há nenhum programa do LiberNT configurado para abrir este tipo de arquivo."
+    IDS_SHLEXEC_NOASSOC "Não há nenhum programa do RVW OS configurado para abrir este tipo de arquivo."
 
     IDS_FILE_DETAILS "Detalhes para extensão '%s'"
-    IDS_FILE_DETAILSADV "Files with extension '%s' are of type '%s'. To change settings that affect all '%s' files, click Advanced."
-    IDS_FILE_TYPES "File Types"
+    IDS_FILE_DETAILSADV "Arquivos com a extensão '%s' são do tipo '%s'. Para alterar configurações que afetam todos os arquivos '%s', clique em Avançado."
+    IDS_FILE_TYPES "Tipos de Arquivo"
     IDS_COLUMN_EXTENSION "Extensões"
 
     IDS_BYTES_FORMAT "bytes"
@@ -974,80 +974,80 @@ BEGIN
 
     IDS_MENU_EMPTY "(Empty)"
     IDS_OBJECTS "%d Objects"
-    IDS_OBJECTS_SELECTED "%d Objects Selected"
+    IDS_OBJECTS_SELECTED "%d objetos selecionados"
 
     IDS_SEARCH_BROWSEITEM "Procurar..."
 
-    IDS_RECYCLE_CLEANER_DISPLAYNAME "Recycle Bin"
-    IDS_RECYCLE_CLEANER_DESCRIPTION "The Recycle Bin contains files you have deleted from your computer. These files are not permanently removed until you empty the Recycle Bin."
-    IDS_RECYCLE_CLEANER_BUTTON_TEXT "&View Files"
+    IDS_RECYCLE_CLEANER_DISPLAYNAME "Lixeira"
+    IDS_RECYCLE_CLEANER_DESCRIPTION "A Lixeira contém os arquivos que você excluiu do computador. Eles só são removidos permanentemente quando você esvazia a Lixeira."
+    IDS_RECYCLE_CLEANER_BUTTON_TEXT "&Exibir arquivos"
 
-    IDS_TITLE_MYCOMP "Meu Computador"
-    IDS_TITLE_MYNET "Meus Locais de Rede"
+    IDS_TITLE_MYCOMP "Este Computador"
+    IDS_TITLE_MYNET "Rede"
     IDS_TITLE_BIN_1 "Lixeira (cheia)"
     IDS_TITLE_BIN_0 "Lixeira (vazia)"
 
-    IDS_ADVANCED_FOLDER "Files and Folders"
-    IDS_ADVANCED_NET_CRAWLER "Automatically search for network folders and printers"
-    IDS_ADVANCED_FOLDER_SIZE_TIP "Display file size information in folder tips"
-    IDS_ADVANCED_FRIENDLY_TREE "Display simple folder view in Explorer's Folders list"
-    IDS_ADVANCED_WEB_VIEW_BARRICADE "Display the contents of system folders"
-    IDS_ADVANCED_SHOW_FULL_PATH_ADDRESS "Display the full path in address bar"
-    IDS_ADVANCED_SHOW_FULL_PATH "Display the full path in the title bar"
-    IDS_ADVANCED_DISABLE_THUMB_CACHE "Do not cache thumbnails"
-    IDS_ADVANCED_HIDDEN "Hidden files and folders"
-    IDS_ADVANCED_DONT_SHOW_HIDDEN "Do not show hidden files and folders"
-    IDS_ADVANCED_SHOW_HIDDEN "Show hidden files and folders"
-    IDS_ADVANCED_HIDE_FILE_EXT "Hide extensions for known file types"
-    IDS_ADVANCED_SUPER_HIDDEN "Hide protected operating system files (Recommended)"
-    IDS_ADVANCED_DESKTOP_PROCESS "Launch folder windows in a separate process"
-    IDS_ADVANCED_CLASSIC_VIEW_STATE "Remember each folder's view settings"
-    IDS_ADVANCED_PERSIST_BROWSERS "Restore previous folder windows at logon"
-    IDS_ADVANCED_CONTROL_PANEL_IN_MY_COMPUTER "Show Control Panel in My Computer"
-    IDS_ADVANCED_SHOW_COMP_COLOR "Show encrypted or compressed NTFS files in color"
-    IDS_ADVANCED_SHOW_INFO_TIP "Show pop-up description for folder and desktop items"
-    IDS_ADVANCED_DISPLAY_FAVORITES "Display Favorites"
-    IDS_ADVANCED_DISPLAY_LOG_OFF "Display Log Off"
-    IDS_ADVANCED_EXPAND_CONTROL_PANEL "Expand Control Panel"
-    IDS_ADVANCED_EXPAND_MY_DOCUMENTS "Expand My Documents"
-    IDS_ADVANCED_EXPAND_PRINTERS "Expand Printers"
-    IDS_ADVANCED_EXPAND_MY_PICTURES "Expand My Pictures"
-    IDS_ADVANCED_EXPAND_NET_CONNECTIONS "Expand Network Connections"
-    IDS_ADVANCED_DISPLAY_RUN "Display Run"
-    IDS_ADVANCED_DISPLAY_ADMINTOOLS "Display Administrative Tools"
-    IDS_ADVANCED_SMALL_START_MENU "Show Small Icons in Start menu"
+    IDS_ADVANCED_FOLDER "Arquivos e pastas"
+    IDS_ADVANCED_NET_CRAWLER "Procurar automaticamente pastas e impressoras de rede"
+    IDS_ADVANCED_FOLDER_SIZE_TIP "Exibir informações de tamanho de arquivo nas dicas de pasta"
+    IDS_ADVANCED_FRIENDLY_TREE "Exibir modo simples de pastas na lista Pastas do Explorer"
+    IDS_ADVANCED_WEB_VIEW_BARRICADE "Exibir o conteúdo das pastas do sistema"
+    IDS_ADVANCED_SHOW_FULL_PATH_ADDRESS "Exibir o caminho completo na barra de endereços"
+    IDS_ADVANCED_SHOW_FULL_PATH "Exibir o caminho completo na barra de título"
+    IDS_ADVANCED_DISABLE_THUMB_CACHE "Não armazenar miniaturas em cache"
+    IDS_ADVANCED_HIDDEN "Arquivos e pastas ocultos"
+    IDS_ADVANCED_DONT_SHOW_HIDDEN "Não mostrar arquivos e pastas ocultos"
+    IDS_ADVANCED_SHOW_HIDDEN "Mostrar arquivos e pastas ocultos"
+    IDS_ADVANCED_HIDE_FILE_EXT "Ocultar as extensões dos tipos de arquivo conhecidos"
+    IDS_ADVANCED_SUPER_HIDDEN "Ocultar arquivos protegidos do sistema operacional (recomendado)"
+    IDS_ADVANCED_DESKTOP_PROCESS "Iniciar janelas de pastas em um processo separado"
+    IDS_ADVANCED_CLASSIC_VIEW_STATE "Lembrar as configurações de exibição de cada pasta"
+    IDS_ADVANCED_PERSIST_BROWSERS "Restaurar janelas de pastas anteriores ao entrar"
+    IDS_ADVANCED_CONTROL_PANEL_IN_MY_COMPUTER "Mostrar o Painel de Controle em Meu Computador"
+    IDS_ADVANCED_SHOW_COMP_COLOR "Mostrar em cores os arquivos NTFS criptografados ou compactados"
+    IDS_ADVANCED_SHOW_INFO_TIP "Mostrar descrição pop-up para itens de pasta e da área de trabalho"
+    IDS_ADVANCED_DISPLAY_FAVORITES "Exibir Favoritos"
+    IDS_ADVANCED_DISPLAY_LOG_OFF "Exibir Sair"
+    IDS_ADVANCED_EXPAND_CONTROL_PANEL "Expandir Painel de Controle"
+    IDS_ADVANCED_EXPAND_MY_DOCUMENTS "Expandir Meus Documentos"
+    IDS_ADVANCED_EXPAND_PRINTERS "Expandir Impressoras"
+    IDS_ADVANCED_EXPAND_MY_PICTURES "Expandir Minhas Imagens"
+    IDS_ADVANCED_EXPAND_NET_CONNECTIONS "Expandir Conexões de Rede"
+    IDS_ADVANCED_DISPLAY_RUN "Exibir Executar"
+    IDS_ADVANCED_DISPLAY_ADMINTOOLS "Exibir Ferramentas Administrativas"
+    IDS_ADVANCED_SMALL_START_MENU "Mostrar ícones pequenos no menu Iniciar"
 
-    IDS_VISEFFECT_DRAGFULL "Show window contents while dragging"
-    IDS_VISEFFECT_FONTSMOOTHING "Smooth edges of screen fonts"
-    IDS_VISEFFECT_LISTVIEWSHADOW "Use drop shadows for icon labels on the desktop"
+    IDS_VISEFFECT_DRAGFULL "Mostrar o conteúdo da janela ao arrastar"
+    IDS_VISEFFECT_FONTSMOOTHING "Suavizar as bordas das fontes de tela"
+    IDS_VISEFFECT_LISTVIEWSHADOW "Usar sombras nos rótulos dos ícones da área de trabalho"
 
     IDS_NEWEXT_ADVANCED_LEFT "<< Ad&vanced"
-    IDS_NEWEXT_ADVANCED_RIGHT "Ad&vanced >>"
+    IDS_NEWEXT_ADVANCED_RIGHT "A&vançado >>"
     IDS_NEWEXT_NEW "<New>"
-    IDS_NEWEXT_SPECIFY_EXT "You must specify an extension."
-    IDS_NEWEXT_ALREADY_ASSOC "Extension %s is already associated with File Type %s. Do you want to unassociate %s with %s and create a new File Type for it?"
-    IDS_NEWEXT_EXT_IN_USE "Extension is in use"
+    IDS_NEWEXT_SPECIFY_EXT "Você deve especificar uma extensão."
+    IDS_NEWEXT_ALREADY_ASSOC "A extensão %s já está associada ao tipo de arquivo %s. Deseja desassociar %s de %s e criar um novo tipo de arquivo para ela?"
+    IDS_NEWEXT_EXT_IN_USE "A extensão está em uso"
 
-    IDS_REMOVE_EXT "If you remove a registered file name extension, you will not be able to open files with this extension by double-clicking their icons.\n\nAre you sure you want to remove this extension?"
-    IDS_SPECIFY_ACTION "You must specify an action."
-    IDS_INVALID_PROGRAM "The specified program could not be found. Make sure the file name and path are correct."
-    IDS_REMOVE_ACTION "Are you sure you want to remove this action?"
-    IDS_ACTION_EXISTS "The action '%s' is already registered for this file type. Please enter a different name and try again."
-    IDS_EXE_FILTER "Programs\0*.exe\0All Files\0*.*\0"
-    IDS_EDITING_ACTION "Editing action for type: "
-    IDS_NO_ICONS "The file '%s' contains no icons.\n\nChoose an icon from the list or specify a different file."
-    IDS_FILE_NOT_FOUND "The file '%s' was not found."
-    IDS_LINK_INVALID "The item '%s' that this shortcut refers to has been changed or moved, so this shortcut will no longer work properly."
-    IDS_COPYTOMENU "Copy to &folder..."
-    IDS_COPYTOTITLE "Select the place where you want to copy '%s'. Then click the Copy button."
-    IDS_COPYITEMS "Copy Items"
-    IDS_COPYBUTTON "Copy"
+    IDS_REMOVE_EXT "Se você remover uma extensão de nome de arquivo registrada, não poderá abrir arquivos com esta extensão clicando duas vezes em seus ícones.\n\nTem certeza de que deseja remover esta extensão?"
+    IDS_SPECIFY_ACTION "Você deve especificar uma ação."
+    IDS_INVALID_PROGRAM "O programa especificado não foi encontrado. Verifique se o nome do arquivo e o caminho estão corretos."
+    IDS_REMOVE_ACTION "Tem certeza de que deseja remover esta ação?"
+    IDS_ACTION_EXISTS "A ação '%s' já está registrada para este tipo de arquivo. Digite outro nome e tente novamente."
+    IDS_EXE_FILTER "Programas\0*.exe\0Todos os Arquivos\0*.*\0"
+    IDS_EDITING_ACTION "Editando a ação do tipo: "
+    IDS_NO_ICONS "O arquivo '%s' não contém ícones.\n\nEscolha um ícone da lista ou especifique outro arquivo."
+    IDS_FILE_NOT_FOUND "O arquivo '%s' não foi encontrado."
+    IDS_LINK_INVALID "O item '%s' a que este atalho se refere foi alterado ou movido, portanto o atalho não funcionará mais corretamente."
+    IDS_COPYTOMENU "Copiar para a &pasta..."
+    IDS_COPYTOTITLE "Selecione o local para onde deseja copiar '%s'. Em seguida, clique no botão Copiar."
+    IDS_COPYITEMS "Copiar Itens"
+    IDS_COPYBUTTON "Copiar"
     IDS_MOVETOMENU "Mo&ve to folder..."
-    IDS_MOVETOTITLE "Select the place where you want to move '%s' to. Then click the Move button."
-    IDS_MOVEITEMS "Move Items"
-    IDS_MOVEBUTTON "Move"
+    IDS_MOVETOTITLE "Selecione o local para onde deseja mover '%s'. Em seguida, clique no botão Mover."
+    IDS_MOVEITEMS "Mover Itens"
+    IDS_MOVEBUTTON "Mover"
 
-    IDS_SYSTEMFOLDER "System Folder"
+    IDS_SYSTEMFOLDER "Pasta do Sistema"
 
 END
 
@@ -1060,13 +1060,23 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_DESKMENU_LARGEICONS "La&rge icons"
-    IDS_DESKMENU_MEDIUMICONS "&Medium icons"
-    IDS_DESKMENU_SMALLICONS "Small ico&ns"
-    IDS_DESKMENU_AUTOARRANGE "&Auto arrange icons"
-    IDS_DESKMENU_ALIGNTOGRID "Al&ign icons to grid"
-    IDS_DESKMENU_SHOWICONS "Show &desktop icons"
-    IDS_DESKMENU_SORTBY "S&ort by"
-    IDS_DESKMENU_DISPLAY "&Display settings"
+    IDS_DESKMENU_LARGEICONS "Ícones &grandes"
+    IDS_DESKMENU_MEDIUMICONS "Ícones &médios"
+    IDS_DESKMENU_SMALLICONS "Ícones &pequenos"
+    IDS_DESKMENU_AUTOARRANGE "Organizar ícones &automaticamente"
+    IDS_DESKMENU_ALIGNTOGRID "A&linhar ícones à grade"
+    IDS_DESKMENU_SHOWICONS "Mostrar ícones da área de &trabalho"
+    IDS_DESKMENU_SORTBY "&Classificar por"
+    IDS_DESKMENU_DISPLAY "Configurações de &tela"
     IDS_DESKMENU_PERSONALIZE "Pe&rsonalize"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_DISCIMAGEFILE "Arquivo de imagem de disco óptico"
+    IDS_MOUNT_VERB "Montar"
+    IDS_MOUNT_ERROR_TITLE "Não foi possível montar o arquivo"
+    IDS_MOUNT_ERROR_TEXT "Ocorreu um problema ao montar o arquivo."
+    IDS_VHDFILE "Arquivo de imagem de disco"
+    IDS_MOUNT_NO_VOLUME_TEXT "A imagem de disco foi montada, mas não tem nenhum volume com letra de unidade. Use o Gerenciamento de Disco para inicializar o disco ou atribuir uma letra de unidade aos volumes."
 END

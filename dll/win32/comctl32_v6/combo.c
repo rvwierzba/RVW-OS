@@ -687,6 +687,14 @@ static void CBPaintText(HEADCOMBO *lphc, HDC hdc_paint)
 	if( lphc->wState & CBF_FOCUSED )
            SendMessageW(lphc->hWndEdit, EM_SETSEL, 0, MAXLONG);
    }
+#ifdef __LIBERNT__
+   /* The themed face is only drawn with the whole control; text over the old face would overlap the old text */
+   else if(!hdc_paint && !(lphc->wState & CBF_NOREDRAW) && !CB_OWNERDRAWN(lphc) && GetWindowTheme(lphc->self) &&
+           IsThemePartDefined(GetWindowTheme(lphc->self), CP_READONLY, 0))
+   {
+     RedrawWindow(lphc->self, NULL, 0, RDW_INVALIDATE | RDW_UPDATENOW);
+   }
+#endif
    else if(!(lphc->wState & CBF_NOREDRAW) && IsWindowVisible( lphc->self ))
    {
      /* paint text field ourselves */

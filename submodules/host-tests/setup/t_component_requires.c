@@ -22,7 +22,8 @@ static const COMPONENT_LINE Inf[] =
     { L"Apps.amd64", L"Lone", { L"Lone" } },
     { L"Apps.amd64", L"ICU", { L"ICU" } },
     { L"Apps.amd64", L"Other", { L"Other" } },
-    { L"Shell", L"Name", { L"Shell" } }, { L"Shell", L"Url", { L"u" } }, { L"Shell", L"File", { L"shell.msi" } },
+    { L"Shell", L"Name", { L"Shell" } }, { L"Shell", L"Url", { L"u" } }, { L"Shell", L"Url.0416", { L"br" } }, { L"Shell", L"Url.000a", { L"es" } },
+    { L"Shell", L"File", { L"shell.msi" } },
     { L"Shell", L"Type", { L"msi" } }, { L"Shell", L"Sha256", { ZEROS } },
     { L"Shell", L"Arguments", { L"PLUGIN=6.3 USE_MU=0" } }, { L"Shell", L"Requires", { L"ICU" } },
     { L"Shell", L"Detect", { SHELL_FILE } },
@@ -227,6 +228,32 @@ static VOID TestList(VOID)
     CHECK(Find(L"ICU") && !Find(L"ICU")->Selected);
 }
 
+static VOID TestLanguage(VOID)
+{
+    static const struct
+    {
+        LANGID Language;
+        PCWSTR Url;
+    } Cases[] = {
+        { MAKELANGID(LANG_ENGLISH, SUBLANG_ENGLISH_US), L"u" },
+        { MAKELANGID(LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN), L"br" },
+        { MAKELANGID(LANG_PORTUGUESE, SUBLANG_PORTUGUESE), L"u" },
+        { MAKELANGID(LANG_SPANISH, SUBLANG_SPANISH_MODERN), L"es" },
+        { MAKELANGID(LANG_SPANISH, SUBLANG_SPANISH_MEXICAN), L"es" },
+        { MAKELANGID(LANG_FRENCH, SUBLANG_FRENCH), L"u" },
+    };
+    ULONG Index;
+
+    for (Index = 0; Index < ARRAYSIZE(Cases); Index++)
+    {
+        UiLanguage = Cases[Index].Language;
+        Load(NULL, FALSE);
+        CHECK(Find(L"Shell") && !wcscmp(Find(L"Shell")->Url, Cases[Index].Url));
+        CHECK(Find(L"ICU") && !wcscmp(Find(L"ICU")->Url, L"u"));
+    }
+    UiLanguage = Cases[0].Language;
+}
+
 static VOID TestTicks(VOID)
 {
     Load(NULL, FALSE);
@@ -307,6 +334,7 @@ static VOID TestInstall(VOID)
 int main(void)
 {
     TestList();
+    TestLanguage();
     TestTicks();
     TestInstall();
     return (printf("%u checks, %u failures\n", Checks, Failures), Failures != 0);

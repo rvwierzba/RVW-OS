@@ -56,15 +56,15 @@ typedef struct
     UINT Count;
 } MARK_FRAME;
 
-/* The two strokes of media/graphics/branding/libernt-mark.svg; the inner corner of each comes third */
+/* The W of RVW OS as two chevrons; the inner corner of each comes third */
 static const MARK_POINT MarkOutline[MARK_POLYGONS][MARK_CORNERS] =
 {
-    {{0.0f, 60.0f}, {88.0f, 60.0f}, {88.0f, 268.0f}, {299.0f, 268.0f}, {299.0f, 356.0f}, {0.0f, 356.0f}},
-    {{407.0f, 296.0f}, {319.0f, 296.0f}, {319.0f, 89.0f}, {108.0f, 89.0f}, {108.0f, 0.0f}, {407.0f, 0.0f}},
+    {{0.0f, 40.0f}, {70.0f, 40.0f}, {105.0f, 200.0f}, {140.0f, 40.0f}, {198.0f, 40.0f}, {105.0f, 316.0f}},
+    {{209.0f, 40.0f}, {267.0f, 40.0f}, {302.0f, 200.0f}, {337.0f, 40.0f}, {407.0f, 40.0f}, {302.0f, 316.0f}},
 };
 
 static const MARK_VECTOR MarkLight = {-0.2491f, 0.4983f, -0.8305f};
-static const BYTE MarkColor[3] = {0x01, 0x61, 0xB6};
+static const BYTE MarkColor[3] = {0x1C, 0xB4, 0xC8};
 
 static MARK_POINT MarkCorner(UINT Polygon, UINT Corner)
 {

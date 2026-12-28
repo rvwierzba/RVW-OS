@@ -653,6 +653,26 @@ ShellPlasmaGlass(HWND hwnd, HLNTSTYLE Style, PCWSTR Image, PCWSTR Prefix, INT Wi
 }
 
 VOID
+ShellApplyFirstGlobalTheme(VOID)
+{
+    typedef HRESULT(WINAPI * PFN_APPLY)(PCWSTR);
+    HMODULE Module = ShellThemeEngine() ? GetModuleHandleW(L"lnttheme.dll") : NULL;
+    PFN_APPLY pApply = Module ? (PFN_APPLY)GetProcAddress(Module, "LntThemeApplyGlobalTheme") : NULL;
+    WCHAR Theme[MAX_PATH], Current[MAX_PATH];
+    DWORD Size = sizeof(Theme);
+
+    if (!pApply || RegGetValueW(HKEY_CURRENT_USER, LNT_THEME_KEY, LNT_THEME_VALUE_FIRSTGLOBAL, RRF_RT_REG_SZ, NULL,
+                                Theme, &Size) != ERROR_SUCCESS)
+        return;
+    Size = sizeof(Current);
+    if (RegGetValueW(HKEY_CURRENT_USER, LNT_THEME_KEY, LNT_THEME_VALUE_GLOBAL, RRF_RT_REG_SZ, NULL, Current, &Size) !=
+            ERROR_SUCCESS &&
+        FAILED(pApply(Theme)))
+        return;
+    RegDeleteKeyValueW(HKEY_CURRENT_USER, LNT_THEME_KEY, LNT_THEME_VALUE_FIRSTGLOBAL);
+}
+
+VOID
 ShellPublishDesktopEffects(VOID)
 {
     typedef HRESULT(WINAPI * PFN_PUBLISH)(VOID);

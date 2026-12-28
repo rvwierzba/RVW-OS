@@ -918,4 +918,9 @@
 #define IDS_NET_DNS                    1054
 #define IDS_NET_INTERNET               1055
 #define IDS_NET_COUNT                  1056
+#define IDS_DISPLAY_LANGUAGE_DESC      1070
+#define IDS_RESTART_LANGUAGE           1071
+#define IDS_POWER_BALANCED             1072
+#define IDS_POWER_SAVER                1073
+#define IDS_POWER_PERFORMANCE          1074
 #define IDR_OPENH264_LICENSE           2001

@@ -147,5 +147,6 @@
 @ stdcall ThemeDwmReloadWidgets()
 @ stdcall ThemeDwmGetFrameOutline(long ptr)
 @ stdcall ThemeDwmGetCaptionLayout(long ptr)
+@ stdcall ThemeDwmCaptionsAreDark()
 @ stdcall ThemeDwmFrameChanged(ptr)
 @ stdcall ThemeInitApiHook(long ptr)

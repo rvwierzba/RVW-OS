@@ -1219,6 +1219,27 @@ CreateTargetBootStatusData(
     return Success ? ERROR_SUCCESS : GetLastError();
 }
 
+/* The INF parser takes the texts of shortcuts.inf in this language instead of the one of the running system */
+static VOID
+SelectTargetInfLanguage(
+    _In_ BOOL Select)
+{
+    WCHAR Locale[9], Language[5];
+    DWORD Size = sizeof(Locale);
+
+    if (Select &&
+        RegGetValueW(HKEY_USERS, L".DEFAULT\\Control Panel\\International", L"Locale", RRF_RT_REG_SZ, NULL, Locale,
+                     &Size) == ERROR_SUCCESS &&
+        SUCCEEDED(StringCchPrintfW(Language, ARRAYSIZE(Language), L"%04lX", wcstoul(Locale, NULL, 16) & 0xFFFF)))
+    {
+        SetEnvironmentVariableW(L"LIBERNT_INF_LANGUAGE", Language);
+    }
+    else
+    {
+        SetEnvironmentVariableW(L"LIBERNT_INF_LANGUAGE", NULL);
+    }
+}
+
 static DWORD
 ConfigureTargetSystem(
     _Inout_ PTARGET_SETTINGS Settings)
@@ -1315,7 +1336,9 @@ ConfigureTargetSystem(
     RegisterTargetComponents();
 
     ReportTargetPhase(6);
+    SelectTargetInfLanguage(TRUE);
     InstallStartMenuItems(&ItemsData);
+    SelectTargetInfLanguage(FALSE);
 
     ReportTargetPhase(7);
     if (!Settings->Upgrade)

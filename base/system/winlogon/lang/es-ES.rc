@@ -51,8 +51,8 @@ BEGIN
     IDS_PREPARETOSTANDBY "Entrando en modo de espera (Standby)"
     IDS_PREPARETOHIBERNATE "Hibernando"
     IDS_SAVEYOURSETTINGS "Guardando su configuración personal"
-    IDS_REACTOSISSTARTINGUP "LiberNT se está iniciando"
-    IDS_LOGGINGOFF "Logging off"
+    IDS_REACTOSISSTARTINGUP "RVW OS se está iniciando"
+    IDS_LOGGINGOFF "Cerrando sesión"
     IDS_TIMEOUTSHORTFORMAT "%02d:%02d:%02d"
     IDS_TIMEOUTLONGFORMAT "%d días"
 END
@@ -60,4 +60,15 @@ END
 STRINGTABLE
 BEGIN
     IDS_FAILEDACTIVATEUSERSHELL "¡Winlogon falló al activar el shell de usuario!"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_CONSOLE_CONTENTION "Hay otros usuarios con la sesión iniciada. Si continúa, se desconectarán. ¿Desea iniciar sesión?"
+    IDS_CONSOLE_CONTENTION_TITLE "Iniciar sesión"
+    IDS_CONSOLE_CONTENTION_WAIT "Esperando la respuesta de %s."
+    IDS_REMOTE_CONTENTION_ASK "¿Desea permitir que %s se conecte a este equipo?\n\nHaga clic en Aceptar para desconectar su sesión inmediatamente o en Cancelar para seguir conectado.\n\nSi no hace nada, su sesión se desconectará en 30 segundos."
+    IDS_REMOTE_CONTENTION_TITLE "Conexión a Escritorio remoto"
+    IDS_CONTENTION_REFUSED "%s rechazó la solicitud de desconexión."
+    IDS_SESSION_BUSY "No puede iniciar sesión porque ya tiene otra sesión iniciada que está bloqueada.\nSesión bloqueada por: Administrador de sesión local\nMinutos bloqueada: %s\n\n¿Desea cerrar esa sesión para poder continuar?"
 END

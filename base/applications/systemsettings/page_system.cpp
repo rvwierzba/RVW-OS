@@ -1265,6 +1265,13 @@ AddPowerTime(PageBuilder &page, const GUID &scheme, const GUID &subgroup, const 
 static GUID
 AddPowerModeRow(PageBuilder &page)
 {
+    /* powrprof only has the English names of its own plans; a renamed plan keeps the user's name */
+    static const struct { GUID Id; PCWSTR Name; UINT Text; } plans[] =
+    {
+        { GUID_TYPICAL_POWER_SAVINGS, L"Balanced", IDS_POWER_BALANCED },
+        { GUID_MAX_POWER_SAVINGS, L"Power saver", IDS_POWER_SAVER },
+        { GUID_MIN_POWER_SAVINGS, L"High performance", IDS_POWER_PERFORMANCE },
+    };
     GUID *active = NULL, scheme = { };
     std::vector<std::wstring> names;
     std::vector<GUID> schemes;
@@ -1288,6 +1295,11 @@ AddPowerModeRow(PageBuilder &page)
                 break;
             if (PowerReadFriendlyName(NULL, &guid, NULL, NULL, (UCHAR *)name, &nameSize) != ERROR_SUCCESS)
                 StringCchPrintfW(name, _countof(name), L"%lu", i + 1);
+            for (const auto &plan : plans)
+            {
+                if (IsEqualGUID(guid, plan.Id) && !lstrcmpW(name, plan.Name))
+                    StringCchCopyW(name, _countof(name), Str(plan.Text).c_str());
+            }
             if (IsEqualGUID(guid, scheme))
                 selected = (int)schemes.size();
             schemes.push_back(guid);

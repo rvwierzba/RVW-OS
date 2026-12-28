@@ -121,7 +121,7 @@ ULONG_PTR One(void) { return 1; }
 #define RETURNS_ONE(Name) extern __typeof__(Name) Name __attribute__((alias("One")))
 
 /* What the loop calls besides the functions above, which has no part in the test */
-RETURNS_ZERO(DwmGpuComposeNeedsSurfacePixels); RETURNS_ZERO(DwmGpuComposeSupportsPointer);
+RETURNS_ZERO(DwmFrameCaptionsAreDark); RETURNS_ZERO(DwmGpuComposeNeedsSurfacePixels); RETURNS_ZERO(DwmGpuComposeSupportsPointer);
 RETURNS_ZERO(DwmSettingsUpdateRemote); RETURNS_ZERO(GetMonitorInfoW); RETURNS_ZERO(GetPixel);
 RETURNS_ZERO(GetProcAddress); RETURNS_ZERO(PeekMessageW); RETURNS_ZERO(QueryPerformanceCounter);
 RETURNS_ZERO(QueryPerformanceFrequency);

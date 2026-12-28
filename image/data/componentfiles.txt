@@ -1,5 +1,3 @@
-program files (x86)/internet explorer/iexplore.exe
-program files/internet explorer/iexplore.exe
 windows/apppatch/sysmain.sdb
 windows/boot/pcat/bootmgr
 windows/explorer.exe
@@ -842,6 +840,7 @@ windows/system32/rtworkq.dll
 windows/system32/runas.exe
 windows/system32/rundll32.exe
 windows/system32/runonce.exe
+windows/system32/rvwguard.exe
 windows/system32/samcli.dll
 windows/system32/samlib.dll
 windows/system32/samsrv.dll

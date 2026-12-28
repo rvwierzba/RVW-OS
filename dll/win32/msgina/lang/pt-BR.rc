@@ -1,0 +1,59 @@
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_LOGGEDOUTSAS "Bem-vindo!"
+    IDS_PRESSCTRLALTDELETE "Pressione Ctrl+Alt+Delete para entrar."
+    IDS_ASKFORUSER "Nome de usuário: "
+    IDS_ASKFORPASSWORD "Senha: "
+END
+
+/* Shutdown Dialog Strings */
+STRINGTABLE
+BEGIN
+    IDS_SHUTDOWN_SHUTDOWN "Desligar"
+    IDS_SHUTDOWN_RESTART "Reiniciar"
+    IDS_SHUTDOWN_SLEEP "Suspender"
+    IDS_SHUTDOWN_HIBERNATE "Hibernar"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_LOGONUI_HINT_SIGNIN "Pressione qualquer tecla ou clique para entrar"
+    IDS_LOGONUI_HINT_UNLOCK "Pressione qualquer tecla ou clique para desbloquear"
+    IDS_LOGONUI_HINT_CAD_SIGNIN "Pressione Ctrl+Alt+Delete para entrar"
+    IDS_LOGONUI_HINT_CAD_UNLOCK "Pressione Ctrl+Alt+Delete para desbloquear"
+    IDS_LOGONUI_USERNAME "Nome de usuário"
+    IDS_LOGONUI_PASSWORD "Senha"
+    IDS_LOGONUI_OTHER_USER "Outro usuário"
+    IDS_LOGONUI_WELCOME "Bem-vindo"
+    IDS_LOGONUI_CAPSLOCK "Caps Lock está ativado"
+    IDS_LOGONUI_WRONG_PASSWORD "O nome de usuário ou a senha está incorreto. Tente novamente."
+    IDS_LOGONUI_DISABLED "Esta conta está desabilitada."
+    IDS_LOGONUI_LOCKED_OUT "Esta conta está bloqueada. Tente mais tarde ou fale com um administrador."
+    IDS_LOGONUI_ACCOUNT_EXPIRED "Esta conta expirou."
+    IDS_LOGONUI_LOGON_HOURS "Esta conta não pode entrar neste horário."
+    IDS_LOGONUI_WORKSTATION "Esta conta não pode entrar neste dispositivo."
+    IDS_LOGONUI_RESTRICTION "Esta conta não pode entrar agora."
+    IDS_LOGONUI_FAILED "Não foi possível entrar. Tente novamente."
+    IDS_LOGONUI_PASSWORD_EXPIRED "Sua senha expirou. Escolha uma nova para continuar."
+    IDS_LOGONUI_PASSWORD_MUST_CHANGE "Escolha uma nova senha antes de entrar pela primeira vez."
+    IDS_LOGONUI_UNLOCK_OTHER "Somente %s ou um administrador pode desbloquear este dispositivo."
+    IDS_LOGONUI_LOCK "Bloquear"
+    IDS_LOGONUI_SIGN_OUT "Sair"
+    IDS_LOGONUI_CHANGE_PASSWORD "Alterar uma senha"
+    IDS_LOGONUI_TASK_MANAGER "Gerenciador de Tarefas"
+    IDS_LOGONUI_CANCEL "Cancelar"
+    IDS_LOGONUI_OLD_PASSWORD "Senha antiga"
+    IDS_LOGONUI_NEW_PASSWORD "Nova senha"
+    IDS_LOGONUI_CONFIRM_PASSWORD "Confirmar senha"
+    IDS_LOGONUI_MISMATCH "As senhas não coincidem."
+    IDS_LOGONUI_CHANGE_FAILED "Não foi possível alterar a senha. Verifique a senha antiga e tente novamente."
+    IDS_LOGONUI_PASSWORD_RULES "A nova senha não atende aos requisitos de senha."
+    IDS_LOGONUI_OK "OK"
+    IDS_LOGONUI_CHANGED "Sua senha foi alterada."
+    IDS_LOGONUI_EMERGENCY_TITLE "Reinicialização de emergência"
+    IDS_LOGONUI_EMERGENCY_TEXT "Selecione OK para reiniciar imediatamente. Tudo o que não foi salvo será perdido. Use somente como último recurso."
+    IDS_LOGONUI_SIGN_IN "Entrar"
+    IDS_LOGONUI_DATE_FORMAT "dddd, d 'de' MMMM"
+END

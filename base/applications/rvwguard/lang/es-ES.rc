@@ -1,0 +1,30 @@
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Antivirus"
+    IDS_PROTECTED "Su equipo está protegido"
+    IDS_DISABLED "La protección está desactivada"
+    IDS_PREPARING "Preparando su protección"
+    IDS_PREPARING_TEXT "RVW OS está descargando las firmas de virus. Empieza solo en cuanto hay internet y tarda unos minutos.\n\nFirmas actualizadas: %s\nÚltimo análisis completo: %s"
+    IDS_STATUS "Los archivos nuevos en Descargas y en el Escritorio se analizan automáticamente.\n\nFirmas actualizadas: %s\nÚltimo análisis completo: %s"
+    IDS_NEVER "nunca"
+    IDS_SCAN_FILES "Analizar mis archivos ahora"
+    IDS_SCAN_FOLDER "Analizar una carpeta"
+    IDS_UPDATE "Actualizar las firmas ahora"
+    IDS_TURN_OFF "Desactivar la protección"
+    IDS_TURN_ON "Activar la protección"
+    IDS_QUARANTINE "Abrir la cuarentena"
+    IDS_SCANNING "Buscando virus..."
+    IDS_UPDATING "Actualizando las firmas..."
+    IDS_CLEAN "No se encontró ningún virus"
+    IDS_FOUND "%lu amenaza(s) encontrada(s) y aislada(s)"
+    IDS_FOUND_TEXT "%s\n\nAmenaza: %s\n\nLos archivos aislados quedan en la cuarentena y ya no pueden ejecutarse."
+    IDS_FAILED "El análisis no terminó"
+    IDS_FAILED_TEXT "Compruebe la conexión a internet, para que RVW OS descargue las firmas, e inténtelo de nuevo."
+    IDS_UPDATED "Las firmas están al día"
+    IDS_UPDATE_FAILED "No se pudieron actualizar las firmas. Compruebe la conexión a internet."
+    IDS_CHOOSE_FOLDER "Elija la carpeta que desea analizar"
+    IDS_CONTEXT "Buscar virus"
+    IDS_KEPT "%lu amenaza(s) encontrada(s), pero no se pudieron aislar todos los archivos"
+END

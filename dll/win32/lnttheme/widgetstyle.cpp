@@ -506,6 +506,19 @@ KvantumDefines(const _LNT_WIDGET_STYLE *Style, const WidgetPart &Entry)
     return Style->Kvantum && Entry.KvantumSection && KvantumHasSection(Style->Kvantum, Entry.KvantumSection);
 }
 
+/* Without this the green bars of the visual style show under a Kvantum theme that has none; opaque, as comctl32 needs */
+bool
+SchemeProgressColor(const _LNT_WIDGET_STYLE *Style, const WidgetPart &Entry, COLORREF *Color)
+{
+    const auto &Roles = Style->Palette.Roles[BreezeGroupActive];
+
+    if (!Style->Kvantum || !Style->Colors || Entry.Control.compare(0, 8, "progress") || KvantumDefines(Style, Entry))
+        return false;
+    *Color = ToColorRef(Entry.Control == "progresscontents" ? Roles[BreezeHighlight]
+                                                            : Mix(Roles[BreezeWindow], Roles[BreezeWindowText], 0.14));
+    return true;
+}
+
 /* Kvantum leaves a part its theme does not name on the window's own background */
 bool
 KvantumWindowColor(const _LNT_WIDGET_STYLE *Style, const WidgetPart &Entry, COLORREF *Color)
@@ -537,6 +550,8 @@ LntThemeOpenActiveWidgetStyle(HLNTWIDGETSTYLE *Style)
         {
             if (LntThemeLoadActiveColorScheme(&Result->Colors) != S_OK)
                 Result->Colors = NULL;
+            if (Result->Colors)
+                MakeBreezePalette(Result->Colors, Result->Palette);
             *Style = Result.release();
             return S_OK;
         }
@@ -601,7 +616,7 @@ LntThemeDrawWidgetPart(HLNTWIDGETSTYLE Style, HDC Dc, const LNT_MSSTYLES_PART *P
         {
             COLORREF Window;
 
-            if (KvantumWindowColor(Style, Entry, &Window))
+            if (KvantumWindowColor(Style, Entry, &Window) || SchemeProgressColor(Style, Entry, &Window))
             {
                 HBRUSH Brush;
 
@@ -716,6 +731,14 @@ LntThemeGetWidgetFrameGlass(HLNTWIDGETSTYLE Style, BOOL Active, PLNT_FRAME_GLASS
 }
 
 extern "C" HRESULT WINAPI
+LntThemeWidgetCaptionsDark(HLNTWIDGETSTYLE Style)
+{
+    if (!Style)
+        return E_INVALIDARG;
+    return Style->Aurorae ? AuroraeCaptionsDark(Style->Aurorae) : S_FALSE;
+}
+
+extern "C" HRESULT WINAPI
 LntThemeGetWidgetChromeBarMetrics(HLNTWIDGETSTYLE Style, UINT Dpi, PINT BarHeight, PINT ButtonSize)
 {
     if (!Style || !Dpi || !BarHeight || !ButtonSize)
@@ -788,7 +811,7 @@ LntThemeIsWidgetPartTransparent(HLNTWIDGETSTYLE Style, const LNT_MSSTYLES_PART *
     {
         COLORREF Window;
 
-        if (KvantumWindowColor(Style, Entry, &Window))
+        if (KvantumWindowColor(Style, Entry, &Window) || SchemeProgressColor(Style, Entry, &Window))
             return S_FALSE;
         if (!KvantumDefines(Style, Entry))
             return E_NOTIMPL;

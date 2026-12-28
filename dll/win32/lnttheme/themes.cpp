@@ -1573,7 +1573,7 @@ LayoutPanels(const std::string &Script, std::vector<LayoutPanel> &Panels)
     {
         std::string Variable = (*Found)[1].str(), Name, Value;
         std::regex Assignment("\\b" + Variable +
-                              "\\.(location|lengthMode|alignment|height)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|(\\d+))");
+                              "\\.(location|lengthMode|alignment|height|floating)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|(\\d+))");
         std::regex Widget("\\b" + Variable + "\\.addWidget\\s*\\(\\s*(?:\"([^\"]*)\"|'([^']*)')");
         LayoutPanel Panel;
 
@@ -1595,6 +1595,8 @@ LayoutPanels(const std::string &Script, std::vector<LayoutPanel> &Panels)
             else if (Name == "lengthMode")
                 Panel.Layout.LengthMode = Value == "fit" ? LntPanelLengthFit :
                                           Value == "custom" ? LntPanelLengthCustom : LntPanelLengthFill;
+            else if (Name == "floating")
+                Panel.Layout.Flags = Value == "always" ? LNT_PANEL_FLOATS_ALWAYS : 0;
             else
                 Panel.Layout.Alignment = Value == "left" ? LntPanelAlignLeft :
                                          Value == "right" ? LntPanelAlignRight : LntPanelAlignCenter;

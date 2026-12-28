@@ -1,0 +1,12 @@
+Source: Microsoft Fluent UI System Icons
+Package: @fluentui/svg-icons 1.1.348 (https://www.npmjs.com/package/@fluentui/svg-icons)
+License: MIT (see LICENSE)
+
+Files used, copied unmodified:
+- icons/dismiss_12_regular.svg (close)
+- icons/square_12_regular.svg (maximize)
+- icons/subtract_12_regular.svg (minimize)
+- icons/square_multiple_16_regular.svg (restore; the set has no 12 pixel size)
+
+rvwtheme.py draws each glyph at its native size over a 20 pixel disc and writes the RVW Dark and RVW Light packages.
+Run it from the repository root after a change: python3 media/themes/KDE/sources/rvw/rvwtheme.py
