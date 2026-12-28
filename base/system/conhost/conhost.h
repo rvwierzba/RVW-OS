@@ -213,6 +213,8 @@ struct screen_buffer
     unsigned int           vt_cursor_size;
     unsigned char         *wrapped;
     unsigned int           wrapped_rows;
+    unsigned int           partial_len;         /* bytes of a UTF-8 character whose rest was not written yet */
+    char                   partial[4];
 #endif
 };
 

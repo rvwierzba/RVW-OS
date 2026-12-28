@@ -2737,6 +2737,40 @@ LdrpConvertCorImageHeader(
     return STATUS_SUCCESS;
 }
 
+/* The header of a code page that has no tables */
+static const USHORT LdrpUtf8CodePage[2] = { 0, 65001 };
+
+/* Tells whether the manifest of the program has <activeCodePage>UTF-8</activeCodePage> */
+static
+BOOLEAN
+LdrpWantsUtf8(_In_ PVOID ImageBase)
+{
+    static const CHAR Name[] = "activeCodePage";
+    static const CHAR Value[] = "UTF-8";
+    LDR_RESOURCE_INFO Info = { (ULONG_PTR)RT_MANIFEST, (ULONG_PTR)CREATEPROCESS_MANIFEST_RESOURCE_ID, 0 };
+    PIMAGE_RESOURCE_DATA_ENTRY Entry;
+    PCSTR Text, End;
+    PVOID Data;
+    ULONG Size;
+
+    if (!NT_SUCCESS(LdrFindResource_U(ImageBase, &Info, RESOURCE_DATA_LEVEL, &Entry)) ||
+        !NT_SUCCESS(LdrAccessResource(ImageBase, Entry, &Data, &Size)))
+        return FALSE;
+
+    End = (PCSTR)Data + Size;
+    for (Text = Data; (SIZE_T)(End - Text) > sizeof(Name) - 1; Text++)
+    {
+        if (memcmp(Text, Name, sizeof(Name) - 1))
+            continue;
+        while (Text < End && *Text != '>')
+            Text++;
+        while (Text < End && (*Text == '>' || *Text == ' ' || *Text == '\t' || *Text == '\r' || *Text == '\n'))
+            Text++;
+        return (SIZE_T)(End - Text) >= sizeof(Value) - 1 && !_strnicmp(Text, Value, sizeof(Value) - 1);
+    }
+    return FALSE;
+}
+
 NTSTATUS
 NTAPI
 LdrpInitializeProcess(IN PCONTEXT Context,
@@ -2898,6 +2932,8 @@ LdrpInitializeProcess(IN PCONTEXT Context,
     }
 
     /* Initialize NLS data */
+    if (!IsWow64 && LdrpWantsUtf8(Peb->ImageBaseAddress))
+        Peb->AnsiCodePageData = Peb->OemCodePageData = (PVOID)LdrpUtf8CodePage;
     RtlInitNlsTables(Peb->AnsiCodePageData,
                      Peb->OemCodePageData,
                      Peb->UnicodeCaseTableData,

@@ -38,6 +38,9 @@ USHORT NlsUnicodeDefaultChar = 0;
 
 #define RTLP_CP_UTF8 65001
 
+WCHAR NTAPI
+RtlpUpcaseUnicodeChar(IN WCHAR Source);
+
 
 /* FUNCTIONS *****************************************************************/
 
@@ -275,6 +278,57 @@ RtlInitNlsTables(IN PUSHORT AnsiTableBase,
     }
 }
 
+/* Conversions of a process that asks for UTF-8 as its ANSI and OEM code page (activeCodePage in its manifest) */
+static
+VOID
+RtlpUtf8ToUnicode(
+    _Out_writes_bytes_(UnicodeSize) PWCHAR UnicodeString,
+    _In_ ULONG UnicodeSize,
+    _Out_opt_ PULONG ResultSize,
+    _In_reads_bytes_(Utf8Size) PCSTR Utf8String,
+    _In_ ULONG Utf8Size)
+{
+    ULONG Written = 0;
+
+    RtlUTF8ToUnicodeN(UnicodeString, UnicodeSize, &Written, Utf8String, Utf8Size);
+    if (ResultSize)
+        *ResultSize = Written;
+}
+
+static
+NTSTATUS
+RtlpUnicodeToUtf8(
+    _Out_writes_bytes_(Utf8Size) PCHAR Utf8String,
+    _In_ ULONG Utf8Size,
+    _Out_opt_ PULONG ResultSize,
+    _In_reads_bytes_(UnicodeSize) PCWCH UnicodeString,
+    _In_ ULONG UnicodeSize,
+    _In_ BOOLEAN Upcase)
+{
+    WCHAR Chunk[64];
+    ULONG Length = UnicodeSize / sizeof(WCHAR);
+    ULONG Total = 0, Written, Count, Index;
+    NTSTATUS Status = STATUS_SUCCESS;
+
+    while (Length != 0 && Status != STATUS_BUFFER_TOO_SMALL)
+    {
+        Count = min(Length, RTL_NUMBER_OF(Chunk));
+        /* Do not part a surrogate pair */
+        if (Count < Length && Count > 1 && (UnicodeString[Count - 1] & 0xFC00) == 0xD800)
+            Count--;
+        for (Index = 0; Index < Count; Index++)
+            Chunk[Index] = Upcase ? RtlpUpcaseUnicodeChar(UnicodeString[Index]) : UnicodeString[Index];
+        Written = 0;
+        Status = RtlUnicodeToUTF8N(Utf8String + Total, Utf8Size - Total, &Written, Chunk, Count * sizeof(WCHAR));
+        Total += Written;
+        UnicodeString += Count;
+        Length -= Count;
+    }
+    if (ResultSize)
+        *ResultSize = Total;
+    return Status == STATUS_BUFFER_TOO_SMALL ? STATUS_BUFFER_OVERFLOW : STATUS_SUCCESS;
+}
+
 /*
  * @unimplemented
  */
@@ -289,6 +343,12 @@ RtlMultiByteToUnicodeN(OUT PWCHAR UnicodeString,
     ULONG i;
 
     PAGED_CODE_RTL();
+
+    if (NlsAnsiCodePage == RTLP_CP_UTF8)
+    {
+        RtlpUtf8ToUnicode(UnicodeString, UnicodeSize, ResultSize, MbString, MbSize);
+        return STATUS_SUCCESS;
+    }
 
     if (!NlsMbCodePageTag)
     {
@@ -381,6 +441,12 @@ RtlMultiByteToUnicodeSize(OUT PULONG UnicodeSize,
 
     PAGED_CODE_RTL();
 
+    if (NlsAnsiCodePage == RTLP_CP_UTF8)
+    {
+        RtlpUtf8ToUnicode(NULL, 0, UnicodeSize, MbString, MbSize);
+        return STATUS_SUCCESS;
+    }
+
     if (!NlsMbCodePageTag)
     {
         /* single-byte code page */
@@ -431,6 +497,12 @@ RtlOemToUnicodeN(OUT PWCHAR UnicodeString,
     ULONG i;
 
     PAGED_CODE_RTL();
+
+    if (NlsOemCodePage == RTLP_CP_UTF8)
+    {
+        RtlpUtf8ToUnicode(UnicodeString, UnicodeSize, ResultSize, OemString, OemSize);
+        return STATUS_SUCCESS;
+    }
 
     if (!NlsMbOemCodePageTag)
     {
@@ -503,7 +575,7 @@ RtlResetRtlTranslations(IN PNLSTABLEINFO NlsTable)
     NlsAnsiToUnicodeTable = (PUSHORT)NlsTable->AnsiTableInfo.MultiByteTable;
     NlsUnicodeToAnsiTable = NlsTable->AnsiTableInfo.WideCharTable;
     NlsUnicodeToMbAnsiTable = (PUSHORT)NlsTable->AnsiTableInfo.WideCharTable;
-    NlsMbCodePageTag = (NlsTable->AnsiTableInfo.DBCSCodePage != 0);
+    NlsMbCodePageTag = (NlsTable->AnsiTableInfo.MaximumCharacterSize > 1);
     NlsLeadByteInfo = NlsTable->AnsiTableInfo.DBCSOffsets;
     NlsAnsiCodePage = NlsTable->AnsiTableInfo.CodePage;
     DPRINT("Ansi codepage %hu\n", NlsAnsiCodePage);
@@ -512,7 +584,7 @@ RtlResetRtlTranslations(IN PNLSTABLEINFO NlsTable)
     NlsOemToUnicodeTable = (PUSHORT)NlsTable->OemTableInfo.MultiByteTable;
     NlsUnicodeToOemTable = NlsTable->OemTableInfo.WideCharTable;
     NlsUnicodeToMbOemTable = (PUSHORT)NlsTable->OemTableInfo.WideCharTable;
-    NlsMbOemCodePageTag = (NlsTable->OemTableInfo.DBCSCodePage != 0);
+    NlsMbOemCodePageTag = (NlsTable->OemTableInfo.MaximumCharacterSize > 1);
     NlsOemLeadByteInfo = NlsTable->OemTableInfo.DBCSOffsets;
     NlsOemCodePage = NlsTable->OemTableInfo.CodePage;
     DPRINT("Oem codepage %hu\n", NlsOemCodePage);
@@ -541,6 +613,12 @@ RtlUnicodeToCustomCPN(IN PCPTABLEINFO CustomCP,
     ULONG i;
 
     PAGED_CODE_RTL();
+
+    if (CustomCP->CodePage == RTLP_CP_UTF8)
+    {
+        RtlpUnicodeToUtf8(CustomString, CustomSize, ResultSize, UnicodeString, UnicodeSize, FALSE);
+        return STATUS_SUCCESS;
+    }
 
     if (!CustomCP->DBCSCodePage)
     {
@@ -601,6 +679,12 @@ RtlUnicodeToMultiByteN(OUT PCHAR MbString,
     ULONG i;
 
     PAGED_CODE_RTL();
+
+    if (NlsAnsiCodePage == RTLP_CP_UTF8)
+    {
+        RtlpUnicodeToUtf8(MbString, MbSize, ResultSize, UnicodeString, UnicodeSize, FALSE);
+        return STATUS_SUCCESS;
+    }
 
     if (!NlsMbCodePageTag)
     {
@@ -672,6 +756,13 @@ RtlUnicodeToMultiByteSize(OUT PULONG MbSize,
 
     PAGED_CODE_RTL();
 
+    if (NlsAnsiCodePage == RTLP_CP_UTF8)
+    {
+        *MbSize = 0;
+        RtlUnicodeToUTF8N(NULL, 0, MbSize, UnicodeString, UnicodeSize);
+        return STATUS_SUCCESS;
+    }
+
     if (!NlsMbCodePageTag)
     {
         /* single-byte code page */
@@ -717,6 +808,9 @@ RtlUnicodeToOemN(OUT PCHAR OemString,
     ULONG Size = 0;
 
     PAGED_CODE_RTL();
+
+    if (NlsOemCodePage == RTLP_CP_UTF8)
+        return RtlpUnicodeToUtf8(OemString, OemSize, ResultSize, UnicodeString, UnicodeSize, FALSE);
 
     /* Bytes -> chars */
     UnicodeSize /= sizeof(WCHAR);
@@ -810,6 +904,12 @@ RtlUpcaseUnicodeToCustomCPN(IN PCPTABLEINFO CustomCP,
 
     PAGED_CODE_RTL();
 
+    if (CustomCP->CodePage == RTLP_CP_UTF8)
+    {
+        RtlpUnicodeToUtf8(CustomString, CustomSize, ResultSize, UnicodeString, UnicodeSize, TRUE);
+        return STATUS_SUCCESS;
+    }
+
     if (!CustomCP->DBCSCodePage)
     {
         /* single-byte code page */
@@ -879,6 +979,12 @@ RtlUpcaseUnicodeToMultiByteN(OUT PCHAR MbString,
 
     PAGED_CODE_RTL();
 
+    if (NlsAnsiCodePage == RTLP_CP_UTF8)
+    {
+        RtlpUnicodeToUtf8(MbString, MbSize, ResultSize, UnicodeString, UnicodeSize, TRUE);
+        return STATUS_SUCCESS;
+    }
+
     if (!NlsMbCodePageTag)
     {
         /* single-byte code page */
@@ -946,6 +1052,12 @@ RtlUpcaseUnicodeToOemN(OUT PCHAR OemString,
     ULONG i;
 
     PAGED_CODE_RTL();
+
+    if (NlsOemCodePage == RTLP_CP_UTF8)
+    {
+        RtlpUnicodeToUtf8(OemString, OemSize, ResultSize, UnicodeString, UnicodeSize, TRUE);
+        return STATUS_SUCCESS;
+    }
 
     if (!NlsMbOemCodePageTag)
     {

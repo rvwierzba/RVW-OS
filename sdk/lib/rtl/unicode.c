@@ -22,6 +22,8 @@
 extern BOOLEAN NlsMbCodePageTag;
 extern BOOLEAN NlsMbOemCodePageTag;
 extern PUSHORT NlsLeadByteInfo;
+extern USHORT NlsAnsiCodePage;
+extern USHORT NlsOemCodePage;
 extern USHORT NlsOemDefaultChar;
 extern USHORT NlsUnicodeDefaultChar;
 extern PUSHORT NlsOemLeadByteInfo;
@@ -54,7 +56,13 @@ RtlAnsiCharToUnicodeChar(IN OUT PUCHAR *AnsiChar)
     WCHAR UnicodeChar = L' ';
     PAGED_CODE_RTL();
 
-    if (NlsLeadByteInfo)
+    if (NlsAnsiCodePage == 65001)
+    {
+        const UCHAR Lead = **AnsiChar;
+
+        Size = Lead >= 0xF0 ? 4 : Lead >= 0xE0 ? 3 : Lead >= 0xC2 ? 2 : 1;
+    }
+    else if (NlsLeadByteInfo)
     {
         Size = (NlsLeadByteInfo[**AnsiChar] == 0) ? 1 : 2;
     }
@@ -515,6 +523,13 @@ RtlIsValidOemCharacter(IN PWCHAR Char)
 {
     WCHAR UnicodeChar;
     WCHAR OemChar;
+
+    /* UTF-8 has every character */
+    if (NlsOemCodePage == 65001)
+    {
+        *Char = RtlpUpcaseUnicodeChar(*Char);
+        return TRUE;
+    }
 
     /* If multi-byte code page present */
     if (NlsMbOemCodePageTag)

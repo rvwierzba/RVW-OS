@@ -14,6 +14,8 @@
 
 /* GLOBALS *******************************************************************/
 
+USHORT NlsAnsiCodePage = 0;
+USHORT NlsOemCodePage = 0;
 BOOLEAN NlsMbCodePageTag = FALSE;
 
 BOOLEAN NlsMbOemCodePageTag = FALSE;

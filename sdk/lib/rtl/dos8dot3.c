@@ -79,7 +79,7 @@ RtlpGetShortNameLength(PCWSTR Name, ULONG Length, ULONG OemBytes)
     ULONG Index;
     ULONG CharBytes;
 
-    if (!NlsMbOemCodePageTag)
+    if (!NlsMbOemCodePageTag || !NlsUnicodeToMbOemTable)
         return min(Length, OemBytes);
 
     for (Index = 0; Index < Length; Index++)
@@ -143,7 +143,7 @@ RtlGenerate8dot3Name(IN PCUNICODE_STRING Name,
                     Char = RtlpUpcaseUnicodeChar(Char);
 
                 /* Beware of MB OEM codepage */
-                if (NlsMbOemCodePageTag && HIBYTE(NlsUnicodeToMbOemTable[Char]))
+                if (NlsMbOemCodePageTag && NlsUnicodeToMbOemTable && HIBYTE(NlsUnicodeToMbOemTable[Char]))
                 {
                     if (OemSizeLeft < 2)
                         break;

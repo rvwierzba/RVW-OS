@@ -4052,6 +4052,26 @@ void set_vt_console_title( struct console *console, const WCHAR *title, size_t s
 }
 #endif
 
+#ifdef __LIBERNT__
+/* number of bytes at the end that start a UTF-8 character without finishing it */
+static unsigned int utf8_partial_length( const char *str, unsigned int len )
+{
+    unsigned int i;
+
+    for (i = 1; i <= min( len, 3 ); i++)
+    {
+        const unsigned char ch = str[len - i];
+
+        if ((ch & 0xc0) == 0x80) continue;
+        if (ch >= 0xc2 && ch <= 0xdf) return i < 2 ? i : 0;
+        if (ch >= 0xe0 && ch <= 0xef) return i < 3 ? i : 0;
+        if (ch >= 0xf0 && ch <= 0xf4) return i;
+        return 0;
+    }
+    return 0;
+}
+#endif
+
 static NTSTATUS screen_buffer_ioctl( struct screen_buffer *screen_buffer, unsigned int code,
                                      const void *in_data, size_t in_size, size_t *out_size )
 {
@@ -4094,12 +4114,50 @@ static NTSTATUS screen_buffer_ioctl( struct screen_buffer *screen_buffer, unsign
             unsigned int len;
             WCHAR *buf;
             NTSTATUS status;
+#ifdef __LIBERNT__
+            char *joined = NULL;
+
+            if (screen_buffer->console->output_cp != CP_UTF8) screen_buffer->partial_len = 0;
+            else if (in_size)
+            {
+                unsigned int held = screen_buffer->partial_len;
+
+                if (held)
+                {
+                    if (!(joined = malloc( held + in_size ))) return STATUS_NO_MEMORY;
+                    memcpy( joined, screen_buffer->partial, held );
+                    memcpy( joined + held, in_data, in_size );
+                    in_data = joined;
+                    in_size += held;
+                }
+                held = utf8_partial_length( in_data, in_size );
+                in_size -= held;
+                memcpy( screen_buffer->partial, (const char *)in_data + in_size, held );
+                screen_buffer->partial_len = held;
+                if (!in_size)
+                {
+                    free( joined );
+                    return STATUS_SUCCESS;
+                }
+            }
+#endif
 
             len = MultiByteToWideChar( screen_buffer->console->output_cp, 0, in_data, in_size,
                                        NULL, 0 );
+#ifdef __LIBERNT__
+            if (!len || !(buf = malloc( len * sizeof(WCHAR) )))
+            {
+                free( joined );
+                return len ? STATUS_NO_MEMORY : STATUS_SUCCESS;
+            }
+#else
             if (!len) return STATUS_SUCCESS;
             if (!(buf = malloc( len * sizeof(WCHAR) ))) return STATUS_NO_MEMORY;
+#endif
             MultiByteToWideChar( screen_buffer->console->output_cp, 0, in_data, in_size, buf, len );
+#ifdef __LIBERNT__
+            free( joined );
+#endif
             status = write_console( screen_buffer, buf, len );
             free( buf );
             return status;
