@@ -2880,6 +2880,7 @@ static void FASTCALL MENU_DrawMenuItem(PWND Wnd, PMENU Menu, PWND WndOwner, HDC 
         */
         DRAWITEMSTRUCT dis;
         COLORREF old_bk, old_text;
+        INT dcSaved = 0;
 
         dis.CtlType   = ODT_MENU;
         dis.CtlID     = 0;
@@ -2905,6 +2906,14 @@ static void FASTCALL MENU_DrawMenuItem(PWND Wnd, PMENU Menu, PWND WndOwner, HDC 
         TRACE("Ownerdraw: Width %d Height %d\n", dis.rcItem.right-dis.rcItem.left, dis.rcItem.bottom-dis.rcItem.top);
         old_bk = GreGetBkColor(hdc);
         old_text = GreGetTextColor(hdc);
+        if (menuBar)
+        {
+            /* WinRAR fills the whole bar for every item; only the last one may paint the rest of it */
+            BOOL last = lpitem == &Menu->rgItems[Menu->cItems - 1];
+
+            dcSaved = NtGdiSaveDC(hdc);
+            NtGdiIntersectClipRect(hdc, rect.left, rect.top, last ? rect.left + 0x7000 : rect.right, rect.bottom + 1);
+        }
         if (UserDpiIsVirtualWindow(WndOwner))
         {
             INT Level = UserDpiBeginLogicalDrawing(Wnd, hdc);
@@ -2917,6 +2926,8 @@ static void FASTCALL MENU_DrawMenuItem(PWND Wnd, PMENU Menu, PWND WndOwner, HDC 
         {
             co_IntSendMessage(UserHMGetHandle(WndOwner), WM_DRAWITEM, 0, (LPARAM) &dis);
         }
+        if (dcSaved)
+            NtGdiRestoreDC(hdc, dcSaved);
         IntGdiSetBkColor(hdc, old_bk);
         IntGdiSetTextColor(hdc, old_text);
         /* Draw the popup-menu arrow */

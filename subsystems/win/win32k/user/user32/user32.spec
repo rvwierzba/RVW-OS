@@ -838,6 +838,7 @@
 @ stdcall UserRealizePalette(long)
 @ stdcall UserRegisterWowHandlers(ptr ptr)
 @ stdcall UserSetLightColorScheme(long)
+@ stdcall UserUseSystemColorScheme(long)
 @ stdcall UserSetSysColorTable(long long ptr ptr)
 @ stdcall UserGetSysColorTable(long long ptr)
 # VRipOutput

@@ -185,6 +185,10 @@ void FILEDLG95_OnOpenMessage(HWND hwnd, int idCaption, int idText);
 extern BOOL GetFileName31A( OPENFILENAMEA *lpofn, UINT dlgType );
 extern BOOL GetFileName31W( OPENFILENAMEW *lpofn, UINT dlgType );
 
+/* Lets the dialogs of a program that paints itself dark follow the dark system scheme */
+BOOL COMDLG32_UseOwnerColors(HWND owner);
+void COMDLG32_RestoreColors(BOOL changed);
+
 #define ONOPEN_BROWSE 1
 #define ONOPEN_OPEN   2
 #define ONOPEN_SEARCH 3

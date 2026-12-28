@@ -3867,6 +3867,64 @@ WCHAR *msi_build_icon_path( MSIPACKAGE *package, const WCHAR *icon_name )
     return path;
 }
 
+#ifdef __LIBERNT__
+struct shortcut_property
+{
+    MSIPACKAGE *package;
+    IPropertyStore *store;
+};
+
+static UINT ITERATE_SetShortcutProperty(MSIRECORD *row, LPVOID param)
+{
+    static const GUID app_user_model = {0x9f4c2855,0x9f79,0x4b39,{0xa8,0xd0,0xe1,0xd4,0x2d,0xe1,0xd5,0xf3}};
+    static const struct { const WCHAR *name; DWORD pid; } names[] =
+    {
+        {L"System.AppUserModel.RelaunchCommand", 2},
+        {L"System.AppUserModel.RelaunchIconResource", 3},
+        {L"System.AppUserModel.RelaunchDisplayNameResource", 4},
+        {L"System.AppUserModel.ID", 5},
+    };
+    struct shortcut_property *context = param;
+    const WCHAR *name = MSI_RecordGetString(row, 3);
+    PROPERTYKEY key;
+    PROPVARIANT value;
+    WCHAR *text;
+    UINT i;
+
+    for (i = 0; name && i < ARRAY_SIZE(names); i++)
+    {
+        if (wcsicmp(name, names[i].name)) continue;
+        key.fmtid = app_user_model;
+        key.pid = names[i].pid;
+        deformat_string(context->package, MSI_RecordGetString(row, 4), &text);
+        if (!text) return ERROR_SUCCESS;
+        value.vt = VT_LPWSTR;
+        value.pwszVal = text;
+        IPropertyStore_SetValue(context->store, &key, &value);
+        free(text);
+        return ERROR_SUCCESS;
+    }
+    FIXME("shortcut property %s\n", debugstr_w(name));
+    return ERROR_SUCCESS;
+}
+
+static void set_shortcut_properties(MSIPACKAGE *package, IShellLinkW *sl, const WCHAR *shortcut)
+{
+    struct shortcut_property context = {package, NULL};
+    MSIQUERY *view;
+
+    if (FAILED(IShellLinkW_QueryInterface(sl, &IID_IPropertyStore, (void **)&context.store))) return;
+    if (MSI_OpenQuery(package->db, &view, L"SELECT * FROM `MsiShortcutProperty` WHERE `Shortcut_` = '%s'",
+                      shortcut) == ERROR_SUCCESS)
+    {
+        MSI_IterateRecords(view, NULL, ITERATE_SetShortcutProperty, &context);
+        msiobj_release(&view->hdr);
+        IPropertyStore_Commit(context.store);
+    }
+    IPropertyStore_Release(context.store);
+}
+#endif
+
 static UINT ITERATE_CreateShortcuts(MSIRECORD *row, LPVOID param)
 {
     MSIPACKAGE *package = param;
@@ -3965,6 +4023,9 @@ static UINT ITERATE_CreateShortcuts(MSIRECORD *row, LPVOID param)
         if (full_path) IShellLinkW_SetWorkingDirectory( sl, full_path );
     }
 
+#ifdef __LIBERNT__
+    set_shortcut_properties(package, sl, MSI_RecordGetString(row, 1));
+#endif
     link_file = get_link_file(package, row);
     TRACE("Writing shortcut to %s\n", debugstr_w(link_file));
 

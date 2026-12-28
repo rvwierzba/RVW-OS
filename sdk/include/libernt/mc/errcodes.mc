@@ -27,7 +27,9 @@ LanguageNames=(English=0x409:MSG00409
                Romanian=0x418:MSG00418
                Japanese=0x411:MSG00411
                Chinese=0x804:MSG00804
-               Taiwanese=0x404:MSG00404)
+               Taiwanese=0x404:MSG00404
+               Portuguese=0x416:MSG00416
+               Spanish=0x0c0a:MSG00C0A)
 
 MessageId=0
 Severity=Success
@@ -54,6 +56,13 @@ Language=Chinese
 Language=Taiwanese
 操作順利完成。
 .
+Language=Portuguese
+A operação foi concluída com êxito.
+.
+Language=Spanish
+La operación se completó correctamente.
+.
+
 
 MessageId=1
 Severity=Success
@@ -80,6 +89,13 @@ Language=Chinese
 Language=Taiwanese
 不正確的函式。
 .
+Language=Portuguese
+Função incorreta.
+.
+Language=Spanish
+Función incorrecta.
+.
+
 
 MessageId=2
 Severity=Success
@@ -106,6 +122,13 @@ Language=Chinese
 Language=Taiwanese
 系統找不到指定的檔案。
 .
+Language=Portuguese
+O sistema não encontrou o arquivo especificado.
+.
+Language=Spanish
+El sistema no encuentra el archivo especificado.
+.
+
 
 MessageId=3
 Severity=Success
@@ -132,6 +155,13 @@ Language=Chinese
 Language=Taiwanese
 系統找不到指定的路徑。
 .
+Language=Portuguese
+O sistema não encontrou o caminho especificado.
+.
+Language=Spanish
+El sistema no encuentra la ruta especificada.
+.
+
 
 MessageId=4
 Severity=Success
@@ -158,6 +188,13 @@ Language=Chinese
 Language=Taiwanese
 系統無法開啟檔案。
 .
+Language=Portuguese
+O sistema não pode abrir o arquivo.
+.
+Language=Spanish
+El sistema no puede abrir el archivo.
+.
+
 
 MessageId=5
 Severity=Success
@@ -184,6 +221,13 @@ Language=Chinese
 Language=Taiwanese
 存取被拒。
 .
+Language=Portuguese
+Acesso negado.
+.
+Language=Spanish
+Acceso denegado.
+.
+
 
 MessageId=6
 Severity=Success
@@ -210,6 +254,13 @@ Language=Chinese
 Language=Taiwanese
 控制代碼無效。
 .
+Language=Portuguese
+O identificador é inválido.
+.
+Language=Spanish
+El identificador no es válido.
+.
+
 
 MessageId=7
 Severity=Success
@@ -236,6 +287,13 @@ Language=Chinese
 Language=Taiwanese
 儲存體控制區塊已損毀。
 .
+Language=Portuguese
+The storage control blocks were destroyed.
+.
+Language=Spanish
+The storage control blocks were destroyed.
+.
+
 
 MessageId=8
 Severity=Success
@@ -262,6 +320,13 @@ Language=Chinese
 Language=Taiwanese
 儲存體空間不足，無法處理此命令。
 .
+Language=Portuguese
+Não há memória suficiente para processar este comando.
+.
+Language=Spanish
+No hay memoria suficiente para procesar este comando.
+.
+
 
 MessageId=9
 Severity=Success
@@ -288,6 +353,13 @@ Language=Chinese
 Language=Taiwanese
 儲存體控制區塊位址無效。
 .
+Language=Portuguese
+The storage control block address is invalid.
+.
+Language=Spanish
+The storage control block address is invalid.
+.
+
 
 MessageId=10
 Severity=Success
@@ -314,6 +386,13 @@ Language=Chinese
 Language=Taiwanese
 環境不正確。
 .
+Language=Portuguese
+The environment is incorrect.
+.
+Language=Spanish
+The environment is incorrect.
+.
+
 
 MessageId=11
 Severity=Success
@@ -340,6 +419,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試載入格式錯誤的程式。
 .
+Language=Portuguese
+Foi feita uma tentativa de carregar um programa com um formato incorreto.
+.
+Language=Spanish
+Se intentó cargar un programa con un formato incorrecto.
+.
+
 
 MessageId=12
 Severity=Success
@@ -366,6 +452,13 @@ Language=Chinese
 Language=Taiwanese
 存取碼無效。
 .
+Language=Portuguese
+The access code is invalid.
+.
+Language=Spanish
+The access code is invalid.
+.
+
 
 MessageId=13
 Severity=Success
@@ -392,6 +485,13 @@ Language=Chinese
 Language=Taiwanese
 資料無效。
 .
+Language=Portuguese
+Os dados são inválidos.
+.
+Language=Spanish
+Los datos no son válidos.
+.
+
 
 MessageId=14
 Severity=Success
@@ -418,6 +518,13 @@ Language=Chinese
 Language=Taiwanese
 儲存空間不足，無法完成這項操作。
 .
+Language=Portuguese
+Não há memória suficiente para concluir esta operação.
+.
+Language=Spanish
+No hay memoria suficiente para completar esta operación.
+.
+
 
 MessageId=15
 Severity=Success
@@ -444,6 +551,13 @@ Language=Chinese
 Language=Taiwanese
 系統找不到指定的磁碟機。
 .
+Language=Portuguese
+O sistema não encontrou a unidade especificada.
+.
+Language=Spanish
+El sistema no encuentra la unidad especificada.
+.
+
 
 MessageId=16
 Severity=Success
@@ -470,6 +584,13 @@ Language=Chinese
 Language=Taiwanese
 無法移除此目錄。
 .
+Language=Portuguese
+A pasta não pode ser removida.
+.
+Language=Spanish
+No se puede quitar la carpeta.
+.
+
 
 MessageId=17
 Severity=Success
@@ -496,6 +617,13 @@ Language=Chinese
 Language=Taiwanese
 系統無法將檔案移至不同的磁碟機。
 .
+Language=Portuguese
+O sistema não pode mover o arquivo para uma unidade de disco diferente.
+.
+Language=Spanish
+El sistema no puede mover el archivo a otra unidad de disco.
+.
+
 
 MessageId=18
 Severity=Success
@@ -522,6 +650,13 @@ Language=Chinese
 Language=Taiwanese
 沒有其他檔案。
 .
+Language=Portuguese
+Não há mais arquivos.
+.
+Language=Spanish
+No hay más archivos.
+.
+
 
 MessageId=19
 Severity=Success
@@ -548,6 +683,13 @@ Language=Chinese
 Language=Taiwanese
 媒體有寫入保護。
 .
+Language=Portuguese
+A mídia está protegida contra gravação.
+.
+Language=Spanish
+El medio está protegido contra escritura.
+.
+
 
 MessageId=20
 Severity=Success
@@ -574,6 +716,13 @@ Language=Chinese
 Language=Taiwanese
 系統找不到指定的裝置。
 .
+Language=Portuguese
+O sistema não encontrou o dispositivo especificado.
+.
+Language=Spanish
+El sistema no encuentra el dispositivo especificado.
+.
+
 
 MessageId=21
 Severity=Success
@@ -600,6 +749,13 @@ Language=Chinese
 Language=Taiwanese
 裝置未就緒。
 .
+Language=Portuguese
+O dispositivo não está pronto.
+.
+Language=Spanish
+El dispositivo no está listo.
+.
+
 
 MessageId=22
 Severity=Success
@@ -626,6 +782,13 @@ Language=Chinese
 Language=Taiwanese
 裝置無法辨識此命令。
 .
+Language=Portuguese
+O dispositivo não reconhece o comando.
+.
+Language=Spanish
+El dispositivo no reconoce el comando.
+.
+
 
 MessageId=23
 Severity=Success
@@ -652,6 +815,13 @@ Language=Chinese
 Language=Taiwanese
 資料錯誤（循環冗餘檢查）。
 .
+Language=Portuguese
+Erro de dados (verificação cíclica de redundância).
+.
+Language=Spanish
+Error de datos (comprobación de redundancia cíclica).
+.
+
 
 MessageId=24
 Severity=Success
@@ -678,6 +848,13 @@ Language=Chinese
 Language=Taiwanese
 程式發出命令，但命令長度不正確。
 .
+Language=Portuguese
+The program issued a command but the command length is incorrect.
+.
+Language=Spanish
+The program issued a command but the command length is incorrect.
+.
+
 
 MessageId=25
 Severity=Success
@@ -704,6 +881,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟機找不到磁碟上的特定區域或磁軌。
 .
+Language=Portuguese
+A unidade não encontrou uma área ou trilha específica no disco.
+.
+Language=Spanish
+La unidad no encuentra un área o pista específica del disco.
+.
+
 
 MessageId=26
 Severity=Success
@@ -730,6 +914,13 @@ Language=Chinese
 Language=Taiwanese
 無法存取指定的磁碟或磁片。
 .
+Language=Portuguese
+O disco especificado não pode ser acessado.
+.
+Language=Spanish
+No se puede acceder al disco especificado.
+.
+
 
 MessageId=27
 Severity=Success
@@ -756,6 +947,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟機找不到要求的磁區。
 .
+Language=Portuguese
+A unidade não encontrou o setor solicitado.
+.
+Language=Spanish
+La unidad no encuentra el sector solicitado.
+.
+
 
 MessageId=28
 Severity=Success
@@ -782,6 +980,13 @@ Language=Chinese
 Language=Taiwanese
 印表機缺紙。
 .
+Language=Portuguese
+A impressora está sem papel.
+.
+Language=Spanish
+La impresora no tiene papel.
+.
+
 
 MessageId=29
 Severity=Success
@@ -808,6 +1013,13 @@ Language=Chinese
 Language=Taiwanese
 系統無法寫入指定的裝置。
 .
+Language=Portuguese
+O sistema não pode gravar no dispositivo especificado.
+.
+Language=Spanish
+El sistema no puede escribir en el dispositivo especificado.
+.
+
 
 MessageId=30
 Severity=Success
@@ -834,6 +1046,13 @@ Language=Chinese
 Language=Taiwanese
 系統無法從指定的裝置讀取。
 .
+Language=Portuguese
+O sistema não pode ler o dispositivo especificado.
+.
+Language=Spanish
+El sistema no puede leer el dispositivo especificado.
+.
+
 
 MessageId=31
 Severity=Success
@@ -860,6 +1079,13 @@ Language=Chinese
 Language=Taiwanese
 連接到系統的裝置沒有作用。
 .
+Language=Portuguese
+Um dispositivo conectado ao sistema não está funcionando.
+.
+Language=Spanish
+Un dispositivo conectado al sistema no funciona.
+.
+
 
 MessageId=32
 Severity=Success
@@ -886,6 +1112,13 @@ Language=Chinese
 Language=Taiwanese
 處理程序無法存取檔案，因為檔案正由另一個處理程序使用。
 .
+Language=Portuguese
+O arquivo não pode ser acessado porque está sendo usado por outro processo.
+.
+Language=Spanish
+No se puede acceder al archivo porque otro proceso lo está usando.
+.
+
 
 MessageId=33
 Severity=Success
@@ -912,6 +1145,13 @@ Language=Chinese
 Language=Taiwanese
 處理程序無法存取檔案，因為另一個處理程序已鎖定檔案的一部分。
 .
+Language=Portuguese
+O arquivo não pode ser acessado porque outro processo bloqueou uma parte dele.
+.
+Language=Spanish
+No se puede acceder al archivo porque otro proceso bloqueó una parte de él.
+.
+
 
 MessageId=34
 Severity=Success
@@ -938,6 +1178,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟機中的磁片不正確。請將 %2（磁碟區序號：%3）插入磁碟機 %1。
 .
+Language=Portuguese
+The wrong diskette is in the drive. Insert %2 (Volume Serial Number: %3) into drive %1.
+.
+Language=Spanish
+The wrong diskette is in the drive. Insert %2 (Volume Serial Number: %3) into drive %1.
+.
+
 
 MessageId=36
 Severity=Success
@@ -964,6 +1211,13 @@ Language=Chinese
 Language=Taiwanese
 開啟太多共用檔案。
 .
+Language=Portuguese
+Too many files opened for sharing.
+.
+Language=Spanish
+Too many files opened for sharing.
+.
+
 
 MessageId=38
 Severity=Success
@@ -990,6 +1244,13 @@ Language=Chinese
 Language=Taiwanese
 已到達檔案結尾。
 .
+Language=Portuguese
+O fim do arquivo foi atingido.
+.
+Language=Spanish
+Se llegó al final del archivo.
+.
+
 
 MessageId=39
 Severity=Success
@@ -1016,6 +1277,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟已滿。
 .
+Language=Portuguese
+O disco está cheio.
+.
+Language=Spanish
+El disco está lleno.
+.
+
 
 MessageId=50
 Severity=Success
@@ -1042,19 +1310,26 @@ Language=Chinese
 Language=Taiwanese
 不支援這個要求。
 .
+Language=Portuguese
+Não há suporte para a solicitação.
+.
+Language=Spanish
+La solicitud no es compatible.
+.
+
 
 MessageId=51
 Severity=Success
 Facility=System
 SymbolicName=ERROR_REM_NOT_LIST
 Language=English
-LiberNT cannot find the network path. Verify that the network path is correct and the destination computer is not busy or turned off. If LiberNT still cannot find the network path, contact your network administrator.
+RVW OS cannot find the network path. Verify that the network path is correct and the destination computer is not busy or turned off. If RVW OS still cannot find the network path, contact your network administrator.
 .
 Language=Russian
 Невозможно найти сетевой путь. Убедитесь, что сетевой путь указан верно, а конечный компьютер включен и не занят. Если система вновь не сможет найти путь, обратитесь к сетевому администратору.
 .
 Language=Polish
-System LiberNT nie może odnaleźć ścieżki sieciowej. Sprawdź, czy ścieżka sieciowa jest poprawna i czy komputer docelowy nie jest zajęty lub wyłączony. Jeśli system LiberNT nadal nie będzie mógł odnaleźć ścieżki sieciowej, skontaktuj się z administratorem sieci.
+System RVW OS nie może odnaleźć ścieżki sieciowej. Sprawdź, czy ścieżka sieciowa jest poprawna i czy komputer docelowy nie jest zajęty lub wyłączony. Jeśli system RVW OS nadal nie będzie mógł odnaleźć ścieżki sieciowej, skontaktuj się z administratorem sieci.
 .
 Language=Romanian
 Calea în rețea nu a fost găsită. Asigurați-vă că este corectă și că destinația în rețea este disponibilă fizic. Dacă veți întâmpina această problemă în continuare, contactați administratorul de rețea.
@@ -1063,11 +1338,18 @@ Language=Japanese
 LiberNTでネットワークパスが見つかりません。ネットワークパスが正しく、宛先コンピュータがビジー状態または電源オフになっていないことを確認します。それでもLiberNTがネットワークパスを見つけられない場合は、ネットワーク管理者に連絡してください。
 .
 Language=Chinese
-LiberNT 找不到网络路径。请确认网络路径是否正确以及目标计算机是否正忙或已关闭。如果 LiberNT 仍然找不到网络路径，请与网络管理员联系。
+RVW OS 找不到网络路径。请确认网络路径是否正确以及目标计算机是否正忙或已关闭。如果 RVW OS 仍然找不到网络路径，请与网络管理员联系。
 .
 Language=Taiwanese
-LiberNT 找不到網路路徑。請確認網路路徑正確，且目的地電腦並非忙碌中或已關閉。如果 LiberNT 仍然找不到網路路徑，請連絡您的網路系統管理員。
+RVW OS 找不到網路路徑。請確認網路路徑正確，且目的地電腦並非忙碌中或已關閉。如果 RVW OS 仍然找不到網路路徑，請連絡您的網路系統管理員。
 .
+Language=Portuguese
+RVW OS cannot find the network path. Verify that the network path is correct and the destination computer is not busy or turned off. If RVW OS still cannot find the network path, contact your network administrator.
+.
+Language=Spanish
+RVW OS cannot find the network path. Verify that the network path is correct and the destination computer is not busy or turned off. If RVW OS still cannot find the network path, contact your network administrator.
+.
+
 
 MessageId=52
 Severity=Success
@@ -1094,6 +1376,13 @@ Language=Chinese
 Language=Taiwanese
 由於網路上有重複的名稱，所以無法連線。請移至控制台中的「系統」變更電腦名稱，然後再試一次。
 .
+Language=Portuguese
+You were not connected because a duplicate name exists on the network. Go to System in the Control Panel to change the computer name and try again.
+.
+Language=Spanish
+You were not connected because a duplicate name exists on the network. Go to System in the Control Panel to change the computer name and try again.
+.
+
 
 MessageId=53
 Severity=Success
@@ -1120,6 +1409,13 @@ Language=Chinese
 Language=Taiwanese
 找不到網路路徑。
 .
+Language=Portuguese
+O caminho da rede não foi encontrado.
+.
+Language=Spanish
+No se encontró la ruta de red.
+.
+
 
 MessageId=54
 Severity=Success
@@ -1146,6 +1442,13 @@ Language=Chinese
 Language=Taiwanese
 網路忙碌中。
 .
+Language=Portuguese
+A rede está ocupada.
+.
+Language=Spanish
+La red está ocupada.
+.
+
 
 MessageId=55
 Severity=Success
@@ -1172,6 +1475,13 @@ Language=Chinese
 Language=Taiwanese
 指定的網路資源或裝置已無法使用。
 .
+Language=Portuguese
+O recurso ou dispositivo de rede especificado não está mais disponível.
+.
+Language=Spanish
+El recurso o dispositivo de red especificado ya no está disponible.
+.
+
 
 MessageId=56
 Severity=Success
@@ -1198,6 +1508,13 @@ Language=Chinese
 Language=Taiwanese
 已達到網路 BIOS 命令限制。
 .
+Language=Portuguese
+The network BIOS command limit has been reached.
+.
+Language=Spanish
+The network BIOS command limit has been reached.
+.
+
 
 MessageId=57
 Severity=Success
@@ -1224,6 +1541,13 @@ Language=Chinese
 Language=Taiwanese
 發生網路介面卡硬體錯誤。
 .
+Language=Portuguese
+A network adapter hardware error occurred.
+.
+Language=Spanish
+A network adapter hardware error occurred.
+.
+
 
 MessageId=58
 Severity=Success
@@ -1250,6 +1574,13 @@ Language=Chinese
 Language=Taiwanese
 指定的伺服器無法執行所要求的操作。
 .
+Language=Portuguese
+O servidor especificado não pode executar a operação solicitada.
+.
+Language=Spanish
+El servidor especificado no puede realizar la operación solicitada.
+.
+
 
 MessageId=59
 Severity=Success
@@ -1276,6 +1607,13 @@ Language=Chinese
 Language=Taiwanese
 發生未預期的網路錯誤。
 .
+Language=Portuguese
+Ocorreu um erro de rede inesperado.
+.
+Language=Spanish
+Se produjo un error de red inesperado.
+.
+
 
 MessageId=60
 Severity=Success
@@ -1302,6 +1640,13 @@ Language=Chinese
 Language=Taiwanese
 遠端介面卡不相容。
 .
+Language=Portuguese
+The remote adapter is not compatible.
+.
+Language=Spanish
+The remote adapter is not compatible.
+.
+
 
 MessageId=61
 Severity=Success
@@ -1328,6 +1673,13 @@ Language=Chinese
 Language=Taiwanese
 印表機佇列已滿。
 .
+Language=Portuguese
+A fila da impressora está cheia.
+.
+Language=Spanish
+La cola de la impresora está llena.
+.
+
 
 MessageId=62
 Severity=Success
@@ -1354,6 +1706,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器上沒有空間可儲存等待列印的檔案。
 .
+Language=Portuguese
+Space to store the file waiting to be printed is not available on the server.
+.
+Language=Spanish
+Space to store the file waiting to be printed is not available on the server.
+.
+
 
 MessageId=63
 Severity=Success
@@ -1380,6 +1739,13 @@ Language=Chinese
 Language=Taiwanese
 您等待列印的檔案已遭刪除。
 .
+Language=Portuguese
+Your file waiting to be printed was deleted.
+.
+Language=Spanish
+Your file waiting to be printed was deleted.
+.
+
 
 MessageId=64
 Severity=Success
@@ -1406,6 +1772,13 @@ Language=Chinese
 Language=Taiwanese
 指定的網路名稱已經無法使用。
 .
+Language=Portuguese
+O nome de rede especificado não está mais disponível.
+.
+Language=Spanish
+El nombre de red especificado ya no está disponible.
+.
+
 
 MessageId=65
 Severity=Success
@@ -1432,6 +1805,13 @@ Language=Chinese
 Language=Taiwanese
 拒絕網路存取。
 .
+Language=Portuguese
+O acesso à rede foi negado.
+.
+Language=Spanish
+Se denegó el acceso a la red.
+.
+
 
 MessageId=66
 Severity=Success
@@ -1458,6 +1838,13 @@ Language=Chinese
 Language=Taiwanese
 網路資源類型不正確。
 .
+Language=Portuguese
+The network resource type is not correct.
+.
+Language=Spanish
+The network resource type is not correct.
+.
+
 
 MessageId=67
 Severity=Success
@@ -1484,6 +1871,13 @@ Language=Chinese
 Language=Taiwanese
 找不到網路名稱。
 .
+Language=Portuguese
+O nome da rede não foi encontrado.
+.
+Language=Spanish
+No se encuentra el nombre de red.
+.
+
 
 MessageId=68
 Severity=Success
@@ -1510,6 +1904,13 @@ Language=Chinese
 Language=Taiwanese
 已超出本機電腦網路介面卡的名稱限制。
 .
+Language=Portuguese
+The name limit for the local computer network adapter card was exceeded.
+.
+Language=Spanish
+The name limit for the local computer network adapter card was exceeded.
+.
+
 
 MessageId=69
 Severity=Success
@@ -1536,6 +1937,13 @@ Language=Chinese
 Language=Taiwanese
 已超過網路 BIOS 工作階段限制。
 .
+Language=Portuguese
+The network BIOS session limit was exceeded.
+.
+Language=Spanish
+The network BIOS session limit was exceeded.
+.
+
 
 MessageId=70
 Severity=Success
@@ -1562,6 +1970,13 @@ Language=Chinese
 Language=Taiwanese
 遠端伺服器已暫停或正在啟動中。
 .
+Language=Portuguese
+The remote server has been paused or is in the process of being started.
+.
+Language=Spanish
+The remote server has been paused or is in the process of being started.
+.
+
 
 MessageId=71
 Severity=Success
@@ -1588,6 +2003,13 @@ Language=Chinese
 Language=Taiwanese
 目前無法再連線到此遠端電腦，因為已達到該電腦可接受的連線數上限。
 .
+Language=Portuguese
+No more connections can be made to this remote computer at this time because there are already as many connections as the computer can accept.
+.
+Language=Spanish
+No more connections can be made to this remote computer at this time because there are already as many connections as the computer can accept.
+.
+
 
 MessageId=72
 Severity=Success
@@ -1614,6 +2036,13 @@ Language=Chinese
 Language=Taiwanese
 指定的印表機或磁碟裝置已暫停。
 .
+Language=Portuguese
+The specified printer or disk device has been paused.
+.
+Language=Spanish
+The specified printer or disk device has been paused.
+.
+
 
 MessageId=80
 Severity=Success
@@ -1640,6 +2069,13 @@ Language=Chinese
 Language=Taiwanese
 檔案存在。
 .
+Language=Portuguese
+O arquivo já existe.
+.
+Language=Spanish
+El archivo ya existe.
+.
+
 
 MessageId=82
 Severity=Success
@@ -1666,6 +2102,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立目錄或檔案。
 .
+Language=Portuguese
+Não é possível criar a pasta ou o arquivo.
+.
+Language=Spanish
+No se puede crear la carpeta o el archivo.
+.
+
 
 MessageId=83
 Severity=Success
@@ -1692,6 +2135,13 @@ INT 24 失败。
 Language=Taiwanese
 INT 24 失敗。
 .
+Language=Portuguese
+Fail on INT 24.
+.
+Language=Spanish
+Fail on INT 24.
+.
+
 
 MessageId=84
 Severity=Success
@@ -1718,6 +2168,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可用於處理此要求的儲存空間。
 .
+Language=Portuguese
+Storage to process this request is not available.
+.
+Language=Spanish
+Storage to process this request is not available.
+.
+
 
 MessageId=85
 Severity=Success
@@ -1744,6 +2201,13 @@ Language=Chinese
 Language=Taiwanese
 本機裝置名稱已在使用中。
 .
+Language=Portuguese
+O nome do dispositivo local já está em uso.
+.
+Language=Spanish
+El nombre del dispositivo local ya está en uso.
+.
+
 
 MessageId=86
 Severity=Success
@@ -1770,6 +2234,13 @@ Language=Chinese
 Language=Taiwanese
 指定的網路密碼不正確。
 .
+Language=Portuguese
+A senha de rede especificada não está correta.
+.
+Language=Spanish
+La contraseña de red especificada no es correcta.
+.
+
 
 MessageId=87
 Severity=Success
@@ -1796,6 +2267,13 @@ Language=Chinese
 Language=Taiwanese
 參數錯誤。
 .
+Language=Portuguese
+O parâmetro está incorreto.
+.
+Language=Spanish
+El parámetro no es correcto.
+.
+
 
 MessageId=88
 Severity=Success
@@ -1822,6 +2300,13 @@ Language=Chinese
 Language=Taiwanese
 網路上發生寫入錯誤。
 .
+Language=Portuguese
+A write fault occurred on the network.
+.
+Language=Spanish
+A write fault occurred on the network.
+.
+
 
 MessageId=89
 Severity=Success
@@ -1848,6 +2333,13 @@ Language=Chinese
 Language=Taiwanese
 系統此時無法啟動另一個處理程序。
 .
+Language=Portuguese
+O sistema não pode iniciar outro processo no momento.
+.
+Language=Spanish
+El sistema no puede iniciar otro proceso en este momento.
+.
+
 
 MessageId=100
 Severity=Success
@@ -1874,6 +2366,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立另一個系統號誌。
 .
+Language=Portuguese
+Cannot create another system semaphore.
+.
+Language=Spanish
+Cannot create another system semaphore.
+.
+
 
 MessageId=101
 Severity=Success
@@ -1900,6 +2399,13 @@ Language=Chinese
 Language=Taiwanese
 獨佔號誌已被另一個處理程序所擁有。
 .
+Language=Portuguese
+The exclusive semaphore is owned by another process.
+.
+Language=Spanish
+The exclusive semaphore is owned by another process.
+.
+
 
 MessageId=102
 Severity=Success
@@ -1926,6 +2432,13 @@ Language=Chinese
 Language=Taiwanese
 號誌已設定，無法關閉。
 .
+Language=Portuguese
+The semaphore is set and cannot be closed.
+.
+Language=Spanish
+The semaphore is set and cannot be closed.
+.
+
 
 MessageId=103
 Severity=Success
@@ -1952,6 +2465,13 @@ Language=Chinese
 Language=Taiwanese
 無法再次設定號誌。
 .
+Language=Portuguese
+The semaphore cannot be set again.
+.
+Language=Spanish
+The semaphore cannot be set again.
+.
+
 
 MessageId=104
 Severity=Success
@@ -1978,6 +2498,13 @@ Language=Chinese
 Language=Taiwanese
 無法在中斷時要求獨佔號誌。
 .
+Language=Portuguese
+Cannot request exclusive semaphores at interrupt time.
+.
+Language=Spanish
+Cannot request exclusive semaphores at interrupt time.
+.
+
 
 MessageId=105
 Severity=Success
@@ -2004,6 +2531,13 @@ Language=Chinese
 Language=Taiwanese
 此號誌先前的擁有權已結束。
 .
+Language=Portuguese
+The previous ownership of this semaphore has ended.
+.
+Language=Spanish
+The previous ownership of this semaphore has ended.
+.
+
 
 MessageId=106
 Severity=Success
@@ -2030,6 +2564,13 @@ Language=Chinese
 Language=Taiwanese
 請插入磁碟機 %1 的磁片。
 .
+Language=Portuguese
+Insert the diskette for drive %1.
+.
+Language=Spanish
+Insert the diskette for drive %1.
+.
+
 
 MessageId=107
 Severity=Success
@@ -2056,6 +2597,13 @@ Language=Chinese
 Language=Taiwanese
 程式已停止，因為沒有插入替代磁片。
 .
+Language=Portuguese
+The program stopped because an alternate diskette was not inserted.
+.
+Language=Spanish
+The program stopped because an alternate diskette was not inserted.
+.
+
 
 MessageId=108
 Severity=Success
@@ -2082,6 +2630,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟正在使用中或被另一個處理程序鎖定。
 .
+Language=Portuguese
+O disco está em uso ou foi bloqueado por outro processo.
+.
+Language=Spanish
+El disco está en uso o bloqueado por otro proceso.
+.
+
 
 MessageId=109
 Severity=Success
@@ -2108,6 +2663,13 @@ Language=Chinese
 Language=Taiwanese
 管線已結束。
 .
+Language=Portuguese
+O pipe foi finalizado.
+.
+Language=Spanish
+La canalización ha terminado.
+.
+
 
 MessageId=110
 Severity=Success
@@ -2134,6 +2696,13 @@ Language=Chinese
 Language=Taiwanese
 系統無法開啟指定的裝置或檔案。
 .
+Language=Portuguese
+O sistema não pode abrir o dispositivo ou o arquivo especificado.
+.
+Language=Spanish
+El sistema no puede abrir el dispositivo o el archivo especificado.
+.
+
 
 MessageId=111
 Severity=Success
@@ -2160,6 +2729,13 @@ Language=Chinese
 Language=Taiwanese
 檔案名稱太長。
 .
+Language=Portuguese
+O nome do arquivo é muito longo.
+.
+Language=Spanish
+El nombre del archivo es demasiado largo.
+.
+
 
 MessageId=112
 Severity=Success
@@ -2186,6 +2762,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟空間不足。
 .
+Language=Portuguese
+Não há espaço suficiente no disco.
+.
+Language=Spanish
+No hay espacio suficiente en el disco.
+.
+
 
 MessageId=113
 Severity=Success
@@ -2212,6 +2795,13 @@ Language=Chinese
 Language=Taiwanese
 沒有其他可用的內部檔案識別碼。
 .
+Language=Portuguese
+No more internal file identifiers available.
+.
+Language=Spanish
+No more internal file identifiers available.
+.
+
 
 MessageId=114
 Severity=Success
@@ -2238,6 +2828,13 @@ Language=Chinese
 Language=Taiwanese
 目標內部檔案識別碼不正確。
 .
+Language=Portuguese
+The target internal file identifier is incorrect.
+.
+Language=Spanish
+The target internal file identifier is incorrect.
+.
+
 
 MessageId=117
 Severity=Success
@@ -2264,6 +2861,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式所發出的 IOCTL 呼叫不正確。
 .
+Language=Portuguese
+The IOCTL call made by the application program is not correct.
+.
+Language=Spanish
+The IOCTL call made by the application program is not correct.
+.
+
 
 MessageId=118
 Severity=Success
@@ -2290,6 +2894,13 @@ Language=Chinese
 Language=Taiwanese
 寫入驗證切換參數值不正確。
 .
+Language=Portuguese
+The verify-on-write switch parameter value is not correct.
+.
+Language=Spanish
+The verify-on-write switch parameter value is not correct.
+.
+
 
 MessageId=119
 Severity=Success
@@ -2316,6 +2927,13 @@ Language=Chinese
 Language=Taiwanese
 系統不支援所要求的命令。
 .
+Language=Portuguese
+O sistema não dá suporte ao comando solicitado.
+.
+Language=Spanish
+El sistema no admite el comando solicitado.
+.
+
 
 MessageId=120
 Severity=Success
@@ -2342,6 +2960,13 @@ Language=Chinese
 Language=Taiwanese
 這個系統不支援這個功能。
 .
+Language=Portuguese
+Não há suporte para esta função neste sistema.
+.
+Language=Spanish
+Esta función no es compatible con este sistema.
+.
+
 
 MessageId=121
 Severity=Success
@@ -2368,6 +2993,13 @@ Language=Chinese
 Language=Taiwanese
 號誌逾時期間已到期。
 .
+Language=Portuguese
+O tempo limite do semáforo expirou.
+.
+Language=Spanish
+Se agotó el tiempo de espera del semáforo.
+.
+
 
 MessageId=122
 Severity=Success
@@ -2394,6 +3026,13 @@ Language=Chinese
 Language=Taiwanese
 傳遞給系統呼叫的資料區域太小。
 .
+Language=Portuguese
+A área de dados passada para uma chamada do sistema é muito pequena.
+.
+Language=Spanish
+El área de datos pasada a una llamada del sistema es demasiado pequeña.
+.
+
 
 MessageId=123
 Severity=Success
@@ -2420,6 +3059,13 @@ Language=Chinese
 Language=Taiwanese
 檔案名稱、目錄名稱或磁碟區標籤語法不正確。
 .
+Language=Portuguese
+A sintaxe do nome do arquivo, da pasta ou do rótulo do volume está incorreta.
+.
+Language=Spanish
+La sintaxis del nombre de archivo, de la carpeta o de la etiqueta del volumen no es correcta.
+.
+
 
 MessageId=124
 Severity=Success
@@ -2446,6 +3092,13 @@ Language=Chinese
 Language=Taiwanese
 系統呼叫層級不正確。
 .
+Language=Portuguese
+The system call level is not correct.
+.
+Language=Spanish
+The system call level is not correct.
+.
+
 
 MessageId=125
 Severity=Success
@@ -2472,6 +3125,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟沒有磁碟區標籤。
 .
+Language=Portuguese
+The disk has no volume label.
+.
+Language=Spanish
+The disk has no volume label.
+.
+
 
 MessageId=126
 Severity=Success
@@ -2498,6 +3158,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的模組。
 .
+Language=Portuguese
+O módulo especificado não foi encontrado.
+.
+Language=Spanish
+No se encontró el módulo especificado.
+.
+
 
 MessageId=127
 Severity=Success
@@ -2524,6 +3191,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的程序。
 .
+Language=Portuguese
+O procedimento especificado não foi encontrado.
+.
+Language=Spanish
+No se encontró el procedimiento especificado.
+.
+
 
 MessageId=128
 Severity=Success
@@ -2550,6 +3224,13 @@ Language=Chinese
 Language=Taiwanese
 沒有要等待的子處理程序。
 .
+Language=Portuguese
+There are no child processes to wait for.
+.
+Language=Spanish
+There are no child processes to wait for.
+.
+
 
 MessageId=129
 Severity=Success
@@ -2576,6 +3257,13 @@ Language=Chinese
 Language=Taiwanese
 無法在 Win32 模式中執行 %1 應用程式。
 .
+Language=Portuguese
+The %1 application cannot be run in Win32 mode.
+.
+Language=Spanish
+The %1 application cannot be run in Win32 mode.
+.
+
 
 MessageId=130
 Severity=Success
@@ -2602,6 +3290,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試將已開啟磁碟分割的檔案控制代碼用於原始磁碟 I/O 以外的操作。
 .
+Language=Portuguese
+Attempt to use a file handle to an open disk partition for an operation other than raw disk I/O.
+.
+Language=Spanish
+Attempt to use a file handle to an open disk partition for an operation other than raw disk I/O.
+.
+
 
 MessageId=131
 Severity=Success
@@ -2628,6 +3323,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試將檔案指標移到檔案開頭之前。
 .
+Language=Portuguese
+An attempt was made to move the file pointer before the beginning of the file.
+.
+Language=Spanish
+An attempt was made to move the file pointer before the beginning of the file.
+.
+
 
 MessageId=132
 Severity=Success
@@ -2654,6 +3356,13 @@ Language=Chinese
 Language=Taiwanese
 無法在指定的裝置或檔案上設定檔案指標。
 .
+Language=Portuguese
+The file pointer cannot be set on the specified device or file.
+.
+Language=Spanish
+The file pointer cannot be set on the specified device or file.
+.
+
 
 MessageId=133
 Severity=Success
@@ -2680,6 +3389,13 @@ Language=Chinese
 Language=Taiwanese
 無法對包含先前已聯結磁碟機的磁碟機使用 JOIN 或 SUBST 命令。
 .
+Language=Portuguese
+A JOIN or SUBST command cannot be used for a drive that contains previously joined drives.
+.
+Language=Spanish
+A JOIN or SUBST command cannot be used for a drive that contains previously joined drives.
+.
+
 
 MessageId=134
 Severity=Success
@@ -2706,6 +3422,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試在已經聯結的磁碟機上使用 JOIN 或 SUBST 命令。
 .
+Language=Portuguese
+An attempt was made to use a JOIN or SUBST command on a drive that has already been joined.
+.
+Language=Spanish
+An attempt was made to use a JOIN or SUBST command on a drive that has already been joined.
+.
+
 
 MessageId=135
 Severity=Success
@@ -2732,6 +3455,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試在已被取代的磁碟機上使用 JOIN 或 SUBST 命令。
 .
+Language=Portuguese
+An attempt was made to use a JOIN or SUBST command on a drive that has already been substituted.
+.
+Language=Spanish
+An attempt was made to use a JOIN or SUBST command on a drive that has already been substituted.
+.
+
 
 MessageId=136
 Severity=Success
@@ -2758,6 +3488,13 @@ Language=Chinese
 Language=Taiwanese
 系統嘗試刪除未聯結磁碟機的 JOIN。
 .
+Language=Portuguese
+The system tried to delete the JOIN of a drive that is not joined.
+.
+Language=Spanish
+The system tried to delete the JOIN of a drive that is not joined.
+.
+
 
 MessageId=137
 Severity=Success
@@ -2784,6 +3521,13 @@ Language=Chinese
 Language=Taiwanese
 系統嘗試刪除未取代磁碟機的取代。
 .
+Language=Portuguese
+The system tried to delete the substitution of a drive that is not substituted.
+.
+Language=Spanish
+The system tried to delete the substitution of a drive that is not substituted.
+.
+
 
 MessageId=138
 Severity=Success
@@ -2810,6 +3554,13 @@ Language=Chinese
 Language=Taiwanese
 系統嘗試將磁碟機聯結至已聯結磁碟機上的目錄。
 .
+Language=Portuguese
+The system tried to join a drive to a directory on a joined drive.
+.
+Language=Spanish
+The system tried to join a drive to a directory on a joined drive.
+.
+
 
 MessageId=139
 Severity=Success
@@ -2836,6 +3587,13 @@ Language=Chinese
 Language=Taiwanese
 系統嘗試將磁碟機替代為已替代磁碟機上的目錄。
 .
+Language=Portuguese
+The system tried to substitute a drive to a directory on a substituted drive.
+.
+Language=Spanish
+The system tried to substitute a drive to a directory on a substituted drive.
+.
+
 
 MessageId=140
 Severity=Success
@@ -2862,6 +3620,13 @@ Language=Chinese
 Language=Taiwanese
 系統嘗試將磁碟機聯結到已替代磁碟機上的目錄。
 .
+Language=Portuguese
+The system tried to join a drive to a directory on a substituted drive.
+.
+Language=Spanish
+The system tried to join a drive to a directory on a substituted drive.
+.
+
 
 MessageId=141
 Severity=Success
@@ -2888,6 +3653,13 @@ Language=Chinese
 Language=Taiwanese
 系統嘗試將磁碟機 SUBST 至已聯結磁碟機上的目錄。
 .
+Language=Portuguese
+The system tried to SUBST a drive to a directory on a joined drive.
+.
+Language=Spanish
+The system tried to SUBST a drive to a directory on a joined drive.
+.
+
 
 MessageId=142
 Severity=Success
@@ -2914,6 +3686,13 @@ Language=Chinese
 Language=Taiwanese
 系統此時無法執行 JOIN 或 SUBST。
 .
+Language=Portuguese
+The system cannot perform a JOIN or SUBST at this time.
+.
+Language=Spanish
+The system cannot perform a JOIN or SUBST at this time.
+.
+
 
 MessageId=143
 Severity=Success
@@ -2940,6 +3719,13 @@ Language=Chinese
 Language=Taiwanese
 系統無法將磁碟機聯結或替代為同一磁碟機上的目錄。
 .
+Language=Portuguese
+The system cannot join or substitute a drive to or for a directory on the same drive.
+.
+Language=Spanish
+The system cannot join or substitute a drive to or for a directory on the same drive.
+.
+
 
 MessageId=144
 Severity=Success
@@ -2966,6 +3752,13 @@ Language=Chinese
 Language=Taiwanese
 此目錄不是根目錄的子目錄。
 .
+Language=Portuguese
+A pasta não é uma subpasta da pasta raiz.
+.
+Language=Spanish
+La carpeta no es una subcarpeta de la carpeta raíz.
+.
+
 
 MessageId=145
 Severity=Success
@@ -2992,6 +3785,13 @@ Language=Chinese
 Language=Taiwanese
 目錄不是空的。
 .
+Language=Portuguese
+A pasta não está vazia.
+.
+Language=Spanish
+La carpeta no está vacía.
+.
+
 
 MessageId=146
 Severity=Success
@@ -3018,6 +3818,13 @@ Language=Chinese
 Language=Taiwanese
 指定的路徑正用於替代。
 .
+Language=Portuguese
+The path specified is being used in a substitute.
+.
+Language=Spanish
+The path specified is being used in a substitute.
+.
+
 
 MessageId=147
 Severity=Success
@@ -3044,6 +3851,13 @@ Language=Chinese
 Language=Taiwanese
 沒有足夠的資源可以處理此命令。
 .
+Language=Portuguese
+Not enough resources are available to process this command.
+.
+Language=Spanish
+Not enough resources are available to process this command.
+.
+
 
 MessageId=148
 Severity=Success
@@ -3070,6 +3884,13 @@ Language=Chinese
 Language=Taiwanese
 目前無法使用指定的路徑。
 .
+Language=Portuguese
+O caminho especificado não pode ser usado no momento.
+.
+Language=Spanish
+No se puede usar la ruta especificada en este momento.
+.
+
 
 MessageId=149
 Severity=Success
@@ -3096,6 +3917,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試聯結或替代磁碟機，而該磁碟機上的目錄已是先前替代的目標。
 .
+Language=Portuguese
+An attempt was made to join or substitute a drive for which a directory on the drive is the target of a previous substitute.
+.
+Language=Spanish
+An attempt was made to join or substitute a drive for which a directory on the drive is the target of a previous substitute.
+.
+
 
 MessageId=150
 Severity=Success
@@ -3122,6 +3950,13 @@ CONFIG.SYS 文件中未指定系统跟踪信息，或者不允许跟踪。
 Language=Taiwanese
 您的 CONFIG.SYS 檔案中未指定系統追蹤資訊，或是不允許追蹤。
 .
+Language=Portuguese
+System trace information was not specified in your CONFIG.SYS file, or tracing is disallowed.
+.
+Language=Spanish
+System trace information was not specified in your CONFIG.SYS file, or tracing is disallowed.
+.
+
 
 MessageId=151
 Severity=Success
@@ -3148,6 +3983,13 @@ Language=Chinese
 Language=Taiwanese
 為 DosMuxSemWait 指定的號誌事件數目不正確。
 .
+Language=Portuguese
+The number of specified semaphore events for DosMuxSemWait is not correct.
+.
+Language=Spanish
+The number of specified semaphore events for DosMuxSemWait is not correct.
+.
+
 
 MessageId=152
 Severity=Success
@@ -3174,6 +4016,13 @@ DosMuxSemWait 未执行；已设置的信号量太多。
 Language=Taiwanese
 DosMuxSemWait 未執行；已設定太多號誌。
 .
+Language=Portuguese
+DosMuxSemWait did not execute; too many semaphores are already set.
+.
+Language=Spanish
+DosMuxSemWait did not execute; too many semaphores are already set.
+.
+
 
 MessageId=153
 Severity=Success
@@ -3200,6 +4049,13 @@ DosMuxSemWait 列表不正确。
 Language=Taiwanese
 DosMuxSemWait 清單不正確。
 .
+Language=Portuguese
+The DosMuxSemWait list is not correct.
+.
+Language=Spanish
+The DosMuxSemWait list is not correct.
+.
+
 
 MessageId=154
 Severity=Success
@@ -3226,6 +4082,13 @@ Language=Chinese
 Language=Taiwanese
 您輸入的磁碟區標籤超過目標檔案系統的標籤字元限制。
 .
+Language=Portuguese
+The volume label you entered exceeds the label character limit of the target file system.
+.
+Language=Spanish
+The volume label you entered exceeds the label character limit of the target file system.
+.
+
 
 MessageId=155
 Severity=Success
@@ -3252,6 +4115,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立另一個執行緒。
 .
+Language=Portuguese
+Cannot create another thread.
+.
+Language=Spanish
+Cannot create another thread.
+.
+
 
 MessageId=156
 Severity=Success
@@ -3278,6 +4148,13 @@ Language=Chinese
 Language=Taiwanese
 接收處理程序已拒絕該訊號。
 .
+Language=Portuguese
+The recipient process has refused the signal.
+.
+Language=Spanish
+The recipient process has refused the signal.
+.
+
 
 MessageId=157
 Severity=Success
@@ -3304,6 +4181,13 @@ Language=Chinese
 Language=Taiwanese
 該區段已捨棄且無法鎖定。
 .
+Language=Portuguese
+The segment is already discarded and cannot be locked.
+.
+Language=Spanish
+The segment is already discarded and cannot be locked.
+.
+
 
 MessageId=158
 Severity=Success
@@ -3330,6 +4214,13 @@ Language=Chinese
 Language=Taiwanese
 該區段已解除鎖定。
 .
+Language=Portuguese
+The segment is already unlocked.
+.
+Language=Spanish
+The segment is already unlocked.
+.
+
 
 MessageId=159
 Severity=Success
@@ -3356,6 +4247,13 @@ Language=Chinese
 Language=Taiwanese
 執行緒識別碼的位址不正確。
 .
+Language=Portuguese
+The address for the thread ID is not correct.
+.
+Language=Spanish
+The address for the thread ID is not correct.
+.
+
 
 MessageId=160
 Severity=Success
@@ -3382,6 +4280,13 @@ Language=Chinese
 Language=Taiwanese
 傳遞給 DosExecPgm 的引數字串不正確。
 .
+Language=Portuguese
+The argument string passed to DosExecPgm is not correct.
+.
+Language=Spanish
+The argument string passed to DosExecPgm is not correct.
+.
+
 
 MessageId=161
 Severity=Success
@@ -3408,6 +4313,13 @@ Language=Chinese
 Language=Taiwanese
 指定的路徑無效。
 .
+Language=Portuguese
+O caminho especificado é inválido.
+.
+Language=Spanish
+La ruta especificada no es válida.
+.
+
 
 MessageId=162
 Severity=Success
@@ -3434,6 +4346,13 @@ Language=Chinese
 Language=Taiwanese
 已有訊號擱置中。
 .
+Language=Portuguese
+A signal is already pending.
+.
+Language=Spanish
+A signal is already pending.
+.
+
 
 MessageId=164
 Severity=Success
@@ -3460,6 +4379,13 @@ Language=Chinese
 Language=Taiwanese
 無法在系統中建立更多執行緒。
 .
+Language=Portuguese
+No more threads can be created in the system.
+.
+Language=Spanish
+No more threads can be created in the system.
+.
+
 
 MessageId=167
 Severity=Success
@@ -3486,6 +4412,13 @@ Language=Chinese
 Language=Taiwanese
 無法鎖定檔案的一個區域。
 .
+Language=Portuguese
+Não foi possível bloquear uma região de um arquivo.
+.
+Language=Spanish
+No se puede bloquear una región de un archivo.
+.
+
 
 MessageId=170
 Severity=Success
@@ -3512,6 +4445,13 @@ Language=Chinese
 Language=Taiwanese
 要求的資源正在使用中。
 .
+Language=Portuguese
+O recurso solicitado está em uso.
+.
+Language=Spanish
+El recurso solicitado está en uso.
+.
+
 
 MessageId=173
 Severity=Success
@@ -3538,6 +4478,13 @@ Language=Chinese
 Language=Taiwanese
 所提供的取消區域沒有未完成的鎖定要求。
 .
+Language=Portuguese
+A lock request was not outstanding for the supplied cancel region.
+.
+Language=Spanish
+A lock request was not outstanding for the supplied cancel region.
+.
+
 
 MessageId=174
 Severity=Success
@@ -3564,6 +4511,13 @@ Language=Chinese
 Language=Taiwanese
 檔案系統不支援對鎖定類型進行不可部分完成的變更。
 .
+Language=Portuguese
+The file system does not support atomic changes to the lock type.
+.
+Language=Spanish
+The file system does not support atomic changes to the lock type.
+.
+
 
 MessageId=180
 Severity=Success
@@ -3590,6 +4544,13 @@ Language=Chinese
 Language=Taiwanese
 系統偵測到不正確的區段編號。
 .
+Language=Portuguese
+The system detected a segment number that was not correct.
+.
+Language=Spanish
+The system detected a segment number that was not correct.
+.
+
 
 MessageId=182
 Severity=Success
@@ -3616,6 +4577,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=183
 Severity=Success
@@ -3642,6 +4610,13 @@ Language=Chinese
 Language=Taiwanese
 當檔案已存在時，無法建立該檔案。
 .
+Language=Portuguese
+Não é possível criar um arquivo já existente.
+.
+Language=Spanish
+No se puede crear un archivo que ya existe.
+.
+
 
 MessageId=186
 Severity=Success
@@ -3668,6 +4643,13 @@ Language=Chinese
 Language=Taiwanese
 傳遞的旗標不正確。
 .
+Language=Portuguese
+The flag passed is not correct.
+.
+Language=Spanish
+The flag passed is not correct.
+.
+
 
 MessageId=187
 Severity=Success
@@ -3694,6 +4676,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的系統號誌名稱。
 .
+Language=Portuguese
+The specified system semaphore name was not found.
+.
+Language=Spanish
+The specified system semaphore name was not found.
+.
+
 
 MessageId=188
 Severity=Success
@@ -3720,6 +4709,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=189
 Severity=Success
@@ -3746,6 +4742,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=190
 Severity=Success
@@ -3772,6 +4775,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=191
 Severity=Success
@@ -3798,6 +4808,13 @@ Language=Chinese
 Language=Taiwanese
 無法在 Win32 模式中執行 %1。
 .
+Language=Portuguese
+Cannot run %1 in Win32 mode.
+.
+Language=Spanish
+Cannot run %1 in Win32 mode.
+.
+
 
 MessageId=192
 Severity=Success
@@ -3824,6 +4841,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=193
 Severity=Success
@@ -3850,6 +4874,13 @@ Language=Chinese
 Language=Taiwanese
 %1 不是有效的 Win32 應用程式。
 .
+Language=Portuguese
+%1 não é um aplicativo Win32 válido.
+.
+Language=Spanish
+%1 no es una aplicación Win32 válida.
+.
+
 
 MessageId=194
 Severity=Success
@@ -3876,6 +4907,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=195
 Severity=Success
@@ -3902,6 +4940,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=196
 Severity=Success
@@ -3928,6 +4973,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行這個應用程式。
 .
+Language=Portuguese
+The operating system cannot run this application program.
+.
+Language=Spanish
+The operating system cannot run this application program.
+.
+
 
 MessageId=197
 Severity=Success
@@ -3954,6 +5006,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統目前未設定為執行這個應用程式。
 .
+Language=Portuguese
+The operating system is not presently configured to run this application.
+.
+Language=Spanish
+The operating system is not presently configured to run this application.
+.
+
 
 MessageId=198
 Severity=Success
@@ -3980,6 +5039,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=199
 Severity=Success
@@ -4006,6 +5072,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行這個應用程式。
 .
+Language=Portuguese
+The operating system cannot run this application program.
+.
+Language=Spanish
+The operating system cannot run this application program.
+.
+
 
 MessageId=200
 Severity=Success
@@ -4032,6 +5105,13 @@ Language=Chinese
 Language=Taiwanese
 程式碼區段不可大於或等於 64K。
 .
+Language=Portuguese
+The code segment cannot be greater than or equal to 64K.
+.
+Language=Spanish
+The code segment cannot be greater than or equal to 64K.
+.
+
 
 MessageId=201
 Severity=Success
@@ -4058,6 +5138,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=202
 Severity=Success
@@ -4084,6 +5171,13 @@ Language=Chinese
 Language=Taiwanese
 作業系統無法執行 %1。
 .
+Language=Portuguese
+The operating system cannot run %1.
+.
+Language=Spanish
+The operating system cannot run %1.
+.
+
 
 MessageId=203
 Severity=Success
@@ -4110,6 +5204,13 @@ Language=Chinese
 Language=Taiwanese
 系統找不到輸入的環境選項。
 .
+Language=Portuguese
+The system could not find the environment option that was entered.
+.
+Language=Spanish
+The system could not find the environment option that was entered.
+.
+
 
 MessageId=205
 Severity=Success
@@ -4136,6 +5237,13 @@ Language=Chinese
 Language=Taiwanese
 命令子樹狀結構中沒有任何處理程序具有訊號處理常式。
 .
+Language=Portuguese
+No process in the command subtree has a signal handler.
+.
+Language=Spanish
+No process in the command subtree has a signal handler.
+.
+
 
 MessageId=206
 Severity=Success
@@ -4162,6 +5270,13 @@ Language=Chinese
 Language=Taiwanese
 檔案名稱或副檔名太長。
 .
+Language=Portuguese
+O nome do arquivo ou a extensão é muito grande.
+.
+Language=Spanish
+El nombre del archivo o la extensión es demasiado largo.
+.
+
 
 MessageId=207
 Severity=Success
@@ -4188,6 +5303,13 @@ Language=Chinese
 Language=Taiwanese
 第 2 環堆疊正在使用中。
 .
+Language=Portuguese
+The ring 2 stack is in use.
+.
+Language=Spanish
+The ring 2 stack is in use.
+.
+
 
 MessageId=208
 Severity=Success
@@ -4214,6 +5336,13 @@ Language=Chinese
 Language=Taiwanese
 全域檔案名稱字元 * 或 ? 輸入不正確，或指定了過多的全域檔案名稱字元。
 .
+Language=Portuguese
+The global filename characters, * or ?, are entered incorrectly or too many global filename characters are specified.
+.
+Language=Spanish
+The global filename characters, * or ?, are entered incorrectly or too many global filename characters are specified.
+.
+
 
 MessageId=209
 Severity=Success
@@ -4240,6 +5369,13 @@ Language=Chinese
 Language=Taiwanese
 傳送的訊號不正確。
 .
+Language=Portuguese
+The signal being posted is not correct.
+.
+Language=Spanish
+The signal being posted is not correct.
+.
+
 
 MessageId=210
 Severity=Success
@@ -4266,6 +5402,13 @@ Language=Chinese
 Language=Taiwanese
 無法設定訊號處理常式。
 .
+Language=Portuguese
+The signal handler cannot be set.
+.
+Language=Spanish
+The signal handler cannot be set.
+.
+
 
 MessageId=212
 Severity=Success
@@ -4292,6 +5435,13 @@ Language=Chinese
 Language=Taiwanese
 區段已鎖定，無法重新配置。
 .
+Language=Portuguese
+The segment is locked and cannot be reallocated.
+.
+Language=Spanish
+The segment is locked and cannot be reallocated.
+.
+
 
 MessageId=214
 Severity=Success
@@ -4318,6 +5468,13 @@ Language=Chinese
 Language=Taiwanese
 附加至此程式或動態連結模組的動態連結模組過多。
 .
+Language=Portuguese
+Too many dynamic-link modules are attached to this program or dynamic-link module.
+.
+Language=Spanish
+Too many dynamic-link modules are attached to this program or dynamic-link module.
+.
+
 
 MessageId=215
 Severity=Success
@@ -4344,6 +5501,13 @@ Language=Chinese
 Language=Taiwanese
 無法巢狀呼叫 LoadModule。
 .
+Language=Portuguese
+Cannot nest calls to LoadModule.
+.
+Language=Spanish
+Cannot nest calls to LoadModule.
+.
+
 
 MessageId=216
 Severity=Success
@@ -4362,7 +5526,7 @@ Language=Romanian
 Fișierul imagine «%1» este valid, însă nu pentru tipul mașinii de calcul curente.
 .
 Language=Japanese
-このバージョンの %1 は、実行している LiberNT のバージョンと互換性がありません。コンピュータのシステム情報を確認してから、ソフトウェア発行元に連絡してください。
+このバージョンの %1 は、実行している RVW OS のバージョンと互換性がありません。コンピュータのシステム情報を確認してから、ソフトウェア発行元に連絡してください。
 .
 Language=Chinese
 映像文件 %1 有效，但适用于当前计算机以外的计算机类型。
@@ -4370,6 +5534,13 @@ Language=Chinese
 Language=Taiwanese
 映像檔案 %1 有效，但適用於目前電腦以外的電腦類型。
 .
+Language=Portuguese
+O arquivo de imagem %1 é válido, mas é para um tipo de computador diferente deste.
+.
+Language=Spanish
+El archivo de imagen %1 es válido, pero es para un tipo de equipo diferente.
+.
+
 
 MessageId=217
 Severity=Success
@@ -4396,6 +5567,13 @@ Language=Chinese
 Language=Taiwanese
 映像檔案 %1 已簽署，無法修改。
 .
+Language=Portuguese
+The image file %1 is signed, unable to modify.
+.
+Language=Spanish
+The image file %1 is signed, unable to modify.
+.
+
 
 MessageId=218
 Severity=Success
@@ -4422,6 +5600,13 @@ Language=Chinese
 Language=Taiwanese
 映像檔案 %1 具有強式簽署，無法修改。
 .
+Language=Portuguese
+The image file %1 is strong signed, unable to modify.
+.
+Language=Spanish
+The image file %1 is strong signed, unable to modify.
+.
+
 
 MessageId=230
 Severity=Success
@@ -4448,6 +5633,13 @@ Language=Chinese
 Language=Taiwanese
 管線狀態無效。
 .
+Language=Portuguese
+The pipe state is invalid.
+.
+Language=Spanish
+The pipe state is invalid.
+.
+
 
 MessageId=231
 Severity=Success
@@ -4474,6 +5666,13 @@ Language=Chinese
 Language=Taiwanese
 所有的管線執行個體都在忙碌中。
 .
+Language=Portuguese
+Todas as instâncias do pipe estão ocupadas.
+.
+Language=Spanish
+Todas las instancias de la canalización están ocupadas.
+.
+
 
 MessageId=232
 Severity=Success
@@ -4500,6 +5699,13 @@ Language=Chinese
 Language=Taiwanese
 正在關閉管線。
 .
+Language=Portuguese
+O pipe está sendo fechado.
+.
+Language=Spanish
+Se está cerrando la canalización.
+.
+
 
 MessageId=233
 Severity=Success
@@ -4526,6 +5732,13 @@ Language=Chinese
 Language=Taiwanese
 管線的另一端沒有任何處理程序。
 .
+Language=Portuguese
+Nenhum processo está na outra extremidade do pipe.
+.
+Language=Spanish
+No hay ningún proceso en el otro extremo de la canalización.
+.
+
 
 MessageId=234
 Severity=Success
@@ -4552,6 +5765,13 @@ Language=Chinese
 Language=Taiwanese
 有更多可用資料。
 .
+Language=Portuguese
+Há mais dados disponíveis.
+.
+Language=Spanish
+Hay más datos disponibles.
+.
+
 
 MessageId=240
 Severity=Success
@@ -4578,6 +5798,13 @@ Language=Chinese
 Language=Taiwanese
 工作階段已取消。
 .
+Language=Portuguese
+The session was canceled.
+.
+Language=Spanish
+The session was canceled.
+.
+
 
 MessageId=254
 Severity=Success
@@ -4604,6 +5831,13 @@ Language=Chinese
 Language=Taiwanese
 指定的延伸屬性名稱無效。
 .
+Language=Portuguese
+The specified extended attribute name was invalid.
+.
+Language=Spanish
+The specified extended attribute name was invalid.
+.
+
 
 MessageId=255
 Severity=Success
@@ -4630,6 +5864,13 @@ Language=Chinese
 Language=Taiwanese
 延伸屬性不一致。
 .
+Language=Portuguese
+The extended attributes are inconsistent.
+.
+Language=Spanish
+The extended attributes are inconsistent.
+.
+
 
 MessageId=258
 Severity=Success
@@ -4656,6 +5897,13 @@ Language=Chinese
 Language=Taiwanese
 等候作業逾時。
 .
+Language=Portuguese
+O tempo limite da operação de espera foi atingido.
+.
+Language=Spanish
+Se agotó el tiempo de la operación de espera.
+.
+
 
 MessageId=259
 Severity=Success
@@ -4682,6 +5930,13 @@ Language=Chinese
 Language=Taiwanese
 沒有其他可用資料。
 .
+Language=Portuguese
+Não há mais dados disponíveis.
+.
+Language=Spanish
+No hay más datos disponibles.
+.
+
 
 MessageId=266
 Severity=Success
@@ -4708,6 +5963,13 @@ Language=Chinese
 Language=Taiwanese
 無法使用複製功能。
 .
+Language=Portuguese
+The copy functions cannot be used.
+.
+Language=Spanish
+The copy functions cannot be used.
+.
+
 
 MessageId=267
 Severity=Success
@@ -4734,6 +5996,13 @@ Language=Chinese
 Language=Taiwanese
 目錄名稱無效。
 .
+Language=Portuguese
+O nome da pasta é inválido.
+.
+Language=Spanish
+El nombre de la carpeta no es válido.
+.
+
 
 MessageId=275
 Severity=Success
@@ -4760,6 +6029,13 @@ Language=Chinese
 Language=Taiwanese
 延伸屬性無法放入緩衝區。
 .
+Language=Portuguese
+The extended attributes did not fit in the buffer.
+.
+Language=Spanish
+The extended attributes did not fit in the buffer.
+.
+
 
 MessageId=276
 Severity=Success
@@ -4786,6 +6062,13 @@ Language=Chinese
 Language=Taiwanese
 已掛接檔案系統上的延伸屬性檔案已損毀。
 .
+Language=Portuguese
+The extended attribute file on the mounted file system is corrupt.
+.
+Language=Spanish
+The extended attribute file on the mounted file system is corrupt.
+.
+
 
 MessageId=277
 Severity=Success
@@ -4812,6 +6095,13 @@ Language=Chinese
 Language=Taiwanese
 延伸屬性表檔案已滿。
 .
+Language=Portuguese
+The extended attribute table file is full.
+.
+Language=Spanish
+The extended attribute table file is full.
+.
+
 
 MessageId=278
 Severity=Success
@@ -4838,6 +6128,13 @@ Language=Chinese
 Language=Taiwanese
 指定的延伸屬性控制代碼無效。
 .
+Language=Portuguese
+The specified extended attribute handle is invalid.
+.
+Language=Spanish
+The specified extended attribute handle is invalid.
+.
+
 
 MessageId=282
 Severity=Success
@@ -4864,6 +6161,13 @@ Language=Chinese
 Language=Taiwanese
 已掛接的檔案系統不支援延伸屬性。
 .
+Language=Portuguese
+The mounted file system does not support extended attributes.
+.
+Language=Spanish
+The mounted file system does not support extended attributes.
+.
+
 
 MessageId=288
 Severity=Success
@@ -4890,6 +6194,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試釋放不屬於呼叫端的 Mutex。
 .
+Language=Portuguese
+Attempt to release mutex not owned by caller.
+.
+Language=Spanish
+Attempt to release mutex not owned by caller.
+.
+
 
 MessageId=298
 Severity=Success
@@ -4916,6 +6227,13 @@ Language=Chinese
 Language=Taiwanese
 向號誌發出的張貼要求過多。
 .
+Language=Portuguese
+Too many posts were made to a semaphore.
+.
+Language=Spanish
+Too many posts were made to a semaphore.
+.
+
 
 MessageId=299
 Severity=Success
@@ -4942,6 +6260,13 @@ Language=Chinese
 Language=Taiwanese
 僅完成部分的 ReadProcessMemory 或 WriteProcessMemory 要求。
 .
+Language=Portuguese
+Only part of a ReadProcessMemory or WriteProcessMemory request was completed.
+.
+Language=Spanish
+Only part of a ReadProcessMemory or WriteProcessMemory request was completed.
+.
+
 
 MessageId=300
 Severity=Success
@@ -4968,6 +6293,13 @@ Language=Chinese
 Language=Taiwanese
 機會鎖定要求遭到拒絕。
 .
+Language=Portuguese
+The oplock request is denied.
+.
+Language=Spanish
+The oplock request is denied.
+.
+
 
 MessageId=301
 Severity=Success
@@ -4994,6 +6326,13 @@ Language=Chinese
 Language=Taiwanese
 系統收到無效的 oplock 確認。
 .
+Language=Portuguese
+An invalid oplock acknowledgment was received by the system.
+.
+Language=Spanish
+An invalid oplock acknowledgment was received by the system.
+.
+
 
 MessageId=302
 Severity=Success
@@ -5020,6 +6359,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟區過於分散，無法完成此操作。
 .
+Language=Portuguese
+The volume is too fragmented to complete this operation.
+.
+Language=Spanish
+The volume is too fragmented to complete this operation.
+.
+
 
 MessageId=303
 Severity=Success
@@ -5046,6 +6392,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟檔案，因為它正在刪除中。
 .
+Language=Portuguese
+O arquivo não pode ser aberto porque está em processo de exclusão.
+.
+Language=Spanish
+No se puede abrir el archivo porque se está eliminando.
+.
+
 
 MessageId=317
 Severity=Success
@@ -5072,6 +6425,13 @@ Language=Chinese
 Language=Taiwanese
 系統在 %2 的訊息檔案中找不到訊息號碼 0x%1 的訊息文字。
 .
+Language=Portuguese
+The system cannot find message text for message number 0x%1 in the message file for %2.
+.
+Language=Spanish
+The system cannot find message text for message number 0x%1 in the message file for %2.
+.
+
 
 MessageId=318
 Severity=Success
@@ -5098,6 +6458,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的範圍。
 .
+Language=Portuguese
+The scope specified was not found.
+.
+Language=Spanish
+The scope specified was not found.
+.
+
 
 MessageId=487
 Severity=Success
@@ -5124,6 +6491,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試存取無效的位址。
 .
+Language=Portuguese
+Tentativa de acessar um endereço inválido.
+.
+Language=Spanish
+Intento de acceso a una dirección no válida.
+.
+
 
 MessageId=534
 Severity=Success
@@ -5150,6 +6524,13 @@ Language=Chinese
 Language=Taiwanese
 算術結果超過 32 位元。
 .
+Language=Portuguese
+Arithmetic result exceeded 32 bits.
+.
+Language=Spanish
+Arithmetic result exceeded 32 bits.
+.
+
 
 MessageId=535
 Severity=Success
@@ -5176,6 +6557,13 @@ Language=Chinese
 Language=Taiwanese
 管線的另一端有一個處理程序。
 .
+Language=Portuguese
+There is a process on other end of the pipe.
+.
+Language=Spanish
+There is a process on other end of the pipe.
+.
+
 
 MessageId=536
 Severity=Success
@@ -5202,6 +6590,13 @@ Language=Chinese
 Language=Taiwanese
 正在等待處理程序開啟管線的另一端。
 .
+Language=Portuguese
+Waiting for a process to open the other end of the pipe.
+.
+Language=Spanish
+Waiting for a process to open the other end of the pipe.
+.
+
 
 MessageId=537
 Severity=Success
@@ -5227,6 +6622,12 @@ ACPI 子系统中发生错误。
 .
 Language=Taiwanese
 ACPI 子系統發生錯誤。
+.
+Language=Portuguese
+An error occurred in the ACPI subsystem.
+.
+Language=Spanish
+An error occurred in the ACPI subsystem.
 .
 
 
@@ -5255,6 +6656,13 @@ ABIOS 子系统中发生错误
 Language=Taiwanese
 ABIOS 子系統發生錯誤
 .
+Language=Portuguese
+An error occurred in the ABIOS subsystem
+.
+Language=Spanish
+An error occurred in the ABIOS subsystem
+.
+
 
 MessageId=539
 Severity=Success
@@ -5281,6 +6689,13 @@ WX86 子系统中发生警告。
 Language=Taiwanese
 WX86 子系統發生警告。
 .
+Language=Portuguese
+A warning occurred in the WX86 subsystem.
+.
+Language=Spanish
+A warning occurred in the WX86 subsystem.
+.
+
 
 MessageId=540
 Severity=Success
@@ -5307,6 +6722,13 @@ WX86 子系统中发生错误。
 Language=Taiwanese
 WX86 子系統發生錯誤。
 .
+Language=Portuguese
+An error occurred in the WX86 subsystem.
+.
+Language=Spanish
+An error occurred in the WX86 subsystem.
+.
+
 
 MessageId=541
 Severity=Success
@@ -5333,6 +6755,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試取消或設定具有關聯 APC 的計時器，但主體執行緒並非原本使用關聯 APC 常式設定該計時器的執行緒。
 .
+Language=Portuguese
+An attempt was made to cancel or set a timer that has an associated APC and the subject thread is not the thread that originally set the timer with an associated APC routine.
+.
+Language=Spanish
+An attempt was made to cancel or set a timer that has an associated APC and the subject thread is not the thread that originally set the timer with an associated APC routine.
+.
+
 
 MessageId=542
 Severity=Success
@@ -5359,6 +6788,13 @@ Language=Chinese
 Language=Taiwanese
 回溯例外狀況代碼。
 .
+Language=Portuguese
+Unwind exception code.
+.
+Language=Spanish
+Unwind exception code.
+.
+
 
 MessageId=543
 Severity=Success
@@ -5385,6 +6821,13 @@ Language=Chinese
 Language=Taiwanese
 在回溯作業期間遇到無效或未對齊的堆疊。
 .
+Language=Portuguese
+An invalid or unaligned stack was encountered during an unwind operation.
+.
+Language=Spanish
+An invalid or unaligned stack was encountered during an unwind operation.
+.
+
 
 MessageId=544
 Severity=Success
@@ -5411,6 +6854,13 @@ Language=Chinese
 Language=Taiwanese
 在回溯作業期間遇到無效的回溯目標。
 .
+Language=Portuguese
+An invalid unwind target was encountered during an unwind operation.
+.
+Language=Spanish
+An invalid unwind target was encountered during an unwind operation.
+.
+
 
 MessageId=545
 Severity=Success
@@ -5437,6 +6887,13 @@ Language=Chinese
 Language=Taiwanese
 指定給 NtCreatePort 的物件屬性無效，或指定給 NtConnectPort 的連接埠屬性無效
 .
+Language=Portuguese
+Invalid Object Attributes specified to NtCreatePort or invalid Port Attributes specified to NtConnectPort
+.
+Language=Spanish
+Invalid Object Attributes specified to NtCreatePort or invalid Port Attributes specified to NtConnectPort
+.
+
 
 MessageId=546
 Severity=Success
@@ -5463,6 +6920,13 @@ Language=Chinese
 Language=Taiwanese
 傳遞至 NtRequestPort 或 NtRequestWaitReplyPort 的訊息長度超過連接埠允許的最大訊息長度。
 .
+Language=Portuguese
+Length of message passed to NtRequestPort or NtRequestWaitReplyPort was longer than the maximum message allowed by the port.
+.
+Language=Spanish
+Length of message passed to NtRequestPort or NtRequestWaitReplyPort was longer than the maximum message allowed by the port.
+.
+
 
 MessageId=547
 Severity=Success
@@ -5489,6 +6953,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試將配額限制降低到目前使用量以下。
 .
+Language=Portuguese
+An attempt was made to lower a quota limit below the current usage.
+.
+Language=Spanish
+An attempt was made to lower a quota limit below the current usage.
+.
+
 
 MessageId=548
 Severity=Success
@@ -5515,6 +6986,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試連結到已連結至其他裝置的裝置。
 .
+Language=Portuguese
+An attempt was made to attach to a device that was already attached to another device.
+.
+Language=Spanish
+An attempt was made to attach to a device that was already attached to another device.
+.
+
 
 MessageId=549
 Severity=Success
@@ -5541,6 +7019,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試在未對齊的位址執行指令，但主機系統不支援未對齊的指令參考。
 .
+Language=Portuguese
+An attempt was made to execute an instruction at an unaligned address and the host system does not support unaligned instruction references.
+.
+Language=Spanish
+An attempt was made to execute an instruction at an unaligned address and the host system does not support unaligned instruction references.
+.
+
 
 MessageId=550
 Severity=Success
@@ -5567,6 +7052,13 @@ Language=Chinese
 Language=Taiwanese
 尚未啟動分析。
 .
+Language=Portuguese
+Profiling not started.
+.
+Language=Spanish
+Profiling not started.
+.
+
 
 MessageId=551
 Severity=Success
@@ -5593,6 +7085,13 @@ Language=Chinese
 Language=Taiwanese
 尚未停止分析。
 .
+Language=Portuguese
+Profiling not stopped.
+.
+Language=Spanish
+Profiling not stopped.
+.
+
 
 MessageId=552
 Severity=Success
@@ -5619,6 +7118,13 @@ Language=Chinese
 Language=Taiwanese
 傳遞的 ACL 未包含所需的最基本資訊。
 .
+Language=Portuguese
+The passed ACL did not contain the minimum required information.
+.
+Language=Spanish
+The passed ACL did not contain the minimum required information.
+.
+
 
 MessageId=553
 Severity=Success
@@ -5645,6 +7151,13 @@ Language=Chinese
 Language=Taiwanese
 作用中的分析物件數量已達上限，無法再啟動更多物件。
 .
+Language=Portuguese
+The number of active profiling objects is at the maximum and no more may be started.
+.
+Language=Spanish
+The number of active profiling objects is at the maximum and no more may be started.
+.
+
 
 MessageId=554
 Severity=Success
@@ -5671,6 +7184,13 @@ Language=Chinese
 Language=Taiwanese
 用來指出若不因 I/O 而封鎖，作業便無法繼續。
 .
+Language=Portuguese
+Used to indicate that an operation cannot continue without blocking for I/O.
+.
+Language=Spanish
+Used to indicate that an operation cannot continue without blocking for I/O.
+.
+
 
 MessageId=555
 Severity=Success
@@ -5697,6 +7217,13 @@ Language=Chinese
 Language=Taiwanese
 指出執行緒嘗試依預設終止自身（以 NULL 呼叫 NtTerminateThread），且該執行緒為目前處理程序中的最後一個執行緒。
 .
+Language=Portuguese
+Indicates that a thread attempted to terminate itself by default (called NtTerminateThread with NULL) and it was the last thread in the current process.
+.
+Language=Spanish
+Indicates that a thread attempted to terminate itself by default (called NtTerminateThread with NULL) and it was the last thread in the current process.
+.
+
 
 MessageId=556
 Severity=Success
@@ -5724,6 +7251,13 @@ Language=Chinese
 Language=Taiwanese
 如果傳回的 MM 錯誤未在標準 FsRtl 篩選條件中定義，則會將其轉換為下列保證位於該篩選條件中的錯誤之一。在此情況下資訊將會遺失，但篩選條件仍會正確處理該例外狀況。
 .
+Language=Portuguese
+If an MM error is returned which is not defined in the standard FsRtl filter, it is converted to one of the following errors which is guaranteed to be in the filter. In this case information is lost, however, the filter correctly handles the exception.
+.
+Language=Spanish
+If an MM error is returned which is not defined in the standard FsRtl filter, it is converted to one of the following errors which is guaranteed to be in the filter. In this case information is lost, however, the filter correctly handles the exception.
+.
+
 
 MessageId=557
 Severity=Success
@@ -5751,6 +7285,13 @@ Language=Chinese
 Language=Taiwanese
 如果傳回的 MM 錯誤未在標準 FsRtl 篩選條件中定義，則會將其轉換為下列保證位於該篩選條件中的錯誤之一。在此情況下資訊將會遺失，但篩選條件仍會正確處理該例外狀況。
 .
+Language=Portuguese
+If an MM error is returned which is not defined in the standard FsRtl filter, it is converted to one of the following errors which is guaranteed to be in the filter. In this case information is lost, however, the filter correctly handles the exception.
+.
+Language=Spanish
+If an MM error is returned which is not defined in the standard FsRtl filter, it is converted to one of the following errors which is guaranteed to be in the filter. In this case information is lost, however, the filter correctly handles the exception.
+.
+
 
 MessageId=558
 Severity=Success
@@ -5778,6 +7319,13 @@ Language=Chinese
 Language=Taiwanese
 如果傳回的 MM 錯誤未在標準 FsRtl 篩選條件中定義，則會將其轉換為下列保證位於該篩選條件中的錯誤之一。在此情況下資訊將會遺失，但篩選條件仍會正確處理該例外狀況。
 .
+Language=Portuguese
+If an MM error is returned which is not defined in the standard FsRtl filter, it is converted to one of the following errors which is guaranteed to be in the filter. In this case information is lost, however, the filter correctly handles the exception.
+.
+Language=Spanish
+If an MM error is returned which is not defined in the standard FsRtl filter, it is converted to one of the following errors which is guaranteed to be in the filter. In this case information is lost, however, the filter correctly handles the exception.
+.
+
 
 MessageId=559
 Severity=Success
@@ -5804,6 +7352,13 @@ Language=Chinese
 Language=Taiwanese
 在回溯作業期間遇到格式不正確的函式表。
 .
+Language=Portuguese
+A malformed function table was encountered during an unwind operation.
+.
+Language=Spanish
+A malformed function table was encountered during an unwind operation.
+.
+
 
 MessageId=560
 Severity=Success
@@ -5831,6 +7386,13 @@ Language=Chinese
 Language=Taiwanese
 指出嘗試指派保護給檔案系統檔案或目錄，但安全性描述元中的其中一個 SID 無法轉譯為可供檔案系統儲存的 GUID。這會導致指派保護的嘗試失敗，進而可能造成建立檔案的嘗試失敗。
 .
+Language=Portuguese
+Indicates that an attempt was made to assign protection to a file system file or directory and one of the SIDs in the security descriptor could not be translated into a GUID that could be stored by the file system. This causes the protection attempt to fail, which may cause a file creation attempt to fail.
+.
+Language=Spanish
+Indicates that an attempt was made to assign protection to a file system file or directory and one of the SIDs in the security descriptor could not be translated into a GUID that could be stored by the file system. This causes the protection attempt to fail, which may cause a file creation attempt to fail.
+.
+
 
 MessageId=561
 Severity=Success
@@ -5857,6 +7419,13 @@ Language=Chinese
 Language=Taiwanese
 指出嘗試藉由設定大小來擴充 LDT，或該大小不是選取器的偶數倍。
 .
+Language=Portuguese
+Indicates that an attempt was made to grow an LDT by setting its size, or that the size was not an even number of selectors.
+.
+Language=Spanish
+Indicates that an attempt was made to grow an LDT by setting its size, or that the size was not an even number of selectors.
+.
+
 
 MessageId=563
 Severity=Success
@@ -5883,6 +7452,13 @@ Language=Chinese
 Language=Taiwanese
 指出 LDT 資訊的起始值不是選取器大小的整數倍。
 .
+Language=Portuguese
+Indicates that the starting value for the LDT information was not an integral multiple of the selector size.
+.
+Language=Spanish
+Indicates that the starting value for the LDT information was not an integral multiple of the selector size.
+.
+
 
 MessageId=564
 Severity=Success
@@ -5909,6 +7485,13 @@ Language=Chinese
 Language=Taiwanese
 表示使用者在嘗試設定 Ldt 描述元時提供了無效的描述元。
 .
+Language=Portuguese
+Indicates that the user supplied an invalid descriptor when trying to set up Ldt descriptors.
+.
+Language=Spanish
+Indicates that the user supplied an invalid descriptor when trying to set up Ldt descriptors.
+.
+
 
 MessageId=565
 Severity=Success
@@ -5935,6 +7518,13 @@ Language=Chinese
 Language=Taiwanese
 表示處理程序擁有過多執行緒，無法執行所要求的動作。例如，只有當處理程序擁有零個或一個執行緒時，才能指派主要權杖。
 .
+Language=Portuguese
+Indicates a process has too many threads to perform the requested action. For example, assignment of a primary token may only be performed when a process has zero or one threads.
+.
+Language=Spanish
+Indicates a process has too many threads to perform the requested action. For example, assignment of a primary token may only be performed when a process has zero or one threads.
+.
+
 
 MessageId=566
 Severity=Success
@@ -5961,6 +7551,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試對特定處理程序內的執行緒進行操作，但指定的執行緒並不在指定的處理程序中。
 .
+Language=Portuguese
+An attempt was made to operate on a thread within a specific process, but the thread specified is not in the process specified.
+.
+Language=Spanish
+An attempt was made to operate on a thread within a specific process, but the thread specified is not in the process specified.
+.
+
 
 MessageId=567
 Severity=Success
@@ -5987,6 +7584,13 @@ Language=Chinese
 Language=Taiwanese
 已超過分頁檔配額。
 .
+Language=Portuguese
+Page file quota was exceeded.
+.
+Language=Spanish
+Page file quota was exceeded.
+.
+
 
 MessageId=568
 Severity=Success
@@ -6013,6 +7617,13 @@ Netlogon 服务无法启动，因为域中运行的另一个 Netlogon 服务与�
 Language=Taiwanese
 Netlogon 服務無法啟動，因為網域中執行的另一個 Netlogon 服務與指定的角色衝突。
 .
+Language=Portuguese
+The Netlogon service cannot start because another Netlogon service running in the domain conflicts with the specified role.
+.
+Language=Spanish
+The Netlogon service cannot start because another Netlogon service running in the domain conflicts with the specified role.
+.
+
 
 MessageId=569
 Severity=Success
@@ -6031,7 +7642,7 @@ Language=Romanian
 The SAM database on a Windows Server is significantly out of synchronization with the copy on the Domain Controller. A complete synchronization is required.
 .
 Language=Japanese
-LiberNT Server上のSAMデータベースがドメイン コントローラー上のコピーと同期していません。完全な同期が必要です。
+RVW OS Server上のSAMデータベースがドメイン コントローラー上のコピーと同期していません。完全な同期が必要です。
 .
 Language=Chinese
 Windows Server 上的 SAM 数据库与域控制器上的副本严重不同步。需要进行完全同步。
@@ -6039,6 +7650,13 @@ Windows Server 上的 SAM 数据库与域控制器上的副本严重不同步。
 Language=Taiwanese
 Windows Server 上的 SAM 資料庫與網域控制站上的複本嚴重不同步。必須進行完整同步處理。
 .
+Language=Portuguese
+The SAM database on a Windows Server is significantly out of synchronization with the copy on the Domain Controller. A complete synchronization is required.
+.
+Language=Spanish
+The SAM database on a Windows Server is significantly out of synchronization with the copy on the Domain Controller. A complete synchronization is required.
+.
+
 
 MessageId=570
 Severity=Success
@@ -6065,6 +7683,13 @@ NtCreateFile API 失败。此错误绝不应返回给应用程序，它是供 Wi
 Language=Taiwanese
 NtCreateFile API 失敗。此錯誤絕不應傳回給應用程式，它是供 Windows Lan Manager 重新導向器在其內部錯誤對應常式中所使用的預留位置。
 .
+Language=Portuguese
+The NtCreateFile API failed. This error should never be returned to an application, it is a place holder for the Windows Lan Manager Redirector to use in its internal error mapping routines.
+.
+Language=Spanish
+The NtCreateFile API failed. This error should never be returned to an application, it is a place holder for the Windows Lan Manager Redirector to use in its internal error mapping routines.
+.
+
 
 MessageId=571
 Severity=Success
@@ -6091,6 +7716,13 @@ Language=Chinese
 Language=Taiwanese
 無法變更處理程序的 I/O 權限。
 .
+Language=Portuguese
+The I/O permissions for the process could not be changed.
+.
+Language=Spanish
+The I/O permissions for the process could not be changed.
+.
+
 
 MessageId=572
 Severity=Success
@@ -6117,6 +7749,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式因為 CTRL+C 而終止。
 .
+Language=Portuguese
+The application terminated as a result of a CTRL+C.
+.
+Language=Spanish
+The application terminated as a result of a CTRL+C.
+.
+
 
 MessageId=573
 Severity=Success
@@ -6143,6 +7782,13 @@ Language=Chinese
 Language=Taiwanese
 所需的系統檔案 %hs 已損毀或遺失。
 .
+Language=Portuguese
+The required system file %hs is bad or missing.
+.
+Language=Spanish
+The required system file %hs is bad or missing.
+.
+
 
 MessageId=574
 Severity=Success
@@ -6169,6 +7815,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式發生例外狀況 %s（0x%08lx），位置在 0x%08lx。
 .
+Language=Portuguese
+The exception %s (0x%08lx) occurred in the application at location 0x%08lx.
+.
+Language=Spanish
+The exception %s (0x%08lx) occurred in the application at location 0x%08lx.
+.
+
 
 MessageId=575
 Severity=Success
@@ -6195,6 +7848,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式無法正確初始化（0x%lx）。請按一下「確定」終止應用程式。
 .
+Language=Portuguese
+O aplicativo não foi inicializado corretamente (0x%lx). Clique em OK para fechar o aplicativo.
+.
+Language=Spanish
+La aplicación no se inició correctamente (0x%lx). Haga clic en Aceptar para cerrarla.
+.
+
 
 MessageId=576
 Severity=Success
@@ -6221,6 +7881,13 @@ Language=Chinese
 Language=Taiwanese
 建立分頁檔 %hs 失敗（%lx）。要求的大小為 %ld。
 .
+Language=Portuguese
+The creation of the paging file %hs failed (%lx). The requested size was %ld.
+.
+Language=Spanish
+The creation of the paging file %hs failed (%lx). The requested size was %ld.
+.
+
 
 MessageId=578
 Severity=Success
@@ -6247,6 +7914,13 @@ Language=Chinese
 Language=Taiwanese
 系統設定中未指定分頁檔。
 .
+Language=Portuguese
+No paging file was specified in the system configuration.
+.
+Language=Spanish
+No paging file was specified in the system configuration.
+.
+
 
 MessageId=579
 Severity=Success
@@ -6273,6 +7947,13 @@ Language=Chinese
 Language=Taiwanese
 真實模式應用程式發出了浮點指令，但沒有浮點硬體。
 .
+Language=Portuguese
+A real-mode application issued a floating-point instruction and floating-point hardware is not present.
+.
+Language=Spanish
+A real-mode application issued a floating-point instruction and floating-point hardware is not present.
+.
+
 
 MessageId=580
 Severity=Success
@@ -6299,6 +7980,13 @@ Language=Chinese
 Language=Taiwanese
 使用了執行緒特定的用戶端/伺服器事件組物件來執行事件組同步處理操作，但沒有與該執行緒關聯的事件組物件。
 .
+Language=Portuguese
+An event pair synchronization operation was performed using the thread specific client/server event pair object, but no event pair object was associated with the thread.
+.
+Language=Spanish
+An event pair synchronization operation was performed using the thread specific client/server event pair object, but no event pair object was associated with the thread.
+.
+
 
 MessageId=581
 Severity=Success
@@ -6325,6 +8013,13 @@ Windows Server 的配置不正确。
 Language=Taiwanese
 Windows Server 的設定不正確。
 .
+Language=Portuguese
+A Windows Server has an incorrect configuration.
+.
+Language=Spanish
+A Windows Server has an incorrect configuration.
+.
+
 
 MessageId=582
 Severity=Success
@@ -6351,6 +8046,13 @@ Language=Chinese
 Language=Taiwanese
 遇到不合法的字元。對於多位元組字元集而言，這包括後方沒有尾隨位元組的前導位元組。對於 Unicode 字元集而言，這包括字元 0xFFFF 和 0xFFFE。
 .
+Language=Portuguese
+An illegal character was encountered. For a multi-byte character set this includes a lead byte without a succeeding trail byte. For the Unicode character set this includes the characters 0xFFFF and 0xFFFE.
+.
+Language=Spanish
+An illegal character was encountered. For a multi-byte character set this includes a lead byte without a succeeding trail byte. For the Unicode character set this includes the characters 0xFFFF and 0xFFFE.
+.
+
 
 MessageId=583
 Severity=Success
@@ -6377,6 +8079,13 @@ Language=Chinese
 Language=Taiwanese
 在系統上安裝的 Unicode 字元集中未定義該 Unicode 字元。
 .
+Language=Portuguese
+The Unicode character is not defined in the Unicode character set installed on the system.
+.
+Language=Spanish
+The Unicode character is not defined in the Unicode character set installed on the system.
+.
+
 
 MessageId=584
 Severity=Success
@@ -6403,6 +8112,13 @@ Language=Chinese
 Language=Taiwanese
 無法在軟碟上建立分頁檔。
 .
+Language=Portuguese
+The paging file cannot be created on a floppy diskette.
+.
+Language=Spanish
+The paging file cannot be created on a floppy diskette.
+.
+
 
 MessageId=585
 Severity=Success
@@ -6429,6 +8145,13 @@ Language=Chinese
 Language=Taiwanese
 系統 BIOS 無法將系統中斷連線至裝置或該裝置所連接的匯流排。
 .
+Language=Portuguese
+The system bios failed to connect a system interrupt to the device or bus for which the device is connected.
+.
+Language=Spanish
+The system bios failed to connect a system interrupt to the device or bus for which the device is connected.
+.
+
 
 MessageId=586
 Severity=Success
@@ -6455,6 +8178,13 @@ Language=Chinese
 Language=Taiwanese
 此操作僅允許在網域的主網域控制站上執行。
 .
+Language=Portuguese
+This operation is only allowed for the Primary Domain Controller of the domain.
+.
+Language=Spanish
+This operation is only allowed for the Primary Domain Controller of the domain.
+.
+
 
 MessageId=587
 Severity=Success
@@ -6481,6 +8211,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試取得突變體，但這麼做會超過其計數上限。
 .
+Language=Portuguese
+An attempt was made to acquire a mutant such that its maximum count would have been exceeded.
+.
+Language=Spanish
+An attempt was made to acquire a mutant such that its maximum count would have been exceeded.
+.
+
 
 MessageId=588
 Severity=Success
@@ -6507,6 +8244,13 @@ Language=Chinese
 Language=Taiwanese
 已存取一個磁碟區，但該磁碟區所需的檔案系統驅動程式尚未載入。
 .
+Language=Portuguese
+A volume has been accessed for which a file system driver is required that has not yet been loaded.
+.
+Language=Spanish
+A volume has been accessed for which a file system driver is required that has not yet been loaded.
+.
+
 
 MessageId=589
 Severity=Success
@@ -6533,6 +8277,13 @@ Language=Chinese
 Language=Taiwanese
 登錄無法載入 Hive（檔案）：%hs 或其記錄或替代檔案。它已損毀、不存在或無法寫入。
 .
+Language=Portuguese
+The registry cannot load the hive (file): %hs or its log or alternate. It is corrupt, absent, or not writable.
+.
+Language=Spanish
+The registry cannot load the hive (file): %hs or its log or alternate. It is corrupt, absent, or not writable.
+.
+
 
 MessageId=590
 Severity=Success
@@ -6559,6 +8310,13 @@ Language=Chinese
 Language=Taiwanese
 處理 DebugActiveProcess API 要求時發生未預期的失敗。您可以選擇「確定」以終止處理程序，或選擇「取消」以忽略該錯誤。
 .
+Language=Portuguese
+An unexpected failure occurred while processing a DebugActiveProcess API request. You may choose OK to terminate the process, or Cancel to ignore the error.
+.
+Language=Spanish
+An unexpected failure occurred while processing a DebugActiveProcess API request. You may choose OK to terminate the process, or Cancel to ignore the error.
+.
+
 
 MessageId=591
 Severity=Success
@@ -6585,6 +8343,13 @@ Language=Chinese
 Language=Taiwanese
 %hs 系統處理程序意外終止，狀態為 0x%08x (0x%08x 0x%08x)。系統已關機。
 .
+Language=Portuguese
+The %hs system process terminated unexpectedly with a status of 0x%08x (0x%08x 0x%08x). The system has been shut down.
+.
+Language=Spanish
+The %hs system process terminated unexpectedly with a status of 0x%08x (0x%08x 0x%08x). The system has been shut down.
+.
+
 
 MessageId=592
 Severity=Success
@@ -6611,6 +8376,13 @@ TDI 客户端无法处理指示期间收到的数据。
 Language=Taiwanese
 TDI 用戶端無法處理指示期間收到的資料。
 .
+Language=Portuguese
+The TDI client could not handle the data received during an indication.
+.
+Language=Spanish
+The TDI client could not handle the data received during an indication.
+.
+
 
 MessageId=593
 Severity=Success
@@ -6637,6 +8409,13 @@ NTVDM 遇到硬错误。
 Language=Taiwanese
 NTVDM 發生硬錯誤。
 .
+Language=Portuguese
+NTVDM encountered a hard error.
+.
+Language=Spanish
+NTVDM encountered a hard error.
+.
+
 
 MessageId=594
 Severity=Success
@@ -6663,6 +8442,13 @@ Language=Chinese
 Language=Taiwanese
 驅動程式 %hs 無法在分配的時間內完成已取消的 I/O 要求。
 .
+Language=Portuguese
+The driver %hs failed to complete a cancelled I/O request in the allotted time.
+.
+Language=Spanish
+The driver %hs failed to complete a cancelled I/O request in the allotted time.
+.
+
 
 MessageId=595
 Severity=Success
@@ -6689,33 +8475,47 @@ Language=Chinese
 Language=Taiwanese
 嘗試回覆 LPC 訊息，但訊息中用戶端 ID 所指定的執行緒並未等候該訊息。
 .
+Language=Portuguese
+An attempt was made to reply to an LPC message, but the thread specified by the client ID in the message was not waiting on that message.
+.
+Language=Spanish
+An attempt was made to reply to an LPC message, but the thread specified by the client ID in the message was not waiting on that message.
+.
+
 
 MessageId=596
 Severity=Success
 Facility=System
 SymbolicName=ERROR_LOST_WRITEBEHIND_DATA
 Language=English
-LiberNT was unable to save all the data for the file %hs. The data has been lost. This error may be caused by a failure of your computer hardware or network connection. Please try to save this file elsewhere.
+RVW OS was unable to save all the data for the file %hs. The data has been lost. This error may be caused by a failure of your computer hardware or network connection. Please try to save this file elsewhere.
 .
 Language=Russian
-LiberNT was unable to save all the data for the file %hs. The data has been lost. This error may be caused by a failure of your computer hardware or network connection. Please try to save this file elsewhere.
+RVW OS was unable to save all the data for the file %hs. The data has been lost. This error may be caused by a failure of your computer hardware or network connection. Please try to save this file elsewhere.
 .
 Language=Polish
-System LiberNT nie mógł zapisać wszystkich danych dla pliku %hs. Dane zostały utracone. Powodem tego błędu mogła być awaria sprzętu komputerowego lub połączenia sieciowego. Spróbuj zapisać ten plik w innym miejscu.
+System RVW OS nie mógł zapisać wszystkich danych dla pliku %hs. Dane zostały utracone. Powodem tego błędu mogła być awaria sprzętu komputerowego lub połączenia sieciowego. Spróbuj zapisać ten plik w innym miejscu.
 .
 Language=Romanian
-LiberNT was unable to save all the data for the file %hs. The data has been lost. This error may be caused by a failure of your computer hardware or network connection. Please try to save this file elsewhere.
+RVW OS was unable to save all the data for the file %hs. The data has been lost. This error may be caused by a failure of your computer hardware or network connection. Please try to save this file elsewhere.
 .
 Language=Japanese
-LiberNT はファイル %hs のすべてのデータを保存できませんでした。
+RVW OS はファイル %hs のすべてのデータを保存できませんでした。
 このエラーは、コンピュータのハードウェアまたはネットワーク接続の障害によって発生した可能性があります。このファイルを別の場所に保存してください。
 .
 Language=Chinese
-LiberNT 无法为文件 %hs 保存所有数据。数据已丢失。此错误可能是由您的计算机硬件或网络连接故障引起的。请尝试将此文件保存到其他位置。
+RVW OS 无法为文件 %hs 保存所有数据。数据已丢失。此错误可能是由您的计算机硬件或网络连接故障引起的。请尝试将此文件保存到其他位置。
 .
 Language=Taiwanese
-LiberNT 無法為檔案 %hs 儲存所有資料。資料已經遺失。這個錯誤可能是因為您的電腦硬體或網路連線故障所造成的。請嘗試將這個檔案儲存到其他位置。
+RVW OS 無法為檔案 %hs 儲存所有資料。資料已經遺失。這個錯誤可能是因為您的電腦硬體或網路連線故障所造成的。請嘗試將這個檔案儲存到其他位置。
 .
+Language=Portuguese
+RVW OS was unable to save all the data for the file %hs. The data has been lost. This error may be caused by a failure of your computer hardware or network connection. Please try to save this file elsewhere.
+.
+Language=Spanish
+RVW OS was unable to save all the data for the file %hs. The data has been lost. This error may be caused by a failure of your computer hardware or network connection. Please try to save this file elsewhere.
+.
+
 
 MessageId=597
 Severity=Success
@@ -6742,6 +8542,13 @@ Language=Chinese
 Language=Taiwanese
 在用戶端/伺服器共用記憶體視窗中傳遞給伺服器的參數無效。放置在共用記憶體視窗中的資料可能太多。
 .
+Language=Portuguese
+The parameter(s) passed to the server in the client/server shared memory window were invalid. Too much data may have been put in the shared memory window.
+.
+Language=Spanish
+The parameter(s) passed to the server in the client/server shared memory window were invalid. Too much data may have been put in the shared memory window.
+.
+
 
 MessageId=598
 Severity=Success
@@ -6768,6 +8575,13 @@ Language=Chinese
 Language=Taiwanese
 該資料流不是微資料流。
 .
+Language=Portuguese
+The stream is not a tiny stream.
+.
+Language=Spanish
+The stream is not a tiny stream.
+.
+
 
 MessageId=599
 Severity=Success
@@ -6794,6 +8608,13 @@ Language=Chinese
 Language=Taiwanese
 此要求必須由堆疊溢位程式碼處理。
 .
+Language=Portuguese
+The request must be handled by the stack overflow code.
+.
+Language=Spanish
+The request must be handled by the stack overflow code.
+.
+
 
 MessageId=600
 Severity=Success
@@ -6820,6 +8641,13 @@ Language=Chinese
 Language=Taiwanese
 內部 OFS 狀態碼，指出如何處理配置作業。在移動包含的 onode 之後重試，或將範圍資料流轉換為大型資料流。
 .
+Language=Portuguese
+Internal OFS status codes indicating how an allocation operation is handled. Either it is retried after the containing onode is moved or the extent stream is converted to a large stream.
+.
+Language=Spanish
+Internal OFS status codes indicating how an allocation operation is handled. Either it is retried after the containing onode is moved or the extent stream is converted to a large stream.
+.
+
 
 MessageId=601
 Severity=Success
@@ -6846,6 +8674,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試尋找物件時，在磁碟區上找到依 ID 相符的物件，但它超出用於此作業的控制代碼範圍。
 .
+Language=Portuguese
+The attempt to find the object found an object matching by ID on the volume but it is out of the scope of the handle used for the operation.
+.
+Language=Spanish
+The attempt to find the object found an object matching by ID on the volume but it is out of the scope of the handle used for the operation.
+.
+
 
 MessageId=602
 Severity=Success
@@ -6872,6 +8707,13 @@ Language=Chinese
 Language=Taiwanese
 必須擴增貯體陣列。請在擴增之後重試交易。
 .
+Language=Portuguese
+The bucket array must be grown. Retry transaction after doing so.
+.
+Language=Spanish
+The bucket array must be grown. Retry transaction after doing so.
+.
+
 
 MessageId=603
 Severity=Success
@@ -6898,6 +8740,13 @@ Language=Chinese
 Language=Taiwanese
 使用者/核心封送處理緩衝區已溢位。
 .
+Language=Portuguese
+The user/kernel marshalling buffer has overflowed.
+.
+Language=Spanish
+The user/kernel marshalling buffer has overflowed.
+.
+
 
 MessageId=604
 Severity=Success
@@ -6924,6 +8773,13 @@ Language=Chinese
 Language=Taiwanese
 提供的變體結構包含無效資料。
 .
+Language=Portuguese
+The supplied variant structure contains invalid data.
+.
+Language=Spanish
+The supplied variant structure contains invalid data.
+.
+
 
 MessageId=605
 Severity=Success
@@ -6950,6 +8806,13 @@ Language=Chinese
 Language=Taiwanese
 指定的緩衝區包含格式錯誤的資料。
 .
+Language=Portuguese
+The specified buffer contains ill-formed data.
+.
+Language=Spanish
+The specified buffer contains ill-formed data.
+.
+
 
 MessageId=606
 Severity=Success
@@ -6976,6 +8839,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試產生安全性稽核失敗。
 .
+Language=Portuguese
+An attempt to generate a security audit failed.
+.
+Language=Spanish
+An attempt to generate a security audit failed.
+.
+
 
 MessageId=607
 Severity=Success
@@ -7002,6 +8872,13 @@ Language=Chinese
 Language=Taiwanese
 目前的處理程序先前未設定計時器解析度。
 .
+Language=Portuguese
+The timer resolution was not previously set by the current process.
+.
+Language=Spanish
+The timer resolution was not previously set by the current process.
+.
+
 
 MessageId=608
 Severity=Success
@@ -7028,6 +8905,13 @@ Language=Chinese
 Language=Taiwanese
 帳戶資訊不足，無法讓您登入。
 .
+Language=Portuguese
+There is insufficient account information to log you on.
+.
+Language=Spanish
+There is insufficient account information to log you on.
+.
+
 
 MessageId=609
 Severity=Success
@@ -7054,6 +8938,13 @@ Language=Chinese
 Language=Taiwanese
 動態連結程式庫 %hs 撰寫不正確。堆疊指標處於不一致的狀態。進入點應宣告為 WINAPI 或 STDCALL。選取「是」使 DLL 載入失敗。選取「否」繼續執行。選取「否」可能會導致應用程式無法正確運作。
 .
+Language=Portuguese
+The dynamic link library %hs is not written correctly. The stack pointer has been left in an inconsistent state. The entrypoint should be declared as WINAPI or STDCALL. Select YES to fail the DLL load. Select NO to continue execution. Selecting NO may cause the application to operate incorrectly.
+.
+Language=Spanish
+The dynamic link library %hs is not written correctly. The stack pointer has been left in an inconsistent state. The entrypoint should be declared as WINAPI or STDCALL. Select YES to fail the DLL load. Select NO to continue execution. Selecting NO may cause the application to operate incorrectly.
+.
+
 
 MessageId=610
 Severity=Success
@@ -7081,6 +8972,13 @@ Language=Chinese
 Language=Taiwanese
 %hs 服務撰寫不正確。堆疊指標處於不一致的狀態。回呼進入點應宣告為 WINAPI 或 STDCALL。選取「確定」將使服務繼續運作。不過，服務處理程序可能無法正確運作。
 .
+Language=Portuguese
+The %hs service is not written correctly. The stack pointer has been left in an inconsistent state. The callback entrypoint should be declared as WINAPI or STDCALL. Selecting OK will cause the service to continue operation. However, the service process may operate incorrectly.
+.
+Language=Spanish
+The %hs service is not written correctly. The stack pointer has been left in an inconsistent state. The callback entrypoint should be declared as WINAPI or STDCALL. Selecting OK will cause the service to continue operation. However, the service process may operate incorrectly.
+.
+
 
 MessageId=611
 Severity=Success
@@ -7107,6 +9005,13 @@ Language=Chinese
 Language=Taiwanese
 與網路上的另一個系統發生 IP 位址衝突
 .
+Language=Portuguese
+There is an IP address conflict with another system on the network
+.
+Language=Spanish
+There is an IP address conflict with another system on the network
+.
+
 
 MessageId=612
 Severity=Success
@@ -7133,6 +9038,13 @@ Language=Chinese
 Language=Taiwanese
 與網路上的另一個系統發生 IP 位址衝突
 .
+Language=Portuguese
+There is an IP address conflict with another system on the network
+.
+Language=Spanish
+There is an IP address conflict with another system on the network
+.
+
 
 MessageId=613
 Severity=Success
@@ -7159,6 +9071,13 @@ Language=Chinese
 Language=Taiwanese
 系統已達到登錄系統部分允許的最大大小。其他的儲存要求將會被忽略。
 .
+Language=Portuguese
+The system has reached the maximum size allowed for the system part of the registry. Additional storage requests will be ignored.
+.
+Language=Spanish
+The system has reached the maximum size allowed for the system part of the registry. Additional storage requests will be ignored.
+.
+
 
 MessageId=614
 Severity=Success
@@ -7185,6 +9104,13 @@ Language=Chinese
 Language=Taiwanese
 當沒有使用中的回呼時，無法執行回呼傳回系統服務。
 .
+Language=Portuguese
+A callback return system service cannot be executed when no callback is active.
+.
+Language=Spanish
+A callback return system service cannot be executed when no callback is active.
+.
+
 
 MessageId=615
 Severity=Success
@@ -7212,6 +9138,13 @@ Language=Chinese
 Language=Taiwanese
 提供的密碼太短，不符合您使用者帳戶的原則。請選擇較長的密碼。
 .
+Language=Portuguese
+The password provided is too short to meet the policy of your user account. Please choose a longer password.
+.
+Language=Spanish
+The password provided is too short to meet the policy of your user account. Please choose a longer password.
+.
+
 
 MessageId=616
 Severity=Success
@@ -7240,6 +9173,13 @@ Language=Chinese
 Language=Taiwanese
 您的使用者帳戶原則不允許您過於頻繁地變更密碼。這是為了防止使用者改回熟悉但可能已被發現的密碼。如果您覺得您的密碼已遭洩漏，請立即連絡您的系統管理員以指派新密碼。
 .
+Language=Portuguese
+The policy of your user account does not allow you to change passwords too frequently. This is done to prevent users from changing back to a familiar, but potentially discovered, password. If you feel your password has been compromised then please contact your administrator immediately to have a new one assigned.
+.
+Language=Spanish
+The policy of your user account does not allow you to change passwords too frequently. This is done to prevent users from changing back to a familiar, but potentially discovered, password. If you feel your password has been compromised then please contact your administrator immediately to have a new one assigned.
+.
+
 
 MessageId=617
 Severity=Success
@@ -7268,6 +9208,13 @@ Language=Chinese
 Language=Taiwanese
 您已嘗試將密碼變更為過去曾使用過的密碼。您的使用者帳戶原則不允許這樣做。請選取您先前未使用過的密碼。
 .
+Language=Portuguese
+You have attempted to change your password to one that you have used in the past. The policy of your user account does not allow this. Please select a password that you have not previously used.
+.
+Language=Spanish
+You have attempted to change your password to one that you have used in the past. The policy of your user account does not allow this. Please select a password that you have not previously used.
+.
+
 
 MessageId=618
 Severity=Success
@@ -7294,6 +9241,13 @@ Language=Chinese
 Language=Taiwanese
 不支援指定的壓縮格式。
 .
+Language=Portuguese
+The specified compression format is unsupported.
+.
+Language=Spanish
+The specified compression format is unsupported.
+.
+
 
 MessageId=619
 Severity=Success
@@ -7320,6 +9274,13 @@ Language=Chinese
 Language=Taiwanese
 指定的硬體設定檔組態無效。
 .
+Language=Portuguese
+The specified hardware profile configuration is invalid.
+.
+Language=Spanish
+The specified hardware profile configuration is invalid.
+.
+
 
 MessageId=620
 Severity=Success
@@ -7346,6 +9307,13 @@ Language=Chinese
 Language=Taiwanese
 指定的隨插即用登錄裝置路徑無效。
 .
+Language=Portuguese
+The specified Plug and Play registry device path is invalid.
+.
+Language=Spanish
+The specified Plug and Play registry device path is invalid.
+.
+
 
 MessageId=621
 Severity=Success
@@ -7372,6 +9340,13 @@ Language=Chinese
 Language=Taiwanese
 指定的配額清單內部與其描述元不一致。
 .
+Language=Portuguese
+The specified quota list is internally inconsistent with its descriptor.
+.
+Language=Spanish
+The specified quota list is internally inconsistent with its descriptor.
+.
+
 
 MessageId=622
 Severity=Success
@@ -7398,32 +9373,46 @@ Language=Chinese
 Language=Taiwanese
 此 Windows 安裝的評估期間已過期。此系統將在 1 小時後關機。若要還原對此 Windows 安裝的存取權，請使用此產品的授權散發版本升級此安裝。
 .
+Language=Portuguese
+The evaluation period for this installation of Windows has expired. This system will shutdown in 1 hour. To restore access to this installation of Windows, please upgrade this installation using a licensed distribution of this product.
+.
+Language=Spanish
+The evaluation period for this installation of Windows has expired. This system will shutdown in 1 hour. To restore access to this installation of Windows, please upgrade this installation using a licensed distribution of this product.
+.
+
 
 MessageId=623
 Severity=Success
 Facility=System
 SymbolicName=ERROR_ILLEGAL_DLL_RELOCATION
 Language=English
-The system DLL %hs was relocated in memory. The application will not run properly. The relocation occurred because the DLL %hs occupied an address range reserved for LiberNT system DLLs. The vendor supplying the DLL should be contacted for a new DLL.
+The system DLL %hs was relocated in memory. The application will not run properly. The relocation occurred because the DLL %hs occupied an address range reserved for RVW OS system DLLs. The vendor supplying the DLL should be contacted for a new DLL.
 .
 Language=Russian
-The system DLL %hs was relocated in memory. The application will not run properly. The relocation occurred because the DLL %hs occupied an address range reserved for LiberNT system DLLs. The vendor supplying the DLL should be contacted for a new DLL.
+The system DLL %hs was relocated in memory. The application will not run properly. The relocation occurred because the DLL %hs occupied an address range reserved for RVW OS system DLLs. The vendor supplying the DLL should be contacted for a new DLL.
 .
 Language=Polish
-Biblioteka systemowa DLL %hs została zrelokowana w pamięci. Aplikacja nie będzie działać prawidłowo. Powodem relokacji było to, że biblioteka DLL %hs zajmowała zakres adresów zarezerwowany dla LiberNT systemowej biblioteki DLL. Należy skontaktować się z dostawcą w sprawie nowej biblioteki DLL.
+Biblioteka systemowa DLL %hs została zrelokowana w pamięci. Aplikacja nie będzie działać prawidłowo. Powodem relokacji było to, że biblioteka DLL %hs zajmowała zakres adresów zarezerwowany dla RVW OS systemowej biblioteki DLL. Należy skontaktować się z dostawcą w sprawie nowej biblioteki DLL.
 .
 Language=Romanian
-The system DLL %hs was relocated in memory. The application will not run properly. The relocation occurred because the DLL %hs occupied an address range reserved for LiberNT system DLLs. The vendor supplying the DLL should be contacted for a new DLL.
+The system DLL %hs was relocated in memory. The application will not run properly. The relocation occurred because the DLL %hs occupied an address range reserved for RVW OS system DLLs. The vendor supplying the DLL should be contacted for a new DLL.
 .
 Language=Japanese
-システム DLL %hs がメモリ内に再配置されました。アプリは適切に動作しないかもしれません。再配置は、DLL %hs が LiberNT システム DLL 用に予約されているアドレス範囲を占有していたために発生しました。DLL を提供しているベンダーに連絡して、新しい DLL を入手してください。
+システム DLL %hs がメモリ内に再配置されました。アプリは適切に動作しないかもしれません。再配置は、DLL %hs が RVW OS システム DLL 用に予約されているアドレス範囲を占有していたために発生しました。DLL を提供しているベンダーに連絡して、新しい DLL を入手してください。
 .
 Language=Chinese
-系统 DLL %hs 在内存中重定位。应用程序将无法正常运行。发生重定位是因为 DLL %hs 占用了为 LiberNT 系统 DLL 保留的地址范围。应与提供该 DLL 的供应商联系以获取新的 DLL。
+系统 DLL %hs 在内存中重定位。应用程序将无法正常运行。发生重定位是因为 DLL %hs 占用了为 RVW OS 系统 DLL 保留的地址范围。应与提供该 DLL 的供应商联系以获取新的 DLL。
 .
 Language=Taiwanese
-系統 DLL %hs 在記憶體中重新定位。應用程式將無法正常執行。發生重新定位是因為 DLL %hs 佔用了保留給 LiberNT 系統 DLL 的位址範圍。應連絡提供該 DLL 的廠商以取得新的 DLL。
+系統 DLL %hs 在記憶體中重新定位。應用程式將無法正常執行。發生重新定位是因為 DLL %hs 佔用了保留給 RVW OS 系統 DLL 的位址範圍。應連絡提供該 DLL 的廠商以取得新的 DLL。
 .
+Language=Portuguese
+The system DLL %hs was relocated in memory. The application will not run properly. The relocation occurred because the DLL %hs occupied an address range reserved for RVW OS system DLLs. The vendor supplying the DLL should be contacted for a new DLL.
+.
+Language=Spanish
+The system DLL %hs was relocated in memory. The application will not run properly. The relocation occurred because the DLL %hs occupied an address range reserved for RVW OS system DLLs. The vendor supplying the DLL should be contacted for a new DLL.
+.
+
 
 MessageId=624
 Severity=Success
@@ -7450,6 +9439,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式初始化失敗，因為視窗工作站正在關閉。
 .
+Language=Portuguese
+The application failed to initialize because the window station is shutting down.
+.
+Language=Spanish
+The application failed to initialize because the window station is shutting down.
+.
+
 
 MessageId=625
 Severity=Success
@@ -7476,6 +9472,13 @@ Language=Chinese
 Language=Taiwanese
 驗證程序需要繼續進行下一個步驟。
 .
+Language=Portuguese
+The validation process needs to continue on to the next step.
+.
+Language=Spanish
+The validation process needs to continue on to the next step.
+.
+
 
 MessageId=626
 Severity=Success
@@ -7502,6 +9505,13 @@ Language=Chinese
 Language=Taiwanese
 目前的索引列舉沒有其他相符項目。
 .
+Language=Portuguese
+There are no more matches for the current index enumeration.
+.
+Language=Spanish
+There are no more matches for the current index enumeration.
+.
+
 
 MessageId=627
 Severity=Success
@@ -7528,6 +9538,13 @@ Language=Chinese
 Language=Taiwanese
 因為發生衝突，無法將範圍新增至範圍清單。
 .
+Language=Portuguese
+The range could not be added to the range list because of a conflict.
+.
+Language=Spanish
+The range could not be added to the range list because of a conflict.
+.
+
 
 MessageId=628
 Severity=Success
@@ -7554,6 +9571,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器處理程序正在與用戶端所需不同的 SID 下執行。
 .
+Language=Portuguese
+The server process is running under a SID different than that required by client.
+.
+Language=Spanish
+The server process is running under a SID different than that required by client.
+.
+
 
 MessageId=629
 Severity=Success
@@ -7580,6 +9604,13 @@ Language=Chinese
 Language=Taiwanese
 無法啟用標記為僅用於拒絕的群組。
 .
+Language=Portuguese
+A group marked use for deny only cannot be enabled.
+.
+Language=Spanish
+A group marked use for deny only cannot be enabled.
+.
+
 
 MessageId=630
 Severity=Success
@@ -7606,6 +9637,13 @@ Language=Chinese
 Language=Taiwanese
 多個浮點錯誤。
 .
+Language=Portuguese
+Multiple floating point faults.
+.
+Language=Spanish
+Multiple floating point faults.
+.
+
 
 MessageId=631
 Severity=Success
@@ -7632,6 +9670,13 @@ Language=Chinese
 Language=Taiwanese
 多個浮點設陷。
 .
+Language=Portuguese
+Multiple floating point traps.
+.
+Language=Spanish
+Multiple floating point traps.
+.
+
 
 MessageId=632
 Severity=Success
@@ -7658,6 +9703,13 @@ Language=Chinese
 Language=Taiwanese
 不支援要求的介面。
 .
+Language=Portuguese
+The requested interface is not supported.
+.
+Language=Spanish
+The requested interface is not supported.
+.
+
 
 MessageId=633
 Severity=Success
@@ -7684,6 +9736,13 @@ Language=Chinese
 Language=Taiwanese
 驅動程式 %hs 不支援待命模式。更新此驅動程式可能會讓系統進入待命模式。
 .
+Language=Portuguese
+The driver %hs does not support standby mode. Updating this driver may allow the system to go to standby mode.
+.
+Language=Spanish
+The driver %hs does not support standby mode. Updating this driver may allow the system to go to standby mode.
+.
+
 
 MessageId=634
 Severity=Success
@@ -7710,32 +9769,46 @@ Language=Chinese
 Language=Taiwanese
 系統檔案 %1 已損毀並已被取代。
 .
+Language=Portuguese
+The system file %1 has become corrupt and has been replaced.
+.
+Language=Spanish
+The system file %1 has become corrupt and has been replaced.
+.
+
 
 MessageId=635
 Severity=Success
 Facility=System
 SymbolicName=ERROR_COMMITMENT_MINIMUM
 Language=English
-Your system is low on virtual memory. LiberNT is increasing the size of your virtual memory paging file. During this process, memory requests for some applications may be denied. For more information, see Help.
+Your system is low on virtual memory. RVW OS is increasing the size of your virtual memory paging file. During this process, memory requests for some applications may be denied. For more information, see Help.
 .
 Language=Russian
-Your system is low on virtual memory. LiberNT is increasing the size of your virtual memory paging file. During this process, memory requests for some applications may be denied. For more information, see Help.
+Your system is low on virtual memory. RVW OS is increasing the size of your virtual memory paging file. During this process, memory requests for some applications may be denied. For more information, see Help.
 .
 Language=Polish
-System ma za mało pamięci wirtualnej. System LiberNT zwiększa rozmiar pliku stronicowania pamięci wirtualnej. W czasie trwania tego procesu, może wystąpić odmowa na żądania pamięci niektórych aplikacji. Więcej informacji możesz znaleźć w Pomocy.
+System ma za mało pamięci wirtualnej. System RVW OS zwiększa rozmiar pliku stronicowania pamięci wirtualnej. W czasie trwania tego procesu, może wystąpić odmowa na żądania pamięci niektórych aplikacji. Więcej informacji możesz znaleźć w Pomocy.
 .
 Language=Romanian
-Your system is low on virtual memory. LiberNT is increasing the size of your virtual memory paging file. During this process, memory requests for some applications may be denied. For more information, see Help.
+Your system is low on virtual memory. RVW OS is increasing the size of your virtual memory paging file. During this process, memory requests for some applications may be denied. For more information, see Help.
 .
 Language=Japanese
 システムの仮想メモリが不足しています。このプロセスの間、一部のアプリケーションのメモリ要求が拒否されることがあります。詳細については、ヘルプを参照してください。
 .
 Language=Chinese
-您的系统虚拟内存不足。LiberNT 正在增加虚拟内存分页文件的大小。在此过程中，某些应用程序的内存请求可能会被拒绝。有关详细信息，请参阅“帮助”。
+您的系统虚拟内存不足。RVW OS 正在增加虚拟内存分页文件的大小。在此过程中，某些应用程序的内存请求可能会被拒绝。有关详细信息，请参阅“帮助”。
 .
 Language=Taiwanese
-您的系統虛擬記憶體不足。LiberNT 正在增加虛擬記憶體分頁檔的大小。在此過程中，部分應用程式的記憶體要求可能會遭到拒絕。如需詳細資訊，請參閱「說明」。
+您的系統虛擬記憶體不足。RVW OS 正在增加虛擬記憶體分頁檔的大小。在此過程中，部分應用程式的記憶體要求可能會遭到拒絕。如需詳細資訊，請參閱「說明」。
 .
+Language=Portuguese
+Your system is low on virtual memory. RVW OS is increasing the size of your virtual memory paging file. During this process, memory requests for some applications may be denied. For more information, see Help.
+.
+Language=Spanish
+Your system is low on virtual memory. RVW OS is increasing the size of your virtual memory paging file. During this process, memory requests for some applications may be denied. For more information, see Help.
+.
+
 
 MessageId=636
 Severity=Success
@@ -7762,6 +9835,13 @@ Language=Chinese
 Language=Taiwanese
 已移除某個裝置，因此必須重新啟動列舉。
 .
+Language=Portuguese
+A device was removed so enumeration must be restarted.
+.
+Language=Spanish
+A device was removed so enumeration must be restarted.
+.
+
 
 MessageId=637
 Severity=Success
@@ -7790,6 +9870,13 @@ Language=Chinese
 Language=Taiwanese
 系統映像 %s 未正確簽署。該檔案已取代為已簽署的檔案。系統已關機。
 .
+Language=Portuguese
+The system image %s is not properly signed. The file has been replaced with the signed file. The system has been shut down.
+.
+Language=Spanish
+The system image %s is not properly signed. The file has been replaced with the signed file. The system has been shut down.
+.
+
 
 MessageId=638
 Severity=Success
@@ -7816,6 +9903,13 @@ Language=Chinese
 Language=Taiwanese
 如果不重新啟動，裝置將無法啟動。
 .
+Language=Portuguese
+Device will not start without a reboot.
+.
+Language=Spanish
+Device will not start without a reboot.
+.
+
 
 MessageId=639
 Severity=Success
@@ -7842,6 +9936,13 @@ Language=Chinese
 Language=Taiwanese
 電源不足，無法完成要求的操作。
 .
+Language=Portuguese
+There is not enough power to complete the requested operation.
+.
+Language=Spanish
+There is not enough power to complete the requested operation.
+.
+
 
 MessageId=641
 Severity=Success
@@ -7868,6 +9969,13 @@ Language=Chinese
 Language=Taiwanese
 系統正在關機中。
 .
+Language=Portuguese
+The system is in the process of shutting down.
+.
+Language=Spanish
+The system is in the process of shutting down.
+.
+
 
 MessageId=642
 Severity=Success
@@ -7894,32 +10002,46 @@ Language=Chinese
 Language=Taiwanese
 嘗試移除處理程序的 DebugPort，但該處理程序尚未關聯連接埠。
 .
+Language=Portuguese
+An attempt to remove a processes DebugPort was made, but a port was not already associated with the process.
+.
+Language=Spanish
+An attempt to remove a processes DebugPort was made, but a port was not already associated with the process.
+.
+
 
 MessageId=643
 Severity=Success
 Facility=System
 SymbolicName=ERROR_DS_VERSION_CHECK_FAILURE
 Language=English
-This version of LiberNT is not compatible with the behavior version of directory forest, domain or domain controller.
+This version of RVW OS is not compatible with the behavior version of directory forest, domain or domain controller.
 .
 Language=Russian
-This version of LiberNT is not compatible with the behavior version of directory forest, domain or domain controller.
+This version of RVW OS is not compatible with the behavior version of directory forest, domain or domain controller.
 .
 Language=Polish
-Ta wersja systemu LiberNT jest niezgodna z wersją zachowania lasu katalogów, domeny lub kontrolera domeny.
+Ta wersja systemu RVW OS jest niezgodna z wersją zachowania lasu katalogów, domeny lub kontrolera domeny.
 .
 Language=Romanian
-This version of LiberNT is not compatible with the behavior version of directory forest, domain or domain controller.
+This version of RVW OS is not compatible with the behavior version of directory forest, domain or domain controller.
 .
 Language=Japanese
 このバージョンのLiberNTは、ディレクトリ フォレスト、ドメイン、またはドメイン コントローラの動作バージョンと互換性がありません。
 .
 Language=Chinese
-此版本的 LiberNT 与目录林、域或域控制器的行为版本不兼容。
+此版本的 RVW OS 与目录林、域或域控制器的行为版本不兼容。
 .
 Language=Taiwanese
-此版本的 LiberNT 與目錄樹系、網域或網域控制站的行為版本不相容。
+此版本的 RVW OS 與目錄樹系、網域或網域控制站的行為版本不相容。
 .
+Language=Portuguese
+This version of RVW OS is not compatible with the behavior version of directory forest, domain or domain controller.
+.
+Language=Spanish
+This version of RVW OS is not compatible with the behavior version of directory forest, domain or domain controller.
+.
+
 
 MessageId=644
 Severity=Success
@@ -7946,6 +10068,13 @@ Language=Chinese
 Language=Taiwanese
 在範圍清單中找不到指定的範圍。
 .
+Language=Portuguese
+The specified range could not be found in the range list.
+.
+Language=Spanish
+The specified range could not be found in the range list.
+.
+
 
 MessageId=646
 Severity=Success
@@ -7972,6 +10101,13 @@ Language=Chinese
 Language=Taiwanese
 因為系統正在開機進入安全模式，所以未載入該驅動程式。
 .
+Language=Portuguese
+The driver was not loaded because the system is booting into safe mode.
+.
+Language=Spanish
+The driver was not loaded because the system is booting into safe mode.
+.
+
 
 MessageId=647
 Severity=Success
@@ -7998,6 +10134,13 @@ Language=Chinese
 Language=Taiwanese
 因為驅動程式初始化呼叫失敗，所以未載入該驅動程式。
 .
+Language=Portuguese
+The driver was not loaded because it failed its initialization call.
+.
+Language=Spanish
+The driver was not loaded because it failed its initialization call.
+.
+
 
 MessageId=648
 Severity=Success
@@ -8024,6 +10167,13 @@ Language=Chinese
 Language=Taiwanese
 \"%hs\" 在套用電源或讀取裝置設定時發生錯誤。這可能是您的硬體故障或連線不良所導致。
 .
+Language=Portuguese
+The \"%hs\" encountered an error while applying power or reading the device configuration. This may be caused by a failure of your hardware or by a poor connection.
+.
+Language=Spanish
+The \"%hs\" encountered an error while applying power or reading the device configuration. This may be caused by a failure of your hardware or by a poor connection.
+.
+
 
 MessageId=649
 Severity=Success
@@ -8050,6 +10200,13 @@ Language=Chinese
 Language=Taiwanese
 建立作業失敗，因為名稱包含至少一個掛接點，該掛接點會解析為未連結指定裝置物件的磁碟區。
 .
+Language=Portuguese
+The create operation failed because the name contained at least one mount point which resolves to a volume to which the specified device object is not attached.
+.
+Language=Spanish
+The create operation failed because the name contained at least one mount point which resolves to a volume to which the specified device object is not attached.
+.
+
 
 MessageId=650
 Severity=Success
@@ -8076,6 +10233,13 @@ Language=Chinese
 Language=Taiwanese
 裝置物件參數不是有效的裝置物件，或未連結至檔案名稱所指定的磁碟區。
 .
+Language=Portuguese
+The device object parameter is either not a valid device object or is not attached to the volume specified by the file name.
+.
+Language=Spanish
+The device object parameter is either not a valid device object or is not attached to the volume specified by the file name.
+.
+
 
 MessageId=651
 Severity=Success
@@ -8102,6 +10266,13 @@ Language=Chinese
 Language=Taiwanese
 發生電腦檢查錯誤。請查看系統事件記錄檔以取得其他資訊。
 .
+Language=Portuguese
+A Machine Check Error has occurred. Please check the system eventlog for additional information.
+.
+Language=Spanish
+A Machine Check Error has occurred. Please check the system eventlog for additional information.
+.
+
 
 MessageId=652
 Severity=Success
@@ -8128,6 +10299,13 @@ Language=Chinese
 Language=Taiwanese
 處理驅動程式資料庫時發生錯誤 [%2]。
 .
+Language=Portuguese
+There was error [%2] processing the driver database.
+.
+Language=Spanish
+There was error [%2] processing the driver database.
+.
+
 
 MessageId=653
 Severity=Success
@@ -8154,6 +10332,13 @@ Language=Chinese
 Language=Taiwanese
 系統登錄區大小已超過其限制。
 .
+Language=Portuguese
+System hive size has exceeded its limit.
+.
+Language=Spanish
+System hive size has exceeded its limit.
+.
+
 
 MessageId=654
 Severity=Success
@@ -8180,6 +10365,13 @@ Language=Chinese
 Language=Taiwanese
 無法載入驅動程式，因為記憶體中仍有舊版的驅動程式。
 .
+Language=Portuguese
+The driver could not be loaded because a previous version of the driver is still in memory.
+.
+Language=Spanish
+The driver could not be loaded because a previous version of the driver is still in memory.
+.
+
 
 MessageId=655
 Severity=Success
@@ -8206,6 +10398,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟區陰影複製服務正在為磁碟區 %hs 準備休眠，請稍候。
 .
+Language=Portuguese
+Please wait while the Volume Shadow Copy Service prepares volume %hs for hibernation.
+.
+Language=Spanish
+Please wait while the Volume Shadow Copy Service prepares volume %hs for hibernation.
+.
+
 
 MessageId=656
 Severity=Success
@@ -8232,6 +10431,13 @@ Language=Chinese
 Language=Taiwanese
 系統休眠失敗（錯誤碼為 %hs）。在重新啟動系統之前，休眠將會停用。
 .
+Language=Portuguese
+The system has failed to hibernate (The error code is %hs). Hibernation will be disabled until the system is restarted.
+.
+Language=Spanish
+The system has failed to hibernate (The error code is %hs). Hibernation will be disabled until the system is restarted.
+.
+
 
 MessageId=657
 Severity=Success
@@ -8258,6 +10464,13 @@ Language=Chinese
 Language=Taiwanese
 %hs 顯示驅動程式已停止正常運作。請儲存您的工作並重新啟動系統，以還原完整的顯示功能。下次重新啟動電腦時，會顯示一個對話方塊，讓您有機會將此失敗報告給 Microsoft。
 .
+Language=Portuguese
+The %hs display driver has stopped working normally. Save your work and reboot the system to restore full display functionality. The next time you reboot the machine a dialog will be displayed giving you a chance to report this failure to Microsoft.
+.
+Language=Spanish
+The %hs display driver has stopped working normally. Save your work and reboot the system to restore full display functionality. The next time you reboot the machine a dialog will be displayed giving you a chance to report this failure to Microsoft.
+.
+
 
 MessageId=665
 Severity=Success
@@ -8284,6 +10497,13 @@ Language=Chinese
 Language=Taiwanese
 由於檔案系統限制，無法完成要求的操作。
 .
+Language=Portuguese
+The requested operation could not be completed due to a file system limitation.
+.
+Language=Spanish
+The requested operation could not be completed due to a file system limitation.
+.
+
 
 MessageId=668
 Severity=Success
@@ -8310,6 +10530,13 @@ Language=Chinese
 Language=Taiwanese
 發生判斷提示失敗。
 .
+Language=Portuguese
+An assertion failure has occurred.
+.
+Language=Spanish
+An assertion failure has occurred.
+.
+
 
 MessageId=669
 Severity=Success
@@ -8336,6 +10563,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式驗證工具在目前的處理程序中發現錯誤。
 .
+Language=Portuguese
+Application verifier has found an error in the current process.
+.
+Language=Spanish
+Application verifier has found an error in the current process.
+.
+
 
 MessageId=670
 Severity=Success
@@ -8362,6 +10596,13 @@ WOW 断言错误。
 Language=Taiwanese
 WOW 判斷提示錯誤。
 .
+Language=Portuguese
+WOW Assertion Error.
+.
+Language=Spanish
+WOW Assertion Error.
+.
+
 
 MessageId=671
 Severity=Success
@@ -8389,6 +10630,13 @@ Language=Chinese
 Language=Taiwanese
 系統 BIOS MPS 表格中遺漏某個裝置。將不會使用此裝置。請連絡您的系統廠商以取得系統 BIOS 更新。
 .
+Language=Portuguese
+A device is missing in the system BIOS MPS table. This device will not be used. Please contact your system vendor for system BIOS update.
+.
+Language=Spanish
+A device is missing in the system BIOS MPS table. This device will not be used. Please contact your system vendor for system BIOS update.
+.
+
 
 MessageId=672
 Severity=Success
@@ -8415,6 +10663,13 @@ Language=Chinese
 Language=Taiwanese
 轉譯器無法轉譯資源。
 .
+Language=Portuguese
+A translator failed to translate resources.
+.
+Language=Spanish
+A translator failed to translate resources.
+.
+
 
 MessageId=673
 Severity=Success
@@ -8441,6 +10696,13 @@ IRQ 转换器未能转换资源。
 Language=Taiwanese
 IRQ 轉譯器無法轉譯資源。
 .
+Language=Portuguese
+A IRQ translator failed to translate resources.
+.
+Language=Spanish
+A IRQ translator failed to translate resources.
+.
+
 
 MessageId=674
 Severity=Success
@@ -8467,6 +10729,13 @@ Language=Chinese
 Language=Taiwanese
 驅動程式 %2 傳回子裝置（%3）的無效識別碼。
 .
+Language=Portuguese
+Driver %2 returned invalid ID for a child device (%3).
+.
+Language=Spanish
+Driver %2 returned invalid ID for a child device (%3).
+.
+
 
 MessageId=675
 Severity=Success
@@ -8493,6 +10762,13 @@ Language=Chinese
 Language=Taiwanese
 系統偵錯工具已被中斷喚醒。
 .
+Language=Portuguese
+The system debugger was awakened by an interrupt.
+.
+Language=Spanish
+The system debugger was awakened by an interrupt.
+.
+
 
 MessageId=676
 Severity=Success
@@ -8519,6 +10795,13 @@ Language=Chinese
 Language=Taiwanese
 因要求的操作，物件的控制代碼已自動關閉。
 .
+Language=Portuguese
+Handles to objects have been automatically closed as a result of the requested operation.
+.
+Language=Spanish
+Handles to objects have been automatically closed as a result of the requested operation.
+.
+
 
 MessageId=677
 Severity=Success
@@ -8545,6 +10828,13 @@ Language=Chinese
 Language=Taiwanese
 指定的存取控制清單（ACL）包含的資訊超出預期。
 .
+Language=Portuguese
+The specified access control list (ACL) contained more information than was expected.
+.
+Language=Spanish
+The specified access control list (ACL) contained more information than was expected.
+.
+
 
 MessageId=678
 Severity=Success
@@ -8572,6 +10862,13 @@ Language=Chinese
 Language=Taiwanese
 此警告層級狀態表示登錄子樹狀目錄的交易狀態已經存在，但先前已中止交易認可。尚未完成認可，但也尚未回復（因此若需要仍可予以認可）。
 .
+Language=Portuguese
+This warning level status indicates that the transaction state already exists for the registry sub-tree, but that a transaction commit was previously aborted. The commit has NOT been completed, but has not been rolled back either (so it may still be committed if desired).
+.
+Language=Spanish
+This warning level status indicates that the transaction state already exists for the registry sub-tree, but that a transaction commit was previously aborted. The commit has NOT been completed, but has not been rolled back either (so it may still be committed if desired).
+.
+
 
 MessageId=679
 Severity=Success
@@ -8598,6 +10895,13 @@ Language=Chinese
 Language=Taiwanese
 媒體可能已變更。
 .
+Language=Portuguese
+The media may have changed.
+.
+Language=Spanish
+The media may have changed.
+.
+
 
 MessageId=680
 Severity=Success
@@ -8616,7 +10920,7 @@ Language=Romanian
 During the translation of a global identifier (GUID) to a Windows security ID (SID), no administratively-defined GUID prefix was found. A substitute prefix was used, which will not compromise system security. However, this may provide a more restrictive access than intended.
 .
 Language=Japanese
-グローバル識別子 (GUID)  から LiberNT セキュリティ ID (SID)  への変換中に、管理上定義された GUID 接頭辞が見つかりませんでした。システムのセキュリティを損なわない代替接頭辞が使用されました。代替接頭辞が使用されました。
+グローバル識別子 (GUID)  から RVW OS セキュリティ ID (SID)  への変換中に、管理上定義された GUID 接頭辞が見つかりませんでした。システムのセキュリティを損なわない代替接頭辞が使用されました。代替接頭辞が使用されました。
 .
 Language=Chinese
 在将全局标识符 (GUID) 转换为 Windows 安全 ID (SID) 的过程中，未找到管理员定义的 GUID 前缀。已使用替代前缀，这不会危及系统安全。但这样做可能会提供比预期更严格的访问限制。
@@ -8624,6 +10928,13 @@ Language=Chinese
 Language=Taiwanese
 在將全域識別碼 (GUID) 轉譯為 Windows 安全性識別碼 (SID) 的過程中，找不到系統管理員定義的 GUID 首碼。已改用替代首碼，這不會危害系統安全性。不過，這可能會提供比預期更嚴格的存取限制。
 .
+Language=Portuguese
+During the translation of a global identifier (GUID) to a Windows security ID (SID), no administratively-defined GUID prefix was found. A substitute prefix was used, which will not compromise system security. However, this may provide a more restrictive access than intended.
+.
+Language=Spanish
+During the translation of a global identifier (GUID) to a Windows security ID (SID), no administratively-defined GUID prefix was found. A substitute prefix was used, which will not compromise system security. However, this may provide a more restrictive access than intended.
+.
+
 
 MessageId=681
 Severity=Success
@@ -8650,6 +10961,13 @@ Language=Chinese
 Language=Taiwanese
 建立作業在到達符號連結後已停止。
 .
+Language=Portuguese
+The create operation stopped after reaching a symbolic link.
+.
+Language=Spanish
+The create operation stopped after reaching a symbolic link.
+.
+
 
 MessageId=682
 Severity=Success
@@ -8676,6 +10994,13 @@ Language=Chinese
 Language=Taiwanese
 已執行長距離跳躍。
 .
+Language=Portuguese
+A long jump has been executed.
+.
+Language=Spanish
+A long jump has been executed.
+.
+
 
 MessageId=683
 Severity=Success
@@ -8702,6 +11027,13 @@ Language=Chinese
 Language=Taiwanese
 隨插即用查詢作業未成功。
 .
+Language=Portuguese
+The Plug and Play query operation was not successful.
+.
+Language=Spanish
+The Plug and Play query operation was not successful.
+.
+
 
 MessageId=684
 Severity=Success
@@ -8728,6 +11060,13 @@ Language=Chinese
 Language=Taiwanese
 已執行框架合併。
 .
+Language=Portuguese
+A frame consolidation has been executed.
+.
+Language=Spanish
+A frame consolidation has been executed.
+.
+
 
 MessageId=685
 Severity=Success
@@ -8754,6 +11093,13 @@ Language=Chinese
 Language=Taiwanese
 登錄區 (檔案): %hs 已損毀，並已復原。部分資料可能已遺失。
 .
+Language=Portuguese
+Registry hive (file): %hs was corrupted and it has been recovered. Some data might have been lost.
+.
+Language=Spanish
+Registry hive (file): %hs was corrupted and it has been recovered. Some data might have been lost.
+.
+
 
 MessageId=686
 Severity=Success
@@ -8780,6 +11126,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式正嘗試從模組 %hs 執行可執行程式碼。這可能不安全。已有替代項目 %hs 可用。應用程式是否應使用安全模組 %hs？
 .
+Language=Portuguese
+The application is attempting to run executable code from the module %hs. This may be insecure. An alternative, %hs, is available. Should the application use the secure module %hs?
+.
+Language=Spanish
+The application is attempting to run executable code from the module %hs. This may be insecure. An alternative, %hs, is available. Should the application use the secure module %hs?
+.
+
 
 MessageId=687
 Severity=Success
@@ -8806,6 +11159,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式正在從模組 %hs 載入可執行程式碼。這是安全的，但可能與先前的作業系統版本不相容。已有替代項目 %hs 可用。應用程式是否應使用安全模組 %hs？
 .
+Language=Portuguese
+The application is loading executable code from the module %hs. This is secure, but may be incompatible with previous releases of the operating system. An alternative, %hs, is available. Should the application use the secure module %hs?
+.
+Language=Spanish
+The application is loading executable code from the module %hs. This is secure, but may be incompatible with previous releases of the operating system. An alternative, %hs, is available. Should the application use the secure module %hs?
+.
+
 
 MessageId=688
 Severity=Success
@@ -8832,6 +11192,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具未處理例外狀況。
 .
+Language=Portuguese
+Debugger did not handle the exception.
+.
+Language=Spanish
+Debugger did not handle the exception.
+.
+
 
 MessageId=689
 Severity=Success
@@ -8858,6 +11225,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具將於稍後回覆。
 .
+Language=Portuguese
+Debugger will reply later.
+.
+Language=Spanish
+Debugger will reply later.
+.
+
 
 MessageId=690
 Severity=Success
@@ -8884,6 +11258,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具無法提供控制代碼。
 .
+Language=Portuguese
+Debugger can not provide handle.
+.
+Language=Spanish
+Debugger can not provide handle.
+.
+
 
 MessageId=691
 Severity=Success
@@ -8910,6 +11291,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具已終止執行緒。
 .
+Language=Portuguese
+Debugger terminated thread.
+.
+Language=Spanish
+Debugger terminated thread.
+.
+
 
 MessageId=692
 Severity=Success
@@ -8936,6 +11324,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具已終止處理程序。
 .
+Language=Portuguese
+Debugger terminated process.
+.
+Language=Spanish
+Debugger terminated process.
+.
+
 
 MessageId=693
 Severity=Success
@@ -8962,6 +11357,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具收到 Control+C。
 .
+Language=Portuguese
+Debugger got control C.
+.
+Language=Spanish
+Debugger got control C.
+.
+
 
 MessageId=694
 Severity=Success
@@ -8988,6 +11390,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具在收到 Control+C 時列印了例外狀況。
 .
+Language=Portuguese
+Debugger printed exception on control C.
+.
+Language=Spanish
+Debugger printed exception on control C.
+.
+
 
 MessageId=695
 Severity=Success
@@ -9014,6 +11423,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具收到 RIP 例外狀況。
 .
+Language=Portuguese
+Debugger received RIP exception.
+.
+Language=Spanish
+Debugger received RIP exception.
+.
+
 
 MessageId=696
 Severity=Success
@@ -9040,6 +11456,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具收到 Control+Break。
 .
+Language=Portuguese
+Debugger received control break.
+.
+Language=Spanish
+Debugger received control break.
+.
+
 
 MessageId=697
 Severity=Success
@@ -9066,6 +11489,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具命令通訊例外狀況。
 .
+Language=Portuguese
+Debugger command communication exception.
+.
+Language=Spanish
+Debugger command communication exception.
+.
+
 
 MessageId=698
 Severity=Success
@@ -9092,6 +11522,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試建立物件，但物件名稱已存在。
 .
+Language=Portuguese
+An attempt was made to create an object and the object name already existed.
+.
+Language=Spanish
+An attempt was made to create an object and the object name already existed.
+.
+
 
 MessageId=699
 Severity=Success
@@ -9118,6 +11555,13 @@ Language=Chinese
 Language=Taiwanese
 執行緒在暫停時發生執行緒終止。已繼續該執行緒，並進行終止。
 .
+Language=Portuguese
+A thread termination occurred while the thread was suspended. The thread was resumed, and termination proceeded.
+.
+Language=Spanish
+A thread termination occurred while the thread was suspended. The thread was resumed, and termination proceeded.
+.
+
 
 MessageId=700
 Severity=Success
@@ -9144,6 +11588,13 @@ Language=Chinese
 Language=Taiwanese
 映像檔無法對應到映像檔中指定的位址。必須對此映像執行本機修正。
 .
+Language=Portuguese
+An image file could not be mapped at the address specified in the image file. Local fixups must be performed on this image.
+.
+Language=Spanish
+An image file could not be mapped at the address specified in the image file. Local fixups must be performed on this image.
+.
+
 
 MessageId=701
 Severity=Success
@@ -9170,6 +11621,13 @@ Language=Chinese
 Language=Taiwanese
 此資訊層級狀態表示指定的登錄子樹交易狀態尚未存在，必須加以建立。
 .
+Language=Portuguese
+This informational level status indicates that a specified registry sub-tree transaction state did not yet exist and had to be created.
+.
+Language=Spanish
+This informational level status indicates that a specified registry sub-tree transaction state did not yet exist and had to be created.
+.
+
 
 MessageId=702
 Severity=Success
@@ -9196,6 +11654,13 @@ Language=Chinese
 Language=Taiwanese
 虛擬 DOS 機器 (VDM) 正在載入、卸載或移動 MS-DOS 或 Win16 程式區段映像。系統已引發例外狀況，讓偵錯工具可以在這些 16 位元區段內載入、卸載或追蹤符號與中斷點。
 .
+Language=Portuguese
+A virtual DOS machine (VDM) is loading, unloading, or moving an MS-DOS or Win16 program segment image. An exception is raised so a debugger can load, unload or track symbols and breakpoints within these 16-bit segments.
+.
+Language=Spanish
+A virtual DOS machine (VDM) is loading, unloading, or moving an MS-DOS or Win16 program segment image. An exception is raised so a debugger can load, unload or track symbols and breakpoints within these 16-bit segments.
+.
+
 
 MessageId=703
 Severity=Success
@@ -9222,6 +11687,13 @@ Language=Chinese
 Language=Taiwanese
 處理程序無法切換到啟動目前目錄 %hs。請選取「確定」將目前目錄設為 %hs，或選取「取消」結束。
 .
+Language=Portuguese
+The process cannot switch to the startup current directory %hs. Select OK to set current directory to %hs, or select CANCEL to exit.
+.
+Language=Spanish
+The process cannot switch to the startup current directory %hs. Select OK to set current directory to %hs, or select CANCEL to exit.
+.
+
 
 MessageId=704
 Severity=Success
@@ -9248,6 +11720,13 @@ Language=Chinese
 Language=Taiwanese
 為了滿足讀取要求，NT 容錯檔案系統已成功從備援複本讀取要求的資料。發生此情況是因為檔案系統在容錯磁碟區的某個成員上發生失敗，但無法重新指派裝置的失敗區域。
 .
+Language=Portuguese
+To satisfy a read request, the NT fault-tolerant file system successfully read the requested data from a redundant copy. This was done because the file system encountered a failure on a member of the fault-tolerant volume, but was unable to reassign the failing area of the device.
+.
+Language=Spanish
+To satisfy a read request, the NT fault-tolerant file system successfully read the requested data from a redundant copy. This was done because the file system encountered a failure on a member of the fault-tolerant volume, but was unable to reassign the failing area of the device.
+.
+
 
 MessageId=705
 Severity=Success
@@ -9274,6 +11753,13 @@ Language=Chinese
 Language=Taiwanese
 為了滿足寫入要求，NT 容錯檔案系統已成功寫入資訊的備援複本。發生此情況是因為檔案系統在容錯磁碟區的某個成員上發生失敗，但無法重新指派裝置的失敗區域。
 .
+Language=Portuguese
+To satisfy a write request, the NT fault-tolerant file system successfully wrote a redundant copy of the information. This was done because the file system encountered a failure on a member of the fault-tolerant volume, but was not able to reassign the failing area of the device.
+.
+Language=Spanish
+To satisfy a write request, the NT fault-tolerant file system successfully wrote a redundant copy of the information. This was done because the file system encountered a failure on a member of the fault-tolerant volume, but was not able to reassign the failing area of the device.
+.
+
 
 MessageId=706
 Severity=Success
@@ -9300,6 +11786,13 @@ Language=Chinese
 Language=Taiwanese
 映像檔案 %hs 有效，但適用於不同於目前電腦的電腦類型。請選取「確定」繼續，或選取「取消」使 DLL 載入失敗。
 .
+Language=Portuguese
+The image file %hs is valid, but is for a machine type other than the current machine. Select OK to continue, or CANCEL to fail the DLL load.
+.
+Language=Spanish
+The image file %hs is valid, but is for a machine type other than the current machine. Select OK to continue, or CANCEL to fail the DLL load.
+.
+
 
 MessageId=707
 Severity=Success
@@ -9326,6 +11819,13 @@ Language=Chinese
 Language=Taiwanese
 網路傳輸向其用戶端傳回了部分資料。其餘資料將於稍後傳送。
 .
+Language=Portuguese
+The network transport returned partial data to its client. The remaining data will be sent later.
+.
+Language=Spanish
+The network transport returned partial data to its client. The remaining data will be sent later.
+.
+
 
 MessageId=708
 Severity=Success
@@ -9352,6 +11852,13 @@ Language=Chinese
 Language=Taiwanese
 網路傳輸向其用戶端傳回了由遠端系統標記為緊急的資料。
 .
+Language=Portuguese
+The network transport returned data to its client that was marked as expedited by the remote system.
+.
+Language=Spanish
+The network transport returned data to its client that was marked as expedited by the remote system.
+.
+
 
 MessageId=709
 Severity=Success
@@ -9378,6 +11885,13 @@ Language=Chinese
 Language=Taiwanese
 網路傳輸向其用戶端傳回了部分資料，且此資料由遠端系統標記為緊急。其餘資料將於稍後傳送。
 .
+Language=Portuguese
+The network transport returned partial data to its client and this data was marked as expedited by the remote system. The remaining data will be sent later.
+.
+Language=Spanish
+The network transport returned partial data to its client and this data was marked as expedited by the remote system. The remaining data will be sent later.
+.
+
 
 MessageId=710
 Severity=Success
@@ -9404,6 +11918,13 @@ TDI 指示已成功完成。
 Language=Taiwanese
 TDI 指示已成功完成。
 .
+Language=Portuguese
+The TDI indication has completed successfully.
+.
+Language=Spanish
+The TDI indication has completed successfully.
+.
+
 
 MessageId=711
 Severity=Success
@@ -9430,6 +11951,13 @@ TDI 指示已进入挂起状态。
 Language=Taiwanese
 TDI 指示已進入擱置狀態。
 .
+Language=Portuguese
+The TDI indication has entered the pending state.
+.
+Language=Spanish
+The TDI indication has entered the pending state.
+.
+
 
 MessageId=712
 Severity=Success
@@ -9456,6 +11984,13 @@ Language=Chinese
 Language=Taiwanese
 正在檢查 %wZ 上的檔案系統。
 .
+Language=Portuguese
+Checking file system on %wZ.
+.
+Language=Spanish
+Checking file system on %wZ.
+.
+
 
 MessageId=714
 Severity=Success
@@ -9482,6 +12017,13 @@ Language=Chinese
 Language=Taiwanese
 指定的登錄機碼由預先定義的控制代碼所參考。
 .
+Language=Portuguese
+The specified registry key is referenced by a predefined handle.
+.
+Language=Spanish
+The specified registry key is referenced by a predefined handle.
+.
+
 
 MessageId=715
 Severity=Success
@@ -9508,6 +12050,13 @@ Language=Chinese
 Language=Taiwanese
 已將鎖定分頁的分頁保護變更為「無法存取」，且該分頁已從記憶體與處理程序中解除鎖定。
 .
+Language=Portuguese
+The page protection of a locked page was changed to 'No Access' and the page was unlocked from memory and from the process.
+.
+Language=Spanish
+The page protection of a locked page was changed to 'No Access' and the page was unlocked from memory and from the process.
+.
+
 
 MessageId=717
 Severity=Success
@@ -9534,6 +12083,13 @@ Language=Chinese
 Language=Taiwanese
 要鎖定的其中一個分頁已經被鎖定。
 .
+Language=Portuguese
+One of the pages to lock was already locked.
+.
+Language=Spanish
+One of the pages to lock was already locked.
+.
+
 
 MessageId=720
 Severity=Success
@@ -9560,6 +12116,13 @@ Language=Chinese
 Language=Taiwanese
 映像檔 %hs 有效，但適用於與目前電腦不同的電腦類型。
 .
+Language=Portuguese
+The image file %hs is valid, but is for a machine type other than the current machine.
+.
+Language=Spanish
+The image file %hs is valid, but is for a machine type other than the current machine.
+.
+
 
 MessageId=721
 Severity=Success
@@ -9586,6 +12149,13 @@ Language=Chinese
 Language=Taiwanese
 已執行讓出執行作業，但沒有可執行的執行緒。
 .
+Language=Portuguese
+A yield execution was performed and no thread was available to run.
+.
+Language=Spanish
+A yield execution was performed and no thread was available to run.
+.
+
 
 MessageId=722
 Severity=Success
@@ -9612,6 +12182,13 @@ Language=Chinese
 Language=Taiwanese
 已忽略計時器 API 的可繼續旗標。
 .
+Language=Portuguese
+The resumable flag to a timer API was ignored.
+.
+Language=Spanish
+The resumable flag to a timer API was ignored.
+.
+
 
 MessageId=723
 Severity=Success
@@ -9638,6 +12215,13 @@ Language=Chinese
 Language=Taiwanese
 仲裁器已將這些資源的仲裁延後至其父系。
 .
+Language=Portuguese
+The arbiter has deferred arbitration of these resources to its parent.
+.
+Language=Spanish
+The arbiter has deferred arbitration of these resources to its parent.
+.
+
 
 MessageId=724
 Severity=Success
@@ -9664,6 +12248,13 @@ Language=Chinese
 Language=Taiwanese
 裝置 \"%hs\" 在其插槽中偵測到 CardBus 卡，但此系統上的韌體並未設定為允許 CardBus 控制器在 CardBus 模式下執行。作業系統目前在此控制器上僅接受 16 位元 (R2) PC 卡。
 .
+Language=Portuguese
+The device \"%hs\" has detected a CardBus card in its slot, but the firmware on this system is not configured to allow the CardBus controller to be run in CardBus mode. The operating system will currently accept only 16-bit (R2) pc-cards on this controller.
+.
+Language=Spanish
+The device \"%hs\" has detected a CardBus card in its slot, but the firmware on this system is not configured to allow the CardBus controller to be run in CardBus mode. The operating system will currently accept only 16-bit (R2) pc-cards on this controller.
+.
+
 
 MessageId=725
 Severity=Success
@@ -9690,6 +12281,13 @@ Language=Chinese
 Language=Taiwanese
 此多處理器系統中的 CPU 修訂層級並非完全相同。為了使用所有處理器，作業系統會將自身限制為僅使用系統中功能最弱的處理器特性。若此系統發生問題，請聯絡 CPU 製造商，確認是否支援此種處理器混用。
 .
+Language=Portuguese
+The CPUs in this multiprocessor system are not all the same revision level. To use all processors the operating system restricts itself to the features of the least capable processor in the system. Should problems occur with this system, contact the CPU manufacturer to see if this mix of processors is supported.
+.
+Language=Spanish
+The CPUs in this multiprocessor system are not all the same revision level. To use all processors the operating system restricts itself to the features of the least capable processor in the system. Should problems occur with this system, contact the CPU manufacturer to see if this mix of processors is supported.
+.
+
 
 MessageId=726
 Severity=Success
@@ -9716,6 +12314,13 @@ Language=Chinese
 Language=Taiwanese
 系統已進入休眠狀態。
 .
+Language=Portuguese
+The system was put into hibernation.
+.
+Language=Spanish
+The system was put into hibernation.
+.
+
 
 MessageId=727
 Severity=Success
@@ -9742,32 +12347,46 @@ Language=Chinese
 Language=Taiwanese
 系統已從休眠狀態恢復。
 .
+Language=Portuguese
+The system was resumed from hibernation.
+.
+Language=Spanish
+The system was resumed from hibernation.
+.
+
 
 MessageId=728
 Severity=Success
 Facility=System
 SymbolicName=ERROR_FIRMWARE_UPDATED
 Language=English
-LiberNT has detected that the system firmware (BIOS) was updated [previous firmware date = %2, current firmware date %3].
+RVW OS has detected that the system firmware (BIOS) was updated [previous firmware date = %2, current firmware date %3].
 .
 Language=Russian
-LiberNT has detected that the system firmware (BIOS) was updated [previous firmware date = %2, current firmware date %3].
+RVW OS has detected that the system firmware (BIOS) was updated [previous firmware date = %2, current firmware date %3].
 .
 Language=Polish
-System LiberNT wykrył, że oprogramowanie układowe systemu (BIOS) zostało zaktualizowane [poprzednia data oprogramowania układowego = %2, bieżąca data oprogramowania układowego %3].
+System RVW OS wykrył, że oprogramowanie układowe systemu (BIOS) zostało zaktualizowane [poprzednia data oprogramowania układowego = %2, bieżąca data oprogramowania układowego %3].
 .
 Language=Romanian
-LiberNT has detected that the system firmware (BIOS) was updated [previous firmware date = %2, current firmware date %3].
+RVW OS has detected that the system firmware (BIOS) was updated [previous firmware date = %2, current firmware date %3].
 .
 Language=Japanese
-LiberNT はシステムのファームウェア (BIOS)  が更新されたことを検出しました [以前のファームウェアの日付 = %2、現在のファームウェアの日付 %3]。
+RVW OS はシステムのファームウェア (BIOS)  が更新されたことを検出しました [以前のファームウェアの日付 = %2、現在のファームウェアの日付 %3]。
 .
 Language=Chinese
-LiberNT 检测到系统固件 (BIOS) 已更新 [先前的固件日期 = %2，当前固件日期 %3]。
+RVW OS 检测到系统固件 (BIOS) 已更新 [先前的固件日期 = %2，当前固件日期 %3]。
 .
 Language=Taiwanese
-LiberNT 偵測到系統韌體 (BIOS) 已更新 [先前的韌體日期 = %2，目前的韌體日期 %3]。
+RVW OS 偵測到系統韌體 (BIOS) 已更新 [先前的韌體日期 = %2，目前的韌體日期 %3]。
 .
+Language=Portuguese
+RVW OS has detected that the system firmware (BIOS) was updated [previous firmware date = %2, current firmware date %3].
+.
+Language=Spanish
+RVW OS has detected that the system firmware (BIOS) was updated [previous firmware date = %2, current firmware date %3].
+.
+
 
 MessageId=729
 Severity=Success
@@ -9794,6 +12413,13 @@ Language=Chinese
 Language=Taiwanese
 某個裝置驅動程式正在洩漏已鎖定的 I/O 分頁，導致系統效能下降。系統已自動啟用追蹤程式碼，以嘗試找出問題來源。
 .
+Language=Portuguese
+A device driver is leaking locked I/O pages causing system degradation. The system has automatically enabled tracking code in order to try and catch the culprit.
+.
+Language=Spanish
+A device driver is leaking locked I/O pages causing system degradation. The system has automatically enabled tracking code in order to try and catch the culprit.
+.
+
 
 MessageId=730
 Severity=Success
@@ -9820,6 +12446,13 @@ Language=Chinese
 Language=Taiwanese
 系統已喚醒
 .
+Language=Portuguese
+The system has awoken
+.
+Language=Spanish
+The system has awoken
+.
+
 
 MessageId=740
 Severity=Success
@@ -9846,6 +12479,13 @@ Language=Chinese
 Language=Taiwanese
 要求的操作需要提高權限。
 .
+Language=Portuguese
+A operação solicitada requer elevação.
+.
+Language=Spanish
+La operación solicitada requiere elevación.
+.
+
 
 MessageId=741
 Severity=Success
@@ -9872,6 +12512,13 @@ Language=Chinese
 Language=Taiwanese
 由於檔案名稱解析為符號連結，物件管理員應執行重新剖析。
 .
+Language=Portuguese
+A reparse should be performed by the Object Manager since the name of the file resulted in a symbolic link.
+.
+Language=Spanish
+A reparse should be performed by the Object Manager since the name of the file resulted in a symbolic link.
+.
+
 
 MessageId=742
 Severity=Success
@@ -9898,6 +12545,13 @@ Language=Chinese
 Language=Taiwanese
 在機會鎖中斷進行期間，開啟/建立作業已完成。
 .
+Language=Portuguese
+An open/create operation completed while an oplock break is underway.
+.
+Language=Spanish
+An open/create operation completed while an oplock break is underway.
+.
+
 
 MessageId=743
 Severity=Success
@@ -9924,6 +12578,13 @@ Language=Chinese
 Language=Taiwanese
 檔案系統已掛載新的磁碟區。
 .
+Language=Portuguese
+A new volume has been mounted by a file system.
+.
+Language=Spanish
+A new volume has been mounted by a file system.
+.
+
 
 MessageId=744
 Severity=Success
@@ -9950,6 +12611,13 @@ Language=Chinese
 Language=Taiwanese
 此成功層級狀態表示登錄子樹狀目錄已存在交易狀態，但先前曾中止交易認可。現在已完成認可。
 .
+Language=Portuguese
+This success level status indicates that the transaction state already exists for the registry sub-tree, but that a transaction commit was previously aborted. The commit has now been completed.
+.
+Language=Spanish
+This success level status indicates that the transaction state already exists for the registry sub-tree, but that a transaction commit was previously aborted. The commit has now been completed.
+.
+
 
 MessageId=745
 Severity=Success
@@ -9976,6 +12644,13 @@ Language=Chinese
 Language=Taiwanese
 這表示由於關閉了發出變更通知要求的控制代碼，變更通知要求已完成。
 .
+Language=Portuguese
+This indicates that a notify change request has been completed due to closing the handle which made the notify change request.
+.
+Language=Spanish
+This indicates that a notify change request has been completed due to closing the handle which made the notify change request.
+.
+
 
 MessageId=746
 Severity=Success
@@ -10002,6 +12677,13 @@ Language=Chinese
 Language=Taiwanese
 曾嘗試在主要傳輸上連線到遠端伺服器 %hs，但連線失敗。電腦能夠透過次要傳輸連線。
 .
+Language=Portuguese
+An attempt was made to connect to the remote server %hs on the primary transport, but the connection failed. The computer WAS able to connect on a secondary transport.
+.
+Language=Spanish
+An attempt was made to connect to the remote server %hs on the primary transport, but the connection failed. The computer WAS able to connect on a secondary transport.
+.
+
 
 MessageId=747
 Severity=Success
@@ -10028,6 +12710,13 @@ Language=Chinese
 Language=Taiwanese
 分頁錯誤為轉換錯誤。
 .
+Language=Portuguese
+Page fault was a transition fault.
+.
+Language=Spanish
+Page fault was a transition fault.
+.
+
 
 MessageId=748
 Severity=Success
@@ -10054,6 +12743,13 @@ Language=Chinese
 Language=Taiwanese
 分頁錯誤為要求歸零錯誤。
 .
+Language=Portuguese
+Page fault was a demand zero fault.
+.
+Language=Spanish
+Page fault was a demand zero fault.
+.
+
 
 MessageId=749
 Severity=Success
@@ -10080,6 +12776,13 @@ Language=Chinese
 Language=Taiwanese
 分頁錯誤為要求歸零錯誤。
 .
+Language=Portuguese
+Page fault was a demand zero fault.
+.
+Language=Spanish
+Page fault was a demand zero fault.
+.
+
 
 MessageId=750
 Severity=Success
@@ -10106,6 +12809,13 @@ Language=Chinese
 Language=Taiwanese
 分頁錯誤為要求歸零錯誤。
 .
+Language=Portuguese
+Page fault was a demand zero fault.
+.
+Language=Spanish
+Page fault was a demand zero fault.
+.
+
 
 MessageId=751
 Severity=Success
@@ -10132,6 +12842,13 @@ Language=Chinese
 Language=Taiwanese
 已透過從次要儲存裝置讀取來處理分頁錯誤。
 .
+Language=Portuguese
+Page fault was satisfied by reading from a secondary storage device.
+.
+Language=Spanish
+Page fault was satisfied by reading from a secondary storage device.
+.
+
 
 MessageId=752
 Severity=Success
@@ -10158,6 +12875,13 @@ Language=Chinese
 Language=Taiwanese
 作業期間快取分頁已鎖定。
 .
+Language=Portuguese
+Cached page was locked during operation.
+.
+Language=Spanish
+Cached page was locked during operation.
+.
+
 
 MessageId=753
 Severity=Success
@@ -10184,6 +12908,13 @@ Language=Chinese
 Language=Taiwanese
 分頁檔中存在損毀傾印。
 .
+Language=Portuguese
+Crash dump exists in paging file.
+.
+Language=Spanish
+Crash dump exists in paging file.
+.
+
 
 MessageId=754
 Severity=Success
@@ -10210,6 +12941,13 @@ Language=Chinese
 Language=Taiwanese
 指定的緩衝區全為零。
 .
+Language=Portuguese
+Specified buffer contains all zeros.
+.
+Language=Spanish
+Specified buffer contains all zeros.
+.
+
 
 MessageId=755
 Severity=Success
@@ -10236,6 +12974,13 @@ Language=Chinese
 Language=Taiwanese
 由於檔案名稱解析為符號連結，物件管理員應執行重新剖析。
 .
+Language=Portuguese
+A reparse should be performed by the Object Manager since the name of the file resulted in a symbolic link.
+.
+Language=Spanish
+A reparse should be performed by the Object Manager since the name of the file resulted in a symbolic link.
+.
+
 
 MessageId=756
 Severity=Success
@@ -10262,6 +13007,13 @@ Language=Chinese
 Language=Taiwanese
 裝置已成功完成查詢停止，且其資源需求已變更。
 .
+Language=Portuguese
+The device has succeeded a query-stop and its resource requirements have changed.
+.
+Language=Spanish
+The device has succeeded a query-stop and its resource requirements have changed.
+.
+
 
 MessageId=757
 Severity=Success
@@ -10288,6 +13040,13 @@ Language=Chinese
 Language=Taiwanese
 轉譯器已將這些資源轉譯至全域空間，不應再執行進一步的轉譯。
 .
+Language=Portuguese
+The translator has translated these resources into the global space and no further translations should be performed.
+.
+Language=Spanish
+The translator has translated these resources into the global space and no further translations should be performed.
+.
+
 
 MessageId=758
 Severity=Success
@@ -10314,6 +13073,13 @@ Language=Chinese
 Language=Taiwanese
 正在終止的處理程序沒有要終止的執行緒。
 .
+Language=Portuguese
+A process being terminated has no threads to terminate.
+.
+Language=Spanish
+A process being terminated has no threads to terminate.
+.
+
 
 MessageId=759
 Severity=Success
@@ -10340,6 +13106,13 @@ Language=Chinese
 Language=Taiwanese
 指定的處理程序不是工作的一部分。
 .
+Language=Portuguese
+The specified process is not part of a job.
+.
+Language=Spanish
+The specified process is not part of a job.
+.
+
 
 MessageId=760
 Severity=Success
@@ -10366,6 +13139,13 @@ Language=Chinese
 Language=Taiwanese
 指定的處理程序是工作的一部分。
 .
+Language=Portuguese
+The specified process is part of a job.
+.
+Language=Spanish
+The specified process is part of a job.
+.
+
 
 MessageId=761
 Severity=Success
@@ -10392,6 +13172,13 @@ Language=Chinese
 Language=Taiwanese
 系統現在已準備好進入休眠。
 .
+Language=Portuguese
+The system is now ready for hibernation.
+.
+Language=Spanish
+The system is now ready for hibernation.
+.
+
 
 MessageId=762
 Severity=Success
@@ -10418,6 +13205,13 @@ Language=Chinese
 Language=Taiwanese
 檔案系統或檔案系統篩選器驅動程式已成功完成 FsFilter 作業。
 .
+Language=Portuguese
+A file system or file system filter driver has successfully completed an FsFilter operation.
+.
+Language=Spanish
+A file system or file system filter driver has successfully completed an FsFilter operation.
+.
+
 
 MessageId=763
 Severity=Success
@@ -10444,6 +13238,13 @@ Language=Chinese
 Language=Taiwanese
 指定的中斷向量已連線。
 .
+Language=Portuguese
+The specified interrupt vector was already connected.
+.
+Language=Spanish
+The specified interrupt vector was already connected.
+.
+
 
 MessageId=764
 Severity=Success
@@ -10470,6 +13271,13 @@ Language=Chinese
 Language=Taiwanese
 指定的中斷向量仍處於連線狀態。
 .
+Language=Portuguese
+The specified interrupt vector is still connected.
+.
+Language=Spanish
+The specified interrupt vector is still connected.
+.
+
 
 MessageId=765
 Severity=Success
@@ -10496,6 +13304,13 @@ Language=Chinese
 Language=Taiwanese
 作業因等待機會鎖而遭到封鎖。
 .
+Language=Portuguese
+An operation is blocked waiting for an oplock.
+.
+Language=Spanish
+An operation is blocked waiting for an oplock.
+.
+
 
 MessageId=766
 Severity=Success
@@ -10522,6 +13337,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具已處理例外狀況。
 .
+Language=Portuguese
+Debugger handled exception.
+.
+Language=Spanish
+Debugger handled exception.
+.
+
 
 MessageId=767
 Severity=Success
@@ -10548,6 +13370,13 @@ Language=Chinese
 Language=Taiwanese
 偵錯工具已繼續
 .
+Language=Portuguese
+Debugger continued
+.
+Language=Spanish
+Debugger continued
+.
+
 
 MessageId=768
 Severity=Success
@@ -10574,6 +13403,13 @@ Language=Chinese
 Language=Taiwanese
 使用者模式回呼中發生例外狀況，應該移除核心回呼框架。
 .
+Language=Portuguese
+An exception occurred in a user mode callback and the kernel callback frame should be removed.
+.
+Language=Spanish
+An exception occurred in a user mode callback and the kernel callback frame should be removed.
+.
+
 
 MessageId=769
 Severity=Success
@@ -10600,6 +13436,13 @@ Language=Chinese
 Language=Taiwanese
 已對此磁碟區停用壓縮。
 .
+Language=Portuguese
+Compression is disabled for this volume.
+.
+Language=Spanish
+Compression is disabled for this volume.
+.
+
 
 MessageId=770
 Severity=Success
@@ -10626,6 +13469,13 @@ Language=Chinese
 Language=Taiwanese
 資料提供者無法在結果集中向後擷取。
 .
+Language=Portuguese
+The data provider cannot fetch backwards through a result set.
+.
+Language=Spanish
+The data provider cannot fetch backwards through a result set.
+.
+
 
 MessageId=771
 Severity=Success
@@ -10652,6 +13502,13 @@ Language=Chinese
 Language=Taiwanese
 資料提供者無法在結果集中向後捲動。
 .
+Language=Portuguese
+The data provider cannot scroll backwards through a result set.
+.
+Language=Spanish
+The data provider cannot scroll backwards through a result set.
+.
+
 
 MessageId=772
 Severity=Success
@@ -10678,6 +13535,13 @@ Language=Chinese
 Language=Taiwanese
 資料提供者要求在要求更多資料之前，先釋放先前擷取的資料。
 .
+Language=Portuguese
+The data provider requires that previously fetched data is released before asking for more data.
+.
+Language=Spanish
+The data provider requires that previously fetched data is released before asking for more data.
+.
+
 
 MessageId=773
 Severity=Success
@@ -10704,6 +13568,13 @@ Language=Chinese
 Language=Taiwanese
 資料提供者無法解譯在存取子中為資料行繫結所設定的旗標。
 .
+Language=Portuguese
+The data provider was not able to interpret the flags set for a column binding in an accessor.
+.
+Language=Spanish
+The data provider was not able to interpret the flags set for a column binding in an accessor.
+.
+
 
 MessageId=774
 Severity=Success
@@ -10730,6 +13601,13 @@ Language=Chinese
 Language=Taiwanese
 處理要求時發生一個或多個錯誤。
 .
+Language=Portuguese
+One or more errors occurred while processing the request.
+.
+Language=Spanish
+One or more errors occurred while processing the request.
+.
+
 
 MessageId=775
 Severity=Success
@@ -10756,6 +13634,13 @@ Language=Chinese
 Language=Taiwanese
 該實作無法執行此要求。
 .
+Language=Portuguese
+The implementation is not capable of performing the request.
+.
+Language=Spanish
+The implementation is not capable of performing the request.
+.
+
 
 MessageId=776
 Severity=Success
@@ -10782,6 +13667,13 @@ Language=Chinese
 Language=Taiwanese
 根據元件執行個體的狀態，元件的用戶端所要求的作業無效。
 .
+Language=Portuguese
+The client of a component requested an operation which is not valid given the state of the component instance.
+.
+Language=Spanish
+The client of a component requested an operation which is not valid given the state of the component instance.
+.
+
 
 MessageId=777
 Severity=Success
@@ -10808,6 +13700,13 @@ Language=Chinese
 Language=Taiwanese
 無法剖析版本號碼。
 .
+Language=Portuguese
+A version number could not be parsed.
+.
+Language=Spanish
+A version number could not be parsed.
+.
+
 
 MessageId=778
 Severity=Success
@@ -10834,6 +13733,13 @@ Language=Chinese
 Language=Taiwanese
 反覆運算器的起始位置無效。
 .
+Language=Portuguese
+The iterator's start position is invalid.
+.
+Language=Spanish
+The iterator's start position is invalid.
+.
+
 
 MessageId=994
 Severity=Success
@@ -10860,6 +13766,13 @@ Language=Chinese
 Language=Taiwanese
 拒絕存取延伸屬性。
 .
+Language=Portuguese
+Access to the extended attribute was denied.
+.
+Language=Spanish
+Access to the extended attribute was denied.
+.
+
 
 MessageId=995
 Severity=Success
@@ -10886,6 +13799,13 @@ Language=Chinese
 Language=Taiwanese
 因為執行緒結束或應用程式要求，所以已中止 I/O 作業。
 .
+Language=Portuguese
+A operação de E/S foi anulada devido ao encerramento de um thread ou à solicitação de um aplicativo.
+.
+Language=Spanish
+La operación de E/S se anuló por la salida de un subproceso o por una solicitud de la aplicación.
+.
+
 
 MessageId=996
 Severity=Success
@@ -10912,6 +13832,13 @@ Language=Chinese
 Language=Taiwanese
 重疊的 I/O 事件不是處於通知狀態。
 .
+Language=Portuguese
+Overlapped I/O event is not in a signaled state.
+.
+Language=Spanish
+Overlapped I/O event is not in a signaled state.
+.
+
 
 MessageId=997
 Severity=Success
@@ -10938,6 +13865,13 @@ Language=Chinese
 Language=Taiwanese
 重疊的 I/O 操作正在進行中。
 .
+Language=Portuguese
+A operação de E/S sobreposta está em andamento.
+.
+Language=Spanish
+La operación de E/S superpuesta está en curso.
+.
+
 
 MessageId=998
 Severity=Success
@@ -10964,6 +13898,13 @@ Language=Chinese
 Language=Taiwanese
 記憶體位置存取無效。
 .
+Language=Portuguese
+Acesso inválido ao local da memória.
+.
+Language=Spanish
+Acceso no válido a una ubicación de memoria.
+.
+
 
 MessageId=999
 Severity=Success
@@ -10990,6 +13931,13 @@ Language=Chinese
 Language=Taiwanese
 執行頁內操作時發生錯誤。
 .
+Language=Portuguese
+Error performing inpage operation.
+.
+Language=Spanish
+Error performing inpage operation.
+.
+
 
 MessageId=1001
 Severity=Success
@@ -11016,6 +13964,13 @@ Language=Chinese
 Language=Taiwanese
 遞迴太深；堆疊溢位。
 .
+Language=Portuguese
+Recursion too deep; the stack overflowed.
+.
+Language=Spanish
+Recursion too deep; the stack overflowed.
+.
+
 
 MessageId=1002
 Severity=Success
@@ -11042,6 +13997,13 @@ Language=Chinese
 Language=Taiwanese
 視窗無法對送出的訊息採取動作。
 .
+Language=Portuguese
+The window cannot act on the sent message.
+.
+Language=Spanish
+The window cannot act on the sent message.
+.
+
 
 MessageId=1003
 Severity=Success
@@ -11068,6 +14030,13 @@ Language=Chinese
 Language=Taiwanese
 無法完成此功能。
 .
+Language=Portuguese
+Cannot complete this function.
+.
+Language=Spanish
+Cannot complete this function.
+.
+
 
 MessageId=1004
 Severity=Success
@@ -11094,6 +14063,13 @@ Language=Chinese
 Language=Taiwanese
 無效的旗標。
 .
+Language=Portuguese
+Invalid flags.
+.
+Language=Spanish
+Invalid flags.
+.
+
 
 MessageId=1005
 Severity=Success
@@ -11121,6 +14097,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟區未包含可辨識的檔案系統。請確定已載入所有必要的檔案系統驅動程式，且磁碟區未損毀。
 .
+Language=Portuguese
+O volume não contém um sistema de arquivos reconhecido. Verifique se todos os drivers de sistema de arquivos necessários estão carregados e se o volume não está corrompido.
+.
+Language=Spanish
+El volumen no contiene un sistema de archivos reconocido. Compruebe que todos los controladores necesarios están cargados y que el volumen no está dañado.
+.
+
 
 MessageId=1006
 Severity=Success
@@ -11147,6 +14130,13 @@ Language=Chinese
 Language=Taiwanese
 檔案所在的磁碟區已在外部變更，因此開啟的檔案不再有效。
 .
+Language=Portuguese
+The volume for a file has been externally altered so that the opened file is no longer valid.
+.
+Language=Spanish
+The volume for a file has been externally altered so that the opened file is no longer valid.
+.
+
 
 MessageId=1007
 Severity=Success
@@ -11173,6 +14163,13 @@ Language=Chinese
 Language=Taiwanese
 無法在全螢幕模式下執行要求的操作。
 .
+Language=Portuguese
+The requested operation cannot be performed in full-screen mode.
+.
+Language=Spanish
+The requested operation cannot be performed in full-screen mode.
+.
+
 
 MessageId=1008
 Severity=Success
@@ -11199,6 +14196,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試參考不存在的權杖。
 .
+Language=Portuguese
+An attempt was made to reference a token that does not exist.
+.
+Language=Spanish
+An attempt was made to reference a token that does not exist.
+.
+
 
 MessageId=1009
 Severity=Success
@@ -11225,6 +14229,13 @@ Language=Chinese
 Language=Taiwanese
 設定登錄資料庫已損毀。
 .
+Language=Portuguese
+The configuration registry database is corrupt.
+.
+Language=Spanish
+The configuration registry database is corrupt.
+.
+
 
 MessageId=1010
 Severity=Success
@@ -11251,6 +14262,13 @@ Language=Chinese
 Language=Taiwanese
 設定登錄機碼無效。
 .
+Language=Portuguese
+The configuration registry key is invalid.
+.
+Language=Spanish
+The configuration registry key is invalid.
+.
+
 
 MessageId=1011
 Severity=Success
@@ -11277,6 +14295,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟組態登錄機碼。
 .
+Language=Portuguese
+The configuration registry key could not be opened.
+.
+Language=Spanish
+The configuration registry key could not be opened.
+.
+
 
 MessageId=1012
 Severity=Success
@@ -11303,6 +14328,13 @@ Language=Chinese
 Language=Taiwanese
 無法讀取組態登錄機碼。
 .
+Language=Portuguese
+The configuration registry key could not be read.
+.
+Language=Spanish
+The configuration registry key could not be read.
+.
+
 
 MessageId=1013
 Severity=Success
@@ -11329,6 +14361,13 @@ Language=Chinese
 Language=Taiwanese
 無法寫入組態登錄機碼。
 .
+Language=Portuguese
+The configuration registry key could not be written.
+.
+Language=Spanish
+The configuration registry key could not be written.
+.
+
 
 MessageId=1014
 Severity=Success
@@ -11355,6 +14394,13 @@ Language=Chinese
 Language=Taiwanese
 必須使用記錄檔或替代複本來復原登錄資料庫中的其中一個檔案。復原成功。
 .
+Language=Portuguese
+One of the files in the registry database had to be recovered by use of a log or alternate copy. The recovery was successful.
+.
+Language=Spanish
+One of the files in the registry database had to be recovered by use of a log or alternate copy. The recovery was successful.
+.
+
 
 MessageId=1015
 Severity=Success
@@ -11381,6 +14427,13 @@ Language=Chinese
 Language=Taiwanese
 登錄已損毀。包含登錄資料的其中一個檔案結構已損毀，或該檔案的系統記憶體映像已損毀，或因為替代複本或記錄檔不存在或已損毀而無法復原該檔案。
 .
+Language=Portuguese
+The registry is corrupted. The structure of one of the files containing registry data is corrupted, or the system's memory image of the file is corrupted, or the file could not be recovered because the alternate copy or log was absent or corrupted.
+.
+Language=Spanish
+The registry is corrupted. The structure of one of the files containing registry data is corrupted, or the system's memory image of the file is corrupted, or the file could not be recovered because the alternate copy or log was absent or corrupted.
+.
+
 
 MessageId=1016
 Severity=Success
@@ -11407,6 +14460,13 @@ Language=Chinese
 Language=Taiwanese
 登錄起始的 I/O 作業失敗且無法復原。登錄無法讀入、寫出或清除包含登錄系統映像的其中一個檔案。
 .
+Language=Portuguese
+An I/O operation initiated by the registry failed unrecoverably. The registry could not read in, or write out, or flush, one of the files that contain the system's image of the registry.
+.
+Language=Spanish
+An I/O operation initiated by the registry failed unrecoverably. The registry could not read in, or write out, or flush, one of the files that contain the system's image of the registry.
+.
+
 
 MessageId=1017
 Severity=Success
@@ -11433,6 +14493,13 @@ Language=Chinese
 Language=Taiwanese
 系統已嘗試將檔案載入或還原到登錄中，但指定的檔案不是登錄檔案格式。
 .
+Language=Portuguese
+The system has attempted to load or restore a file into the registry, but the specified file is not in a registry file format.
+.
+Language=Spanish
+The system has attempted to load or restore a file into the registry, but the specified file is not in a registry file format.
+.
+
 
 MessageId=1018
 Severity=Success
@@ -11459,6 +14526,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試對已標記為刪除的登錄機碼進行不合法的操作。
 .
+Language=Portuguese
+Illegal operation attempted on a registry key that has been marked for deletion.
+.
+Language=Spanish
+Illegal operation attempted on a registry key that has been marked for deletion.
+.
+
 
 MessageId=1019
 Severity=Success
@@ -11485,6 +14559,13 @@ Language=Chinese
 Language=Taiwanese
 系統無法在登錄記錄檔中配置所需的空間。
 .
+Language=Portuguese
+System could not allocate the required space in a registry log.
+.
+Language=Spanish
+System could not allocate the required space in a registry log.
+.
+
 
 MessageId=1020
 Severity=Success
@@ -11511,6 +14592,13 @@ Language=Chinese
 Language=Taiwanese
 無法在已經有子機碼或值的登錄機碼中建立符號連結。
 .
+Language=Portuguese
+Cannot create a symbolic link in a registry key that already has subkeys or values.
+.
+Language=Spanish
+Cannot create a symbolic link in a registry key that already has subkeys or values.
+.
+
 
 MessageId=1021
 Severity=Success
@@ -11537,6 +14625,13 @@ Language=Chinese
 Language=Taiwanese
 無法在變動父機碼下建立穩定的子機碼。
 .
+Language=Portuguese
+Cannot create a stable subkey under a volatile parent key.
+.
+Language=Spanish
+Cannot create a stable subkey under a volatile parent key.
+.
+
 
 MessageId=1022
 Severity=Success
@@ -11563,6 +14658,13 @@ Language=Chinese
 Language=Taiwanese
 通知變更要求正在完成，且資訊未在呼叫端的緩衝區中傳回。呼叫端現在必須列舉檔案以尋找變更。
 .
+Language=Portuguese
+A notify change request is being completed and the information is not being returned in the caller's buffer. The caller now needs to enumerate the files to find the changes.
+.
+Language=Spanish
+A notify change request is being completed and the information is not being returned in the caller's buffer. The caller now needs to enumerate the files to find the changes.
+.
+
 
 MessageId=1051
 Severity=Success
@@ -11589,6 +14691,13 @@ Language=Chinese
 Language=Taiwanese
 已將停止控制傳送給其他正在執行的服務所相依的服務。
 .
+Language=Portuguese
+A stop control has been sent to a service that other running services are dependent on.
+.
+Language=Spanish
+A stop control has been sent to a service that other running services are dependent on.
+.
+
 
 MessageId=1052
 Severity=Success
@@ -11615,6 +14724,13 @@ Language=Chinese
 Language=Taiwanese
 要求的控制對此服務無效。
 .
+Language=Portuguese
+The requested control is not valid for this service.
+.
+Language=Spanish
+The requested control is not valid for this service.
+.
+
 
 MessageId=1053
 Severity=Success
@@ -11641,6 +14757,13 @@ Language=Chinese
 Language=Taiwanese
 服務並未及時回應啟動或控制要求。
 .
+Language=Portuguese
+O serviço não respondeu à solicitação de início ou controle em tempo hábil.
+.
+Language=Spanish
+El servicio no respondió a tiempo a la solicitud de inicio o de control.
+.
+
 
 MessageId=1054
 Severity=Success
@@ -11667,6 +14790,13 @@ Language=Chinese
 Language=Taiwanese
 無法為服務建立執行緒。
 .
+Language=Portuguese
+A thread could not be created for the service.
+.
+Language=Spanish
+A thread could not be created for the service.
+.
+
 
 MessageId=1055
 Severity=Success
@@ -11693,6 +14823,13 @@ Language=Chinese
 Language=Taiwanese
 服務資料庫已鎖定。
 .
+Language=Portuguese
+The service database is locked.
+.
+Language=Spanish
+The service database is locked.
+.
+
 
 MessageId=1056
 Severity=Success
@@ -11719,6 +14856,13 @@ Language=Chinese
 Language=Taiwanese
 服務的執行個體已經在執行。
 .
+Language=Portuguese
+Uma cópia do serviço já está em execução.
+.
+Language=Spanish
+Ya se está ejecutando una instancia del servicio.
+.
+
 
 MessageId=1057
 Severity=Success
@@ -11745,6 +14889,13 @@ Language=Chinese
 Language=Taiwanese
 帳戶名稱無效或不存在，或指定帳戶名稱的密碼無效。
 .
+Language=Portuguese
+The account name is invalid or does not exist, or the password is invalid for the account name specified.
+.
+Language=Spanish
+The account name is invalid or does not exist, or the password is invalid for the account name specified.
+.
+
 
 MessageId=1058
 Severity=Success
@@ -11771,6 +14922,13 @@ Language=Chinese
 Language=Taiwanese
 無法啟動服務，可能是因為已停用，或因為沒有任何已啟用的裝置與其關聯。
 .
+Language=Portuguese
+O serviço não pode ser iniciado porque está desabilitado ou não tem dispositivos habilitados associados a ele.
+.
+Language=Spanish
+No se puede iniciar el servicio porque está deshabilitado o no tiene dispositivos habilitados asociados.
+.
+
 
 MessageId=1059
 Severity=Success
@@ -11797,6 +14955,13 @@ Language=Chinese
 Language=Taiwanese
 指定了循環服務相依性。
 .
+Language=Portuguese
+Circular service dependency was specified.
+.
+Language=Spanish
+Circular service dependency was specified.
+.
+
 
 MessageId=1060
 Severity=Success
@@ -11823,6 +14988,13 @@ Language=Chinese
 Language=Taiwanese
 指定的服務不存在為已安裝的服務。
 .
+Language=Portuguese
+O serviço especificado não existe como serviço instalado.
+.
+Language=Spanish
+El servicio especificado no existe como servicio instalado.
+.
+
 
 MessageId=1061
 Severity=Success
@@ -11849,6 +15021,13 @@ Language=Chinese
 Language=Taiwanese
 服務此時無法接受控制訊息。
 .
+Language=Portuguese
+The service cannot accept control messages at this time.
+.
+Language=Spanish
+The service cannot accept control messages at this time.
+.
+
 
 MessageId=1062
 Severity=Success
@@ -11875,6 +15054,13 @@ Language=Chinese
 Language=Taiwanese
 尚未啟動服務。
 .
+Language=Portuguese
+O serviço não foi iniciado.
+.
+Language=Spanish
+El servicio no se ha iniciado.
+.
+
 
 MessageId=1063
 Severity=Success
@@ -11901,6 +15087,13 @@ Language=Chinese
 Language=Taiwanese
 服務處理程序無法連線至服務控制站。
 .
+Language=Portuguese
+The service process could not connect to the service controller.
+.
+Language=Spanish
+The service process could not connect to the service controller.
+.
+
 
 MessageId=1064
 Severity=Success
@@ -11927,6 +15120,13 @@ Language=Chinese
 Language=Taiwanese
 處理控制要求時，服務發生例外狀況。
 .
+Language=Portuguese
+An exception occurred in the service when handling the control request.
+.
+Language=Spanish
+An exception occurred in the service when handling the control request.
+.
+
 
 MessageId=1065
 Severity=Success
@@ -11953,6 +15153,13 @@ Language=Chinese
 Language=Taiwanese
 指定的資料庫不存在。
 .
+Language=Portuguese
+The database specified does not exist.
+.
+Language=Spanish
+The database specified does not exist.
+.
+
 
 MessageId=1066
 Severity=Success
@@ -11979,6 +15186,13 @@ Language=Chinese
 Language=Taiwanese
 服務傳回了服務特定的錯誤碼。
 .
+Language=Portuguese
+The service has returned a service-specific error code.
+.
+Language=Spanish
+The service has returned a service-specific error code.
+.
+
 
 MessageId=1067
 Severity=Success
@@ -12005,6 +15219,13 @@ Language=Chinese
 Language=Taiwanese
 處理程序意外終止。
 .
+Language=Portuguese
+O processo foi encerrado inesperadamente.
+.
+Language=Spanish
+El proceso terminó de forma inesperada.
+.
+
 
 MessageId=1068
 Severity=Success
@@ -12031,6 +15252,13 @@ Language=Chinese
 Language=Taiwanese
 相依服務或群組無法啟動。
 .
+Language=Portuguese
+O serviço ou grupo de dependência não pôde ser iniciado.
+.
+Language=Spanish
+No se pudo iniciar el servicio o grupo de dependencia.
+.
+
 
 MessageId=1069
 Severity=Success
@@ -12057,6 +15285,13 @@ Language=Chinese
 Language=Taiwanese
 由於登入失敗，服務無法啟動。
 .
+Language=Portuguese
+The service did not start due to a logon failure.
+.
+Language=Spanish
+The service did not start due to a logon failure.
+.
+
 
 MessageId=1070
 Severity=Success
@@ -12083,6 +15318,13 @@ Language=Chinese
 Language=Taiwanese
 啟動後，服務停滯在擱置啟動的狀態。
 .
+Language=Portuguese
+After starting, the service hung in a start-pending state.
+.
+Language=Spanish
+After starting, the service hung in a start-pending state.
+.
+
 
 MessageId=1071
 Severity=Success
@@ -12109,6 +15351,13 @@ Language=Chinese
 Language=Taiwanese
 指定的服務資料庫鎖定無效。
 .
+Language=Portuguese
+The specified service database lock is invalid.
+.
+Language=Spanish
+The specified service database lock is invalid.
+.
+
 
 MessageId=1072
 Severity=Success
@@ -12135,6 +15384,13 @@ Language=Chinese
 Language=Taiwanese
 指定的服務已標記為刪除。
 .
+Language=Portuguese
+O serviço especificado foi marcado para exclusão.
+.
+Language=Spanish
+El servicio especificado se marcó para su eliminación.
+.
+
 
 MessageId=1073
 Severity=Success
@@ -12161,6 +15417,13 @@ Language=Chinese
 Language=Taiwanese
 指定的服務已經存在。
 .
+Language=Portuguese
+The specified service already exists.
+.
+Language=Spanish
+The specified service already exists.
+.
+
 
 MessageId=1074
 Severity=Success
@@ -12187,6 +15450,13 @@ Language=Chinese
 Language=Taiwanese
 系統目前正使用上次的正確設定執行。
 .
+Language=Portuguese
+The system is currently running with the last-known-good configuration.
+.
+Language=Spanish
+The system is currently running with the last-known-good configuration.
+.
+
 
 MessageId=1075
 Severity=Success
@@ -12213,6 +15483,13 @@ Language=Chinese
 Language=Taiwanese
 相依服務不存在或已標記為刪除。
 .
+Language=Portuguese
+The dependency service does not exist or has been marked for deletion.
+.
+Language=Spanish
+The dependency service does not exist or has been marked for deletion.
+.
+
 
 MessageId=1076
 Severity=Success
@@ -12239,6 +15516,13 @@ Language=Chinese
 Language=Taiwanese
 目前的開機已被接受做為上次的正確控制組。
 .
+Language=Portuguese
+The current boot has already been accepted for use as the last-known-good control set.
+.
+Language=Spanish
+The current boot has already been accepted for use as the last-known-good control set.
+.
+
 
 MessageId=1077
 Severity=Success
@@ -12265,6 +15549,13 @@ Language=Chinese
 Language=Taiwanese
 自上次開機後，尚未嘗試啟動這個服務。
 .
+Language=Portuguese
+No attempts to start the service have been made since the last boot.
+.
+Language=Spanish
+No attempts to start the service have been made since the last boot.
+.
+
 
 MessageId=1078
 Severity=Success
@@ -12291,6 +15582,13 @@ Language=Chinese
 Language=Taiwanese
 這個名稱已經被使用作為服務名稱或服務顯示名稱。
 .
+Language=Portuguese
+The name is already in use as either a service name or a service display name.
+.
+Language=Spanish
+The name is already in use as either a service name or a service display name.
+.
+
 
 MessageId=1079
 Severity=Success
@@ -12317,6 +15615,13 @@ Language=Chinese
 Language=Taiwanese
 指定給這個服務的帳戶不同於在相同處理程序中執行的其他服務所指定的帳戶。
 .
+Language=Portuguese
+The account specified for this service is different from the account specified for other services running in the same process.
+.
+Language=Spanish
+The account specified for this service is different from the account specified for other services running in the same process.
+.
+
 
 MessageId=1080
 Severity=Success
@@ -12343,6 +15648,13 @@ Language=Chinese
 Language=Taiwanese
 失敗動作只能設定給 Win32 服務，不能設定給驅動程式。
 .
+Language=Portuguese
+Failure actions can only be set for Win32 services, not for drivers.
+.
+Language=Spanish
+Failure actions can only be set for Win32 services, not for drivers.
+.
+
 
 MessageId=1081
 Severity=Success
@@ -12370,6 +15682,13 @@ Language=Chinese
 Language=Taiwanese
 這個服務與服務控制管理員在相同的處理程序中執行。因此，如果這個服務的處理程序意外終止，服務控制管理員將無法採取動作。
 .
+Language=Portuguese
+This service runs in the same process as the service control manager. Therefore, the service control manager cannot take action if this service's process terminates unexpectedly.
+.
+Language=Spanish
+This service runs in the same process as the service control manager. Therefore, the service control manager cannot take action if this service's process terminates unexpectedly.
+.
+
 
 MessageId=1082
 Severity=Success
@@ -12396,6 +15715,13 @@ Language=Chinese
 Language=Taiwanese
 尚未為這個服務設定復原程式。
 .
+Language=Portuguese
+No recovery program has been configured for this service.
+.
+Language=Spanish
+No recovery program has been configured for this service.
+.
+
 
 MessageId=1083
 Severity=Success
@@ -12422,6 +15748,13 @@ Language=Chinese
 Language=Taiwanese
 設定用來執行這個服務的可執行程式並未實作該服務。
 .
+Language=Portuguese
+The executable program that this service is configured to run in does not implement the service.
+.
+Language=Spanish
+The executable program that this service is configured to run in does not implement the service.
+.
+
 
 MessageId=1084
 Severity=Success
@@ -12448,6 +15781,13 @@ Language=Chinese
 Language=Taiwanese
 無法在安全模式下啟動這個服務。
 .
+Language=Portuguese
+This service cannot be started in Safe Mode.
+.
+Language=Spanish
+This service cannot be started in Safe Mode.
+.
+
 
 MessageId=1100
 Severity=Success
@@ -12474,6 +15814,13 @@ Language=Chinese
 Language=Taiwanese
 已到達磁帶的實體結尾。
 .
+Language=Portuguese
+The physical end of the tape has been reached.
+.
+Language=Spanish
+The physical end of the tape has been reached.
+.
+
 
 MessageId=1101
 Severity=Success
@@ -12500,6 +15847,13 @@ Language=Chinese
 Language=Taiwanese
 磁帶存取到達檔案標記。
 .
+Language=Portuguese
+A tape access reached a filemark.
+.
+Language=Spanish
+A tape access reached a filemark.
+.
+
 
 MessageId=1102
 Severity=Success
@@ -12526,6 +15880,13 @@ Language=Chinese
 Language=Taiwanese
 已到達磁帶或磁碟分割的開頭。
 .
+Language=Portuguese
+The beginning of the tape or a partition was encountered.
+.
+Language=Spanish
+The beginning of the tape or a partition was encountered.
+.
+
 
 MessageId=1103
 Severity=Success
@@ -12552,6 +15913,13 @@ Language=Chinese
 Language=Taiwanese
 磁帶存取到達一組檔案的結尾。
 .
+Language=Portuguese
+A tape access reached the end of a set of files.
+.
+Language=Spanish
+A tape access reached the end of a set of files.
+.
+
 
 MessageId=1104
 Severity=Success
@@ -12578,6 +15946,13 @@ Language=Chinese
 Language=Taiwanese
 磁帶上沒有其他資料。
 .
+Language=Portuguese
+No more data is on the tape.
+.
+Language=Spanish
+No more data is on the tape.
+.
+
 
 MessageId=1105
 Severity=Success
@@ -12604,6 +15979,13 @@ Language=Chinese
 Language=Taiwanese
 無法分割磁帶。
 .
+Language=Portuguese
+Tape could not be partitioned.
+.
+Language=Spanish
+Tape could not be partitioned.
+.
+
 
 MessageId=1106
 Severity=Success
@@ -12630,6 +16012,13 @@ Language=Chinese
 Language=Taiwanese
 當存取多重磁碟區分割的新磁帶時，目前的區塊大小不正確。
 .
+Language=Portuguese
+When accessing a new tape of a multivolume partition, the current block size is incorrect.
+.
+Language=Spanish
+When accessing a new tape of a multivolume partition, the current block size is incorrect.
+.
+
 
 MessageId=1107
 Severity=Success
@@ -12656,6 +16045,13 @@ Language=Chinese
 Language=Taiwanese
 載入磁帶時找不到磁帶磁碟分割資訊。
 .
+Language=Portuguese
+Tape partition information could not be found when loading a tape.
+.
+Language=Spanish
+Tape partition information could not be found when loading a tape.
+.
+
 
 MessageId=1108
 Severity=Success
@@ -12682,6 +16078,13 @@ Language=Chinese
 Language=Taiwanese
 無法鎖定媒體退出機制。
 .
+Language=Portuguese
+Unable to lock the media eject mechanism.
+.
+Language=Spanish
+Unable to lock the media eject mechanism.
+.
+
 
 MessageId=1109
 Severity=Success
@@ -12708,6 +16111,13 @@ Language=Chinese
 Language=Taiwanese
 無法卸載媒體。
 .
+Language=Portuguese
+Unable to unload the media.
+.
+Language=Spanish
+Unable to unload the media.
+.
+
 
 MessageId=1110
 Severity=Success
@@ -12734,6 +16144,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟機中的媒體可能已變更。
 .
+Language=Portuguese
+The media in the drive may have changed.
+.
+Language=Spanish
+The media in the drive may have changed.
+.
+
 
 MessageId=1111
 Severity=Success
@@ -12760,6 +16177,13 @@ I/O 总线已重置。
 Language=Taiwanese
 I/O 匯流排已重設。
 .
+Language=Portuguese
+The I/O bus was reset.
+.
+Language=Spanish
+The I/O bus was reset.
+.
+
 
 MessageId=1112
 Severity=Success
@@ -12786,6 +16210,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟機中沒有媒體。
 .
+Language=Portuguese
+Não há mídia na unidade.
+.
+Language=Spanish
+No hay ningún medio en la unidad.
+.
+
 
 MessageId=1113
 Severity=Success
@@ -12812,6 +16243,13 @@ Language=Chinese
 Language=Taiwanese
 在目標多位元組字碼頁中，沒有這個 Unicode 字元的對應。
 .
+Language=Portuguese
+No mapping for the Unicode character exists in the target multi-byte code page.
+.
+Language=Spanish
+No mapping for the Unicode character exists in the target multi-byte code page.
+.
+
 
 MessageId=1114
 Severity=Success
@@ -12838,6 +16276,13 @@ Language=Chinese
 Language=Taiwanese
 動態連結程式庫（DLL）初始化常式失敗。
 .
+Language=Portuguese
+Uma rotina de inicialização da biblioteca de vínculo dinâmico (DLL) falhou.
+.
+Language=Spanish
+Error en una rutina de inicialización de la biblioteca de vínculos dinámicos (DLL).
+.
+
 
 MessageId=1115
 Severity=Success
@@ -12864,6 +16309,13 @@ Language=Chinese
 Language=Taiwanese
 正在進行系統關機。
 .
+Language=Portuguese
+A system shutdown is in progress.
+.
+Language=Spanish
+A system shutdown is in progress.
+.
+
 
 MessageId=1116
 Severity=Success
@@ -12890,6 +16342,13 @@ Language=Chinese
 Language=Taiwanese
 無法中止系統關機，因為沒有正在進行中的關機。
 .
+Language=Portuguese
+Unable to abort the system shutdown because no shutdown was in progress.
+.
+Language=Spanish
+Unable to abort the system shutdown because no shutdown was in progress.
+.
+
 
 MessageId=1117
 Severity=Success
@@ -12916,6 +16375,13 @@ Language=Chinese
 Language=Taiwanese
 因為 I/O 裝置錯誤，無法執行該要求。
 .
+Language=Portuguese
+A solicitação não pôde ser executada devido a um erro no dispositivo de E/S.
+.
+Language=Spanish
+No se pudo realizar la solicitud por un error del dispositivo de E/S.
+.
+
 
 MessageId=1118
 Severity=Success
@@ -12942,6 +16408,13 @@ Language=Chinese
 Language=Taiwanese
 沒有序列裝置成功初始化。序列驅動程式將會卸載。
 .
+Language=Portuguese
+No serial device was successfully initialized. The serial driver will unload.
+.
+Language=Spanish
+No serial device was successfully initialized. The serial driver will unload.
+.
+
 
 MessageId=1119
 Severity=Success
@@ -12968,6 +16441,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟與其他裝置共用中斷要求（IRQ）的裝置。至少已有一個使用該 IRQ 的其他裝置處於開啟狀態。
 .
+Language=Portuguese
+Unable to open a device that was sharing an interrupt request (IRQ) with other devices. At least one other device that uses that IRQ was already opened.
+.
+Language=Spanish
+Unable to open a device that was sharing an interrupt request (IRQ) with other devices. At least one other device that uses that IRQ was already opened.
+.
+
 
 MessageId=1120
 Severity=Success
@@ -12995,6 +16475,13 @@ Language=Chinese
 Language=Taiwanese
 另一項對序列埠的寫入作業已完成序列 I/O 作業。（IOCTL_SERIAL_XOFF_COUNTER 已達零。）
 .
+Language=Portuguese
+A serial I/O operation was completed by another write to the serial port. (The IOCTL_SERIAL_XOFF_COUNTER reached zero.)
+.
+Language=Spanish
+A serial I/O operation was completed by another write to the serial port. (The IOCTL_SERIAL_XOFF_COUNTER reached zero.)
+.
+
 
 MessageId=1121
 Severity=Success
@@ -13021,6 +16508,13 @@ Language=Chinese
 Language=Taiwanese
 因為逾時期間已過，所以序列 I/O 作業已完成。（IOCTL_SERIAL_XOFF_COUNTER 並未達零。）
 .
+Language=Portuguese
+A serial I/O operation completed because the timeout period expired. (The IOCTL_SERIAL_XOFF_COUNTER did not reach zero.)
+.
+Language=Spanish
+A serial I/O operation completed because the timeout period expired. (The IOCTL_SERIAL_XOFF_COUNTER did not reach zero.)
+.
+
 
 MessageId=1122
 Severity=Success
@@ -13047,6 +16541,13 @@ Language=Chinese
 Language=Taiwanese
 在磁片上找不到 ID 位址標記。
 .
+Language=Portuguese
+No ID address mark was found on the floppy disk.
+.
+Language=Spanish
+No ID address mark was found on the floppy disk.
+.
+
 
 MessageId=1123
 Severity=Success
@@ -13073,6 +16574,13 @@ Language=Chinese
 Language=Taiwanese
 磁片磁區 ID 欄位與磁片控制卡磁軌位址不符。
 .
+Language=Portuguese
+Mismatch between the floppy disk sector ID field and the floppy disk controller track address.
+.
+Language=Spanish
+Mismatch between the floppy disk sector ID field and the floppy disk controller track address.
+.
+
 
 MessageId=1124
 Severity=Success
@@ -13099,6 +16607,13 @@ Language=Chinese
 Language=Taiwanese
 磁片控制卡回報了磁片驅動程式無法辨識的錯誤。
 .
+Language=Portuguese
+The floppy disk controller reported an error that is not recognized by the floppy disk driver.
+.
+Language=Spanish
+The floppy disk controller reported an error that is not recognized by the floppy disk driver.
+.
+
 
 MessageId=1125
 Severity=Success
@@ -13125,6 +16640,13 @@ Language=Chinese
 Language=Taiwanese
 磁片控制卡在其暫存器中傳回不一致的結果。
 .
+Language=Portuguese
+The floppy disk controller returned inconsistent results in its registers.
+.
+Language=Spanish
+The floppy disk controller returned inconsistent results in its registers.
+.
+
 
 MessageId=1126
 Severity=Success
@@ -13151,6 +16673,13 @@ Language=Chinese
 Language=Taiwanese
 存取硬碟時，即使在重試之後，重新校正作業仍失敗。
 .
+Language=Portuguese
+While accessing the hard disk, a recalibrate operation failed, even after retries.
+.
+Language=Spanish
+While accessing the hard disk, a recalibrate operation failed, even after retries.
+.
+
 
 MessageId=1127
 Severity=Success
@@ -13177,6 +16706,13 @@ Language=Chinese
 Language=Taiwanese
 存取硬碟時，即使在重試之後，磁碟作業仍失敗。
 .
+Language=Portuguese
+While accessing the hard disk, a disk operation failed even after retries.
+.
+Language=Spanish
+While accessing the hard disk, a disk operation failed even after retries.
+.
+
 
 MessageId=1128
 Severity=Success
@@ -13203,6 +16739,13 @@ Language=Chinese
 Language=Taiwanese
 存取硬碟時，需要重設磁碟控制卡，但連該作業也失敗。
 .
+Language=Portuguese
+While accessing the hard disk, a disk controller reset was needed, but even that failed.
+.
+Language=Spanish
+While accessing the hard disk, a disk controller reset was needed, but even that failed.
+.
+
 
 MessageId=1129
 Severity=Success
@@ -13229,6 +16772,13 @@ Language=Chinese
 Language=Taiwanese
 已到達磁帶的實體結尾。
 .
+Language=Portuguese
+Physical end of tape encountered.
+.
+Language=Spanish
+Physical end of tape encountered.
+.
+
 
 MessageId=1130
 Severity=Success
@@ -13255,6 +16805,13 @@ Language=Chinese
 Language=Taiwanese
 沒有足夠的伺服器儲存空間可處理此命令。
 .
+Language=Portuguese
+Not enough server storage is available to process this command.
+.
+Language=Spanish
+Not enough server storage is available to process this command.
+.
+
 
 MessageId=1131
 Severity=Success
@@ -13281,6 +16838,13 @@ Language=Chinese
 Language=Taiwanese
 已偵測到潛在的死結狀況。
 .
+Language=Portuguese
+A potential deadlock condition has been detected.
+.
+Language=Spanish
+A potential deadlock condition has been detected.
+.
+
 
 MessageId=1132
 Severity=Success
@@ -13307,6 +16871,13 @@ Language=Chinese
 Language=Taiwanese
 指定的基底位址或檔案位移未正確對齊。
 .
+Language=Portuguese
+The base address or the file offset specified does not have the proper alignment.
+.
+Language=Spanish
+The base address or the file offset specified does not have the proper alignment.
+.
+
 
 MessageId=1140
 Severity=Success
@@ -13333,6 +16904,13 @@ Language=Chinese
 Language=Taiwanese
 變更系統電源狀態的嘗試遭到另一個應用程式或驅動程式否決。
 .
+Language=Portuguese
+An attempt to change the system power state was vetoed by another application or driver.
+.
+Language=Spanish
+An attempt to change the system power state was vetoed by another application or driver.
+.
+
 
 MessageId=1141
 Severity=Success
@@ -13359,6 +16937,13 @@ Language=Chinese
 Language=Taiwanese
 系統 BIOS 嘗試變更系統電源狀態失敗。
 .
+Language=Portuguese
+The system BIOS failed an attempt to change the system power state.
+.
+Language=Spanish
+The system BIOS failed an attempt to change the system power state.
+.
+
 
 MessageId=1142
 Severity=Success
@@ -13385,32 +16970,46 @@ Language=Chinese
 Language=Taiwanese
 嘗試在檔案上建立超過檔案系統所支援數量的連結。
 .
+Language=Portuguese
+An attempt was made to create more links on a file than the file system supports.
+.
+Language=Spanish
+An attempt was made to create more links on a file than the file system supports.
+.
+
 
 MessageId=1150
 Severity=Success
 Facility=System
 SymbolicName=ERROR_OLD_WIN_VERSION
 Language=English
-The specified program requires a newer version of LiberNT.
+The specified program requires a newer version of RVW OS.
 .
 Language=Russian
-The specified program requires a newer version of LiberNT.
+The specified program requires a newer version of RVW OS.
 .
 Language=Polish
-Określony program wymaga nowszej wersji systemu LiberNT.
+Określony program wymaga nowszej wersji systemu RVW OS.
 .
 Language=Romanian
-The specified program requires a newer version of LiberNT.
+The specified program requires a newer version of RVW OS.
 .
 Language=Japanese
-指定されたプログラムには新しいバージョンの LiberNT が必要です。
+指定されたプログラムには新しいバージョンの RVW OS が必要です。
 .
 Language=Chinese
-指定的程序需要更高版本的 LiberNT。
+指定的程序需要更高版本的 RVW OS。
 .
 Language=Taiwanese
-指定的程式需要較新版本的 LiberNT。
+指定的程式需要較新版本的 RVW OS。
 .
+Language=Portuguese
+O programa especificado requer uma versão mais nova do sistema.
+.
+Language=Spanish
+El programa especificado requiere una versión más reciente del sistema.
+.
+
 
 MessageId=1151
 Severity=Success
@@ -13429,7 +17028,7 @@ Language=Romanian
 The specified program is not a Windows or MS-DOS program.
 .
 Language=Japanese
-指定されたプログラムは LiberNT または MS-DOS プログラムではありません。
+指定されたプログラムは RVW OS または MS-DOS プログラムではありません。
 .
 Language=Chinese
 指定的程序不是 Windows 或 MS-DOS 程序。
@@ -13437,6 +17036,13 @@ Language=Chinese
 Language=Taiwanese
 指定的程式不是 Windows 或 MS-DOS 程式。
 .
+Language=Portuguese
+The specified program is not a Windows or MS-DOS program.
+.
+Language=Spanish
+The specified program is not a Windows or MS-DOS program.
+.
+
 
 MessageId=1152
 Severity=Success
@@ -13463,32 +17069,46 @@ Language=Chinese
 Language=Taiwanese
 無法啟動超過一個以上指定程式的執行個體。
 .
+Language=Portuguese
+Cannot start more than one instance of the specified program.
+.
+Language=Spanish
+Cannot start more than one instance of the specified program.
+.
+
 
 MessageId=1153
 Severity=Success
 Facility=System
 SymbolicName=ERROR_RMODE_APP
 Language=English
-The specified program was written for an earlier version of LiberNT.
+The specified program was written for an earlier version of RVW OS.
 .
 Language=Russian
-The specified program was written for an earlier version of LiberNT.
+The specified program was written for an earlier version of RVW OS.
 .
 Language=Polish
-Określony program został napisany dla starszej wersji systemu LiberNT.
+Określony program został napisany dla starszej wersji systemu RVW OS.
 .
 Language=Romanian
-The specified program was written for an earlier version of LiberNT.
+The specified program was written for an earlier version of RVW OS.
 .
 Language=Japanese
-指定されたプログラムは以前のバージョンの LiberNT 用に作成されました。
+指定されたプログラムは以前のバージョンの RVW OS 用に作成されました。
 .
 Language=Chinese
-指定的程序是为早期版本的 LiberNT 编写的。
+指定的程序是为早期版本的 RVW OS 编写的。
 .
 Language=Taiwanese
-指定的程式是針對較早版本的 LiberNT 所撰寫。
+指定的程式是針對較早版本的 RVW OS 所撰寫。
 .
+Language=Portuguese
+The specified program was written for an earlier version of RVW OS.
+.
+Language=Spanish
+The specified program was written for an earlier version of RVW OS.
+.
+
 
 MessageId=1154
 Severity=Success
@@ -13515,6 +17135,13 @@ Language=Chinese
 Language=Taiwanese
 執行此應用程式所需的其中一個程式庫檔案已損毀。
 .
+Language=Portuguese
+One of the library files needed to run this application is damaged.
+.
+Language=Spanish
+One of the library files needed to run this application is damaged.
+.
+
 
 MessageId=1155
 Severity=Success
@@ -13541,6 +17168,13 @@ Language=Chinese
 Language=Taiwanese
 沒有應用程式與此作業的指定檔案相關聯。
 .
+Language=Portuguese
+Não há um aplicativo associado ao arquivo especificado para esta operação.
+.
+Language=Spanish
+No hay ninguna aplicación asociada al archivo especificado para esta operación.
+.
+
 
 MessageId=1156
 Severity=Success
@@ -13567,6 +17201,13 @@ Language=Chinese
 Language=Taiwanese
 傳送命令至應用程式時發生錯誤。
 .
+Language=Portuguese
+An error occurred in sending the command to the application.
+.
+Language=Spanish
+An error occurred in sending the command to the application.
+.
+
 
 MessageId=1157
 Severity=Success
@@ -13593,6 +17234,13 @@ Language=Chinese
 Language=Taiwanese
 找不到執行此應用程式所需的其中一個程式庫檔案。
 .
+Language=Portuguese
+Um dos arquivos de biblioteca necessários para executar este aplicativo não foi encontrado.
+.
+Language=Spanish
+No se encuentra uno de los archivos de biblioteca necesarios para ejecutar esta aplicación.
+.
+
 
 MessageId=1158
 Severity=Success
@@ -13619,6 +17267,13 @@ Language=Chinese
 Language=Taiwanese
 目前的處理程序已用盡系統允許的所有視窗管理員物件控制代碼。
 .
+Language=Portuguese
+The current process has used all of its system allowance of handles for Window Manager objects.
+.
+Language=Spanish
+The current process has used all of its system allowance of handles for Window Manager objects.
+.
+
 
 MessageId=1159
 Severity=Success
@@ -13645,6 +17300,13 @@ Language=Chinese
 Language=Taiwanese
 此訊息只能用於同步作業。
 .
+Language=Portuguese
+The message can be used only with synchronous operations.
+.
+Language=Spanish
+The message can be used only with synchronous operations.
+.
+
 
 MessageId=1160
 Severity=Success
@@ -13671,6 +17333,13 @@ Language=Chinese
 Language=Taiwanese
 指出的來源項目沒有媒體。
 .
+Language=Portuguese
+The indicated source element has no media.
+.
+Language=Spanish
+The indicated source element has no media.
+.
+
 
 MessageId=1161
 Severity=Success
@@ -13697,6 +17366,13 @@ Language=Chinese
 Language=Taiwanese
 指出的目標項目已包含媒體。
 .
+Language=Portuguese
+The indicated destination element already contains media.
+.
+Language=Spanish
+The indicated destination element already contains media.
+.
+
 
 MessageId=1162
 Severity=Success
@@ -13723,6 +17399,13 @@ Language=Chinese
 Language=Taiwanese
 指出的項目不存在。
 .
+Language=Portuguese
+The indicated element does not exist.
+.
+Language=Spanish
+The indicated element does not exist.
+.
+
 
 MessageId=1163
 Severity=Success
@@ -13749,6 +17432,13 @@ Language=Chinese
 Language=Taiwanese
 指出的項目屬於不存在的媒體匣。
 .
+Language=Portuguese
+The indicated element is part of a magazine that is not present.
+.
+Language=Spanish
+The indicated element is part of a magazine that is not present.
+.
+
 
 MessageId=1164
 Severity=Success
@@ -13775,6 +17465,13 @@ Language=Chinese
 Language=Taiwanese
 由於硬體錯誤，指出的裝置需要重新初始化。
 .
+Language=Portuguese
+The indicated device requires reinitialization due to hardware errors.
+.
+Language=Spanish
+The indicated device requires reinitialization due to hardware errors.
+.
+
 
 MessageId=1165
 Severity=Success
@@ -13801,6 +17498,13 @@ Language=Chinese
 Language=Taiwanese
 裝置指出必須先進行清潔，才能嘗試進一步的作業。
 .
+Language=Portuguese
+The device has indicated that cleaning is required before further operations are attempted.
+.
+Language=Spanish
+The device has indicated that cleaning is required before further operations are attempted.
+.
+
 
 MessageId=1166
 Severity=Success
@@ -13827,6 +17531,13 @@ Language=Chinese
 Language=Taiwanese
 裝置指出其艙門已開啟。
 .
+Language=Portuguese
+The device has indicated that its door is open.
+.
+Language=Spanish
+The device has indicated that its door is open.
+.
+
 
 MessageId=1167
 Severity=Success
@@ -13853,6 +17564,13 @@ Language=Chinese
 Language=Taiwanese
 裝置未連線。
 .
+Language=Portuguese
+O dispositivo não está conectado.
+.
+Language=Spanish
+El dispositivo no está conectado.
+.
+
 
 MessageId=1168
 Severity=Success
@@ -13879,6 +17597,13 @@ Language=Chinese
 Language=Taiwanese
 找不到項目。
 .
+Language=Portuguese
+Elemento não encontrado.
+.
+Language=Spanish
+No se encontró el elemento.
+.
+
 
 MessageId=1169
 Severity=Success
@@ -13905,6 +17630,13 @@ Language=Chinese
 Language=Taiwanese
 索引中沒有符合指定索引鍵的項目。
 .
+Language=Portuguese
+There was no match for the specified key in the index.
+.
+Language=Spanish
+There was no match for the specified key in the index.
+.
+
 
 MessageId=1170
 Severity=Success
@@ -13931,6 +17663,13 @@ Language=Chinese
 Language=Taiwanese
 物件上不存在指定的內容集。
 .
+Language=Portuguese
+The property set specified does not exist on the object.
+.
+Language=Spanish
+The property set specified does not exist on the object.
+.
+
 
 MessageId=1171
 Severity=Success
@@ -13957,6 +17696,13 @@ Language=Chinese
 Language=Taiwanese
 傳遞到 GetMouseMovePointsEx 的點不在緩衝區中。
 .
+Language=Portuguese
+The point passed to GetMouseMovePointsEx is not in the buffer.
+.
+Language=Spanish
+The point passed to GetMouseMovePointsEx is not in the buffer.
+.
+
 
 MessageId=1172
 Severity=Success
@@ -13983,6 +17729,13 @@ Language=Chinese
 Language=Taiwanese
 追蹤（工作站）服務沒有執行。
 .
+Language=Portuguese
+The tracking (workstation) service is not running.
+.
+Language=Spanish
+The tracking (workstation) service is not running.
+.
+
 
 MessageId=1173
 Severity=Success
@@ -14009,6 +17762,13 @@ Language=Chinese
 Language=Taiwanese
 找不到磁碟區 ID。
 .
+Language=Portuguese
+The Volume ID could not be found.
+.
+Language=Spanish
+The Volume ID could not be found.
+.
+
 
 MessageId=1175
 Severity=Success
@@ -14035,6 +17795,13 @@ Language=Chinese
 Language=Taiwanese
 無法移除要被取代的檔案。
 .
+Language=Portuguese
+Unable to remove the file to be replaced.
+.
+Language=Spanish
+Unable to remove the file to be replaced.
+.
+
 
 MessageId=1176
 Severity=Success
@@ -14061,6 +17828,13 @@ Language=Chinese
 Language=Taiwanese
 無法將取代檔案移至要被取代的檔案。要被取代的檔案仍保留其原始名稱。
 .
+Language=Portuguese
+Unable to move the replacement file to the file to be replaced. The file to be replaced has retained its original name.
+.
+Language=Spanish
+Unable to move the replacement file to the file to be replaced. The file to be replaced has retained its original name.
+.
+
 
 MessageId=1177
 Severity=Success
@@ -14087,6 +17861,13 @@ Language=Chinese
 Language=Taiwanese
 無法將取代檔案移至要被取代的檔案。要被取代的檔案已使用備份名稱重新命名。
 .
+Language=Portuguese
+Unable to move the replacement file to the file to be replaced. The file to be replaced has been renamed using the backup name.
+.
+Language=Spanish
+Unable to move the replacement file to the file to be replaced. The file to be replaced has been renamed using the backup name.
+.
+
 
 MessageId=1178
 Severity=Success
@@ -14113,6 +17894,13 @@ Language=Chinese
 Language=Taiwanese
 正在刪除磁碟區變更日誌。
 .
+Language=Portuguese
+The volume change journal is being deleted.
+.
+Language=Spanish
+The volume change journal is being deleted.
+.
+
 
 MessageId=1179
 Severity=Success
@@ -14139,6 +17927,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟區變更日誌不在使用中。
 .
+Language=Portuguese
+The volume change journal is not active.
+.
+Language=Spanish
+The volume change journal is not active.
+.
+
 
 MessageId=1180
 Severity=Success
@@ -14165,6 +17960,13 @@ Language=Chinese
 Language=Taiwanese
 已找到一個檔案，但可能不是正確的檔案。
 .
+Language=Portuguese
+A file was found, but it may not be the correct file.
+.
+Language=Spanish
+A file was found, but it may not be the correct file.
+.
+
 
 MessageId=1181
 Severity=Success
@@ -14191,6 +17993,13 @@ Language=Chinese
 Language=Taiwanese
 日誌項目已從日誌中刪除。
 .
+Language=Portuguese
+The journal entry has been deleted from the journal.
+.
+Language=Spanish
+The journal entry has been deleted from the journal.
+.
+
 
 MessageId=1200
 Severity=Success
@@ -14217,6 +18026,13 @@ Language=Chinese
 Language=Taiwanese
 指定的裝置名稱無效。
 .
+Language=Portuguese
+O nome de dispositivo especificado é inválido.
+.
+Language=Spanish
+El nombre de dispositivo especificado no es válido.
+.
+
 
 MessageId=1201
 Severity=Success
@@ -14243,6 +18059,13 @@ Language=Chinese
 Language=Taiwanese
 裝置目前並未連線，但它是已記住的連線。
 .
+Language=Portuguese
+The device is not currently connected but it is a remembered connection.
+.
+Language=Spanish
+The device is not currently connected but it is a remembered connection.
+.
+
 
 MessageId=1202
 Severity=Success
@@ -14269,6 +18092,13 @@ Language=Chinese
 Language=Taiwanese
 本機裝置名稱已有到另一個網路資源的已記住連線。
 .
+Language=Portuguese
+The local device name has a remembered connection to another network resource.
+.
+Language=Spanish
+The local device name has a remembered connection to another network resource.
+.
+
 
 MessageId=1203
 Severity=Success
@@ -14295,6 +18125,13 @@ Language=Chinese
 Language=Taiwanese
 網路路徑輸入不正確、不存在，或網路提供者目前無法使用。請嘗試重新輸入路徑或連絡您的網路系統管理員。
 .
+Language=Portuguese
+O caminho de rede foi digitado incorretamente, não existe ou o provedor de rede não está disponível no momento.
+.
+Language=Spanish
+La ruta de red se escribió mal, no existe o el proveedor de red no está disponible en este momento.
+.
+
 
 MessageId=1204
 Severity=Success
@@ -14321,6 +18158,13 @@ Language=Chinese
 Language=Taiwanese
 指定的網路提供者名稱無效。
 .
+Language=Portuguese
+The specified network provider name is invalid.
+.
+Language=Spanish
+The specified network provider name is invalid.
+.
+
 
 MessageId=1205
 Severity=Success
@@ -14347,6 +18191,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟網路連線設定檔。
 .
+Language=Portuguese
+Unable to open the network connection profile.
+.
+Language=Spanish
+Unable to open the network connection profile.
+.
+
 
 MessageId=1206
 Severity=Success
@@ -14373,6 +18224,13 @@ Language=Chinese
 Language=Taiwanese
 網路連線設定檔已損毀。
 .
+Language=Portuguese
+The network connection profile is corrupted.
+.
+Language=Spanish
+The network connection profile is corrupted.
+.
+
 
 MessageId=1207
 Severity=Success
@@ -14399,6 +18257,13 @@ Language=Chinese
 Language=Taiwanese
 無法列舉非容器。
 .
+Language=Portuguese
+Cannot enumerate a noncontainer.
+.
+Language=Spanish
+Cannot enumerate a noncontainer.
+.
+
 
 MessageId=1208
 Severity=Success
@@ -14425,6 +18290,13 @@ Language=Chinese
 Language=Taiwanese
 發生擴充錯誤。
 .
+Language=Portuguese
+An extended error has occurred.
+.
+Language=Spanish
+An extended error has occurred.
+.
+
 
 MessageId=1209
 Severity=Success
@@ -14451,6 +18323,13 @@ Language=Chinese
 Language=Taiwanese
 指定的群組名稱格式無效。
 .
+Language=Portuguese
+The format of the specified group name is invalid.
+.
+Language=Spanish
+The format of the specified group name is invalid.
+.
+
 
 MessageId=1210
 Severity=Success
@@ -14477,6 +18356,13 @@ Language=Chinese
 Language=Taiwanese
 指定的電腦名稱格式無效。
 .
+Language=Portuguese
+The format of the specified computer name is invalid.
+.
+Language=Spanish
+The format of the specified computer name is invalid.
+.
+
 
 MessageId=1211
 Severity=Success
@@ -14503,6 +18389,13 @@ Language=Chinese
 Language=Taiwanese
 指定的事件名稱格式無效。
 .
+Language=Portuguese
+The format of the specified event name is invalid.
+.
+Language=Spanish
+The format of the specified event name is invalid.
+.
+
 
 MessageId=1212
 Severity=Success
@@ -14529,6 +18422,13 @@ Language=Chinese
 Language=Taiwanese
 指定的網域名稱格式無效。
 .
+Language=Portuguese
+The format of the specified domain name is invalid.
+.
+Language=Spanish
+The format of the specified domain name is invalid.
+.
+
 
 MessageId=1213
 Severity=Success
@@ -14555,6 +18455,13 @@ Language=Chinese
 Language=Taiwanese
 指定的服務名稱格式無效。
 .
+Language=Portuguese
+The format of the specified service name is invalid.
+.
+Language=Spanish
+The format of the specified service name is invalid.
+.
+
 
 MessageId=1214
 Severity=Success
@@ -14581,6 +18488,13 @@ Language=Chinese
 Language=Taiwanese
 指定的網路名稱格式無效。
 .
+Language=Portuguese
+The format of the specified network name is invalid.
+.
+Language=Spanish
+The format of the specified network name is invalid.
+.
+
 
 MessageId=1215
 Severity=Success
@@ -14607,6 +18521,13 @@ Language=Chinese
 Language=Taiwanese
 指定的共用名稱格式無效。
 .
+Language=Portuguese
+The format of the specified share name is invalid.
+.
+Language=Spanish
+The format of the specified share name is invalid.
+.
+
 
 MessageId=1216
 Severity=Success
@@ -14633,6 +18554,13 @@ Language=Chinese
 Language=Taiwanese
 指定的密碼格式無效。
 .
+Language=Portuguese
+The format of the specified password is invalid.
+.
+Language=Spanish
+The format of the specified password is invalid.
+.
+
 
 MessageId=1217
 Severity=Success
@@ -14659,6 +18587,13 @@ Language=Chinese
 Language=Taiwanese
 指定的訊息名稱格式無效。
 .
+Language=Portuguese
+The format of the specified message name is invalid.
+.
+Language=Spanish
+The format of the specified message name is invalid.
+.
+
 
 MessageId=1218
 Severity=Success
@@ -14685,6 +18620,13 @@ Language=Chinese
 Language=Taiwanese
 指定的訊息目的地格式無效。
 .
+Language=Portuguese
+The format of the specified message destination is invalid.
+.
+Language=Spanish
+The format of the specified message destination is invalid.
+.
+
 
 MessageId=1219
 Severity=Success
@@ -14711,6 +18653,13 @@ Language=Chinese
 Language=Taiwanese
 不允許相同的使用者使用一個以上的使用者名稱，同時連線到一個伺服器或共用資源。中斷所有先前與伺服器或共用資源的連線，然後再試一次。
 .
+Language=Portuguese
+Não são permitidas várias conexões com um servidor ou recurso compartilhado pelo mesmo usuário com mais de um nome de usuário.
+.
+Language=Spanish
+No se permiten varias conexiones a un servidor o recurso compartido por el mismo usuario con más de un nombre de usuario.
+.
+
 
 MessageId=1220
 Severity=Success
@@ -14737,6 +18686,13 @@ Language=Chinese
 Language=Taiwanese
 曾嘗試建立與網路伺服器的工作階段，但已與該伺服器建立過多工作階段。
 .
+Language=Portuguese
+An attempt was made to establish a session to a network server, but there are already too many sessions established to that server.
+.
+Language=Spanish
+An attempt was made to establish a session to a network server, but there are already too many sessions established to that server.
+.
+
 
 MessageId=1221
 Severity=Success
@@ -14763,6 +18719,13 @@ Language=Chinese
 Language=Taiwanese
 網路上的另一部電腦已正在使用此工作群組或網域名稱。
 .
+Language=Portuguese
+The workgroup or domain name is already in use by another computer on the network.
+.
+Language=Spanish
+The workgroup or domain name is already in use by another computer on the network.
+.
+
 
 MessageId=1222
 Severity=Success
@@ -14789,6 +18752,13 @@ Language=Chinese
 Language=Taiwanese
 網路不存在或尚未啟動。
 .
+Language=Portuguese
+A rede não está presente ou não foi iniciada.
+.
+Language=Spanish
+La red no está presente o no se inició.
+.
+
 
 MessageId=1223
 Severity=Success
@@ -14815,6 +18785,13 @@ Language=Chinese
 Language=Taiwanese
 操作已被使用者取消。
 .
+Language=Portuguese
+A operação foi cancelada pelo usuário.
+.
+Language=Spanish
+El usuario canceló la operación.
+.
+
 
 MessageId=1224
 Severity=Success
@@ -14841,6 +18818,13 @@ Language=Chinese
 Language=Taiwanese
 無法在有開啟使用者對應區段的檔案上執行所要求的操作。
 .
+Language=Portuguese
+The requested operation cannot be performed on a file with a user-mapped section open.
+.
+Language=Spanish
+The requested operation cannot be performed on a file with a user-mapped section open.
+.
+
 
 MessageId=1225
 Severity=Success
@@ -14867,6 +18851,13 @@ Language=Chinese
 Language=Taiwanese
 遠端系統拒絕網路連線。
 .
+Language=Portuguese
+O computador remoto recusou a conexão de rede.
+.
+Language=Spanish
+El equipo remoto rechazó la conexión de red.
+.
+
 
 MessageId=1226
 Severity=Success
@@ -14893,6 +18884,13 @@ Language=Chinese
 Language=Taiwanese
 網路連線已正常關閉。
 .
+Language=Portuguese
+The network connection was gracefully closed.
+.
+Language=Spanish
+The network connection was gracefully closed.
+.
+
 
 MessageId=1227
 Severity=Success
@@ -14919,6 +18917,13 @@ Language=Chinese
 Language=Taiwanese
 網路傳輸端點已有與其關聯的位址。
 .
+Language=Portuguese
+The network transport endpoint already has an address associated with it.
+.
+Language=Spanish
+The network transport endpoint already has an address associated with it.
+.
+
 
 MessageId=1228
 Severity=Success
@@ -14945,6 +18950,13 @@ Language=Chinese
 Language=Taiwanese
 位址尚未與網路端點關聯。
 .
+Language=Portuguese
+An address has not yet been associated with the network endpoint.
+.
+Language=Spanish
+An address has not yet been associated with the network endpoint.
+.
+
 
 MessageId=1229
 Severity=Success
@@ -14971,6 +18983,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試在不存在的網路連線上進行操作。
 .
+Language=Portuguese
+An operation was attempted on a nonexistent network connection.
+.
+Language=Spanish
+An operation was attempted on a nonexistent network connection.
+.
+
 
 MessageId=1230
 Severity=Success
@@ -14997,84 +19016,112 @@ Language=Chinese
 Language=Taiwanese
 嘗試在作用中的網路連線上進行無效的操作。
 .
+Language=Portuguese
+An invalid operation was attempted on an active network connection.
+.
+Language=Spanish
+An invalid operation was attempted on an active network connection.
+.
+
 
 MessageId=1231
 Severity=Success
 Facility=System
 SymbolicName=ERROR_NETWORK_UNREACHABLE
 Language=English
-The network location cannot be reached. For information about network troubleshooting, see LiberNT Help.
+The network location cannot be reached. For information about network troubleshooting, see RVW OS Help.
 .
 Language=Russian
-Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе LiberNT.
+Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе RVW OS.
 .
 Language=Polish
-Lokalizacja sieciowa jest nieosiągalna. Informacje na temat rozwiązywania problemów z siecią można znaleźć w Pomocy systemu LiberNT.
+Lokalizacja sieciowa jest nieosiągalna. Informacje na temat rozwiązywania problemów z siecią można znaleźć w Pomocy systemu RVW OS.
 .
 Language=Romanian
-The network location cannot be reached. For information about network troubleshooting, see LiberNT Help.
+The network location cannot be reached. For information about network troubleshooting, see RVW OS Help.
 .
 Language=Japanese
 ネットワークの場所にアクセスできません。ネットワークのトラブルシューティングについては、LiberNTヘルプを参照してください。
 .
 Language=Chinese
-无法访问网络位置。有关网络疑难解答的信息，请参阅 LiberNT 帮助。
+无法访问网络位置。有关网络疑难解答的信息，请参阅 RVW OS 帮助。
 .
 Language=Taiwanese
-無法連線到網路位置。如需網路疑難排解的資訊，請參閱 LiberNT 說明。
+無法連線到網路位置。如需網路疑難排解的資訊，請參閱 RVW OS 說明。
 .
+Language=Portuguese
+O local da rede não pode ser alcançado.
+.
+Language=Spanish
+No se puede obtener acceso a la ubicación de red.
+.
+
 
 MessageId=1232
 Severity=Success
 Facility=System
 SymbolicName=ERROR_HOST_UNREACHABLE
 Language=English
-The network location cannot be reached. For information about network troubleshooting, see LiberNT Help.
+The network location cannot be reached. For information about network troubleshooting, see RVW OS Help.
 .
 Language=Russian
-Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе LiberNT.
+Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе RVW OS.
 .
 Language=Polish
-Lokalizacja sieciowa jest nieosiągalna. Informacje na temat rozwiązywania problemów z siecią można znaleźć w Pomocy systemu LiberNT.
+Lokalizacja sieciowa jest nieosiągalna. Informacje na temat rozwiązywania problemów z siecią można znaleźć w Pomocy systemu RVW OS.
 .
 Language=Romanian
-The network location cannot be reached. For information about network troubleshooting, see LiberNT Help.
+The network location cannot be reached. For information about network troubleshooting, see RVW OS Help.
 .
 Language=Japanese
 ネットワークの場所にアクセスできません。ネットワークのトラブルシューティングについては、LiberNTヘルプを参照してください。
 .
 Language=Chinese
-无法访问网络位置。有关网络疑难解答的信息，请参阅 LiberNT 帮助。
+无法访问网络位置。有关网络疑难解答的信息，请参阅 RVW OS 帮助。
 .
 Language=Taiwanese
-無法連線到網路位置。如需網路疑難排解的資訊，請參閱 LiberNT 說明。
+無法連線到網路位置。如需網路疑難排解的資訊，請參閱 RVW OS 說明。
 .
+Language=Portuguese
+O local da rede não pode ser alcançado.
+.
+Language=Spanish
+No se puede obtener acceso a la ubicación de red.
+.
+
 
 MessageId=1233
 Severity=Success
 Facility=System
 SymbolicName=ERROR_PROTOCOL_UNREACHABLE
 Language=English
-The network location cannot be reached. For information about network troubleshooting, see LiberNT Help.
+The network location cannot be reached. For information about network troubleshooting, see RVW OS Help.
 .
 Language=Russian
-Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе LiberNT.
+Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе RVW OS.
 .
 Language=Polish
-Lokalizacja sieciowa jest nieosiągalna. Informacje na temat rozwiązywania problemów z siecią można znaleźć w Pomocy systemu LiberNT.
+Lokalizacja sieciowa jest nieosiągalna. Informacje na temat rozwiązywania problemów z siecią można znaleźć w Pomocy systemu RVW OS.
 .
 Language=Romanian
-The network location cannot be reached. For information about network troubleshooting, see LiberNT Help.
+The network location cannot be reached. For information about network troubleshooting, see RVW OS Help.
 .
 Language=Japanese
 ネットワークの場所にアクセスできません。ネットワークのトラブルシューティングについては、LiberNTヘルプを参照してください。
 .
 Language=Chinese
-无法访问网络位置。有关网络疑难解答的信息，请参阅 LiberNT 帮助。
+无法访问网络位置。有关网络疑难解答的信息，请参阅 RVW OS 帮助。
 .
 Language=Taiwanese
-無法連線到網路位置。如需網路疑難排解的資訊，請參閱 LiberNT 說明。
+無法連線到網路位置。如需網路疑難排解的資訊，請參閱 RVW OS 說明。
 .
+Language=Portuguese
+The network location cannot be reached. For information about network troubleshooting, see RVW OS Help.
+.
+Language=Spanish
+The network location cannot be reached. For information about network troubleshooting, see RVW OS Help.
+.
+
 
 MessageId=1234
 Severity=Success
@@ -15101,6 +19148,13 @@ Language=Chinese
 Language=Taiwanese
 沒有服務正在遠端系統的目的地網路端點上執行。
 .
+Language=Portuguese
+No service is operating at the destination network endpoint on the remote system.
+.
+Language=Spanish
+No service is operating at the destination network endpoint on the remote system.
+.
+
 
 MessageId=1235
 Severity=Success
@@ -15127,6 +19181,13 @@ Language=Chinese
 Language=Taiwanese
 要求已中止。
 .
+Language=Portuguese
+The request was aborted.
+.
+Language=Spanish
+The request was aborted.
+.
+
 
 MessageId=1236
 Severity=Success
@@ -15153,6 +19214,13 @@ Language=Chinese
 Language=Taiwanese
 網路連線已由本機系統中止。
 .
+Language=Portuguese
+The network connection was aborted by the local system.
+.
+Language=Spanish
+The network connection was aborted by the local system.
+.
+
 
 MessageId=1237
 Severity=Success
@@ -15179,6 +19247,13 @@ Language=Chinese
 Language=Taiwanese
 無法完成操作。應該重試。
 .
+Language=Portuguese
+The operation could not be completed. A retry should be performed.
+.
+Language=Spanish
+The operation could not be completed. A retry should be performed.
+.
+
 
 MessageId=1238
 Severity=Success
@@ -15205,6 +19280,13 @@ Language=Chinese
 Language=Taiwanese
 無法連線到伺服器，因為已達到此帳戶的同時連線數目限制。
 .
+Language=Portuguese
+A connection to the server could not be made because the limit on the number of concurrent connections for this account has been reached.
+.
+Language=Spanish
+A connection to the server could not be made because the limit on the number of concurrent connections for this account has been reached.
+.
+
 
 MessageId=1239
 Severity=Success
@@ -15231,6 +19313,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試在未經授權的時段以此帳戶登入。
 .
+Language=Portuguese
+Attempting to log in during an unauthorized time of day for this account.
+.
+Language=Spanish
+Attempting to log in during an unauthorized time of day for this account.
+.
+
 
 MessageId=1240
 Severity=Success
@@ -15257,6 +19346,13 @@ Language=Chinese
 Language=Taiwanese
 此帳戶未被授權從這個工作站登入。
 .
+Language=Portuguese
+The account is not authorized to log in from this station.
+.
+Language=Spanish
+The account is not authorized to log in from this station.
+.
+
 
 MessageId=1241
 Severity=Success
@@ -15283,6 +19379,13 @@ Language=Chinese
 Language=Taiwanese
 網路位址無法用於要求的操作。
 .
+Language=Portuguese
+The network address could not be used for the operation requested.
+.
+Language=Spanish
+The network address could not be used for the operation requested.
+.
+
 
 MessageId=1242
 Severity=Success
@@ -15309,6 +19412,13 @@ Language=Chinese
 Language=Taiwanese
 此服務已經註冊。
 .
+Language=Portuguese
+The service is already registered.
+.
+Language=Spanish
+The service is already registered.
+.
+
 
 MessageId=1243
 Severity=Success
@@ -15335,6 +19445,13 @@ Language=Chinese
 Language=Taiwanese
 指定的服務不存在。
 .
+Language=Portuguese
+The specified service does not exist.
+.
+Language=Spanish
+The specified service does not exist.
+.
+
 
 MessageId=1244
 Severity=Success
@@ -15361,6 +19478,13 @@ Language=Chinese
 Language=Taiwanese
 未執行要求的操作，因為使用者尚未經過驗證。
 .
+Language=Portuguese
+The operation being requested was not performed because the user has not been authenticated.
+.
+Language=Spanish
+The operation being requested was not performed because the user has not been authenticated.
+.
+
 
 MessageId=1245
 Severity=Success
@@ -15387,6 +19511,13 @@ Language=Chinese
 Language=Taiwanese
 未執行要求的操作，因為使用者尚未登入網路。指定的服務不存在。
 .
+Language=Portuguese
+The operation being requested was not performed because the user has not logged on to the network. The specified service does not exist.
+.
+Language=Spanish
+The operation being requested was not performed because the user has not logged on to the network. The specified service does not exist.
+.
+
 
 MessageId=1246
 Severity=Success
@@ -15413,6 +19544,13 @@ Language=Chinese
 Language=Taiwanese
 繼續進行中的工作。
 .
+Language=Portuguese
+Continue with work in progress.
+.
+Language=Spanish
+Continue with work in progress.
+.
+
 
 MessageId=1247
 Severity=Success
@@ -15439,6 +19577,13 @@ Language=Chinese
 Language=Taiwanese
 在初始化已完成的情況下嘗試執行初始化作業。
 .
+Language=Portuguese
+An attempt was made to perform an initialization operation when initialization has already been completed.
+.
+Language=Spanish
+An attempt was made to perform an initialization operation when initialization has already been completed.
+.
+
 
 MessageId=1248
 Severity=Success
@@ -15465,6 +19610,13 @@ Language=Chinese
 Language=Taiwanese
 沒有其他本機裝置。
 .
+Language=Portuguese
+No more local devices.
+.
+Language=Spanish
+No more local devices.
+.
+
 
 MessageId=1249
 Severity=Success
@@ -15491,6 +19643,13 @@ Language=Chinese
 Language=Taiwanese
 指定的站台不存在。
 .
+Language=Portuguese
+The specified site does not exist.
+.
+Language=Spanish
+The specified site does not exist.
+.
+
 
 MessageId=1250
 Severity=Success
@@ -15517,6 +19676,13 @@ Language=Chinese
 Language=Taiwanese
 具有指定名稱的網域控制站已經存在。
 .
+Language=Portuguese
+A domain controller with the specified name already exists.
+.
+Language=Spanish
+A domain controller with the specified name already exists.
+.
+
 
 MessageId=1251
 Severity=Success
@@ -15543,6 +19709,13 @@ Language=Chinese
 Language=Taiwanese
 只有在連線到伺服器時才支援此操作。
 .
+Language=Portuguese
+This operation is supported only when you are connected to the server.
+.
+Language=Spanish
+This operation is supported only when you are connected to the server.
+.
+
 
 MessageId=1252
 Severity=Success
@@ -15569,6 +19742,13 @@ Language=Chinese
 Language=Taiwanese
 即使沒有變更，群組原則架構也應該呼叫延伸模組。
 .
+Language=Portuguese
+The group policy framework should call the extension even if there are no changes.
+.
+Language=Spanish
+The group policy framework should call the extension even if there are no changes.
+.
+
 
 MessageId=1253
 Severity=Success
@@ -15595,6 +19775,13 @@ Language=Chinese
 Language=Taiwanese
 指定的使用者沒有有效的設定檔。
 .
+Language=Portuguese
+The specified user does not have a valid profile.
+.
+Language=Spanish
+The specified user does not have a valid profile.
+.
+
 
 MessageId=1254
 Severity=Success
@@ -15613,7 +19800,7 @@ Language=Romanian
 This operation is not supported on a computer running Windows Server 2003 for Small Business Server.
 .
 Language=Japanese
-この操作は、LiberNT Server を実行しているコンピュータではサポートされていません。
+この操作は、RVW OS Server を実行しているコンピュータではサポートされていません。
 .
 Language=Chinese
 在运行 Windows Server 2003 for Small Business Server 的计算机上不支持此操作。
@@ -15621,6 +19808,13 @@ Language=Chinese
 Language=Taiwanese
 在執行 Windows Server 2003 for Small Business Server 的電腦上不支援此操作。
 .
+Language=Portuguese
+This operation is not supported on a computer running Windows Server 2003 for Small Business Server.
+.
+Language=Spanish
+This operation is not supported on a computer running Windows Server 2003 for Small Business Server.
+.
+
 
 MessageId=1255
 Severity=Success
@@ -15647,32 +19841,46 @@ Language=Chinese
 Language=Taiwanese
 伺服器電腦正在關機。
 .
+Language=Portuguese
+The server machine is shutting down.
+.
+Language=Spanish
+The server machine is shutting down.
+.
+
 
 MessageId=1256
 Severity=Success
 Facility=System
 SymbolicName=ERROR_HOST_DOWN
 Language=English
-The remote system is not available. For information about network troubleshooting, see LiberNT Help.
+The remote system is not available. For information about network troubleshooting, see RVW OS Help.
 .
 Language=Russian
-Удаленная система недоступна. За информацией о разрешении проблем в сети, обратитесь к справочной системе LiberNT.
+Удаленная система недоступна. За информацией о разрешении проблем в сети, обратитесь к справочной системе RVW OS.
 .
 Language=Polish
-System zdalny jest niedostępny. Aby uzyskać informacje dotyczące rozwiązywania problemów z siecią, zobacz Pomoc systemu LiberNT.
+System zdalny jest niedostępny. Aby uzyskać informacje dotyczące rozwiązywania problemów z siecią, zobacz Pomoc systemu RVW OS.
 .
 Language=Romanian
-The remote system is not available. For information about network troubleshooting, see LiberNT Help.
+The remote system is not available. For information about network troubleshooting, see RVW OS Help.
 .
 Language=Japanese
 リモート システムが使用できません。ネットワークのトラブルシューティングについては、LiberNTヘルプを参照してください。
 .
 Language=Chinese
-远程系统不可用。有关网络疑难解答的信息，请参阅 LiberNT 帮助。
+远程系统不可用。有关网络疑难解答的信息，请参阅 RVW OS 帮助。
 .
 Language=Taiwanese
-遠端系統無法使用。如需網路疑難排解的資訊，請參閱 LiberNT 說明。
+遠端系統無法使用。如需網路疑難排解的資訊，請參閱 RVW OS 說明。
 .
+Language=Portuguese
+The remote system is not available. For information about network troubleshooting, see RVW OS Help.
+.
+Language=Spanish
+The remote system is not available. For information about network troubleshooting, see RVW OS Help.
+.
+
 
 MessageId=1257
 Severity=Success
@@ -15699,6 +19907,13 @@ Language=Chinese
 Language=Taiwanese
 提供的安全性識別碼並非來自帳戶網域。
 .
+Language=Portuguese
+The security identifier provided is not from an account domain.
+.
+Language=Spanish
+The security identifier provided is not from an account domain.
+.
+
 
 MessageId=1258
 Severity=Success
@@ -15725,6 +19940,13 @@ Language=Chinese
 Language=Taiwanese
 提供的安全性識別碼沒有網域元件。
 .
+Language=Portuguese
+The security identifier provided does not have a domain component.
+.
+Language=Spanish
+The security identifier provided does not have a domain component.
+.
+
 
 MessageId=1259
 Severity=Success
@@ -15751,13 +19973,20 @@ AppHelp 对话框已取消，从而阻止了应用程序启动。
 Language=Taiwanese
 AppHelp 對話方塊已取消，因此無法啟動應用程式。
 .
+Language=Portuguese
+AppHelp dialog canceled thus preventing the application from starting.
+.
+Language=Spanish
+AppHelp dialog canceled thus preventing the application from starting.
+.
+
 
 MessageId=1260
 Severity=Success
 Facility=System
 SymbolicName=ERROR_ACCESS_DISABLED_BY_POLICY
 Language=English
-LiberNT cannot open this program because it has been prevented by a software restriction policy. For more information, open Event Viewer or contact your system administrator.
+RVW OS cannot open this program because it has been prevented by a software restriction policy. For more information, open Event Viewer or contact your system administrator.
 .
 Language=Russian
 Эта программа заблокирована групповой политикой. За дополнительными сведениями обращайтесь к системному администратору.
@@ -15766,17 +19995,24 @@ Language=Polish
 Ten program jest blokowany przez zasady grupy. Aby uzyskać więcej informacji, otwórz Podgląd zdarzeń lub skontaktuj się z administratorem systemu.
 .
 Language=Romanian
-LiberNT cannot open this program because it has been prevented by a software restriction policy. For more information, open Event Viewer or contact your system administrator.
+RVW OS cannot open this program because it has been prevented by a software restriction policy. For more information, open Event Viewer or contact your system administrator.
 .
 Language=Japanese
 このプログラムはグループ ポリシーでブロックされています。詳細については、システム管理者にお問い合わせください。
 .
 Language=Chinese
-LiberNT 无法打开此程序，因为它已被软件限制策略阻止。有关详细信息，请打开事件查看器或联系系统管理员。
+RVW OS 无法打开此程序，因为它已被软件限制策略阻止。有关详细信息，请打开事件查看器或联系系统管理员。
 .
 Language=Taiwanese
-LiberNT 無法開啟此程式，因為它已遭到軟體限制原則封鎖。如需詳細資訊，請開啟事件檢視器或連絡您的系統管理員。
+RVW OS 無法開啟此程式，因為它已遭到軟體限制原則封鎖。如需詳細資訊，請開啟事件檢視器或連絡您的系統管理員。
 .
+Language=Portuguese
+RVW OS cannot open this program because it has been prevented by a software restriction policy. For more information, open Event Viewer or contact your system administrator.
+.
+Language=Spanish
+RVW OS cannot open this program because it has been prevented by a software restriction policy. For more information, open Event Viewer or contact your system administrator.
+.
+
 
 MessageId=1261
 Severity=Success
@@ -15803,6 +20039,13 @@ Language=Chinese
 Language=Taiwanese
 程式嘗試使用無效的暫存器值。通常是由未初始化的暫存器所造成。這是 Itanium 特有的錯誤。
 .
+Language=Portuguese
+A program attempt to use an invalid register value. Normally caused by an uninitialized register. This error is Itanium specific.
+.
+Language=Spanish
+A program attempt to use an invalid register value. Normally caused by an uninitialized register. This error is Itanium specific.
+.
+
 
 MessageId=1262
 Severity=Success
@@ -15829,6 +20072,13 @@ Language=Chinese
 Language=Taiwanese
 該共用目前處於離線狀態或不存在。
 .
+Language=Portuguese
+The share is currently offline or does not exist.
+.
+Language=Spanish
+The share is currently offline or does not exist.
+.
+
 
 MessageId=1263
 Severity=Success
@@ -15855,6 +20105,13 @@ Language=Chinese
 Language=Taiwanese
 在智慧卡登入期間，Kerberos 通訊協定在驗證 KDC 憑證時發生錯誤。
 .
+Language=Portuguese
+The kerberos protocol encountered an error while validating the KDC certificate during smartcard logon.
+.
+Language=Spanish
+The kerberos protocol encountered an error while validating the KDC certificate during smartcard logon.
+.
+
 
 MessageId=1264
 Severity=Success
@@ -15881,6 +20138,13 @@ Kerberos 协议在尝试使用智能卡子系统时遇到错误。
 Language=Taiwanese
 Kerberos 通訊協定在嘗試使用智慧卡子系統時發生錯誤。
 .
+Language=Portuguese
+The kerberos protocol encountered an error while attempting to utilize the smartcard subsystem.
+.
+Language=Spanish
+The kerberos protocol encountered an error while attempting to utilize the smartcard subsystem.
+.
+
 
 MessageId=1265
 Severity=Success
@@ -15907,6 +20171,13 @@ Language=Chinese
 Language=Taiwanese
 系統偵測到可能危害安全性的嘗試。請確定您可以連線到驗證您身分的伺服器。
 .
+Language=Portuguese
+The system detected a possible attempt to compromise security. Please ensure that you can contact the server that authenticated you.
+.
+Language=Spanish
+The system detected a possible attempt to compromise security. Please ensure that you can contact the server that authenticated you.
+.
+
 
 MessageId=1266
 Severity=Success
@@ -15933,6 +20204,13 @@ Language=Chinese
 Language=Taiwanese
 用於驗證的智慧卡憑證已被撤銷。請連絡您的系統管理員。事件記錄檔中可能會有其他資訊。
 .
+Language=Portuguese
+The smartcard certificate used for authentication has been revoked. Please contact your system administrator. There may be additional information in the event log.
+.
+Language=Spanish
+The smartcard certificate used for authentication has been revoked. Please contact your system administrator. There may be additional information in the event log.
+.
+
 
 MessageId=1267
 Severity=Success
@@ -15959,6 +20237,13 @@ Language=Chinese
 Language=Taiwanese
 處理用於驗證的智慧卡憑證時，偵測到不受信任的憑證授權單位。請連絡您的系統管理員。
 .
+Language=Portuguese
+An untrusted certificate authority was detected while processing the smartcard certificate used for authentication. Please contact your system administrator.
+.
+Language=Spanish
+An untrusted certificate authority was detected while processing the smartcard certificate used for authentication. Please contact your system administrator.
+.
+
 
 MessageId=1268
 Severity=Success
@@ -15985,6 +20270,13 @@ Language=Chinese
 Language=Taiwanese
 無法判斷用於驗證的智慧卡憑證撤銷狀態。請連絡您的系統管理員。
 .
+Language=Portuguese
+The revocation status of the smartcard certificate used for authentication could not be determined. Please contact your system administrator.
+.
+Language=Spanish
+The revocation status of the smartcard certificate used for authentication could not be determined. Please contact your system administrator.
+.
+
 
 MessageId=1269
 Severity=Success
@@ -16011,6 +20303,13 @@ Language=Chinese
 Language=Taiwanese
 用於驗證的智慧卡憑證不受信任。請連絡您的系統管理員。
 .
+Language=Portuguese
+The smartcard certificate used for authentication was not trusted. Please contact your system administrator.
+.
+Language=Spanish
+The smartcard certificate used for authentication was not trusted. Please contact your system administrator.
+.
+
 
 MessageId=1270
 Severity=Success
@@ -16037,6 +20336,13 @@ Language=Chinese
 Language=Taiwanese
 用於驗證的智慧卡憑證已過期。請連絡您的系統管理員。
 .
+Language=Portuguese
+The smartcard certificate used for authentication has expired. Please contact your system administrator.
+.
+Language=Spanish
+The smartcard certificate used for authentication has expired. Please contact your system administrator.
+.
+
 
 MessageId=1271
 Severity=Success
@@ -16063,6 +20369,13 @@ Language=Chinese
 Language=Taiwanese
 電腦已鎖定，若未使用強制選項則無法關機。
 .
+Language=Portuguese
+The machine is locked and cannot be shut down without the force option.
+.
+Language=Spanish
+The machine is locked and cannot be shut down without the force option.
+.
+
 
 MessageId=1273
 Severity=Success
@@ -16089,6 +20402,13 @@ Language=Chinese
 Language=Taiwanese
 呼叫應用程式定義的回呼時，回呼提供了無效的資料。
 .
+Language=Portuguese
+An application-defined callback gave invalid data when called.
+.
+Language=Spanish
+An application-defined callback gave invalid data when called.
+.
+
 
 MessageId=1274
 Severity=Success
@@ -16115,6 +20435,13 @@ Language=Chinese
 Language=Taiwanese
 群組原則架構應該在同步前景原則重新整理中呼叫延伸模組。
 .
+Language=Portuguese
+The group policy framework should call the extension in the synchronous foreground policy refresh.
+.
+Language=Spanish
+The group policy framework should call the extension in the synchronous foreground policy refresh.
+.
+
 
 MessageId=1275
 Severity=Success
@@ -16141,6 +20468,13 @@ Language=Chinese
 Language=Taiwanese
 已封鎖載入此驅動程式。
 .
+Language=Portuguese
+This driver has been blocked from loading.
+.
+Language=Spanish
+This driver has been blocked from loading.
+.
+
 
 MessageId=1276
 Severity=Success
@@ -16167,58 +20501,79 @@ Language=Chinese
 Language=Taiwanese
 動態連結程式庫 (DLL) 參考了既不是 DLL 也不是處理程序可執行檔映像的模組。
 .
+Language=Portuguese
+A dynamic link library (DLL) referenced a module that was neither a DLL nor the process's executable image.
+.
+Language=Spanish
+A dynamic link library (DLL) referenced a module that was neither a DLL nor the process's executable image.
+.
+
 
 MessageId=1277
 Severity=Success
 Facility=System
 SymbolicName=ERROR_ACCESS_DISABLED_WEBBLADE
 Language=English
-LiberNT cannot open this program since it has been disabled.
+RVW OS cannot open this program since it has been disabled.
 .
 Language=Russian
-LiberNT не удается запустить эту программу, так как она отключена.
+RVW OS не удается запустить эту программу, так как она отключена.
 .
 Language=Polish
-System LiberNT nie może otworzyć tego programu, ponieważ został on wyłączony.
+System RVW OS nie może otworzyć tego programu, ponieważ został on wyłączony.
 .
 Language=Romanian
-LiberNT cannot open this program since it has been disabled.
+RVW OS cannot open this program since it has been disabled.
 .
 Language=Japanese
 LiberNTが無効になっているため、このプログラムを開くことができません。
 .
 Language=Chinese
-LiberNT 无法打开此程序，因为它已被禁用。
+RVW OS 无法打开此程序，因为它已被禁用。
 .
 Language=Taiwanese
-LiberNT 無法開啟此程式，因為它已被停用。
+RVW OS 無法開啟此程式，因為它已被停用。
 .
+Language=Portuguese
+RVW OS cannot open this program since it has been disabled.
+.
+Language=Spanish
+RVW OS cannot open this program since it has been disabled.
+.
+
 
 MessageId=1278
 Severity=Success
 Facility=System
 SymbolicName=ERROR_ACCESS_DISABLED_WEBBLADE_TAMPER
 Language=English
-LiberNT cannot open this program because the license enforcement system has been tampered with or become corrupted.
+RVW OS cannot open this program because the license enforcement system has been tampered with or become corrupted.
 .
 Language=Russian
-LiberNT не удается открыть эту программу, так как система учета лицензий изменена или повреждена.
+RVW OS не удается открыть эту программу, так как система учета лицензий изменена или повреждена.
 .
 Language=Polish
-System LiberNT nie może otworzyć tego programu, ponieważ system wymuszania licencji został zmieniony lub uszkodzony.
+System RVW OS nie może otworzyć tego programu, ponieważ system wymuszania licencji został zmieniony lub uszkodzony.
 .
 Language=Romanian
-LiberNT cannot open this program because the license enforcement system has been tampered with or become corrupted.
+RVW OS cannot open this program because the license enforcement system has been tampered with or become corrupted.
 .
 Language=Japanese
-ライセンス実施システムが改ざんされたか破損しているため、LiberNT でこのプログラムを開くことができません。
+ライセンス実施システムが改ざんされたか破損しているため、RVW OS でこのプログラムを開くことができません。
 .
 Language=Chinese
-LiberNT 无法打开此程序，因为许可证强制实施系统已被篡改或已损坏。
+RVW OS 无法打开此程序，因为许可证强制实施系统已被篡改或已损坏。
 .
 Language=Taiwanese
-LiberNT 無法開啟此程式，因為授權強制執行系統已遭到竄改或已損毀。
+RVW OS 無法開啟此程式，因為授權強制執行系統已遭到竄改或已損毀。
 .
+Language=Portuguese
+RVW OS cannot open this program because the license enforcement system has been tampered with or become corrupted.
+.
+Language=Spanish
+RVW OS cannot open this program because the license enforcement system has been tampered with or become corrupted.
+.
+
 
 MessageId=1279
 Severity=Success
@@ -16245,6 +20600,13 @@ Language=Chinese
 Language=Taiwanese
 交易復原失敗。
 .
+Language=Portuguese
+A transaction recovery failed.
+.
+Language=Spanish
+A transaction recovery failed.
+.
+
 
 MessageId=1280
 Severity=Success
@@ -16271,6 +20633,13 @@ Language=Chinese
 Language=Taiwanese
 目前的執行緒已經轉換為纖程。
 .
+Language=Portuguese
+The current thread has already been converted to a fiber.
+.
+Language=Spanish
+The current thread has already been converted to a fiber.
+.
+
 
 MessageId=1281
 Severity=Success
@@ -16297,6 +20666,13 @@ Language=Chinese
 Language=Taiwanese
 目前的執行緒已經從纖程轉換。
 .
+Language=Portuguese
+The current thread has already been converted from a fiber.
+.
+Language=Spanish
+The current thread has already been converted from a fiber.
+.
+
 
 MessageId=1282
 Severity=Success
@@ -16323,6 +20699,13 @@ Language=Chinese
 Language=Taiwanese
 系統偵測到此應用程式中的堆疊式緩衝區溢位。此溢位可能會讓惡意使用者取得此應用程式的控制權。
 .
+Language=Portuguese
+The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application.
+.
+Language=Spanish
+The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application.
+.
+
 
 MessageId=1283
 Severity=Success
@@ -16349,6 +20732,13 @@ Language=Chinese
 Language=Taiwanese
 其中一個參數中的資料超過函式可運作的範圍。
 .
+Language=Portuguese
+Data present in one of the parameters is more than the function can operate on.
+.
+Language=Spanish
+Data present in one of the parameters is more than the function can operate on.
+.
+
 
 MessageId=1284
 Severity=Success
@@ -16375,6 +20765,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試對偵錯物件執行操作失敗，因為該物件正在刪除中。
 .
+Language=Portuguese
+An attempt to do an operation on a debug object failed because the object is in the process of being deleted.
+.
+Language=Spanish
+An attempt to do an operation on a debug object failed because the object is in the process of being deleted.
+.
+
 
 MessageId=1285
 Severity=Success
@@ -16401,6 +20798,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試延遲載入 .dll 或在延遲載入的 .dll 中取得函式位址失敗。
 .
+Language=Portuguese
+An attempt to delay-load a .dll or get a function address in a delay-loaded .dll failed.
+.
+Language=Spanish
+An attempt to delay-load a .dll or get a function address in a delay-loaded .dll failed.
+.
+
 
 MessageId=1286
 Severity=Success
@@ -16427,6 +20831,13 @@ Language=Chinese
 Language=Taiwanese
 %1 是 16 位元應用程式。您沒有執行 16 位元應用程式的權限。請向系統管理員查詢您的權限。
 .
+Language=Portuguese
+%1 is a 16-bit application. You do not have permissions to execute 16-bit applications. Check your permissions with your system administrator.
+.
+Language=Spanish
+%1 is a 16-bit application. You do not have permissions to execute 16-bit applications. Check your permissions with your system administrator.
+.
+
 
 MessageId=1287
 Severity=Success
@@ -16453,6 +20864,13 @@ Language=Chinese
 Language=Taiwanese
 沒有足夠的資訊來識別失敗的原因。
 .
+Language=Portuguese
+Insufficient information exists to identify the cause of failure.
+.
+Language=Spanish
+Insufficient information exists to identify the cause of failure.
+.
+
 
 MessageId=1288
 Severity=Success
@@ -16479,6 +20897,13 @@ Language=Chinese
 Language=Taiwanese
 指定了無效的預算或週期參數。
 .
+Language=Portuguese
+An invalid budget or period parameter was specified.
+.
+Language=Spanish
+An invalid budget or period parameter was specified.
+.
+
 
 MessageId=1289
 Severity=Success
@@ -16505,6 +20930,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試將執行緒加入至其親和性與保留區親和性沒有交集的保留區，或嘗試將處理程序與其親和性與保留區親和性沒有交集的保留區產生關聯。
 .
+Language=Portuguese
+An attempt was made to join a thread to a reserve whose affinity did not intersect the reserve affinity or an attempt was made to associate a process with a reserve whose affinity did not intersect the reserve affinity.
+.
+Language=Spanish
+An attempt was made to join a thread to a reserve whose affinity did not intersect the reserve affinity or an attempt was made to associate a process with a reserve whose affinity did not intersect the reserve affinity.
+.
+
 
 MessageId=1290
 Severity=Success
@@ -16531,6 +20963,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試將已經加入至另一個保留區的執行緒加入至保留區。
 .
+Language=Portuguese
+An attempt was made to join a thread to a reserve which was already joined to another reserve.
+.
+Language=Spanish
+An attempt was made to join a thread to a reserve which was already joined to another reserve.
+.
+
 
 MessageId=1291
 Severity=Success
@@ -16557,6 +20996,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試將執行緒從保留區分離，但該執行緒並未加入該保留區。
 .
+Language=Portuguese
+An attempt was made to disjoin a thread from a reserve, but the thread was not joined to the reserve.
+.
+Language=Spanish
+An attempt was made to disjoin a thread from a reserve, but the thread was not joined to the reserve.
+.
+
 
 MessageId=1292
 Severity=Success
@@ -16583,6 +21029,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試從保留區分離其處理程序已與保留區產生關聯的執行緒。
 .
+Language=Portuguese
+An attempt was made to disjoin a thread from a reserve whose process is associated with a reserve.
+.
+Language=Spanish
+An attempt was made to disjoin a thread from a reserve whose process is associated with a reserve.
+.
+
 
 MessageId=1293
 Severity=Success
@@ -16609,6 +21062,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試將已經與保留區關聯的處理程序與保留區關聯。
 .
+Language=Portuguese
+An attempt was made to associate a process with a reserve that was already associated with a reserve.
+.
+Language=Spanish
+An attempt was made to associate a process with a reserve that was already associated with a reserve.
+.
+
 
 MessageId=1294
 Severity=Success
@@ -16635,6 +21095,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試取消處理程序與保留區的關聯，但該處理程序沒有關聯的保留區。
 .
+Language=Portuguese
+An attempt was made to disassociate a process from a reserve, but the process did not have an associated reserve.
+.
+Language=Spanish
+An attempt was made to disassociate a process from a reserve, but the process did not have an associated reserve.
+.
+
 
 MessageId=1295
 Severity=Success
@@ -16662,6 +21129,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試將處理程序與保留區關聯，但該處理程序包含已加入至保留區的執行緒。
 .
+Language=Portuguese
+An attempt was made to associate a process with a reserve, but the process contained thread joined to a reserve.
+.
+Language=Spanish
+An attempt was made to associate a process with a reserve, but the process contained thread joined to a reserve.
+.
+
 
 MessageId=1296
 Severity=Success
@@ -16688,6 +21162,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試設定執行緒或處理程序的親和性，但該執行緒或處理程序已加入至保留區或與保留區關聯。
 .
+Language=Portuguese
+An attempt was made to set the affinity of a thread or a process, but the thread or process was joined or associated with a reserve.
+.
+Language=Spanish
+An attempt was made to set the affinity of a thread or a process, but the thread or process was joined or associated with a reserve.
+.
+
 
 MessageId=1297
 Severity=Success
@@ -16706,7 +21187,7 @@ Language=Romanian
 An operation attempted to exceed an implementation-defined limit.
 .
 Language=Japanese
-サービス LiberNT 管理コンソール (MMC) スナップイン (services.msc) およびローカルセキュリティ設定MMCスナップイン (secpol.msc) を使用して、サービス構成とアカウント構成を表示できます。
+サービス RVW OS 管理コンソール (MMC) スナップイン (services.msc) およびローカルセキュリティ設定MMCスナップイン (secpol.msc) を使用して、サービス構成とアカウント構成を表示できます。
 .
 Language=Chinese
 操作尝试超出实现定义的限制。
@@ -16714,6 +21195,13 @@ Language=Chinese
 Language=Taiwanese
 操作嘗試超過實作定義的限制。
 .
+Language=Portuguese
+An operation attempted to exceed an implementation-defined limit.
+.
+Language=Spanish
+An operation attempted to exceed an implementation-defined limit.
+.
+
 
 MessageId=1298
 Severity=Success
@@ -16740,6 +21228,13 @@ Language=Chinese
 Language=Taiwanese
 要求的物件僅供內部 DS 作業使用。
 .
+Language=Portuguese
+The requested object is for internal DS operations only.
+.
+Language=Spanish
+The requested object is for internal DS operations only.
+.
+
 
 MessageId=1300
 Severity=Success
@@ -16766,6 +21261,13 @@ Language=Chinese
 Language=Taiwanese
 並非所有參考的權限都已指派給呼叫端。
 .
+Language=Portuguese
+Not all privileges referenced are assigned to the caller.
+.
+Language=Spanish
+Not all privileges referenced are assigned to the caller.
+.
+
 
 MessageId=1301
 Severity=Success
@@ -16792,6 +21294,13 @@ Language=Chinese
 Language=Taiwanese
 某些帳戶名稱與安全性識別碼之間的對應尚未完成。
 .
+Language=Portuguese
+Some mapping between account names and security IDs was not done.
+.
+Language=Spanish
+Some mapping between account names and security IDs was not done.
+.
+
 
 MessageId=1302
 Severity=Success
@@ -16818,6 +21327,13 @@ Language=Chinese
 Language=Taiwanese
 沒有特別為這個帳戶設定系統配額限制。
 .
+Language=Portuguese
+No system quota limits are specifically set for this account.
+.
+Language=Spanish
+No system quota limits are specifically set for this account.
+.
+
 
 MessageId=1303
 Severity=Success
@@ -16844,6 +21360,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可用的加密金鑰。已傳回已知的加密金鑰。
 .
+Language=Portuguese
+No encryption key is available. A well-known encryption key was returned.
+.
+Language=Spanish
+No encryption key is available. A well-known encryption key was returned.
+.
+
 
 MessageId=1304
 Severity=Success
@@ -16870,6 +21393,13 @@ Language=Chinese
 Language=Taiwanese
 密碼太複雜，無法轉換成 LAN Manager 密碼。傳回的 LAN Manager 密碼是 NULL 字串。
 .
+Language=Portuguese
+The password is too complex to be converted to a LAN Manager password. The LAN Manager password returned is a NULL string.
+.
+Language=Spanish
+The password is too complex to be converted to a LAN Manager password. The LAN Manager password returned is a NULL string.
+.
+
 
 MessageId=1305
 Severity=Success
@@ -16896,6 +21426,13 @@ Language=Chinese
 Language=Taiwanese
 修訂層級不明。
 .
+Language=Portuguese
+The revision level is unknown.
+.
+Language=Spanish
+The revision level is unknown.
+.
+
 
 MessageId=1306
 Severity=Success
@@ -16922,6 +21459,13 @@ Language=Chinese
 Language=Taiwanese
 表示兩個修訂層級不相容。
 .
+Language=Portuguese
+Indicates two revision levels are incompatible.
+.
+Language=Spanish
+Indicates two revision levels are incompatible.
+.
+
 
 MessageId=1307
 Severity=Success
@@ -16948,6 +21492,13 @@ Language=Chinese
 Language=Taiwanese
 這個安全性識別碼可能無法指派為這個物件的擁有者。
 .
+Language=Portuguese
+This security ID may not be assigned as the owner of this object.
+.
+Language=Spanish
+This security ID may not be assigned as the owner of this object.
+.
+
 
 MessageId=1308
 Severity=Success
@@ -16974,6 +21525,13 @@ Language=Chinese
 Language=Taiwanese
 這個安全性識別碼可能無法指派為物件的主要群組。
 .
+Language=Portuguese
+This security ID may not be assigned as the primary group of an object.
+.
+Language=Spanish
+This security ID may not be assigned as the primary group of an object.
+.
+
 
 MessageId=1309
 Severity=Success
@@ -17000,6 +21558,13 @@ Language=Chinese
 Language=Taiwanese
 目前未模擬用戶端的執行緒嘗試對模擬權杖進行操作。
 .
+Language=Portuguese
+An attempt has been made to operate on an impersonation token by a thread that is not currently impersonating a client.
+.
+Language=Spanish
+An attempt has been made to operate on an impersonation token by a thread that is not currently impersonating a client.
+.
+
 
 MessageId=1310
 Severity=Success
@@ -17026,6 +21591,13 @@ Language=Chinese
 Language=Taiwanese
 無法停用群組。
 .
+Language=Portuguese
+The group may not be disabled.
+.
+Language=Spanish
+The group may not be disabled.
+.
+
 
 MessageId=1311
 Severity=Success
@@ -17052,6 +21624,13 @@ Language=Chinese
 Language=Taiwanese
 目前沒有可用的登入伺服器來處理登入要求。
 .
+Language=Portuguese
+There are currently no logon servers available to service the logon request.
+.
+Language=Spanish
+There are currently no logon servers available to service the logon request.
+.
+
 
 MessageId=1312
 Severity=Success
@@ -17078,6 +21657,13 @@ Language=Chinese
 Language=Taiwanese
 指定的登入工作階段不存在。該工作階段可能已經終止。
 .
+Language=Portuguese
+A specified logon session does not exist. It may already have been terminated.
+.
+Language=Spanish
+A specified logon session does not exist. It may already have been terminated.
+.
+
 
 MessageId=1313
 Severity=Success
@@ -17104,6 +21690,13 @@ Language=Chinese
 Language=Taiwanese
 指定的權限不存在。
 .
+Language=Portuguese
+A specified privilege does not exist.
+.
+Language=Spanish
+A specified privilege does not exist.
+.
+
 
 MessageId=1314
 Severity=Success
@@ -17130,6 +21723,13 @@ Language=Chinese
 Language=Taiwanese
 用戶端未保有必要的權限。
 .
+Language=Portuguese
+O cliente não tem o privilégio necessário.
+.
+Language=Spanish
+El cliente no tiene el privilegio necesario.
+.
+
 
 MessageId=1315
 Severity=Success
@@ -17156,6 +21756,13 @@ Language=Chinese
 Language=Taiwanese
 提供的名稱不是格式正確的帳戶名稱。
 .
+Language=Portuguese
+The name provided is not a properly formed account name.
+.
+Language=Spanish
+The name provided is not a properly formed account name.
+.
+
 
 MessageId=1316
 Severity=Success
@@ -17182,6 +21789,13 @@ Language=Chinese
 Language=Taiwanese
 指定的使用者已存在。
 .
+Language=Portuguese
+The specified user already exists.
+.
+Language=Spanish
+The specified user already exists.
+.
+
 
 MessageId=1317
 Severity=Success
@@ -17208,6 +21822,13 @@ Language=Chinese
 Language=Taiwanese
 指定的使用者不存在。
 .
+Language=Portuguese
+The specified user does not exist.
+.
+Language=Spanish
+The specified user does not exist.
+.
+
 
 MessageId=1318
 Severity=Success
@@ -17234,6 +21855,13 @@ Language=Chinese
 Language=Taiwanese
 指定的群組已存在。
 .
+Language=Portuguese
+The specified group already exists.
+.
+Language=Spanish
+The specified group already exists.
+.
+
 
 MessageId=1319
 Severity=Success
@@ -17260,6 +21888,13 @@ Language=Chinese
 Language=Taiwanese
 指定的群組不存在。
 .
+Language=Portuguese
+The specified group does not exist.
+.
+Language=Spanish
+The specified group does not exist.
+.
+
 
 MessageId=1320
 Severity=Success
@@ -17286,6 +21921,13 @@ Language=Chinese
 Language=Taiwanese
 指定的使用者帳戶已經是指定群組的成員，或是因為指定的群組包含成員而無法刪除。
 .
+Language=Portuguese
+Either the specified user account is already a member of the specified group, or the specified group cannot be deleted because it contains a member.
+.
+Language=Spanish
+Either the specified user account is already a member of the specified group, or the specified group cannot be deleted because it contains a member.
+.
+
 
 MessageId=1321
 Severity=Success
@@ -17312,6 +21954,13 @@ Language=Chinese
 Language=Taiwanese
 指定的使用者帳戶不是指定群組帳戶的成員。
 .
+Language=Portuguese
+The specified user account is not a member of the specified group account.
+.
+Language=Spanish
+The specified user account is not a member of the specified group account.
+.
+
 
 MessageId=1322
 Severity=Success
@@ -17338,6 +21987,13 @@ Language=Chinese
 Language=Taiwanese
 無法停用或刪除最後剩下的系統管理帳戶。
 .
+Language=Portuguese
+The last remaining administration account cannot be disabled or deleted.
+.
+Language=Spanish
+The last remaining administration account cannot be disabled or deleted.
+.
+
 
 MessageId=1323
 Severity=Success
@@ -17364,6 +22020,13 @@ Language=Chinese
 Language=Taiwanese
 無法更新密碼。您所提供目前密碼的值不正確。
 .
+Language=Portuguese
+Unable to update the password. The value provided as the current password is incorrect.
+.
+Language=Spanish
+Unable to update the password. The value provided as the current password is incorrect.
+.
+
 
 MessageId=1324
 Severity=Success
@@ -17390,6 +22053,13 @@ Language=Chinese
 Language=Taiwanese
 無法更新密碼。為新密碼提供的值包含密碼中不允許的值。
 .
+Language=Portuguese
+Unable to update the password. The value provided for the new password contains values that are not allowed in passwords.
+.
+Language=Spanish
+Unable to update the password. The value provided for the new password contains values that are not allowed in passwords.
+.
+
 
 MessageId=1325
 Severity=Success
@@ -17416,6 +22086,13 @@ Language=Chinese
 Language=Taiwanese
 無法更新密碼。為新密碼提供的值不符合網域的長度、複雜性或歷程記錄需求。
 .
+Language=Portuguese
+Unable to update the password. The value provided for the new password does not meet the length, complexity, or history requirement of the domain.
+.
+Language=Spanish
+Unable to update the password. The value provided for the new password does not meet the length, complexity, or history requirement of the domain.
+.
+
 
 MessageId=1326
 Severity=Success
@@ -17442,6 +22119,13 @@ Language=Chinese
 Language=Taiwanese
 登入失敗：不明的使用者名稱或錯誤的密碼。
 .
+Language=Portuguese
+O nome de usuário ou a senha está incorreto.
+.
+Language=Spanish
+El nombre de usuario o la contraseña no es correcto.
+.
+
 
 MessageId=1327
 Severity=Success
@@ -17468,6 +22152,13 @@ Language=Chinese
 Language=Taiwanese
 登入失敗：使用者帳戶限制。可能的原因為不允許空白密碼、登入時數限制，或已強制執行原則限制。
 .
+Language=Portuguese
+As restrições da conta impedem que este usuário entre.
+.
+Language=Spanish
+Las restricciones de la cuenta impiden que este usuario inicie sesión.
+.
+
 
 MessageId=1328
 Severity=Success
@@ -17494,6 +22185,13 @@ Language=Chinese
 Language=Taiwanese
 登入失敗：違反帳戶登入時間限制。
 .
+Language=Portuguese
+Logon failure: account logon time restriction violation.
+.
+Language=Spanish
+Logon failure: account logon time restriction violation.
+.
+
 
 MessageId=1329
 Severity=Success
@@ -17520,6 +22218,13 @@ Language=Chinese
 Language=Taiwanese
 登入失敗：使用者無法登入這部電腦。
 .
+Language=Portuguese
+Logon failure: user not allowed to log on to this computer.
+.
+Language=Spanish
+Logon failure: user not allowed to log on to this computer.
+.
+
 
 MessageId=1330
 Severity=Success
@@ -17546,6 +22251,13 @@ Language=Chinese
 Language=Taiwanese
 登入失敗：指定的帳戶密碼已過期。
 .
+Language=Portuguese
+Logon failure: the specified account password has expired.
+.
+Language=Spanish
+Logon failure: the specified account password has expired.
+.
+
 
 MessageId=1331
 Severity=Success
@@ -17572,6 +22284,13 @@ Language=Chinese
 Language=Taiwanese
 登入失敗：目前帳戶已停用。
 .
+Language=Portuguese
+Este usuário não pode entrar porque a conta está desabilitada.
+.
+Language=Spanish
+Este usuario no puede iniciar sesión porque la cuenta está deshabilitada.
+.
+
 
 MessageId=1332
 Severity=Success
@@ -17598,6 +22317,13 @@ Language=Chinese
 Language=Taiwanese
 帳戶名稱與安全性識別碼之間未進行任何對應。
 .
+Language=Portuguese
+No mapping between account names and security IDs was done.
+.
+Language=Spanish
+No mapping between account names and security IDs was done.
+.
+
 
 MessageId=1333
 Severity=Success
@@ -17624,6 +22350,13 @@ Language=Chinese
 Language=Taiwanese
 一次要求過多的本機使用者識別碼（LUID）。
 .
+Language=Portuguese
+Too many local user identifiers (LUIDs) were requested at one time.
+.
+Language=Spanish
+Too many local user identifiers (LUIDs) were requested at one time.
+.
+
 
 MessageId=1334
 Severity=Success
@@ -17650,6 +22383,13 @@ Language=Chinese
 Language=Taiwanese
 沒有其他可用的本機使用者識別碼（LUID）。
 .
+Language=Portuguese
+No more local user identifiers (LUIDs) are available.
+.
+Language=Spanish
+No more local user identifiers (LUIDs) are available.
+.
+
 
 MessageId=1335
 Severity=Success
@@ -17676,6 +22416,13 @@ Language=Chinese
 Language=Taiwanese
 安全性識別碼的子授權單位部分對這個特定用途無效。
 .
+Language=Portuguese
+The subauthority part of a security ID is invalid for this particular use.
+.
+Language=Spanish
+The subauthority part of a security ID is invalid for this particular use.
+.
+
 
 MessageId=1336
 Severity=Success
@@ -17702,6 +22449,13 @@ Language=Chinese
 Language=Taiwanese
 存取控制清單（ACL）結構無效。
 .
+Language=Portuguese
+The access control list (ACL) structure is invalid.
+.
+Language=Spanish
+The access control list (ACL) structure is invalid.
+.
+
 
 MessageId=1337
 Severity=Success
@@ -17728,6 +22482,13 @@ Language=Chinese
 Language=Taiwanese
 安全性識別碼結構無效。
 .
+Language=Portuguese
+The security ID structure is invalid.
+.
+Language=Spanish
+The security ID structure is invalid.
+.
+
 
 MessageId=1338
 Severity=Success
@@ -17754,6 +22515,13 @@ Language=Chinese
 Language=Taiwanese
 安全性描述元結構無效。
 .
+Language=Portuguese
+The security descriptor structure is invalid.
+.
+Language=Spanish
+The security descriptor structure is invalid.
+.
+
 
 MessageId=1340
 Severity=Success
@@ -17780,6 +22548,13 @@ Language=Chinese
 Language=Taiwanese
 無法建置繼承的存取控制清單（ACL）或存取控制項目（ACE）。
 .
+Language=Portuguese
+The inherited access control list (ACL) or access control entry (ACE) could not be built.
+.
+Language=Spanish
+The inherited access control list (ACL) or access control entry (ACE) could not be built.
+.
+
 
 MessageId=1341
 Severity=Success
@@ -17806,6 +22581,13 @@ Language=Chinese
 Language=Taiwanese
 目前伺服器已停用。
 .
+Language=Portuguese
+The server is currently disabled.
+.
+Language=Spanish
+The server is currently disabled.
+.
+
 
 MessageId=1342
 Severity=Success
@@ -17832,6 +22614,13 @@ Language=Chinese
 Language=Taiwanese
 目前伺服器已啟用。
 .
+Language=Portuguese
+The server is currently enabled.
+.
+Language=Spanish
+The server is currently enabled.
+.
+
 
 MessageId=1343
 Severity=Success
@@ -17858,6 +22647,13 @@ Language=Chinese
 Language=Taiwanese
 對識別碼授權單位而言，提供的值無效。
 .
+Language=Portuguese
+The value provided was an invalid value for an identifier authority.
+.
+Language=Spanish
+The value provided was an invalid value for an identifier authority.
+.
+
 
 MessageId=1344
 Severity=Success
@@ -17884,6 +22680,13 @@ Language=Chinese
 Language=Taiwanese
 沒有足夠的記憶體可供更新安全性資訊。
 .
+Language=Portuguese
+No more memory is available for security information updates.
+.
+Language=Spanish
+No more memory is available for security information updates.
+.
+
 
 MessageId=1345
 Severity=Success
@@ -17910,6 +22713,13 @@ Language=Chinese
 Language=Taiwanese
 指定的屬性無效，或是與群組整體的屬性不相容。
 .
+Language=Portuguese
+The specified attributes are invalid, or incompatible with the attributes for the group as a whole.
+.
+Language=Spanish
+The specified attributes are invalid, or incompatible with the attributes for the group as a whole.
+.
+
 
 MessageId=1346
 Severity=Success
@@ -17936,6 +22746,13 @@ Language=Chinese
 Language=Taiwanese
 未提供必要的模擬層級，或提供的模擬層級無效。
 .
+Language=Portuguese
+Either a required impersonation level was not provided, or the provided impersonation level is invalid.
+.
+Language=Spanish
+Either a required impersonation level was not provided, or the provided impersonation level is invalid.
+.
+
 
 MessageId=1347
 Severity=Success
@@ -17962,6 +22779,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟匿名層級的安全性權杖。
 .
+Language=Portuguese
+Cannot open an anonymous level security token.
+.
+Language=Spanish
+Cannot open an anonymous level security token.
+.
+
 
 MessageId=1348
 Severity=Success
@@ -17988,6 +22812,13 @@ Language=Chinese
 Language=Taiwanese
 要求的驗證資訊類別無效。
 .
+Language=Portuguese
+The validation information class requested was invalid.
+.
+Language=Spanish
+The validation information class requested was invalid.
+.
+
 
 MessageId=1349
 Severity=Success
@@ -18014,6 +22845,13 @@ Language=Chinese
 Language=Taiwanese
 權杖的類型不適用於其嘗試的用途。
 .
+Language=Portuguese
+The type of the token is inappropriate for its attempted use.
+.
+Language=Spanish
+The type of the token is inappropriate for its attempted use.
+.
+
 
 MessageId=1350
 Severity=Success
@@ -18040,6 +22878,13 @@ Language=Chinese
 Language=Taiwanese
 無法在沒有關聯安全性的物件上執行安全性作業。
 .
+Language=Portuguese
+Unable to perform a security operation on an object that has no associated security.
+.
+Language=Spanish
+Unable to perform a security operation on an object that has no associated security.
+.
+
 
 MessageId=1351
 Severity=Success
@@ -18066,6 +22911,13 @@ Language=Chinese
 Language=Taiwanese
 無法從網域控制站讀取設定資訊，可能是因為電腦無法使用或存取被拒。
 .
+Language=Portuguese
+Configuration information could not be read from the domain controller, either because the machine is unavailable, or access has been denied.
+.
+Language=Spanish
+Configuration information could not be read from the domain controller, either because the machine is unavailable, or access has been denied.
+.
+
 
 MessageId=1352
 Severity=Success
@@ -18092,6 +22944,13 @@ Language=Chinese
 Language=Taiwanese
 安全性帳戶管理員 (SAM) 或本機安全性授權 (LSA) 伺服器處於錯誤的狀態，無法執行安全性作業。
 .
+Language=Portuguese
+The security account manager (SAM) or local security authority (LSA) server was in the wrong state to perform the security operation.
+.
+Language=Spanish
+The security account manager (SAM) or local security authority (LSA) server was in the wrong state to perform the security operation.
+.
+
 
 MessageId=1353
 Severity=Success
@@ -18118,6 +22977,13 @@ Language=Chinese
 Language=Taiwanese
 網域處於錯誤的狀態，無法執行安全性作業。
 .
+Language=Portuguese
+The domain was in the wrong state to perform the security operation.
+.
+Language=Spanish
+The domain was in the wrong state to perform the security operation.
+.
+
 
 MessageId=1354
 Severity=Success
@@ -18144,6 +23010,13 @@ Language=Chinese
 Language=Taiwanese
 只允許網域的主網域控制站執行這項作業。
 .
+Language=Portuguese
+This operation is only allowed for the Primary Domain Controller of the domain.
+.
+Language=Spanish
+This operation is only allowed for the Primary Domain Controller of the domain.
+.
+
 
 MessageId=1355
 Severity=Success
@@ -18170,6 +23043,13 @@ Language=Chinese
 Language=Taiwanese
 指定的網域不存在或無法連線。
 .
+Language=Portuguese
+The specified domain either does not exist or could not be contacted.
+.
+Language=Spanish
+The specified domain either does not exist or could not be contacted.
+.
+
 
 MessageId=1356
 Severity=Success
@@ -18196,6 +23076,13 @@ Language=Chinese
 Language=Taiwanese
 指定的網域已經存在。
 .
+Language=Portuguese
+The specified domain already exists.
+.
+Language=Spanish
+The specified domain already exists.
+.
+
 
 MessageId=1357
 Severity=Success
@@ -18222,6 +23109,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試超過每部伺服器的網域數量上限。
 .
+Language=Portuguese
+An attempt was made to exceed the limit on the number of domains per server.
+.
+Language=Spanish
+An attempt was made to exceed the limit on the number of domains per server.
+.
+
 
 MessageId=1358
 Severity=Success
@@ -18248,6 +23142,13 @@ Language=Chinese
 Language=Taiwanese
 由於嚴重的媒體失敗或磁碟上的資料結構損毀，因此無法完成要求的作業。
 .
+Language=Portuguese
+Unable to complete the requested operation because of either a catastrophic media failure or a data structure corruption on the disk.
+.
+Language=Spanish
+Unable to complete the requested operation because of either a catastrophic media failure or a data structure corruption on the disk.
+.
+
 
 MessageId=1359
 Severity=Success
@@ -18274,6 +23175,13 @@ Language=Chinese
 Language=Taiwanese
 發生內部錯誤。
 .
+Language=Portuguese
+An internal error occurred.
+.
+Language=Spanish
+An internal error occurred.
+.
+
 
 MessageId=1360
 Severity=Success
@@ -18300,6 +23208,13 @@ Language=Chinese
 Language=Taiwanese
 存取遮罩中包含應該已對應至非泛型類型的泛型存取類型。
 .
+Language=Portuguese
+Generic access types were contained in an access mask which should already be mapped to nongeneric types.
+.
+Language=Spanish
+Generic access types were contained in an access mask which should already be mapped to nongeneric types.
+.
+
 
 MessageId=1361
 Severity=Success
@@ -18326,6 +23241,13 @@ Language=Chinese
 Language=Taiwanese
 安全性描述元的格式不正確（絕對或自我相對）。
 .
+Language=Portuguese
+A security descriptor is not in the right format (absolute or self-relative).
+.
+Language=Spanish
+A security descriptor is not in the right format (absolute or self-relative).
+.
+
 
 MessageId=1362
 Severity=Success
@@ -18352,6 +23274,13 @@ Language=Chinese
 Language=Taiwanese
 要求的動作僅供登入處理程序使用。呼叫端處理程序尚未註冊為登入處理程序。
 .
+Language=Portuguese
+The requested action is restricted for use by logon processes only. The calling process has not registered as a logon process.
+.
+Language=Spanish
+The requested action is restricted for use by logon processes only. The calling process has not registered as a logon process.
+.
+
 
 MessageId=1363
 Severity=Success
@@ -18378,6 +23307,13 @@ Language=Chinese
 Language=Taiwanese
 無法使用已在使用的識別碼啟動新的登入工作階段。
 .
+Language=Portuguese
+Cannot start a new logon session with an ID that is already in use.
+.
+Language=Spanish
+Cannot start a new logon session with an ID that is already in use.
+.
+
 
 MessageId=1364
 Severity=Success
@@ -18404,6 +23340,13 @@ Language=Chinese
 Language=Taiwanese
 指定的驗證封裝為未知。
 .
+Language=Portuguese
+A specified authentication package is unknown.
+.
+Language=Spanish
+A specified authentication package is unknown.
+.
+
 
 MessageId=1365
 Severity=Success
@@ -18430,6 +23373,13 @@ Language=Chinese
 Language=Taiwanese
 登入工作階段的狀態與要求的作業不一致。
 .
+Language=Portuguese
+The logon session is not in a state that is consistent with the requested operation.
+.
+Language=Spanish
+The logon session is not in a state that is consistent with the requested operation.
+.
+
 
 MessageId=1366
 Severity=Success
@@ -18456,6 +23406,13 @@ Language=Chinese
 Language=Taiwanese
 登入工作階段識別碼已在使用中。
 .
+Language=Portuguese
+The logon session ID is already in use.
+.
+Language=Spanish
+The logon session ID is already in use.
+.
+
 
 MessageId=1367
 Severity=Success
@@ -18482,6 +23439,13 @@ Language=Chinese
 Language=Taiwanese
 登入要求包含無效的登入類型值。
 .
+Language=Portuguese
+A logon request contained an invalid logon type value.
+.
+Language=Spanish
+A logon request contained an invalid logon type value.
+.
+
 
 MessageId=1368
 Severity=Success
@@ -18508,6 +23472,13 @@ Language=Chinese
 Language=Taiwanese
 在從具名管道讀取資料之前，無法使用該管道進行模擬。
 .
+Language=Portuguese
+Unable to impersonate using a named pipe until data has been read from that pipe.
+.
+Language=Spanish
+Unable to impersonate using a named pipe until data has been read from that pipe.
+.
+
 
 MessageId=1369
 Severity=Success
@@ -18534,6 +23505,13 @@ Language=Chinese
 Language=Taiwanese
 登錄子樹的交易狀態與要求的作業不相容。
 .
+Language=Portuguese
+The transaction state of a registry subtree is incompatible with the requested operation.
+.
+Language=Spanish
+The transaction state of a registry subtree is incompatible with the requested operation.
+.
+
 
 MessageId=1370
 Severity=Success
@@ -18560,6 +23538,13 @@ Language=Chinese
 Language=Taiwanese
 發現內部安全性資料庫損毀。
 .
+Language=Portuguese
+An internal security database corruption has been encountered.
+.
+Language=Spanish
+An internal security database corruption has been encountered.
+.
+
 
 MessageId=1371
 Severity=Success
@@ -18586,6 +23571,13 @@ Language=Chinese
 Language=Taiwanese
 無法對內建帳戶執行此作業。
 .
+Language=Portuguese
+Cannot perform this operation on built-in accounts.
+.
+Language=Spanish
+Cannot perform this operation on built-in accounts.
+.
+
 
 MessageId=1372
 Severity=Success
@@ -18612,6 +23604,13 @@ Language=Chinese
 Language=Taiwanese
 無法對此內建特殊群組執行此作業。
 .
+Language=Portuguese
+Cannot perform this operation on this built-in special group.
+.
+Language=Spanish
+Cannot perform this operation on this built-in special group.
+.
+
 
 MessageId=1373
 Severity=Success
@@ -18638,6 +23637,13 @@ Language=Chinese
 Language=Taiwanese
 無法對此內建特殊使用者執行此作業。
 .
+Language=Portuguese
+Cannot perform this operation on this built-in special user.
+.
+Language=Spanish
+Cannot perform this operation on this built-in special user.
+.
+
 
 MessageId=1374
 Severity=Success
@@ -18664,6 +23670,13 @@ Language=Chinese
 Language=Taiwanese
 無法從群組中移除使用者，因為該群組目前是使用者的主要群組。
 .
+Language=Portuguese
+The user cannot be removed from a group because the group is currently the user's primary group.
+.
+Language=Spanish
+The user cannot be removed from a group because the group is currently the user's primary group.
+.
+
 
 MessageId=1375
 Severity=Success
@@ -18690,6 +23703,13 @@ Language=Chinese
 Language=Taiwanese
 權杖已作為主要權杖使用中。
 .
+Language=Portuguese
+The token is already in use as a primary token.
+.
+Language=Spanish
+The token is already in use as a primary token.
+.
+
 
 MessageId=1376
 Severity=Success
@@ -18716,6 +23736,13 @@ Language=Chinese
 Language=Taiwanese
 指定的本機群組不存在。
 .
+Language=Portuguese
+The specified local group does not exist.
+.
+Language=Spanish
+The specified local group does not exist.
+.
+
 
 MessageId=1377
 Severity=Success
@@ -18742,6 +23769,13 @@ Language=Chinese
 Language=Taiwanese
 指定的帳戶名稱不是本機群組的成員。
 .
+Language=Portuguese
+The specified account name is not a member of the local group.
+.
+Language=Spanish
+The specified account name is not a member of the local group.
+.
+
 
 MessageId=1378
 Severity=Success
@@ -18768,6 +23802,13 @@ Language=Chinese
 Language=Taiwanese
 指定的帳戶名稱已經是本機群組的成員。
 .
+Language=Portuguese
+The specified account name is already a member of the local group.
+.
+Language=Spanish
+The specified account name is already a member of the local group.
+.
+
 
 MessageId=1379
 Severity=Success
@@ -18794,6 +23835,13 @@ Language=Chinese
 Language=Taiwanese
 指定的本機群組已經存在。
 .
+Language=Portuguese
+The specified local group already exists.
+.
+Language=Spanish
+The specified local group already exists.
+.
+
 
 MessageId=1380
 Severity=Success
@@ -18820,6 +23868,13 @@ Language=Chinese
 Language=Taiwanese
 登入失敗：尚未授與使用者在此電腦上要求登入類型的權限。
 .
+Language=Portuguese
+Logon failure: the user has not been granted the requested logon type at this computer.
+.
+Language=Spanish
+Logon failure: the user has not been granted the requested logon type at this computer.
+.
+
 
 MessageId=1381
 Severity=Success
@@ -18846,6 +23901,13 @@ Language=Chinese
 Language=Taiwanese
 已超過單一系統中可儲存的機密數量上限。
 .
+Language=Portuguese
+The maximum number of secrets that may be stored in a single system has been exceeded.
+.
+Language=Spanish
+The maximum number of secrets that may be stored in a single system has been exceeded.
+.
+
 
 MessageId=1382
 Severity=Success
@@ -18872,6 +23934,13 @@ Language=Chinese
 Language=Taiwanese
 機密的長度超過允許的最大長度。
 .
+Language=Portuguese
+The length of a secret exceeds the maximum length allowed.
+.
+Language=Spanish
+The length of a secret exceeds the maximum length allowed.
+.
+
 
 MessageId=1383
 Severity=Success
@@ -18898,6 +23967,13 @@ Language=Chinese
 Language=Taiwanese
 本機安全性授權資料庫包含內部不一致。
 .
+Language=Portuguese
+The local security authority database contains an internal inconsistency.
+.
+Language=Spanish
+The local security authority database contains an internal inconsistency.
+.
+
 
 MessageId=1384
 Severity=Success
@@ -18924,6 +24000,13 @@ Language=Chinese
 Language=Taiwanese
 在嘗試登入期間，使用者的安全性內容累積了太多安全性識別碼。
 .
+Language=Portuguese
+During a logon attempt, the user's security context accumulated too many security IDs.
+.
+Language=Spanish
+During a logon attempt, the user's security context accumulated too many security IDs.
+.
+
 
 MessageId=1385
 Severity=Success
@@ -18950,6 +24033,13 @@ Language=Chinese
 Language=Taiwanese
 登入失敗：使用者在此電腦上未獲授與所要求的登入類型。
 .
+Language=Portuguese
+Logon failure: the user has not been granted the requested logon type at this computer.
+.
+Language=Spanish
+Logon failure: the user has not been granted the requested logon type at this computer.
+.
+
 
 MessageId=1386
 Severity=Success
@@ -18976,6 +24066,13 @@ Language=Chinese
 Language=Taiwanese
 必須使用交叉加密的密碼才能變更使用者密碼。
 .
+Language=Portuguese
+A cross-encrypted password is necessary to change a user password.
+.
+Language=Spanish
+A cross-encrypted password is necessary to change a user password.
+.
+
 
 MessageId=1387
 Severity=Success
@@ -19002,6 +24099,13 @@ Language=Chinese
 Language=Taiwanese
 無法將新成員新增到本機群組或從本機群組移除，因為該成員不存在。
 .
+Language=Portuguese
+A new member could not be added to or removed from the local group because the member does not exist.
+.
+Language=Spanish
+A new member could not be added to or removed from the local group because the member does not exist.
+.
+
 
 MessageId=1388
 Severity=Success
@@ -19028,6 +24132,13 @@ Language=Chinese
 Language=Taiwanese
 無法將新成員新增到本機群組，因為該成員的帳戶類型錯誤。
 .
+Language=Portuguese
+A new member could not be added to a local group because the member has the wrong account type.
+.
+Language=Spanish
+A new member could not be added to a local group because the member has the wrong account type.
+.
+
 
 MessageId=1389
 Severity=Success
@@ -19054,6 +24165,13 @@ Language=Chinese
 Language=Taiwanese
 指定的安全性識別碼太多。
 .
+Language=Portuguese
+Too many security IDs have been specified.
+.
+Language=Spanish
+Too many security IDs have been specified.
+.
+
 
 MessageId=1390
 Severity=Success
@@ -19080,6 +24198,13 @@ Language=Chinese
 Language=Taiwanese
 必須使用交叉加密的密碼才能變更此使用者密碼。
 .
+Language=Portuguese
+A cross-encrypted password is necessary to change this user password.
+.
+Language=Spanish
+A cross-encrypted password is necessary to change this user password.
+.
+
 
 MessageId=1391
 Severity=Success
@@ -19106,6 +24231,13 @@ Language=Chinese
 Language=Taiwanese
 表示 ACL 不包含可繼承的元件。
 .
+Language=Portuguese
+Indicates an ACL contains no inheritable components.
+.
+Language=Spanish
+Indicates an ACL contains no inheritable components.
+.
+
 
 MessageId=1392
 Severity=Success
@@ -19132,6 +24264,13 @@ Language=Chinese
 Language=Taiwanese
 檔案或目錄損毀且無法讀取。
 .
+Language=Portuguese
+O arquivo ou a pasta está corrompido e ilegível.
+.
+Language=Spanish
+El archivo o la carpeta está dañado y no se puede leer.
+.
+
 
 MessageId=1393
 Severity=Success
@@ -19158,6 +24297,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟結構損毀且無法讀取。
 .
+Language=Portuguese
+The disk structure is corrupted and unreadable.
+.
+Language=Spanish
+The disk structure is corrupted and unreadable.
+.
+
 
 MessageId=1394
 Severity=Success
@@ -19184,6 +24330,13 @@ Language=Chinese
 Language=Taiwanese
 指定的登入工作階段沒有使用者工作階段金鑰。
 .
+Language=Portuguese
+There is no user session key for the specified logon session.
+.
+Language=Spanish
+There is no user session key for the specified logon session.
+.
+
 
 MessageId=1395
 Severity=Success
@@ -19210,6 +24363,13 @@ Language=Chinese
 Language=Taiwanese
 正在存取的服務獲授權允許特定數目的連線。此時無法再連線到此服務，因為連線數目已達此服務可接受的上限。
 .
+Language=Portuguese
+The service being accessed is licensed for a particular number of connections. No more connections can be made to the service at this time because there are already as many connections as the service can accept.
+.
+Language=Spanish
+The service being accessed is licensed for a particular number of connections. No more connections can be made to the service at this time because there are already as many connections as the service can accept.
+.
+
 
 MessageId=1396
 Severity=Success
@@ -19236,6 +24396,13 @@ Language=Chinese
 Language=Taiwanese
 登入失敗：目標帳戶名稱不正確。
 .
+Language=Portuguese
+Logon Failure: The target account name is incorrect.
+.
+Language=Spanish
+Logon Failure: The target account name is incorrect.
+.
+
 
 MessageId=1397
 Severity=Success
@@ -19262,6 +24429,13 @@ Language=Chinese
 Language=Taiwanese
 相互驗證失敗。網域控制站上的伺服器密碼已過期。
 .
+Language=Portuguese
+Mutual Authentication failed. The server's password is out of date at the domain controller.
+.
+Language=Spanish
+Mutual Authentication failed. The server's password is out of date at the domain controller.
+.
+
 
 MessageId=1398
 Severity=Success
@@ -19288,6 +24462,13 @@ Language=Chinese
 Language=Taiwanese
 用戶端與伺服器之間存在時間及/或日期差異。
 .
+Language=Portuguese
+There is a time and/or date difference between the client and server.
+.
+Language=Spanish
+There is a time and/or date difference between the client and server.
+.
+
 
 MessageId=1399
 Severity=Success
@@ -19314,6 +24495,13 @@ Language=Chinese
 Language=Taiwanese
 無法在目前的網域上執行此操作。
 .
+Language=Portuguese
+This operation cannot be performed on the current domain.
+.
+Language=Spanish
+This operation cannot be performed on the current domain.
+.
+
 
 MessageId=1400
 Severity=Success
@@ -19340,6 +24528,13 @@ Language=Chinese
 Language=Taiwanese
 無效的視窗控制代碼。
 .
+Language=Portuguese
+Identificador de janela inválido.
+.
+Language=Spanish
+Identificador de ventana no válido.
+.
+
 
 MessageId=1401
 Severity=Success
@@ -19366,6 +24561,13 @@ Language=Chinese
 Language=Taiwanese
 無效的功能表控制代碼。
 .
+Language=Portuguese
+Invalid menu handle.
+.
+Language=Spanish
+Invalid menu handle.
+.
+
 
 MessageId=1402
 Severity=Success
@@ -19392,6 +24594,13 @@ Language=Chinese
 Language=Taiwanese
 無效的游標控制代碼。
 .
+Language=Portuguese
+Invalid cursor handle.
+.
+Language=Spanish
+Invalid cursor handle.
+.
+
 
 MessageId=1403
 Severity=Success
@@ -19418,6 +24627,13 @@ Language=Chinese
 Language=Taiwanese
 無效的快速鍵對應表控制代碼。
 .
+Language=Portuguese
+Invalid accelerator table handle.
+.
+Language=Spanish
+Invalid accelerator table handle.
+.
+
 
 MessageId=1404
 Severity=Success
@@ -19444,6 +24660,13 @@ Language=Chinese
 Language=Taiwanese
 無效的攔截控制代碼。
 .
+Language=Portuguese
+Invalid hook handle.
+.
+Language=Spanish
+Invalid hook handle.
+.
+
 
 MessageId=1405
 Severity=Success
@@ -19470,6 +24693,13 @@ Language=Chinese
 Language=Taiwanese
 多重視窗位置結構的控制代碼無效。
 .
+Language=Portuguese
+Invalid handle to a multiple-window position structure.
+.
+Language=Spanish
+Invalid handle to a multiple-window position structure.
+.
+
 
 MessageId=1406
 Severity=Success
@@ -19496,6 +24726,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立最上層子視窗。
 .
+Language=Portuguese
+Cannot create a top-level child window.
+.
+Language=Spanish
+Cannot create a top-level child window.
+.
+
 
 MessageId=1407
 Severity=Success
@@ -19522,6 +24759,13 @@ Language=Chinese
 Language=Taiwanese
 找不到視窗類別。
 .
+Language=Portuguese
+Cannot find window class.
+.
+Language=Spanish
+Cannot find window class.
+.
+
 
 MessageId=1408
 Severity=Success
@@ -19548,6 +24792,13 @@ Language=Chinese
 Language=Taiwanese
 無效的視窗；它屬於其他執行緒。
 .
+Language=Portuguese
+Invalid window; it belongs to other thread.
+.
+Language=Spanish
+Invalid window; it belongs to other thread.
+.
+
 
 MessageId=1409
 Severity=Success
@@ -19574,6 +24825,13 @@ Language=Chinese
 Language=Taiwanese
 快速鍵已註冊。
 .
+Language=Portuguese
+Hot key is already registered.
+.
+Language=Spanish
+Hot key is already registered.
+.
+
 
 MessageId=1410
 Severity=Success
@@ -19600,6 +24858,13 @@ Language=Chinese
 Language=Taiwanese
 類別已存在。
 .
+Language=Portuguese
+Class already exists.
+.
+Language=Spanish
+Class already exists.
+.
+
 
 MessageId=1411
 Severity=Success
@@ -19626,6 +24891,13 @@ Language=Chinese
 Language=Taiwanese
 類別不存在。
 .
+Language=Portuguese
+Class does not exist.
+.
+Language=Spanish
+Class does not exist.
+.
+
 
 MessageId=1412
 Severity=Success
@@ -19652,6 +24924,13 @@ Language=Chinese
 Language=Taiwanese
 類別仍有開啟的視窗。
 .
+Language=Portuguese
+Class still has open windows.
+.
+Language=Spanish
+Class still has open windows.
+.
+
 
 MessageId=1413
 Severity=Success
@@ -19678,6 +24957,13 @@ Language=Chinese
 Language=Taiwanese
 無效的索引。
 .
+Language=Portuguese
+Invalid index.
+.
+Language=Spanish
+Invalid index.
+.
+
 
 MessageId=1414
 Severity=Success
@@ -19704,6 +24990,13 @@ Language=Chinese
 Language=Taiwanese
 無效的圖示控制代碼。
 .
+Language=Portuguese
+Invalid icon handle.
+.
+Language=Spanish
+Invalid icon handle.
+.
+
 
 MessageId=1415
 Severity=Success
@@ -19730,6 +25023,13 @@ Language=Chinese
 Language=Taiwanese
 正在使用私用 DIALOG 視窗字組。
 .
+Language=Portuguese
+Using private DIALOG window words.
+.
+Language=Spanish
+Using private DIALOG window words.
+.
+
 
 MessageId=1416
 Severity=Success
@@ -19756,6 +25056,13 @@ Language=Chinese
 Language=Taiwanese
 找不到清單方塊識別碼。
 .
+Language=Portuguese
+The list box identifier was not found.
+.
+Language=Spanish
+The list box identifier was not found.
+.
+
 
 MessageId=1417
 Severity=Success
@@ -19782,6 +25089,13 @@ Language=Chinese
 Language=Taiwanese
 找不到萬用字元。
 .
+Language=Portuguese
+No wildcards were found.
+.
+Language=Spanish
+No wildcards were found.
+.
+
 
 MessageId=1418
 Severity=Success
@@ -19808,6 +25122,13 @@ Language=Chinese
 Language=Taiwanese
 執行緒未開啟剪貼簿。
 .
+Language=Portuguese
+Thread does not have a clipboard open.
+.
+Language=Spanish
+Thread does not have a clipboard open.
+.
+
 
 MessageId=1419
 Severity=Success
@@ -19834,6 +25155,13 @@ Language=Chinese
 Language=Taiwanese
 未註冊快速鍵。
 .
+Language=Portuguese
+Hot key is not registered.
+.
+Language=Spanish
+Hot key is not registered.
+.
+
 
 MessageId=1420
 Severity=Success
@@ -19860,6 +25188,13 @@ Language=Chinese
 Language=Taiwanese
 該視窗不是有效的對話方塊視窗。
 .
+Language=Portuguese
+The window is not a valid dialog window.
+.
+Language=Spanish
+The window is not a valid dialog window.
+.
+
 
 MessageId=1421
 Severity=Success
@@ -19886,6 +25221,13 @@ Language=Chinese
 Language=Taiwanese
 找不到控制項識別碼。
 .
+Language=Portuguese
+Control ID not found.
+.
+Language=Spanish
+Control ID not found.
+.
+
 
 MessageId=1422
 Severity=Success
@@ -19912,6 +25254,13 @@ Language=Chinese
 Language=Taiwanese
 下拉式方塊的訊息無效，因為它沒有編輯控制項。
 .
+Language=Portuguese
+Invalid message for a combo box because it does not have an edit control.
+.
+Language=Spanish
+Invalid message for a combo box because it does not have an edit control.
+.
+
 
 MessageId=1423
 Severity=Success
@@ -19938,6 +25287,13 @@ Language=Chinese
 Language=Taiwanese
 該視窗不是下拉式方塊。
 .
+Language=Portuguese
+The window is not a combo box.
+.
+Language=Spanish
+The window is not a combo box.
+.
+
 
 MessageId=1424
 Severity=Success
@@ -19964,6 +25320,13 @@ Language=Chinese
 Language=Taiwanese
 高度必須小於 256。
 .
+Language=Portuguese
+Height must be less than 256.
+.
+Language=Spanish
+Height must be less than 256.
+.
+
 
 MessageId=1425
 Severity=Success
@@ -19990,6 +25353,13 @@ Language=Chinese
 Language=Taiwanese
 無效的裝置內容 (DC) 控制代碼。
 .
+Language=Portuguese
+Invalid device context (DC) handle.
+.
+Language=Spanish
+Invalid device context (DC) handle.
+.
+
 
 MessageId=1426
 Severity=Success
@@ -20016,6 +25386,13 @@ Language=Chinese
 Language=Taiwanese
 無效的攔截程序類型。
 .
+Language=Portuguese
+Invalid hook procedure type.
+.
+Language=Spanish
+Invalid hook procedure type.
+.
+
 
 MessageId=1427
 Severity=Success
@@ -20042,6 +25419,13 @@ Language=Chinese
 Language=Taiwanese
 無效的攔截程序。
 .
+Language=Portuguese
+Invalid hook procedure.
+.
+Language=Spanish
+Invalid hook procedure.
+.
+
 
 MessageId=1428
 Severity=Success
@@ -20068,6 +25452,13 @@ Language=Chinese
 Language=Taiwanese
 沒有模組控制代碼就無法設定非本機攔截。
 .
+Language=Portuguese
+Cannot set nonlocal hook without a module handle.
+.
+Language=Spanish
+Cannot set nonlocal hook without a module handle.
+.
+
 
 MessageId=1429
 Severity=Success
@@ -20094,6 +25485,13 @@ Language=Chinese
 Language=Taiwanese
 此勾點程序只能全域設定。
 .
+Language=Portuguese
+This hook procedure can only be set globally.
+.
+Language=Spanish
+This hook procedure can only be set globally.
+.
+
 
 MessageId=1430
 Severity=Success
@@ -20120,6 +25518,13 @@ Language=Chinese
 Language=Taiwanese
 已安裝日誌勾點程序。
 .
+Language=Portuguese
+The journal hook procedure is already installed.
+.
+Language=Spanish
+The journal hook procedure is already installed.
+.
+
 
 MessageId=1431
 Severity=Success
@@ -20146,6 +25551,13 @@ Language=Chinese
 Language=Taiwanese
 未安裝勾點程序。
 .
+Language=Portuguese
+The hook procedure is not installed.
+.
+Language=Spanish
+The hook procedure is not installed.
+.
+
 
 MessageId=1432
 Severity=Success
@@ -20172,6 +25584,13 @@ Language=Chinese
 Language=Taiwanese
 單一選取清單方塊的訊息無效。
 .
+Language=Portuguese
+Invalid message for single-selection list box.
+.
+Language=Spanish
+Invalid message for single-selection list box.
+.
+
 
 MessageId=1433
 Severity=Success
@@ -20198,6 +25617,13 @@ LB_SETCOUNT 已发送到非延迟列表框。
 Language=Taiwanese
 LB_SETCOUNT 已傳送至非延遲清單方塊。
 .
+Language=Portuguese
+LB_SETCOUNT sent to non-lazy list box.
+.
+Language=Spanish
+LB_SETCOUNT sent to non-lazy list box.
+.
+
 
 MessageId=1434
 Severity=Success
@@ -20224,6 +25650,13 @@ Language=Chinese
 Language=Taiwanese
 此清單方塊不支援定位停駐點。
 .
+Language=Portuguese
+This list box does not support tab stops.
+.
+Language=Spanish
+This list box does not support tab stops.
+.
+
 
 MessageId=1435
 Severity=Success
@@ -20250,6 +25683,13 @@ Language=Chinese
 Language=Taiwanese
 無法終結由其他執行緒建立的物件。
 .
+Language=Portuguese
+Cannot destroy object created by another thread.
+.
+Language=Spanish
+Cannot destroy object created by another thread.
+.
+
 
 MessageId=1436
 Severity=Success
@@ -20276,6 +25716,13 @@ Language=Chinese
 Language=Taiwanese
 子視窗不能有功能表。
 .
+Language=Portuguese
+Child windows cannot have menus.
+.
+Language=Spanish
+Child windows cannot have menus.
+.
+
 
 MessageId=1437
 Severity=Success
@@ -20302,6 +25749,13 @@ Language=Chinese
 Language=Taiwanese
 這個視窗沒有系統功能表。
 .
+Language=Portuguese
+The window does not have a system menu.
+.
+Language=Spanish
+The window does not have a system menu.
+.
+
 
 MessageId=1438
 Severity=Success
@@ -20328,6 +25782,13 @@ Language=Chinese
 Language=Taiwanese
 無效的訊息方塊樣式。
 .
+Language=Portuguese
+Invalid message box style.
+.
+Language=Spanish
+Invalid message box style.
+.
+
 
 MessageId=1439
 Severity=Success
@@ -20354,6 +25815,13 @@ Language=Chinese
 Language=Taiwanese
 無效的系統範圍 (SPI_*) 參數。
 .
+Language=Portuguese
+Invalid system-wide (SPI_*) parameter.
+.
+Language=Spanish
+Invalid system-wide (SPI_*) parameter.
+.
+
 
 MessageId=1440
 Severity=Success
@@ -20380,6 +25848,13 @@ Language=Chinese
 Language=Taiwanese
 螢幕已經鎖定。
 .
+Language=Portuguese
+Screen already locked.
+.
+Language=Spanish
+Screen already locked.
+.
+
 
 MessageId=1441
 Severity=Success
@@ -20406,6 +25881,13 @@ Language=Chinese
 Language=Taiwanese
 多視窗位置結構中的所有視窗控制代碼都必須擁有相同的父代。
 .
+Language=Portuguese
+All handles to windows in a multiple-window position structure must have the same parent.
+.
+Language=Spanish
+All handles to windows in a multiple-window position structure must have the same parent.
+.
+
 
 MessageId=1442
 Severity=Success
@@ -20432,6 +25914,13 @@ Language=Chinese
 Language=Taiwanese
 這個視窗不是子視窗。
 .
+Language=Portuguese
+The window is not a child window.
+.
+Language=Spanish
+The window is not a child window.
+.
+
 
 MessageId=1443
 Severity=Success
@@ -20458,6 +25947,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 GW_* 命令。
 .
+Language=Portuguese
+Invalid GW_* command.
+.
+Language=Spanish
+Invalid GW_* command.
+.
+
 
 MessageId=1444
 Severity=Success
@@ -20484,6 +25980,13 @@ Language=Chinese
 Language=Taiwanese
 無效的執行緒識別碼。
 .
+Language=Portuguese
+Invalid thread identifier.
+.
+Language=Spanish
+Invalid thread identifier.
+.
+
 
 MessageId=1445
 Severity=Success
@@ -20510,6 +26013,13 @@ Language=Chinese
 Language=Taiwanese
 無法處理來自非多文件介面 (MDI) 視窗的訊息。
 .
+Language=Portuguese
+Cannot process a message from a window that is not a multiple document interface (MDI) window.
+.
+Language=Spanish
+Cannot process a message from a window that is not a multiple document interface (MDI) window.
+.
+
 
 MessageId=1446
 Severity=Success
@@ -20536,6 +26046,13 @@ Language=Chinese
 Language=Taiwanese
 快顯功能表已處於使用中狀態。
 .
+Language=Portuguese
+Popup menu already active.
+.
+Language=Spanish
+Popup menu already active.
+.
+
 
 MessageId=1447
 Severity=Success
@@ -20562,6 +26079,13 @@ Language=Chinese
 Language=Taiwanese
 這個視窗沒有捲軸。
 .
+Language=Portuguese
+The window does not have scroll bars.
+.
+Language=Spanish
+The window does not have scroll bars.
+.
+
 
 MessageId=1448
 Severity=Success
@@ -20588,6 +26112,13 @@ Language=Chinese
 Language=Taiwanese
 捲軸範圍不能大於 MAXLONG。
 .
+Language=Portuguese
+Scroll bar range cannot be greater than MAXLONG.
+.
+Language=Spanish
+Scroll bar range cannot be greater than MAXLONG.
+.
+
 
 MessageId=1449
 Severity=Success
@@ -20614,6 +26145,13 @@ Language=Chinese
 Language=Taiwanese
 無法以指定的方式顯示或移除視窗。
 .
+Language=Portuguese
+Cannot show or remove the window in the way specified.
+.
+Language=Spanish
+Cannot show or remove the window in the way specified.
+.
+
 
 MessageId=1450
 Severity=Success
@@ -20640,6 +26178,13 @@ Language=Chinese
 Language=Taiwanese
 系統資源不足，無法完成要求的服務。
 .
+Language=Portuguese
+Recursos insuficientes no sistema para concluir o serviço solicitado.
+.
+Language=Spanish
+No hay recursos suficientes en el sistema para completar el servicio solicitado.
+.
+
 
 MessageId=1451
 Severity=Success
@@ -20666,6 +26211,13 @@ Language=Chinese
 Language=Taiwanese
 系統資源不足，無法完成要求的服務。
 .
+Language=Portuguese
+Insufficient system resources exist to complete the requested service.
+.
+Language=Spanish
+Insufficient system resources exist to complete the requested service.
+.
+
 
 MessageId=1452
 Severity=Success
@@ -20692,6 +26244,13 @@ Language=Chinese
 Language=Taiwanese
 系統資源不足，無法完成要求的服務。
 .
+Language=Portuguese
+Insufficient system resources exist to complete the requested service.
+.
+Language=Spanish
+Insufficient system resources exist to complete the requested service.
+.
+
 
 MessageId=1453
 Severity=Success
@@ -20718,6 +26277,13 @@ Language=Chinese
 Language=Taiwanese
 配額不足，無法完成要求的服務。
 .
+Language=Portuguese
+Insufficient quota to complete the requested service.
+.
+Language=Spanish
+Insufficient quota to complete the requested service.
+.
+
 
 MessageId=1454
 Severity=Success
@@ -20744,6 +26310,13 @@ Language=Chinese
 Language=Taiwanese
 配額不足，無法完成要求的服務。
 .
+Language=Portuguese
+Insufficient quota to complete the requested service.
+.
+Language=Spanish
+Insufficient quota to complete the requested service.
+.
+
 
 MessageId=1455
 Severity=Success
@@ -20770,6 +26343,13 @@ Language=Chinese
 Language=Taiwanese
 分頁檔太小，無法完成這項操作。
 .
+Language=Portuguese
+O arquivo de paginação é muito pequeno para que esta operação seja concluída.
+.
+Language=Spanish
+El archivo de paginación es demasiado pequeño para completar la operación.
+.
+
 
 MessageId=1456
 Severity=Success
@@ -20796,6 +26376,13 @@ Language=Chinese
 Language=Taiwanese
 找不到功能表項目。
 .
+Language=Portuguese
+A menu item was not found.
+.
+Language=Spanish
+A menu item was not found.
+.
+
 
 MessageId=1457
 Severity=Success
@@ -20822,6 +26409,13 @@ Language=Chinese
 Language=Taiwanese
 鍵盤配置控制代碼無效。
 .
+Language=Portuguese
+Invalid keyboard layout handle.
+.
+Language=Spanish
+Invalid keyboard layout handle.
+.
+
 
 MessageId=1458
 Severity=Success
@@ -20848,6 +26442,13 @@ Language=Chinese
 Language=Taiwanese
 不允許的勾點類型。
 .
+Language=Portuguese
+Hook type not allowed.
+.
+Language=Spanish
+Hook type not allowed.
+.
+
 
 MessageId=1459
 Severity=Success
@@ -20874,6 +26475,13 @@ Language=Chinese
 Language=Taiwanese
 此操作需要互動式視窗工作站。
 .
+Language=Portuguese
+This operation requires an interactive window station.
+.
+Language=Spanish
+This operation requires an interactive window station.
+.
+
 
 MessageId=1460
 Severity=Success
@@ -20900,6 +26508,13 @@ Language=Chinese
 Language=Taiwanese
 因為逾時期間已過，所以傳回這個操作。
 .
+Language=Portuguese
+A operação foi retornada porque o tempo limite expirou.
+.
+Language=Spanish
+La operación se devolvió porque se agotó el tiempo de espera.
+.
+
 
 MessageId=1461
 Severity=Success
@@ -20926,6 +26541,13 @@ Language=Chinese
 Language=Taiwanese
 無效的監視器控制代碼。
 .
+Language=Portuguese
+Invalid monitor handle.
+.
+Language=Spanish
+Invalid monitor handle.
+.
+
 
 MessageId=1500
 Severity=Success
@@ -20952,6 +26574,13 @@ Language=Chinese
 Language=Taiwanese
 事件記錄檔已損毀。
 .
+Language=Portuguese
+The event log file is corrupted.
+.
+Language=Spanish
+The event log file is corrupted.
+.
+
 
 MessageId=1501
 Severity=Success
@@ -20978,6 +26607,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟任何事件記錄檔，因此事件記錄服務並未啟動。
 .
+Language=Portuguese
+No event log file could be opened, so the event logging service did not start.
+.
+Language=Spanish
+No event log file could be opened, so the event logging service did not start.
+.
+
 
 MessageId=1502
 Severity=Success
@@ -21004,6 +26640,13 @@ Language=Chinese
 Language=Taiwanese
 事件記錄檔已滿。
 .
+Language=Portuguese
+The event log file is full.
+.
+Language=Spanish
+The event log file is full.
+.
+
 
 MessageId=1503
 Severity=Success
@@ -21030,32 +26673,46 @@ Language=Chinese
 Language=Taiwanese
 在讀取作業之間，事件記錄檔已變更。
 .
+Language=Portuguese
+The event log file has changed between read operations.
+.
+Language=Spanish
+The event log file has changed between read operations.
+.
+
 
 MessageId=1601
 Severity=Success
 Facility=System
 SymbolicName=ERROR_INSTALL_SERVICE_FAILURE
 Language=English
-The ReactOS Installer service could not be accessed. This can occur if you are running LiberNT in safe mode, or if the ReactOS Installer is not correctly installed. Contact your support personnel for assistance.
+The ReactOS Installer service could not be accessed. This can occur if you are running RVW OS in safe mode, or if the ReactOS Installer is not correctly installed. Contact your support personnel for assistance.
 .
 Language=Russian
-The ReactOS Installer service could not be accessed. This can occur if you are running LiberNT in safe mode, or if the ReactOS Installer is not correctly installed. Contact your support personnel for assistance.
+The ReactOS Installer service could not be accessed. This can occur if you are running RVW OS in safe mode, or if the ReactOS Installer is not correctly installed. Contact your support personnel for assistance.
 .
 Language=Polish
-Nie można uzyskać dostępu do usługi Instalator LiberNT. Może mieć to miejsce, jeśli system LiberNT jest uruchomiony w trybie awaryjnym lub Instalator LiberNT jest niepoprawnie zainstalowany. Skontaktuj się z pomocą techniczną, aby uzyskać pomoc.
+Nie można uzyskać dostępu do usługi Instalator RVW OS. Może mieć to miejsce, jeśli system RVW OS jest uruchomiony w trybie awaryjnym lub Instalator RVW OS jest niepoprawnie zainstalowany. Skontaktuj się z pomocą techniczną, aby uzyskać pomoc.
 .
 Language=Romanian
-The ReactOS Installer service could not be accessed. This can occur if you are running LiberNT in safe mode, or if the ReactOS Installer is not correctly installed. Contact your support personnel for assistance.
+The ReactOS Installer service could not be accessed. This can occur if you are running RVW OS in safe mode, or if the ReactOS Installer is not correctly installed. Contact your support personnel for assistance.
 .
 Language=Japanese
 ReactOS Installer サービスにアクセスできませんでした。ReactOS Installerが正しくインストールされていない場合に発生する可能性があります。サポート担当者にお問い合わせください。
 .
 Language=Chinese
-无法访问 LiberNT Installer 服务。如果您在安全模式下运行 LiberNT，或者未正确安装 LiberNT Installer，则可能会发生此问题。请与支持人员联系以获得帮助。
+无法访问 RVW OS Installer 服务。如果您在安全模式下运行 RVW OS，或者未正确安装 RVW OS Installer，则可能会发生此问题。请与支持人员联系以获得帮助。
 .
 Language=Taiwanese
-無法存取 LiberNT Installer 服務。如果您在安全模式下執行 LiberNT，或者未正確安裝 LiberNT Installer，就可能會發生這個問題。請洽詢您的支援人員以取得協助。
+無法存取 RVW OS Installer 服務。如果您在安全模式下執行 RVW OS，或者未正確安裝 RVW OS Installer，就可能會發生這個問題。請洽詢您的支援人員以取得協助。
 .
+Language=Portuguese
+O serviço de instalação de programas não pôde ser acessado.
+.
+Language=Spanish
+No se pudo obtener acceso al servicio de instalación de programas.
+.
+
 
 MessageId=1602
 Severity=Success
@@ -21082,6 +26739,13 @@ Language=Chinese
 Language=Taiwanese
 使用者已取消安裝。
 .
+Language=Portuguese
+O usuário cancelou a instalação.
+.
+Language=Spanish
+El usuario canceló la instalación.
+.
+
 
 MessageId=1603
 Severity=Success
@@ -21108,6 +26772,13 @@ Language=Chinese
 Language=Taiwanese
 安裝期間發生嚴重錯誤。
 .
+Language=Portuguese
+Erro fatal durante a instalação.
+.
+Language=Spanish
+Error grave durante la instalación.
+.
+
 
 MessageId=1604
 Severity=Success
@@ -21134,6 +26805,13 @@ Language=Chinese
 Language=Taiwanese
 安裝已暫停，尚未完成。
 .
+Language=Portuguese
+Installation suspended, incomplete.
+.
+Language=Spanish
+Installation suspended, incomplete.
+.
+
 
 MessageId=1605
 Severity=Success
@@ -21160,6 +26838,13 @@ Language=Chinese
 Language=Taiwanese
 此動作只對目前已安裝的產品有效。
 .
+Language=Portuguese
+Esta ação só é válida para produtos que estão instalados.
+.
+Language=Spanish
+Esta acción solo es válida para productos que están instalados.
+.
+
 
 MessageId=1606
 Severity=Success
@@ -21186,6 +26871,13 @@ Language=Chinese
 Language=Taiwanese
 功能識別碼未登錄。
 .
+Language=Portuguese
+Feature ID not registered.
+.
+Language=Spanish
+Feature ID not registered.
+.
+
 
 MessageId=1607
 Severity=Success
@@ -21212,6 +26904,13 @@ Language=Chinese
 Language=Taiwanese
 元件識別碼未登錄。
 .
+Language=Portuguese
+Component ID not registered.
+.
+Language=Spanish
+Component ID not registered.
+.
+
 
 MessageId=1608
 Severity=Success
@@ -21238,6 +26937,13 @@ Language=Chinese
 Language=Taiwanese
 未知的內容。
 .
+Language=Portuguese
+Unknown property.
+.
+Language=Spanish
+Unknown property.
+.
+
 
 MessageId=1609
 Severity=Success
@@ -21264,6 +26970,13 @@ Language=Chinese
 Language=Taiwanese
 控制代碼處於無效狀態。
 .
+Language=Portuguese
+Handle is in an invalid state.
+.
+Language=Spanish
+Handle is in an invalid state.
+.
+
 
 MessageId=1610
 Severity=Success
@@ -21290,6 +27003,13 @@ Language=Chinese
 Language=Taiwanese
 此產品的設定資料已損毀。請洽詢您的支援人員。
 .
+Language=Portuguese
+The configuration data for this product is corrupt. Contact your support personnel.
+.
+Language=Spanish
+The configuration data for this product is corrupt. Contact your support personnel.
+.
+
 
 MessageId=1611
 Severity=Success
@@ -21316,6 +27036,13 @@ Language=Chinese
 Language=Taiwanese
 元件限定詞不存在。
 .
+Language=Portuguese
+Component qualifier not present.
+.
+Language=Spanish
+Component qualifier not present.
+.
+
 
 MessageId=1612
 Severity=Success
@@ -21342,32 +27069,46 @@ Language=Chinese
 Language=Taiwanese
 無法使用此產品的安裝來源。請驗證來源是否存在，以及您是否可以存取。
 .
+Language=Portuguese
+The installation source for this product is not available. Verify that the source exists and that you can access it.
+.
+Language=Spanish
+The installation source for this product is not available. Verify that the source exists and that you can access it.
+.
+
 
 MessageId=1613
 Severity=Success
 Facility=System
 SymbolicName=ERROR_INSTALL_PACKAGE_VERSION
 Language=English
-This installation package cannot be installed by the ReactOS Installer service. You must install a LiberNT service pack that contains a newer version of the ReactOS Installer service.
+This installation package cannot be installed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
 .
 Language=Russian
-This installation package cannot be installed by the ReactOS Installer service. You must install a LiberNT service pack that contains a newer version of the ReactOS Installer service.
+This installation package cannot be installed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
 .
 Language=Polish
-Usługa Instalator LiberNT nie może zainstalować tego pakietu instalacyjnego. Musisz zainstalować dodatek LiberNT Service Pack, zawierający nowszą wersję usługi Instalator LiberNT.
+Usługa Instalator RVW OS nie może zainstalować tego pakietu instalacyjnego. Musisz zainstalować dodatek RVW OS Service Pack, zawierający nowszą wersję usługi Instalator RVW OS.
 .
 Language=Romanian
-This installation package cannot be installed by the ReactOS Installer service. You must install a LiberNT service pack that contains a newer version of the ReactOS Installer service.
+This installation package cannot be installed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
 .
 Language=Japanese
 このインストール パッケージは ReactOS Installer サービスではインストールできません。新しいバージョンのReactOS Installerサービスが含まれているLiberNTサービスパックをインストールする必要があります。
 .
 Language=Chinese
-LiberNT Installer 服务无法安装此安装程序包。您必须安装包含较新版本 LiberNT Installer 服务的 LiberNT Service Pack。
+RVW OS Installer 服务无法安装此安装程序包。您必须安装包含较新版本 RVW OS Installer 服务的 RVW OS Service Pack。
 .
 Language=Taiwanese
-LiberNT Installer 服務無法安裝此安裝套件。您必須安裝含有較新版本 LiberNT Installer 服務的 LiberNT Service Pack。
+RVW OS Installer 服務無法安裝此安裝套件。您必須安裝含有較新版本 RVW OS Installer 服務的 RVW OS Service Pack。
 .
+Language=Portuguese
+This installation package cannot be installed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
+.
+Language=Spanish
+This installation package cannot be installed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
+.
+
 
 MessageId=1614
 Severity=Success
@@ -21394,6 +27135,13 @@ Language=Chinese
 Language=Taiwanese
 已解除安裝產品。
 .
+Language=Portuguese
+Product is uninstalled.
+.
+Language=Spanish
+Product is uninstalled.
+.
+
 
 MessageId=1615
 Severity=Success
@@ -21420,6 +27168,13 @@ SQL 查询语法无效或不受支持。
 Language=Taiwanese
 SQL 查詢語法無效或不支援。
 .
+Language=Portuguese
+SQL query syntax invalid or unsupported.
+.
+Language=Spanish
+SQL query syntax invalid or unsupported.
+.
+
 
 MessageId=1616
 Severity=Success
@@ -21446,6 +27201,13 @@ Language=Chinese
 Language=Taiwanese
 記錄欄位不存在。
 .
+Language=Portuguese
+Record field does not exist.
+.
+Language=Spanish
+Record field does not exist.
+.
+
 
 MessageId=1617
 Severity=Success
@@ -21472,6 +27234,13 @@ Language=Chinese
 Language=Taiwanese
 已移除該裝置。
 .
+Language=Portuguese
+The device has been removed.
+.
+Language=Spanish
+The device has been removed.
+.
+
 
 MessageId=1618
 Severity=Success
@@ -21498,6 +27267,13 @@ Language=Chinese
 Language=Taiwanese
 另一個安裝已在進行中。請先完成該安裝，再繼續進行此安裝。
 .
+Language=Portuguese
+Outra instalação já está em andamento. Conclua essa instalação antes de prosseguir.
+.
+Language=Spanish
+Ya hay otra instalación en curso. Complétela antes de continuar.
+.
+
 
 MessageId=1619
 Severity=Success
@@ -21524,6 +27300,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟此安裝套件。請驗證套件是否存在且可供存取，或連絡應用程式廠商，確認這是有效的 Windows Installer 套件。
 .
+Language=Portuguese
+Não foi possível abrir este pacote de instalação. Verifique se ele existe e se você pode acessá-lo.
+.
+Language=Spanish
+No se pudo abrir este paquete de instalación. Compruebe que existe y que puede acceder a él.
+.
+
 
 MessageId=1620
 Severity=Success
@@ -21550,6 +27333,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟此安裝套件。請連絡應用程式廠商，確認這是有效的 Windows Installer 套件。
 .
+Language=Portuguese
+Não foi possível abrir este pacote de instalação. Contate o fornecedor do aplicativo para verificar se o pacote é válido.
+.
+Language=Spanish
+No se pudo abrir este paquete de instalación. Consulte al proveedor de la aplicación si el paquete es válido.
+.
+
 
 MessageId=1621
 Severity=Success
@@ -21562,7 +27352,7 @@ Language=Russian
 There was an error starting the ReactOS Installer service user interface. Contact your support personnel.
 .
 Language=Polish
-Podczas uruchamiania interfejsu użytkownika usługi Instalator LiberNT wystąpił błąd. Skontaktuj się z personelem technicznym.
+Podczas uruchamiania interfejsu użytkownika usługi Instalator RVW OS wystąpił błąd. Skontaktuj się z personelem technicznym.
 .
 Language=Romanian
 There was an error starting the ReactOS Installer service user interface. Contact your support personnel.
@@ -21571,11 +27361,18 @@ Language=Japanese
 ReactOS Installerサービスのユーザーインターフェイスの起動にエラーが発生しました。サポート担当者にお問い合わせください。
 .
 Language=Chinese
-启动 LiberNT Installer 服务用户界面时出错。请与您的支持人员联系。
+启动 RVW OS Installer 服务用户界面时出错。请与您的支持人员联系。
 .
 Language=Taiwanese
-啟動 LiberNT Installer 服務使用者介面時發生錯誤。請連絡您的支援人員。
+啟動 RVW OS Installer 服務使用者介面時發生錯誤。請連絡您的支援人員。
 .
+Language=Portuguese
+There was an error starting the ReactOS Installer service user interface. Contact your support personnel.
+.
+Language=Spanish
+There was an error starting the ReactOS Installer service user interface. Contact your support personnel.
+.
+
 
 MessageId=1622
 Severity=Success
@@ -21602,6 +27399,13 @@ Language=Chinese
 Language=Taiwanese
 開啟安裝記錄檔時發生錯誤。請驗證指定的記錄檔位置是否存在，以及您是否可以寫入。
 .
+Language=Portuguese
+Error opening installation log file. Verify that the specified log file location exists and that you can write to it.
+.
+Language=Spanish
+Error opening installation log file. Verify that the specified log file location exists and that you can write to it.
+.
+
 
 MessageId=1623
 Severity=Success
@@ -21628,6 +27432,13 @@ Language=Chinese
 Language=Taiwanese
 您的系統不支援此安裝套件的語言。
 .
+Language=Portuguese
+The language of this installation package is not supported by your system.
+.
+Language=Spanish
+The language of this installation package is not supported by your system.
+.
+
 
 MessageId=1624
 Severity=Success
@@ -21654,6 +27465,13 @@ Language=Chinese
 Language=Taiwanese
 套用轉換時發生錯誤。請驗證指定的轉換路徑是否有效。
 .
+Language=Portuguese
+Error applying transforms. Verify that the specified transform paths are valid.
+.
+Language=Spanish
+Error applying transforms. Verify that the specified transform paths are valid.
+.
+
 
 MessageId=1625
 Severity=Success
@@ -21680,6 +27498,13 @@ Language=Chinese
 Language=Taiwanese
 系統原則禁止此安裝。請連絡您的系統管理員。
 .
+Language=Portuguese
+This installation is forbidden by system policy. Contact your system administrator.
+.
+Language=Spanish
+This installation is forbidden by system policy. Contact your system administrator.
+.
+
 
 MessageId=1626
 Severity=Success
@@ -21706,6 +27531,13 @@ Language=Chinese
 Language=Taiwanese
 無法執行函式。
 .
+Language=Portuguese
+Function could not be executed.
+.
+Language=Spanish
+Function could not be executed.
+.
+
 
 MessageId=1627
 Severity=Success
@@ -21732,6 +27564,13 @@ Language=Chinese
 Language=Taiwanese
 函式在執行期間失敗。
 .
+Language=Portuguese
+Function failed during execution.
+.
+Language=Spanish
+Function failed during execution.
+.
+
 
 MessageId=1628
 Severity=Success
@@ -21758,6 +27597,13 @@ Language=Chinese
 Language=Taiwanese
 指定了無效或未知的資料表。
 .
+Language=Portuguese
+Invalid or unknown table specified.
+.
+Language=Spanish
+Invalid or unknown table specified.
+.
+
 
 MessageId=1629
 Severity=Success
@@ -21784,6 +27630,13 @@ Language=Chinese
 Language=Taiwanese
 提供的資料類型不正確。
 .
+Language=Portuguese
+Data supplied is of wrong type.
+.
+Language=Spanish
+Data supplied is of wrong type.
+.
+
 
 MessageId=1630
 Severity=Success
@@ -21810,6 +27663,13 @@ Language=Chinese
 Language=Taiwanese
 不支援此類型的資料。
 .
+Language=Portuguese
+Data of this type is not supported.
+.
+Language=Spanish
+Data of this type is not supported.
+.
+
 
 MessageId=1631
 Severity=Success
@@ -21822,7 +27682,7 @@ Language=Russian
 The ReactOS Installer service failed to start. Contact your support personnel.
 .
 Language=Polish
-Nie można uruchomić usługi Instalator LiberNT. Skontaktuj się z działem Pomocy technicznej.
+Nie można uruchomić usługi Instalator RVW OS. Skontaktuj się z działem Pomocy technicznej.
 .
 Language=Romanian
 The ReactOS Installer service failed to start. Contact your support personnel.
@@ -21831,11 +27691,18 @@ Language=Japanese
 ReactOS Installer サービスの起動に失敗しました。サポート担当者にお問い合わせください。
 .
 Language=Chinese
-LiberNT Installer 服务启动失败。请与您的支持人员联系。
+RVW OS Installer 服务启动失败。请与您的支持人员联系。
 .
 Language=Taiwanese
-LiberNT Installer 服務啟動失敗。請連絡您的支援人員。
+RVW OS Installer 服務啟動失敗。請連絡您的支援人員。
 .
+Language=Portuguese
+The ReactOS Installer service failed to start. Contact your support personnel.
+.
+Language=Spanish
+The ReactOS Installer service failed to start. Contact your support personnel.
+.
+
 
 MessageId=1632
 Severity=Success
@@ -21862,6 +27729,13 @@ Temp 文件夹所在的驱动器已满或无法访问。请释放驱动器上的
 Language=Taiwanese
 Temp 資料夾所在的磁碟機已滿或無法存取。請釋放磁碟機上的空間，或驗證您是否具有 Temp 資料夾的寫入權限。
 .
+Language=Portuguese
+The Temp folder is on a drive that is full or inaccessible. Free up space on the drive or verify that you have write permission on the Temp folder.
+.
+Language=Spanish
+The Temp folder is on a drive that is full or inaccessible. Free up space on the drive or verify that you have write permission on the Temp folder.
+.
+
 
 MessageId=1633
 Severity=Success
@@ -21888,6 +27762,13 @@ Language=Chinese
 Language=Taiwanese
 此處理器類型不支援此安裝套件。請連絡您的產品廠商。
 .
+Language=Portuguese
+Este tipo de processador não dá suporte a este pacote de instalação.
+.
+Language=Spanish
+Este tipo de procesador no admite este paquete de instalación.
+.
+
 
 MessageId=1634
 Severity=Success
@@ -21914,6 +27795,13 @@ Language=Chinese
 Language=Taiwanese
 此電腦未使用元件。
 .
+Language=Portuguese
+Component not used on this computer.
+.
+Language=Spanish
+Component not used on this computer.
+.
+
 
 MessageId=1635
 Severity=Success
@@ -21940,6 +27828,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟此修補程式套件。請驗證修補程式套件是否存在且可供存取，或連絡應用程式廠商，確認這是有效的 Windows Installer 修補程式套件。
 .
+Language=Portuguese
+This patch package could not be opened. Verify that the patch package exists and that you can access it, or contact the application vendor to verify that this is a valid Windows Installer patch package.
+.
+Language=Spanish
+This patch package could not be opened. Verify that the patch package exists and that you can access it, or contact the application vendor to verify that this is a valid Windows Installer patch package.
+.
+
 
 MessageId=1636
 Severity=Success
@@ -21966,32 +27861,46 @@ Language=Chinese
 Language=Taiwanese
 無法開啟此修補程式套件。請連絡應用程式廠商，確認這是有效的 Windows Installer 修補程式套件。
 .
+Language=Portuguese
+This patch package could not be opened. Contact the application vendor to verify that this is a valid Windows Installer patch package.
+.
+Language=Spanish
+This patch package could not be opened. Contact the application vendor to verify that this is a valid Windows Installer patch package.
+.
+
 
 MessageId=1637
 Severity=Success
 Facility=System
 SymbolicName=ERROR_PATCH_PACKAGE_UNSUPPORTED
 Language=English
-This patch package cannot be processed by the ReactOS Installer service. You must install a LiberNT service pack that contains a newer version of the ReactOS Installer service.
+This patch package cannot be processed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
 .
 Language=Russian
-This patch package cannot be processed by the ReactOS Installer service. You must install a LiberNT service pack that contains a newer version of the ReactOS Installer service.
+This patch package cannot be processed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
 .
 Language=Polish
-Usługa Instalator LiberNT nie może przetworzyć tego pakietu aktualizacji. Musisz zainstalować dodatek LiberNT Service Pack, zawierający nowszą wersję usługi Instalator LiberNT.
+Usługa Instalator RVW OS nie może przetworzyć tego pakietu aktualizacji. Musisz zainstalować dodatek RVW OS Service Pack, zawierający nowszą wersję usługi Instalator RVW OS.
 .
 Language=Romanian
-This patch package cannot be processed by the ReactOS Installer service. You must install a LiberNT service pack that contains a newer version of the ReactOS Installer service.
+This patch package cannot be processed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
 .
 Language=Japanese
-この更新パッケージは ReactOS Installer サービスで処理できません。新しいバージョンの ReactOS Installer サービスが含まれている LiberNT サービス パックをインストールする必要があります。
+この更新パッケージは ReactOS Installer サービスで処理できません。新しいバージョンの ReactOS Installer サービスが含まれている RVW OS サービス パックをインストールする必要があります。
 .
 Language=Chinese
-LiberNT Installer 服务无法处理此修补程序包。您必须安装包含较新版本 LiberNT Installer 服务的 LiberNT Service Pack。
+RVW OS Installer 服务无法处理此修补程序包。您必须安装包含较新版本 RVW OS Installer 服务的 RVW OS Service Pack。
 .
 Language=Taiwanese
-LiberNT Installer 服務無法處理此修補程式套件。您必須安裝含有較新版本 LiberNT Installer 服務的 LiberNT Service Pack。
+RVW OS Installer 服務無法處理此修補程式套件。您必須安裝含有較新版本 RVW OS Installer 服務的 RVW OS Service Pack。
 .
+Language=Portuguese
+This patch package cannot be processed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
+.
+Language=Spanish
+This patch package cannot be processed by the ReactOS Installer service. You must install a RVW OS service pack that contains a newer version of the ReactOS Installer service.
+.
+
 
 MessageId=1638
 Severity=Success
@@ -22018,6 +27927,13 @@ Language=Chinese
 Language=Taiwanese
 已安裝此產品的另一個版本。無法繼續安裝此版本。若要設定或移除此產品的現有版本，請使用「控制台」上的「新增或移除程式」。
 .
+Language=Portuguese
+Outra versão deste produto já está instalada.
+.
+Language=Spanish
+Ya hay otra versión de este producto instalada.
+.
+
 
 MessageId=1639
 Severity=Success
@@ -22044,6 +27960,13 @@ Language=Chinese
 Language=Taiwanese
 命令列引數無效。如需詳細的命令列說明，請參閱 Windows Installer SDK。
 .
+Language=Portuguese
+Invalid command line argument. Consult the Windows Installer SDK for detailed command line help.
+.
+Language=Spanish
+Invalid command line argument. Consult the Windows Installer SDK for detailed command line help.
+.
+
 
 MessageId=1640
 Severity=Success
@@ -22070,6 +27993,13 @@ Language=Chinese
 Language=Taiwanese
 只有系統管理員有權限在終端機服務遠端工作階段期間新增、移除或設定伺服器軟體。如果您要在伺服器上安裝或設定軟體，請連絡您的網路管理員。
 .
+Language=Portuguese
+Only administrators have permission to add, remove, or configure server software during a Terminal Services remote session. If you want to install or configure software on the server, contact your network administrator.
+.
+Language=Spanish
+Only administrators have permission to add, remove, or configure server software during a Terminal Services remote session. If you want to install or configure software on the server, contact your network administrator.
+.
+
 
 MessageId=1641
 Severity=Success
@@ -22096,6 +28026,13 @@ Language=Chinese
 Language=Taiwanese
 要求的作業已成功完成。系統將重新啟動，以便讓變更生效。
 .
+Language=Portuguese
+O instalador iniciou uma reinicialização.
+.
+Language=Spanish
+El instalador inició un reinicio.
+.
+
 
 MessageId=1642
 Severity=Success
@@ -22108,7 +28045,7 @@ Language=Russian
 The upgrade patch cannot be installed by the ReactOS Installer service because the program to be upgraded may be missing, or the upgrade patch may update a different version of the program. Verify that the program to be upgraded exists on your computer and that you have the correct upgrade patch.
 .
 Language=Polish
-Uaktualnienia nie można zainstalować przez usługę Instalator LiberNT, ponieważ nie ma programu do uaktualnienia albo uaktualnienie jest przeznaczone do innej wersji tego programu. Sprawdź, czy program, który ma być uaktualniony, znajduje się na dysku i czy masz prawidłowe uaktualnienie.
+Uaktualnienia nie można zainstalować przez usługę Instalator RVW OS, ponieważ nie ma programu do uaktualnienia albo uaktualnienie jest przeznaczone do innej wersji tego programu. Sprawdź, czy program, który ma być uaktualniony, znajduje się na dysku i czy masz prawidłowe uaktualnienie.
 .
 Language=Romanian
 The upgrade patch cannot be installed by the ReactOS Installer service because the program to be upgraded may be missing, or the upgrade patch may update a different version of the program. Verify that the program to be upgraded exists on your computer and that you have the correct upgrade patch.
@@ -22117,11 +28054,18 @@ Language=Japanese
 アップグレード対象のプログラムが存在しないか、アップグレードによって異なるバージョンのプログラムが更新される可能性があるため、ReactOS Installerサービスによってアップグレードをインストールできません。アップグレードするプログラムがコンピュータに存在すること、および正しいアップグレードがあることを確認してください。
 .
 Language=Chinese
-LiberNT Installer 服务无法安装升级修补程序，因为要升级的程序可能已丢失，或者升级修补程序可能更新该程序的不同版本。请验证要升级的程序是否存在于您的计算机上，以及您是否拥有正确的升级修补程序。
+RVW OS Installer 服务无法安装升级修补程序，因为要升级的程序可能已丢失，或者升级修补程序可能更新该程序的不同版本。请验证要升级的程序是否存在于您的计算机上，以及您是否拥有正确的升级修补程序。
 .
 Language=Taiwanese
-LiberNT Installer 服務無法安裝升級修補程式，因為要升級的程式可能遺失，或升級修補程式可能會更新該程式的不同版本。請驗證您的電腦上是否存在要升級的程式，以及您是否有正確的升級修補程式。
+RVW OS Installer 服務無法安裝升級修補程式，因為要升級的程式可能遺失，或升級修補程式可能會更新該程式的不同版本。請驗證您的電腦上是否存在要升級的程式，以及您是否有正確的升級修補程式。
 .
+Language=Portuguese
+The upgrade patch cannot be installed by the ReactOS Installer service because the program to be upgraded may be missing, or the upgrade patch may update a different version of the program. Verify that the program to be upgraded exists on your computer and that you have the correct upgrade patch.
+.
+Language=Spanish
+The upgrade patch cannot be installed by the ReactOS Installer service because the program to be upgraded may be missing, or the upgrade patch may update a different version of the program. Verify that the program to be upgraded exists on your computer and that you have the correct upgrade patch.
+.
+
 
 MessageId=1643
 Severity=Success
@@ -22148,6 +28092,13 @@ Language=Chinese
 Language=Taiwanese
 軟體限制原則不允許此修補程式套件。
 .
+Language=Portuguese
+The patch package is not permitted by software restriction policy.
+.
+Language=Spanish
+The patch package is not permitted by software restriction policy.
+.
+
 
 MessageId=1644
 Severity=Success
@@ -22174,6 +28125,13 @@ Language=Chinese
 Language=Taiwanese
 軟體限制原則不允許一個或多個自訂。
 .
+Language=Portuguese
+One or more customizations are not permitted by software restriction policy.
+.
+Language=Spanish
+One or more customizations are not permitted by software restriction policy.
+.
+
 
 MessageId=1645
 Severity=Success
@@ -22186,20 +28144,27 @@ Language=Russian
 The ReactOS Installer does not permit installation from a Remote Desktop Connection.
 .
 Language=Polish
-Instalator LiberNT nie zezwala na instalację przy użyciu podłączania pulpitu zdalnego.
+Instalator RVW OS nie zezwala na instalację przy użyciu podłączania pulpitu zdalnego.
 .
 Language=Romanian
 The ReactOS Installer does not permit installation from a Remote Desktop Connection.
 .
 Language=Japanese
-LiberNT インストーラは、リモート デスクトップ接続からのインストールを許可しません。
+RVW OS インストーラは、リモート デスクトップ接続からのインストールを許可しません。
 .
 Language=Chinese
-LiberNT 安装程序不允许从远程桌面连接进行安装。
+RVW OS 安装程序不允许从远程桌面连接进行安装。
 .
 Language=Taiwanese
-LiberNT 安裝程式不允許從遠端桌面連線進行安裝。
+RVW OS 安裝程式不允許從遠端桌面連線進行安裝。
 .
+Language=Portuguese
+The ReactOS Installer does not permit installation from a Remote Desktop Connection.
+.
+Language=Spanish
+The ReactOS Installer does not permit installation from a Remote Desktop Connection.
+.
+
 
 MessageId=1654
 Severity=Success
@@ -22226,6 +28191,13 @@ Language=Chinese
 Language=Taiwanese
 此版本的 Windows 不支援您嘗試執行的應用程式。
 .
+Language=Portuguese
+The app that you are trying to run is not supported on this version of Windows.
+.
+Language=Spanish
+The app that you are trying to run is not supported on this version of Windows.
+.
+
 
 MessageId=1700
 Severity=Success
@@ -22252,6 +28224,13 @@ Language=Chinese
 Language=Taiwanese
 字串繫結無效。
 .
+Language=Portuguese
+The string binding is invalid.
+.
+Language=Spanish
+The string binding is invalid.
+.
+
 
 MessageId=1701
 Severity=Success
@@ -22278,6 +28257,13 @@ Language=Chinese
 Language=Taiwanese
 繫結控制代碼不是正確的類型。
 .
+Language=Portuguese
+The binding handle is not the correct type.
+.
+Language=Spanish
+The binding handle is not the correct type.
+.
+
 
 MessageId=1702
 Severity=Success
@@ -22304,6 +28290,13 @@ Language=Chinese
 Language=Taiwanese
 繫結控制代碼無效。
 .
+Language=Portuguese
+The binding handle is invalid.
+.
+Language=Spanish
+The binding handle is invalid.
+.
+
 
 MessageId=1703
 Severity=Success
@@ -22330,6 +28323,13 @@ Language=Chinese
 Language=Taiwanese
 不支援 RPC 通訊協定順序。
 .
+Language=Portuguese
+The RPC protocol sequence is not supported.
+.
+Language=Spanish
+The RPC protocol sequence is not supported.
+.
+
 
 MessageId=1704
 Severity=Success
@@ -22356,6 +28356,13 @@ RPC 协议序列无效。
 Language=Taiwanese
 RPC 通訊協定順序無效。
 .
+Language=Portuguese
+The RPC protocol sequence is invalid.
+.
+Language=Spanish
+The RPC protocol sequence is invalid.
+.
+
 
 MessageId=1705
 Severity=Success
@@ -22382,6 +28389,13 @@ Language=Chinese
 Language=Taiwanese
 字串通用唯一識別碼 (UUID) 無效。
 .
+Language=Portuguese
+The string universal unique identifier (UUID) is invalid.
+.
+Language=Spanish
+The string universal unique identifier (UUID) is invalid.
+.
+
 
 MessageId=1706
 Severity=Success
@@ -22408,6 +28422,13 @@ Language=Chinese
 Language=Taiwanese
 端點格式無效。
 .
+Language=Portuguese
+The endpoint format is invalid.
+.
+Language=Spanish
+The endpoint format is invalid.
+.
+
 
 MessageId=1707
 Severity=Success
@@ -22434,6 +28455,13 @@ Language=Chinese
 Language=Taiwanese
 網路位址無效。
 .
+Language=Portuguese
+The network address is invalid.
+.
+Language=Spanish
+The network address is invalid.
+.
+
 
 MessageId=1708
 Severity=Success
@@ -22460,6 +28488,13 @@ Language=Chinese
 Language=Taiwanese
 找不到端點。
 .
+Language=Portuguese
+No endpoint was found.
+.
+Language=Spanish
+No endpoint was found.
+.
+
 
 MessageId=1709
 Severity=Success
@@ -22486,6 +28521,13 @@ Language=Chinese
 Language=Taiwanese
 逾時值無效。
 .
+Language=Portuguese
+The timeout value is invalid.
+.
+Language=Spanish
+The timeout value is invalid.
+.
+
 
 MessageId=1710
 Severity=Success
@@ -22512,6 +28554,13 @@ Language=Chinese
 Language=Taiwanese
 找不到物件通用唯一識別碼 (UUID)。
 .
+Language=Portuguese
+The object universal unique identifier (UUID) was not found.
+.
+Language=Spanish
+The object universal unique identifier (UUID) was not found.
+.
+
 
 MessageId=1711
 Severity=Success
@@ -22538,6 +28587,13 @@ Language=Chinese
 Language=Taiwanese
 物件通用唯一識別碼 (UUID) 已經註冊。
 .
+Language=Portuguese
+The object universal unique identifier (UUID) has already been registered.
+.
+Language=Spanish
+The object universal unique identifier (UUID) has already been registered.
+.
+
 
 MessageId=1712
 Severity=Success
@@ -22564,6 +28620,13 @@ Language=Chinese
 Language=Taiwanese
 類型通用唯一識別碼 (UUID) 已經註冊。
 .
+Language=Portuguese
+The type universal unique identifier (UUID) has already been registered.
+.
+Language=Spanish
+The type universal unique identifier (UUID) has already been registered.
+.
+
 
 MessageId=1713
 Severity=Success
@@ -22590,6 +28653,13 @@ RPC 服务器已在侦听。
 Language=Taiwanese
 RPC 伺服器已經在接聽。
 .
+Language=Portuguese
+The RPC server is already listening.
+.
+Language=Spanish
+The RPC server is already listening.
+.
+
 
 MessageId=1714
 Severity=Success
@@ -22616,6 +28686,13 @@ Language=Chinese
 Language=Taiwanese
 沒有已註冊的通訊協定順序。
 .
+Language=Portuguese
+No protocol sequences have been registered.
+.
+Language=Spanish
+No protocol sequences have been registered.
+.
+
 
 MessageId=1715
 Severity=Success
@@ -22642,6 +28719,13 @@ RPC 服务器没有在侦听。
 Language=Taiwanese
 RPC 伺服器並未接聽。
 .
+Language=Portuguese
+The RPC server is not listening.
+.
+Language=Spanish
+The RPC server is not listening.
+.
+
 
 MessageId=1716
 Severity=Success
@@ -22668,6 +28752,13 @@ Language=Chinese
 Language=Taiwanese
 管理員類型不明。
 .
+Language=Portuguese
+The manager type is unknown.
+.
+Language=Spanish
+The manager type is unknown.
+.
+
 
 MessageId=1717
 Severity=Success
@@ -22694,6 +28785,13 @@ Language=Chinese
 Language=Taiwanese
 介面不明。
 .
+Language=Portuguese
+The interface is unknown.
+.
+Language=Spanish
+The interface is unknown.
+.
+
 
 MessageId=1718
 Severity=Success
@@ -22720,6 +28818,13 @@ Language=Chinese
 Language=Taiwanese
 沒有任何繫結。
 .
+Language=Portuguese
+There are no bindings.
+.
+Language=Spanish
+There are no bindings.
+.
+
 
 MessageId=1719
 Severity=Success
@@ -22746,6 +28851,13 @@ Language=Chinese
 Language=Taiwanese
 沒有任何通訊協定順序。
 .
+Language=Portuguese
+There are no protocol sequences.
+.
+Language=Spanish
+There are no protocol sequences.
+.
+
 
 MessageId=1720
 Severity=Success
@@ -22772,6 +28884,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立端點。
 .
+Language=Portuguese
+The endpoint cannot be created.
+.
+Language=Spanish
+The endpoint cannot be created.
+.
+
 
 MessageId=1721
 Severity=Success
@@ -22798,6 +28917,13 @@ Language=Chinese
 Language=Taiwanese
 沒有足夠的資源來完成這項作業。
 .
+Language=Portuguese
+Not enough resources are available to complete this operation.
+.
+Language=Spanish
+Not enough resources are available to complete this operation.
+.
+
 
 MessageId=1722
 Severity=Success
@@ -22824,6 +28950,13 @@ RPC 服务器不可用。
 Language=Taiwanese
 RPC 伺服器無法使用。
 .
+Language=Portuguese
+O servidor RPC não está disponível.
+.
+Language=Spanish
+El servidor RPC no está disponible.
+.
+
 
 MessageId=1723
 Severity=Success
@@ -22850,6 +28983,13 @@ RPC 服务器太忙，无法完成此操作。
 Language=Taiwanese
 RPC 伺服器太忙碌，無法完成這項作業。
 .
+Language=Portuguese
+The RPC server is too busy to complete this operation.
+.
+Language=Spanish
+The RPC server is too busy to complete this operation.
+.
+
 
 MessageId=1724
 Severity=Success
@@ -22876,6 +29016,13 @@ Language=Chinese
 Language=Taiwanese
 網路選項無效。
 .
+Language=Portuguese
+The network options are invalid.
+.
+Language=Spanish
+The network options are invalid.
+.
+
 
 MessageId=1725
 Severity=Success
@@ -22902,6 +29049,13 @@ Language=Chinese
 Language=Taiwanese
 這個執行緒上沒有使用中的遠端程序呼叫。
 .
+Language=Portuguese
+There are no remote procedure calls active on this thread.
+.
+Language=Spanish
+There are no remote procedure calls active on this thread.
+.
+
 
 MessageId=1726
 Severity=Success
@@ -22928,6 +29082,13 @@ Language=Chinese
 Language=Taiwanese
 遠端程序呼叫失敗。
 .
+Language=Portuguese
+The remote procedure call failed.
+.
+Language=Spanish
+The remote procedure call failed.
+.
+
 
 MessageId=1727
 Severity=Success
@@ -22954,6 +29115,13 @@ Language=Chinese
 Language=Taiwanese
 遠端程序呼叫失敗，並未執行。
 .
+Language=Portuguese
+The remote procedure call failed and did not execute.
+.
+Language=Spanish
+The remote procedure call failed and did not execute.
+.
+
 
 MessageId=1728
 Severity=Success
@@ -22980,6 +29148,13 @@ Language=Chinese
 Language=Taiwanese
 發生遠端程序呼叫 (RPC) 通訊協定錯誤。
 .
+Language=Portuguese
+A remote procedure call (RPC) protocol error occurred.
+.
+Language=Spanish
+A remote procedure call (RPC) protocol error occurred.
+.
+
 
 MessageId=1730
 Severity=Success
@@ -23006,6 +29181,13 @@ RPC 服务器不支持传输语法。
 Language=Taiwanese
 RPC 伺服器不支援傳送語法。
 .
+Language=Portuguese
+The transfer syntax is not supported by the RPC server.
+.
+Language=Spanish
+The transfer syntax is not supported by the RPC server.
+.
+
 
 MessageId=1732
 Severity=Success
@@ -23032,6 +29214,13 @@ Language=Chinese
 Language=Taiwanese
 不支援通用唯一識別碼 (UUID) 類型。
 .
+Language=Portuguese
+The universal unique identifier (UUID) type is not supported.
+.
+Language=Spanish
+The universal unique identifier (UUID) type is not supported.
+.
+
 
 MessageId=1733
 Severity=Success
@@ -23058,6 +29247,13 @@ Language=Chinese
 Language=Taiwanese
 標記無效。
 .
+Language=Portuguese
+The tag is invalid.
+.
+Language=Spanish
+The tag is invalid.
+.
+
 
 MessageId=1734
 Severity=Success
@@ -23084,6 +29280,13 @@ Language=Chinese
 Language=Taiwanese
 陣列界限無效。
 .
+Language=Portuguese
+The array bounds are invalid.
+.
+Language=Spanish
+The array bounds are invalid.
+.
+
 
 MessageId=1735
 Severity=Success
@@ -23110,6 +29313,13 @@ Language=Chinese
 Language=Taiwanese
 繫結未包含項目名稱。
 .
+Language=Portuguese
+The binding does not contain an entry name.
+.
+Language=Spanish
+The binding does not contain an entry name.
+.
+
 
 MessageId=1736
 Severity=Success
@@ -23136,6 +29346,13 @@ Language=Chinese
 Language=Taiwanese
 名稱語法無效。
 .
+Language=Portuguese
+The name syntax is invalid.
+.
+Language=Spanish
+The name syntax is invalid.
+.
+
 
 MessageId=1737
 Severity=Success
@@ -23162,6 +29379,13 @@ Language=Chinese
 Language=Taiwanese
 不支援名稱語法。
 .
+Language=Portuguese
+The name syntax is not supported.
+.
+Language=Spanish
+The name syntax is not supported.
+.
+
 
 MessageId=1739
 Severity=Success
@@ -23188,6 +29412,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可用來建構通用唯一識別碼 (UUID) 的網路位址。
 .
+Language=Portuguese
+No network address is available to use to construct a universal unique identifier (UUID).
+.
+Language=Spanish
+No network address is available to use to construct a universal unique identifier (UUID).
+.
+
 
 MessageId=1740
 Severity=Success
@@ -23214,6 +29445,13 @@ Language=Chinese
 Language=Taiwanese
 端點重複。
 .
+Language=Portuguese
+The endpoint is a duplicate.
+.
+Language=Spanish
+The endpoint is a duplicate.
+.
+
 
 MessageId=1741
 Severity=Success
@@ -23240,6 +29478,13 @@ Language=Chinese
 Language=Taiwanese
 驗證類型不明。
 .
+Language=Portuguese
+The authentication type is unknown.
+.
+Language=Spanish
+The authentication type is unknown.
+.
+
 
 MessageId=1742
 Severity=Success
@@ -23266,6 +29511,13 @@ Language=Chinese
 Language=Taiwanese
 最大呼叫數太小。
 .
+Language=Portuguese
+The maximum number of calls is too small.
+.
+Language=Spanish
+The maximum number of calls is too small.
+.
+
 
 MessageId=1743
 Severity=Success
@@ -23292,6 +29544,13 @@ Language=Chinese
 Language=Taiwanese
 字串太長。
 .
+Language=Portuguese
+The string is too long.
+.
+Language=Spanish
+The string is too long.
+.
+
 
 MessageId=1744
 Severity=Success
@@ -23318,6 +29577,13 @@ Language=Chinese
 Language=Taiwanese
 找不到 RPC 通訊協定順序。
 .
+Language=Portuguese
+The RPC protocol sequence was not found.
+.
+Language=Spanish
+The RPC protocol sequence was not found.
+.
+
 
 MessageId=1745
 Severity=Success
@@ -23344,6 +29610,13 @@ Language=Chinese
 Language=Taiwanese
 程序號碼超出範圍。
 .
+Language=Portuguese
+The procedure number is out of range.
+.
+Language=Spanish
+The procedure number is out of range.
+.
+
 
 MessageId=1746
 Severity=Success
@@ -23370,6 +29643,13 @@ Language=Chinese
 Language=Taiwanese
 繫結未包含任何驗證資訊。
 .
+Language=Portuguese
+The binding does not contain any authentication information.
+.
+Language=Spanish
+The binding does not contain any authentication information.
+.
+
 
 MessageId=1747
 Severity=Success
@@ -23396,6 +29676,13 @@ Language=Chinese
 Language=Taiwanese
 驗證服務不明。
 .
+Language=Portuguese
+The authentication service is unknown.
+.
+Language=Spanish
+The authentication service is unknown.
+.
+
 
 MessageId=1748
 Severity=Success
@@ -23422,6 +29709,13 @@ Language=Chinese
 Language=Taiwanese
 驗證層級不明。
 .
+Language=Portuguese
+The authentication level is unknown.
+.
+Language=Spanish
+The authentication level is unknown.
+.
+
 
 MessageId=1749
 Severity=Success
@@ -23448,6 +29742,13 @@ Language=Chinese
 Language=Taiwanese
 安全性內容無效。
 .
+Language=Portuguese
+The security context is invalid.
+.
+Language=Spanish
+The security context is invalid.
+.
+
 
 MessageId=1750
 Severity=Success
@@ -23474,6 +29775,13 @@ Language=Chinese
 Language=Taiwanese
 授權服務不明。
 .
+Language=Portuguese
+The authorization service is unknown.
+.
+Language=Spanish
+The authorization service is unknown.
+.
+
 
 MessageId=1751
 Severity=Success
@@ -23500,6 +29808,13 @@ Language=Chinese
 Language=Taiwanese
 項目無效。
 .
+Language=Portuguese
+The entry is invalid.
+.
+Language=Spanish
+The entry is invalid.
+.
+
 
 MessageId=1752
 Severity=Success
@@ -23526,6 +29841,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器端點無法執行此作業。
 .
+Language=Portuguese
+The server endpoint cannot perform the operation.
+.
+Language=Spanish
+The server endpoint cannot perform the operation.
+.
+
 
 MessageId=1753
 Severity=Success
@@ -23552,6 +29874,13 @@ Language=Chinese
 Language=Taiwanese
 端點對應器中沒有其他可用的端點。
 .
+Language=Portuguese
+There are no more endpoints available from the endpoint mapper.
+.
+Language=Spanish
+There are no more endpoints available from the endpoint mapper.
+.
+
 
 MessageId=1754
 Severity=Success
@@ -23578,6 +29907,13 @@ Language=Chinese
 Language=Taiwanese
 沒有匯出任何介面。
 .
+Language=Portuguese
+No interfaces have been exported.
+.
+Language=Spanish
+No interfaces have been exported.
+.
+
 
 MessageId=1755
 Severity=Success
@@ -23604,6 +29940,13 @@ Language=Chinese
 Language=Taiwanese
 項目名稱不完整。
 .
+Language=Portuguese
+The entry name is incomplete.
+.
+Language=Spanish
+The entry name is incomplete.
+.
+
 
 MessageId=1756
 Severity=Success
@@ -23630,6 +29973,13 @@ Language=Chinese
 Language=Taiwanese
 版本選項無效。
 .
+Language=Portuguese
+The version option is invalid.
+.
+Language=Spanish
+The version option is invalid.
+.
+
 
 MessageId=1757
 Severity=Success
@@ -23656,6 +30006,13 @@ Language=Chinese
 Language=Taiwanese
 沒有其他成員。
 .
+Language=Portuguese
+There are no more members.
+.
+Language=Spanish
+There are no more members.
+.
+
 
 MessageId=1758
 Severity=Success
@@ -23682,6 +30039,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可取消匯出的項目。
 .
+Language=Portuguese
+There is nothing to unexport.
+.
+Language=Spanish
+There is nothing to unexport.
+.
+
 
 MessageId=1759
 Severity=Success
@@ -23708,6 +30072,13 @@ Language=Chinese
 Language=Taiwanese
 找不到介面。
 .
+Language=Portuguese
+The interface was not found.
+.
+Language=Spanish
+The interface was not found.
+.
+
 
 MessageId=1760
 Severity=Success
@@ -23734,6 +30105,13 @@ Language=Chinese
 Language=Taiwanese
 項目已經存在。
 .
+Language=Portuguese
+The entry already exists.
+.
+Language=Spanish
+The entry already exists.
+.
+
 
 MessageId=1761
 Severity=Success
@@ -23760,6 +30138,13 @@ Language=Chinese
 Language=Taiwanese
 找不到項目。
 .
+Language=Portuguese
+The entry is not found.
+.
+Language=Spanish
+The entry is not found.
+.
+
 
 MessageId=1762
 Severity=Success
@@ -23786,6 +30171,13 @@ Language=Chinese
 Language=Taiwanese
 名稱服務無法使用。
 .
+Language=Portuguese
+The name service is unavailable.
+.
+Language=Spanish
+The name service is unavailable.
+.
+
 
 MessageId=1763
 Severity=Success
@@ -23812,6 +30204,13 @@ Language=Chinese
 Language=Taiwanese
 網路位址系列無效。
 .
+Language=Portuguese
+The network address family is invalid.
+.
+Language=Spanish
+The network address family is invalid.
+.
+
 
 MessageId=1764
 Severity=Success
@@ -23838,6 +30237,13 @@ Language=Chinese
 Language=Taiwanese
 不支援要求的作業。
 .
+Language=Portuguese
+The requested operation is not supported.
+.
+Language=Spanish
+The requested operation is not supported.
+.
+
 
 MessageId=1765
 Severity=Success
@@ -23864,6 +30270,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可用的安全性內容以允許模擬。
 .
+Language=Portuguese
+No security context is available to allow impersonation.
+.
+Language=Spanish
+No security context is available to allow impersonation.
+.
+
 
 MessageId=1766
 Severity=Success
@@ -23890,6 +30303,13 @@ Language=Chinese
 Language=Taiwanese
 遠端程序呼叫 (RPC) 發生內部錯誤。
 .
+Language=Portuguese
+An internal error occurred in a remote procedure call (RPC).
+.
+Language=Spanish
+An internal error occurred in a remote procedure call (RPC).
+.
+
 
 MessageId=1767
 Severity=Success
@@ -23916,6 +30336,13 @@ RPC 服务器尝试进行整数除以零。
 Language=Taiwanese
 RPC 伺服器嘗試執行整數除以零。
 .
+Language=Portuguese
+The RPC server attempted an integer division by zero.
+.
+Language=Spanish
+The RPC server attempted an integer division by zero.
+.
+
 
 MessageId=1768
 Severity=Success
@@ -23942,6 +30369,13 @@ RPC 服务器中发生寻址错误。
 Language=Taiwanese
 RPC 伺服器發生定址錯誤。
 .
+Language=Portuguese
+An addressing error occurred in the RPC server.
+.
+Language=Spanish
+An addressing error occurred in the RPC server.
+.
+
 
 MessageId=1769
 Severity=Success
@@ -23968,6 +30402,13 @@ RPC 服务器上的浮点操作导致除以零。
 Language=Taiwanese
 RPC 伺服器上的浮點運算造成除以零。
 .
+Language=Portuguese
+A floating-point operation at the RPC server caused a division by zero.
+.
+Language=Spanish
+A floating-point operation at the RPC server caused a division by zero.
+.
+
 
 MessageId=1770
 Severity=Success
@@ -23994,6 +30435,13 @@ RPC 服务器上发生浮点下溢。
 Language=Taiwanese
 RPC 伺服器發生浮點向下溢位。
 .
+Language=Portuguese
+A floating-point underflow occurred at the RPC server.
+.
+Language=Spanish
+A floating-point underflow occurred at the RPC server.
+.
+
 
 MessageId=1771
 Severity=Success
@@ -24020,6 +30468,13 @@ RPC 服务器上发生浮点溢出。
 Language=Taiwanese
 RPC 伺服器發生浮點溢位。
 .
+Language=Portuguese
+A floating-point overflow occurred at the RPC server.
+.
+Language=Spanish
+A floating-point overflow occurred at the RPC server.
+.
+
 
 MessageId=1772
 Severity=Success
@@ -24046,6 +30501,13 @@ Language=Chinese
 Language=Taiwanese
 可用於繫結自動控制代碼的 RPC 伺服器清單已用盡。
 .
+Language=Portuguese
+The list of RPC servers available for the binding of auto handles has been exhausted.
+.
+Language=Spanish
+The list of RPC servers available for the binding of auto handles has been exhausted.
+.
+
 
 MessageId=1773
 Severity=Success
@@ -24072,6 +30534,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟字元轉換表檔案。
 .
+Language=Portuguese
+Unable to open the character translation table file.
+.
+Language=Spanish
+Unable to open the character translation table file.
+.
+
 
 MessageId=1774
 Severity=Success
@@ -24098,6 +30567,13 @@ Language=Chinese
 Language=Taiwanese
 包含字元轉換表的檔案少於 512 個位元組。
 .
+Language=Portuguese
+The file containing the character translation table has fewer than 512 bytes.
+.
+Language=Spanish
+The file containing the character translation table has fewer than 512 bytes.
+.
+
 
 MessageId=1775
 Severity=Success
@@ -24124,6 +30600,13 @@ Language=Chinese
 Language=Taiwanese
 遠端程序呼叫期間，從用戶端傳遞了 Null 內容控制代碼至主機。
 .
+Language=Portuguese
+A null context handle was passed from the client to the host during a remote procedure call.
+.
+Language=Spanish
+A null context handle was passed from the client to the host during a remote procedure call.
+.
+
 
 MessageId=1777
 Severity=Success
@@ -24150,6 +30633,13 @@ Language=Chinese
 Language=Taiwanese
 在遠端程序呼叫期間，內容控制代碼已變更。
 .
+Language=Portuguese
+The context handle changed during a remote procedure call.
+.
+Language=Spanish
+The context handle changed during a remote procedure call.
+.
+
 
 MessageId=1778
 Severity=Success
@@ -24176,6 +30666,13 @@ Language=Chinese
 Language=Taiwanese
 傳遞給遠端程序呼叫的繫結控制代碼不相符。
 .
+Language=Portuguese
+The binding handles passed to a remote procedure call do not match.
+.
+Language=Spanish
+The binding handles passed to a remote procedure call do not match.
+.
+
 
 MessageId=1779
 Severity=Success
@@ -24202,6 +30699,13 @@ Language=Chinese
 Language=Taiwanese
 虛設常式無法取得遠端程序呼叫控制代碼。
 .
+Language=Portuguese
+The stub is unable to get the remote procedure call handle.
+.
+Language=Spanish
+The stub is unable to get the remote procedure call handle.
+.
+
 
 MessageId=1780
 Severity=Success
@@ -24228,6 +30732,13 @@ Language=Chinese
 Language=Taiwanese
 已將 Null 參考指標傳遞給虛設常式。
 .
+Language=Portuguese
+A null reference pointer was passed to the stub.
+.
+Language=Spanish
+A null reference pointer was passed to the stub.
+.
+
 
 MessageId=1781
 Severity=Success
@@ -24254,6 +30765,13 @@ Language=Chinese
 Language=Taiwanese
 列舉值超出範圍。
 .
+Language=Portuguese
+The enumeration value is out of range.
+.
+Language=Spanish
+The enumeration value is out of range.
+.
+
 
 MessageId=1782
 Severity=Success
@@ -24280,6 +30798,13 @@ Language=Chinese
 Language=Taiwanese
 位元組計數太小。
 .
+Language=Portuguese
+The byte count is too small.
+.
+Language=Spanish
+The byte count is too small.
+.
+
 
 MessageId=1783
 Severity=Success
@@ -24306,6 +30831,13 @@ Language=Chinese
 Language=Taiwanese
 虛設常式收到錯誤的資料。
 .
+Language=Portuguese
+The stub received bad data.
+.
+Language=Spanish
+The stub received bad data.
+.
+
 
 MessageId=1784
 Severity=Success
@@ -24332,6 +30864,13 @@ Language=Chinese
 Language=Taiwanese
 提供的使用者緩衝區對要求的作業無效。
 .
+Language=Portuguese
+The supplied user buffer is not valid for the requested operation.
+.
+Language=Spanish
+The supplied user buffer is not valid for the requested operation.
+.
+
 
 MessageId=1785
 Severity=Success
@@ -24358,6 +30897,13 @@ Language=Chinese
 Language=Taiwanese
 無法辨識磁碟媒體。它可能尚未格式化。
 .
+Language=Portuguese
+The disk media is not recognized. It may not be formatted.
+.
+Language=Spanish
+The disk media is not recognized. It may not be formatted.
+.
+
 
 MessageId=1786
 Severity=Success
@@ -24384,6 +30930,13 @@ Language=Chinese
 Language=Taiwanese
 工作站沒有信任秘密。
 .
+Language=Portuguese
+The workstation does not have a trust secret.
+.
+Language=Spanish
+The workstation does not have a trust secret.
+.
+
 
 MessageId=1787
 Severity=Success
@@ -24410,6 +30963,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器上的安全性資料庫沒有這個工作站信任關係的電腦帳戶。
 .
+Language=Portuguese
+The security database on the server does not have a computer account for this workstation trust relationship.
+.
+Language=Spanish
+The security database on the server does not have a computer account for this workstation trust relationship.
+.
+
 
 MessageId=1788
 Severity=Success
@@ -24436,6 +30996,13 @@ Language=Chinese
 Language=Taiwanese
 主要網域和受信任網域之間的信任關係失敗。
 .
+Language=Portuguese
+The trust relationship between the primary domain and the trusted domain failed.
+.
+Language=Spanish
+The trust relationship between the primary domain and the trusted domain failed.
+.
+
 
 MessageId=1789
 Severity=Success
@@ -24462,6 +31029,13 @@ Language=Chinese
 Language=Taiwanese
 此工作站和主要網域之間的信任關係失敗。
 .
+Language=Portuguese
+A relação de confiança entre esta estação de trabalho e o domínio principal falhou.
+.
+Language=Spanish
+Error en la relación de confianza entre esta estación de trabajo y el dominio principal.
+.
+
 
 MessageId=1790
 Severity=Success
@@ -24488,6 +31062,13 @@ Language=Chinese
 Language=Taiwanese
 網路登入失敗。
 .
+Language=Portuguese
+The network logon failed.
+.
+Language=Spanish
+The network logon failed.
+.
+
 
 MessageId=1791
 Severity=Success
@@ -24514,6 +31095,13 @@ Language=Chinese
 Language=Taiwanese
 這個執行緒的遠端程序呼叫已在進行中。
 .
+Language=Portuguese
+A remote procedure call is already in progress for this thread.
+.
+Language=Spanish
+A remote procedure call is already in progress for this thread.
+.
+
 
 MessageId=1792
 Severity=Success
@@ -24540,6 +31128,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試登入，但是網路登入服務尚未啟動。
 .
+Language=Portuguese
+An attempt was made to logon, but the network logon service was not started.
+.
+Language=Spanish
+An attempt was made to logon, but the network logon service was not started.
+.
+
 
 MessageId=1793
 Severity=Success
@@ -24566,6 +31161,13 @@ Language=Chinese
 Language=Taiwanese
 使用者帳戶已過期。
 .
+Language=Portuguese
+The user's account has expired.
+.
+Language=Spanish
+The user's account has expired.
+.
+
 
 MessageId=1794
 Severity=Success
@@ -24592,6 +31194,13 @@ Language=Chinese
 Language=Taiwanese
 重新導向器正在使用中，無法卸載。
 .
+Language=Portuguese
+The redirector is in use and cannot be unloaded.
+.
+Language=Spanish
+The redirector is in use and cannot be unloaded.
+.
+
 
 MessageId=1795
 Severity=Success
@@ -24618,6 +31227,13 @@ Language=Chinese
 Language=Taiwanese
 指定的印表機驅動程式已經安裝。
 .
+Language=Portuguese
+The specified printer driver is already installed.
+.
+Language=Spanish
+The specified printer driver is already installed.
+.
+
 
 MessageId=1796
 Severity=Success
@@ -24644,6 +31260,13 @@ Language=Chinese
 Language=Taiwanese
 指定的連接埠不明。
 .
+Language=Portuguese
+The specified port is unknown.
+.
+Language=Spanish
+The specified port is unknown.
+.
+
 
 MessageId=1797
 Severity=Success
@@ -24670,6 +31293,13 @@ Language=Chinese
 Language=Taiwanese
 印表機驅動程式不明。
 .
+Language=Portuguese
+The printer driver is unknown.
+.
+Language=Spanish
+The printer driver is unknown.
+.
+
 
 MessageId=1798
 Severity=Success
@@ -24696,6 +31326,13 @@ Language=Chinese
 Language=Taiwanese
 列印處理器不明。
 .
+Language=Portuguese
+The print processor is unknown.
+.
+Language=Spanish
+The print processor is unknown.
+.
+
 
 MessageId=1799
 Severity=Success
@@ -24722,6 +31359,13 @@ Language=Chinese
 Language=Taiwanese
 指定的分隔檔案無效。
 .
+Language=Portuguese
+The specified separator file is invalid.
+.
+Language=Spanish
+The specified separator file is invalid.
+.
+
 
 MessageId=1800
 Severity=Success
@@ -24748,6 +31392,13 @@ Language=Chinese
 Language=Taiwanese
 指定的優先權無效。
 .
+Language=Portuguese
+The specified priority is invalid.
+.
+Language=Spanish
+The specified priority is invalid.
+.
+
 
 MessageId=1801
 Severity=Success
@@ -24774,6 +31425,13 @@ Language=Chinese
 Language=Taiwanese
 印表機名稱無效。
 .
+Language=Portuguese
+The printer name is invalid.
+.
+Language=Spanish
+The printer name is invalid.
+.
+
 
 MessageId=1802
 Severity=Success
@@ -24800,6 +31458,13 @@ Language=Chinese
 Language=Taiwanese
 印表機已經存在。
 .
+Language=Portuguese
+The printer already exists.
+.
+Language=Spanish
+The printer already exists.
+.
+
 
 MessageId=1803
 Severity=Success
@@ -24826,6 +31491,13 @@ Language=Chinese
 Language=Taiwanese
 印表機命令無效。
 .
+Language=Portuguese
+The printer command is invalid.
+.
+Language=Spanish
+The printer command is invalid.
+.
+
 
 MessageId=1804
 Severity=Success
@@ -24852,6 +31524,13 @@ Language=Chinese
 Language=Taiwanese
 指定的資料類型無效。
 .
+Language=Portuguese
+The specified datatype is invalid.
+.
+Language=Spanish
+The specified datatype is invalid.
+.
+
 
 MessageId=1805
 Severity=Success
@@ -24878,6 +31557,13 @@ Language=Chinese
 Language=Taiwanese
 指定的環境無效。
 .
+Language=Portuguese
+The environment specified is invalid.
+.
+Language=Spanish
+The environment specified is invalid.
+.
+
 
 MessageId=1806
 Severity=Success
@@ -24904,6 +31590,13 @@ Language=Chinese
 Language=Taiwanese
 沒有其他的繫結。
 .
+Language=Portuguese
+There are no more bindings.
+.
+Language=Spanish
+There are no more bindings.
+.
+
 
 MessageId=1807
 Severity=Success
@@ -24930,6 +31623,13 @@ Language=Chinese
 Language=Taiwanese
 使用的帳戶是網域間信任帳戶。請使用您的全域使用者帳戶或本機使用者帳戶來存取此伺服器。
 .
+Language=Portuguese
+The account used is an interdomain trust account. Use your global user account or local user account to access this server.
+.
+Language=Spanish
+The account used is an interdomain trust account. Use your global user account or local user account to access this server.
+.
+
 
 MessageId=1808
 Severity=Success
@@ -24956,6 +31656,13 @@ Language=Chinese
 Language=Taiwanese
 使用的帳戶是電腦帳戶。請使用您的全域使用者帳戶或本機使用者帳戶來存取此伺服器。
 .
+Language=Portuguese
+The account used is a computer account. Use your global user account or local user account to access this server.
+.
+Language=Spanish
+The account used is a computer account. Use your global user account or local user account to access this server.
+.
+
 
 MessageId=1809
 Severity=Success
@@ -24982,6 +31689,13 @@ Language=Chinese
 Language=Taiwanese
 使用的帳戶是伺服器信任帳戶。請使用您的全域使用者帳戶或本機使用者帳戶來存取此伺服器。
 .
+Language=Portuguese
+The account used is a server trust account. Use your global user account or local user account to access this server.
+.
+Language=Spanish
+The account used is a server trust account. Use your global user account or local user account to access this server.
+.
+
 
 MessageId=1810
 Severity=Success
@@ -25008,6 +31722,13 @@ Language=Chinese
 Language=Taiwanese
 指定的網域名稱或安全性識別碼 (SID) 與該網域的信任資訊不一致。
 .
+Language=Portuguese
+The name or security ID (SID) of the domain specified is inconsistent with the trust information for that domain.
+.
+Language=Spanish
+The name or security ID (SID) of the domain specified is inconsistent with the trust information for that domain.
+.
+
 
 MessageId=1811
 Severity=Success
@@ -25034,6 +31755,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器正在使用中，無法卸載。
 .
+Language=Portuguese
+The server is in use and cannot be unloaded.
+.
+Language=Spanish
+The server is in use and cannot be unloaded.
+.
+
 
 MessageId=1812
 Severity=Success
@@ -25060,6 +31788,13 @@ Language=Chinese
 Language=Taiwanese
 指定的映像檔不包含資源區段。
 .
+Language=Portuguese
+The specified image file did not contain a resource section.
+.
+Language=Spanish
+The specified image file did not contain a resource section.
+.
+
 
 MessageId=1813
 Severity=Success
@@ -25086,6 +31821,13 @@ Language=Chinese
 Language=Taiwanese
 在映像檔中找不到指定的資源類型。
 .
+Language=Portuguese
+The specified resource type cannot be found in the image file.
+.
+Language=Spanish
+The specified resource type cannot be found in the image file.
+.
+
 
 MessageId=1814
 Severity=Success
@@ -25112,6 +31854,13 @@ Language=Chinese
 Language=Taiwanese
 在映像檔中找不到指定的資源名稱。
 .
+Language=Portuguese
+The specified resource name cannot be found in the image file.
+.
+Language=Spanish
+The specified resource name cannot be found in the image file.
+.
+
 
 MessageId=1815
 Severity=Success
@@ -25138,6 +31887,13 @@ Language=Chinese
 Language=Taiwanese
 在映像檔中找不到指定的資源語言 ID。
 .
+Language=Portuguese
+The specified resource language ID cannot be found in the image file.
+.
+Language=Spanish
+The specified resource language ID cannot be found in the image file.
+.
+
 
 MessageId=1816
 Severity=Success
@@ -25164,6 +31920,13 @@ Language=Chinese
 Language=Taiwanese
 配額不足，無法處理此命令。
 .
+Language=Portuguese
+Não há cota suficiente disponível para processar este comando.
+.
+Language=Spanish
+No hay cuota suficiente para procesar este comando.
+.
+
 
 MessageId=1817
 Severity=Success
@@ -25190,6 +31953,13 @@ Language=Chinese
 Language=Taiwanese
 沒有已登錄的介面。
 .
+Language=Portuguese
+No interfaces have been registered.
+.
+Language=Spanish
+No interfaces have been registered.
+.
+
 
 MessageId=1818
 Severity=Success
@@ -25216,6 +31986,13 @@ Language=Chinese
 Language=Taiwanese
 遠端程序呼叫已取消。
 .
+Language=Portuguese
+The remote procedure call was cancelled.
+.
+Language=Spanish
+The remote procedure call was cancelled.
+.
+
 
 MessageId=1819
 Severity=Success
@@ -25242,6 +32019,13 @@ Language=Chinese
 Language=Taiwanese
 繫結控制代碼不包含所有必要的資訊。
 .
+Language=Portuguese
+The binding handle does not contain all required information.
+.
+Language=Spanish
+The binding handle does not contain all required information.
+.
+
 
 MessageId=1820
 Severity=Success
@@ -25268,6 +32052,13 @@ Language=Chinese
 Language=Taiwanese
 遠端程序呼叫期間發生通訊失敗。
 .
+Language=Portuguese
+A communications failure occurred during a remote procedure call.
+.
+Language=Spanish
+A communications failure occurred during a remote procedure call.
+.
+
 
 MessageId=1821
 Severity=Success
@@ -25294,6 +32085,13 @@ Language=Chinese
 Language=Taiwanese
 不支援要求的驗證層級。
 .
+Language=Portuguese
+The requested authentication level is not supported.
+.
+Language=Spanish
+The requested authentication level is not supported.
+.
+
 
 MessageId=1822
 Severity=Success
@@ -25320,6 +32118,13 @@ Language=Chinese
 Language=Taiwanese
 沒有登錄主要名稱。
 .
+Language=Portuguese
+No principal name registered.
+.
+Language=Spanish
+No principal name registered.
+.
+
 
 MessageId=1823
 Severity=Success
@@ -25338,7 +32143,7 @@ Language=Romanian
 The error specified is not a valid Windows RPC error code.
 .
 Language=Japanese
-指定されたエラーは有効な LiberNT RPC エラーコードではありません。
+指定されたエラーは有効な RVW OS RPC エラーコードではありません。
 .
 Language=Chinese
 指定的错误不是有效的 Windows RPC 错误代码。
@@ -25346,6 +32151,13 @@ Language=Chinese
 Language=Taiwanese
 指定的錯誤不是有效的 Windows RPC 錯誤碼。
 .
+Language=Portuguese
+The error specified is not a valid Windows RPC error code.
+.
+Language=Spanish
+The error specified is not a valid Windows RPC error code.
+.
+
 
 MessageId=1824
 Severity=Success
@@ -25372,6 +32184,13 @@ Language=Chinese
 Language=Taiwanese
 已配置僅在這部電腦上有效的 UUID。
 .
+Language=Portuguese
+A UUID that is valid only on this computer has been allocated.
+.
+Language=Spanish
+A UUID that is valid only on this computer has been allocated.
+.
+
 
 MessageId=1825
 Severity=Success
@@ -25398,6 +32217,13 @@ Language=Chinese
 Language=Taiwanese
 發生安全性套件特有的錯誤。
 .
+Language=Portuguese
+A security package specific error occurred.
+.
+Language=Spanish
+A security package specific error occurred.
+.
+
 
 MessageId=1826
 Severity=Success
@@ -25424,6 +32250,13 @@ Language=Chinese
 Language=Taiwanese
 執行緒未取消。
 .
+Language=Portuguese
+Thread is not canceled.
+.
+Language=Spanish
+Thread is not canceled.
+.
+
 
 MessageId=1827
 Severity=Success
@@ -25450,6 +32283,13 @@ Language=Chinese
 Language=Taiwanese
 對編碼/解碼控制代碼的操作無效。
 .
+Language=Portuguese
+Invalid operation on the encoding/decoding handle.
+.
+Language=Spanish
+Invalid operation on the encoding/decoding handle.
+.
+
 
 MessageId=1828
 Severity=Success
@@ -25476,6 +32316,13 @@ Language=Chinese
 Language=Taiwanese
 序列化套件的版本不相容。
 .
+Language=Portuguese
+Incompatible version of the serializing package.
+.
+Language=Spanish
+Incompatible version of the serializing package.
+.
+
 
 MessageId=1829
 Severity=Success
@@ -25502,6 +32349,13 @@ RPC 存根的版本不兼容。
 Language=Taiwanese
 RPC 虛設常式的版本不相容。
 .
+Language=Portuguese
+Incompatible version of the RPC stub.
+.
+Language=Spanish
+Incompatible version of the RPC stub.
+.
+
 
 MessageId=1830
 Severity=Success
@@ -25528,6 +32382,13 @@ RPC 管道对象无效或已损坏。
 Language=Taiwanese
 RPC 管道物件無效或已損毀。
 .
+Language=Portuguese
+The RPC pipe object is invalid or corrupted.
+.
+Language=Spanish
+The RPC pipe object is invalid or corrupted.
+.
+
 
 MessageId=1831
 Severity=Success
@@ -25554,6 +32415,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試對 RPC 管道物件執行無效的操作。
 .
+Language=Portuguese
+An invalid operation was attempted on an RPC pipe object.
+.
+Language=Spanish
+An invalid operation was attempted on an RPC pipe object.
+.
+
 
 MessageId=1832
 Severity=Success
@@ -25580,6 +32448,13 @@ Language=Chinese
 Language=Taiwanese
 不支援的 RPC 管道版本。
 .
+Language=Portuguese
+Unsupported RPC pipe version.
+.
+Language=Spanish
+Unsupported RPC pipe version.
+.
+
 
 MessageId=1898
 Severity=Success
@@ -25606,6 +32481,13 @@ Language=Chinese
 Language=Taiwanese
 找不到群組成員。
 .
+Language=Portuguese
+The group member was not found.
+.
+Language=Spanish
+The group member was not found.
+.
+
 
 MessageId=1899
 Severity=Success
@@ -25632,6 +32514,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立端點對應程式資料庫項目。
 .
+Language=Portuguese
+The endpoint mapper database entry could not be created.
+.
+Language=Spanish
+The endpoint mapper database entry could not be created.
+.
+
 
 MessageId=1900
 Severity=Success
@@ -25658,6 +32547,13 @@ Language=Chinese
 Language=Taiwanese
 物件通用唯一識別碼 (UUID) 是 nil UUID。
 .
+Language=Portuguese
+The object universal unique identifier (UUID) is the nil UUID.
+.
+Language=Spanish
+The object universal unique identifier (UUID) is the nil UUID.
+.
+
 
 MessageId=1901
 Severity=Success
@@ -25684,6 +32580,13 @@ Language=Chinese
 Language=Taiwanese
 指定的時間無效。
 .
+Language=Portuguese
+The specified time is invalid.
+.
+Language=Spanish
+The specified time is invalid.
+.
+
 
 MessageId=1902
 Severity=Success
@@ -25710,6 +32613,13 @@ Language=Chinese
 Language=Taiwanese
 指定的表單名稱無效。
 .
+Language=Portuguese
+The specified form name is invalid.
+.
+Language=Spanish
+The specified form name is invalid.
+.
+
 
 MessageId=1903
 Severity=Success
@@ -25736,6 +32646,13 @@ Language=Chinese
 Language=Taiwanese
 指定的表單大小無效。
 .
+Language=Portuguese
+The specified form size is invalid.
+.
+Language=Spanish
+The specified form size is invalid.
+.
+
 
 MessageId=1904
 Severity=Success
@@ -25762,6 +32679,13 @@ Language=Chinese
 Language=Taiwanese
 指定的印表機控制代碼已在等候中
 .
+Language=Portuguese
+The specified printer handle is already being waited on
+.
+Language=Spanish
+The specified printer handle is already being waited on
+.
+
 
 MessageId=1905
 Severity=Success
@@ -25788,6 +32712,13 @@ Language=Chinese
 Language=Taiwanese
 指定的印表機已被刪除。
 .
+Language=Portuguese
+The specified printer has been deleted.
+.
+Language=Spanish
+The specified printer has been deleted.
+.
+
 
 MessageId=1906
 Severity=Success
@@ -25814,6 +32745,13 @@ Language=Chinese
 Language=Taiwanese
 印表機的狀態無效。
 .
+Language=Portuguese
+The state of the printer is invalid.
+.
+Language=Spanish
+The state of the printer is invalid.
+.
+
 
 MessageId=1907
 Severity=Success
@@ -25840,6 +32778,13 @@ Language=Chinese
 Language=Taiwanese
 在第一次登入之前，必須變更使用者的密碼。
 .
+Language=Portuguese
+The user's password must be changed before logging on the first time.
+.
+Language=Spanish
+The user's password must be changed before logging on the first time.
+.
+
 
 MessageId=1908
 Severity=Success
@@ -25866,6 +32811,13 @@ Language=Chinese
 Language=Taiwanese
 找不到這個網域的網域控制站。
 .
+Language=Portuguese
+Could not find the domain controller for this domain.
+.
+Language=Spanish
+Could not find the domain controller for this domain.
+.
+
 
 MessageId=1909
 Severity=Success
@@ -25892,6 +32844,13 @@ Language=Chinese
 Language=Taiwanese
 所參照的帳戶目前已鎖定，可能無法用來登入。
 .
+Language=Portuguese
+The referenced account is currently locked out and may not be used to log on.
+.
+Language=Spanish
+The referenced account is currently locked out and may not be used to log on.
+.
+
 
 MessageId=1910
 Severity=Success
@@ -25918,6 +32877,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的物件匯出程式。
 .
+Language=Portuguese
+The object exporter specified was not found.
+.
+Language=Spanish
+The object exporter specified was not found.
+.
+
 
 MessageId=1911
 Severity=Success
@@ -25944,6 +32910,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的物件。
 .
+Language=Portuguese
+The object specified was not found.
+.
+Language=Spanish
+The object specified was not found.
+.
+
 
 MessageId=1912
 Severity=Success
@@ -25970,6 +32943,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的物件解析程式集。
 .
+Language=Portuguese
+The object resolver set specified was not found.
+.
+Language=Spanish
+The object resolver set specified was not found.
+.
+
 
 MessageId=1913
 Severity=Success
@@ -25996,6 +32976,13 @@ Language=Chinese
 Language=Taiwanese
 要求緩衝區中仍有資料等待傳送。
 .
+Language=Portuguese
+Some data remains to be sent in the request buffer.
+.
+Language=Spanish
+Some data remains to be sent in the request buffer.
+.
+
 
 MessageId=1914
 Severity=Success
@@ -26022,6 +33009,13 @@ Language=Chinese
 Language=Taiwanese
 無效的非同步遠端程序呼叫控制代碼。
 .
+Language=Portuguese
+Invalid asynchronous remote procedure call handle.
+.
+Language=Spanish
+Invalid asynchronous remote procedure call handle.
+.
+
 
 MessageId=1915
 Severity=Success
@@ -26048,6 +33042,13 @@ Language=Chinese
 Language=Taiwanese
 這個操作的非同步 RPC 呼叫控制代碼無效。
 .
+Language=Portuguese
+Invalid asynchronous RPC call handle for this operation.
+.
+Language=Spanish
+Invalid asynchronous RPC call handle for this operation.
+.
+
 
 MessageId=1916
 Severity=Success
@@ -26074,6 +33075,13 @@ RPC 管道对象已被关闭。
 Language=Taiwanese
 RPC 管道物件已經關閉。
 .
+Language=Portuguese
+The RPC pipe object has already been closed.
+.
+Language=Spanish
+The RPC pipe object has already been closed.
+.
+
 
 MessageId=1917
 Severity=Success
@@ -26100,6 +33108,13 @@ Language=Chinese
 Language=Taiwanese
 在處理完所有管道之前，RPC 呼叫便已完成。
 .
+Language=Portuguese
+The RPC call completed before all pipes were processed.
+.
+Language=Spanish
+The RPC call completed before all pipes were processed.
+.
+
 
 MessageId=1918
 Severity=Success
@@ -26126,6 +33141,13 @@ RPC 管道中没有更多可用数据。
 Language=Taiwanese
 RPC 管道中沒有更多可用的資料。
 .
+Language=Portuguese
+No more data is available from the RPC pipe.
+.
+Language=Spanish
+No more data is available from the RPC pipe.
+.
+
 
 MessageId=1919
 Severity=Success
@@ -26152,6 +33174,13 @@ Language=Chinese
 Language=Taiwanese
 這部電腦沒有可用的站台名稱。
 .
+Language=Portuguese
+No site name is available for this machine.
+.
+Language=Spanish
+No site name is available for this machine.
+.
+
 
 MessageId=1920
 Severity=Success
@@ -26178,6 +33207,13 @@ Language=Chinese
 Language=Taiwanese
 系統無法存取這個檔案。
 .
+Language=Portuguese
+The file cannot be accessed by the system.
+.
+Language=Spanish
+The file cannot be accessed by the system.
+.
+
 
 MessageId=1921
 Severity=Success
@@ -26204,6 +33240,13 @@ Language=Chinese
 Language=Taiwanese
 系統無法解析這個檔案的名稱。
 .
+Language=Portuguese
+The name of the file cannot be resolved by the system.
+.
+Language=Spanish
+The name of the file cannot be resolved by the system.
+.
+
 
 MessageId=1922
 Severity=Success
@@ -26230,6 +33273,13 @@ Language=Chinese
 Language=Taiwanese
 該項目不是預期的類型。
 .
+Language=Portuguese
+The entry is not of the expected type.
+.
+Language=Spanish
+The entry is not of the expected type.
+.
+
 
 MessageId=1923
 Severity=Success
@@ -26256,6 +33306,13 @@ Language=Chinese
 Language=Taiwanese
 並非所有的物件 UUID 都可以匯出到指定的項目。
 .
+Language=Portuguese
+Not all object UUIDs could be exported to the specified entry.
+.
+Language=Spanish
+Not all object UUIDs could be exported to the specified entry.
+.
+
 
 MessageId=1924
 Severity=Success
@@ -26282,6 +33339,13 @@ Language=Chinese
 Language=Taiwanese
 介面無法匯出到指定的項目。
 .
+Language=Portuguese
+Interface could not be exported to the specified entry.
+.
+Language=Spanish
+Interface could not be exported to the specified entry.
+.
+
 
 MessageId=1925
 Severity=Success
@@ -26308,6 +33372,13 @@ Language=Chinese
 Language=Taiwanese
 無法新增指定的設定檔項目。
 .
+Language=Portuguese
+The specified profile entry could not be added.
+.
+Language=Spanish
+The specified profile entry could not be added.
+.
+
 
 MessageId=1926
 Severity=Success
@@ -26334,6 +33405,13 @@ Language=Chinese
 Language=Taiwanese
 無法新增指定的設定檔元素。
 .
+Language=Portuguese
+The specified profile element could not be added.
+.
+Language=Spanish
+The specified profile element could not be added.
+.
+
 
 MessageId=1927
 Severity=Success
@@ -26360,6 +33438,13 @@ Language=Chinese
 Language=Taiwanese
 無法移除指定的設定檔元素。
 .
+Language=Portuguese
+The specified profile element could not be removed.
+.
+Language=Spanish
+The specified profile element could not be removed.
+.
+
 
 MessageId=1928
 Severity=Success
@@ -26386,6 +33471,13 @@ Language=Chinese
 Language=Taiwanese
 無法新增群組元素。
 .
+Language=Portuguese
+The group element could not be added.
+.
+Language=Spanish
+The group element could not be added.
+.
+
 
 MessageId=1929
 Severity=Success
@@ -26412,6 +33504,13 @@ Language=Chinese
 Language=Taiwanese
 無法移除群組元素。
 .
+Language=Portuguese
+The group element could not be removed.
+.
+Language=Spanish
+The group element could not be removed.
+.
+
 
 MessageId=1930
 Severity=Success
@@ -26438,6 +33537,13 @@ Language=Chinese
 Language=Taiwanese
 印表機驅動程式與您電腦上所啟用封鎖 NT 4.0 驅動程式的原則不相容。
 .
+Language=Portuguese
+The printer driver is not compatible with a policy enabled on your computer that blocks NT 4.0 drivers.
+.
+Language=Spanish
+The printer driver is not compatible with a policy enabled on your computer that blocks NT 4.0 drivers.
+.
+
 
 MessageId=1931
 Severity=Success
@@ -26464,6 +33570,13 @@ Language=Chinese
 Language=Taiwanese
 內容已過期，無法再使用。
 .
+Language=Portuguese
+The context has expired and can no longer be used.
+.
+Language=Spanish
+The context has expired and can no longer be used.
+.
+
 
 MessageId=1932
 Severity=Success
@@ -26490,6 +33603,13 @@ Language=Chinese
 Language=Taiwanese
 已超過目前使用者的委派信任建立配額。
 .
+Language=Portuguese
+The current user's delegated trust creation quota has been exceeded.
+.
+Language=Spanish
+The current user's delegated trust creation quota has been exceeded.
+.
+
 
 MessageId=1933
 Severity=Success
@@ -26516,6 +33636,13 @@ Language=Chinese
 Language=Taiwanese
 已超過委派信任建立總配額。
 .
+Language=Portuguese
+The total delegated trust creation quota has been exceeded.
+.
+Language=Spanish
+The total delegated trust creation quota has been exceeded.
+.
+
 
 MessageId=1934
 Severity=Success
@@ -26542,6 +33669,13 @@ Language=Chinese
 Language=Taiwanese
 已超過目前使用者的委派信任刪除配額。
 .
+Language=Portuguese
+The current user's delegated trust deletion quota has been exceeded.
+.
+Language=Spanish
+The current user's delegated trust deletion quota has been exceeded.
+.
+
 
 MessageId=2000
 Severity=Success
@@ -26568,6 +33702,13 @@ Language=Chinese
 Language=Taiwanese
 像素格式無效。
 .
+Language=Portuguese
+The pixel format is invalid.
+.
+Language=Spanish
+The pixel format is invalid.
+.
+
 
 MessageId=2001
 Severity=Success
@@ -26594,6 +33735,13 @@ Language=Chinese
 Language=Taiwanese
 指定的驅動程式無效。
 .
+Language=Portuguese
+The specified driver is invalid.
+.
+Language=Spanish
+The specified driver is invalid.
+.
+
 
 MessageId=2002
 Severity=Success
@@ -26620,6 +33768,13 @@ Language=Chinese
 Language=Taiwanese
 視窗樣式或類別屬性對於這個操作無效。
 .
+Language=Portuguese
+The window style or class attribute is invalid for this operation.
+.
+Language=Spanish
+The window style or class attribute is invalid for this operation.
+.
+
 
 MessageId=2003
 Severity=Success
@@ -26646,6 +33801,13 @@ Language=Chinese
 Language=Taiwanese
 不支援所要求的中繼檔操作。
 .
+Language=Portuguese
+The requested metafile operation is not supported.
+.
+Language=Spanish
+The requested metafile operation is not supported.
+.
+
 
 MessageId=2004
 Severity=Success
@@ -26672,6 +33834,13 @@ Language=Chinese
 Language=Taiwanese
 不支援所要求的轉換操作。
 .
+Language=Portuguese
+The requested transformation operation is not supported.
+.
+Language=Spanish
+The requested transformation operation is not supported.
+.
+
 
 MessageId=2005
 Severity=Success
@@ -26698,6 +33867,13 @@ Language=Chinese
 Language=Taiwanese
 不支援所要求的裁剪操作。
 .
+Language=Portuguese
+The requested clipping operation is not supported.
+.
+Language=Spanish
+The requested clipping operation is not supported.
+.
+
 
 MessageId=2010
 Severity=Success
@@ -26724,6 +33900,13 @@ Language=Chinese
 Language=Taiwanese
 指定的色彩管理模組無效。
 .
+Language=Portuguese
+The specified color management module is invalid.
+.
+Language=Spanish
+The specified color management module is invalid.
+.
+
 
 MessageId=2011
 Severity=Success
@@ -26750,6 +33933,13 @@ Language=Chinese
 Language=Taiwanese
 指定的色彩設定檔無效。
 .
+Language=Portuguese
+The specified color profile is invalid.
+.
+Language=Spanish
+The specified color profile is invalid.
+.
+
 
 MessageId=2012
 Severity=Success
@@ -26776,6 +33966,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的標記。
 .
+Language=Portuguese
+The specified tag was not found.
+.
+Language=Spanish
+The specified tag was not found.
+.
+
 
 MessageId=2013
 Severity=Success
@@ -26802,6 +33999,13 @@ Language=Chinese
 Language=Taiwanese
 缺少必要的標記。
 .
+Language=Portuguese
+A required tag is not present.
+.
+Language=Spanish
+A required tag is not present.
+.
+
 
 MessageId=2014
 Severity=Success
@@ -26828,6 +34032,13 @@ Language=Chinese
 Language=Taiwanese
 指定的標記已經存在。
 .
+Language=Portuguese
+The specified tag is already present.
+.
+Language=Spanish
+The specified tag is already present.
+.
+
 
 MessageId=2015
 Severity=Success
@@ -26854,6 +34065,13 @@ Language=Chinese
 Language=Taiwanese
 指定的色彩設定檔未與任何裝置關聯。
 .
+Language=Portuguese
+The specified color profile is not associated with any device.
+.
+Language=Spanish
+The specified color profile is not associated with any device.
+.
+
 
 MessageId=2016
 Severity=Success
@@ -26880,6 +34098,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的色彩設定檔。
 .
+Language=Portuguese
+The specified color profile was not found.
+.
+Language=Spanish
+The specified color profile was not found.
+.
+
 
 MessageId=2017
 Severity=Success
@@ -26906,6 +34131,13 @@ Language=Chinese
 Language=Taiwanese
 指定的色彩空間無效。
 .
+Language=Portuguese
+The specified color space is invalid.
+.
+Language=Spanish
+The specified color space is invalid.
+.
+
 
 MessageId=2018
 Severity=Success
@@ -26932,6 +34164,13 @@ Language=Chinese
 Language=Taiwanese
 未啟用影像色彩管理。
 .
+Language=Portuguese
+Image Color Management is not enabled.
+.
+Language=Spanish
+Image Color Management is not enabled.
+.
+
 
 MessageId=2019
 Severity=Success
@@ -26958,6 +34197,13 @@ Language=Chinese
 Language=Taiwanese
 刪除色彩轉換時發生錯誤。
 .
+Language=Portuguese
+There was an error while deleting the color transform.
+.
+Language=Spanish
+There was an error while deleting the color transform.
+.
+
 
 MessageId=2020
 Severity=Success
@@ -26984,6 +34230,13 @@ Language=Chinese
 Language=Taiwanese
 指定的色彩轉換無效。
 .
+Language=Portuguese
+The specified color transform is invalid.
+.
+Language=Spanish
+The specified color transform is invalid.
+.
+
 
 MessageId=2021
 Severity=Success
@@ -27010,6 +34263,13 @@ Language=Chinese
 Language=Taiwanese
 指定的轉換與點陣圖的色彩空間不相符。
 .
+Language=Portuguese
+The specified transform does not match the bitmap's color space.
+.
+Language=Spanish
+The specified transform does not match the bitmap's color space.
+.
+
 
 MessageId=2022
 Severity=Success
@@ -27036,6 +34296,13 @@ Language=Chinese
 Language=Taiwanese
 設定檔中沒有指定的具名色彩索引。
 .
+Language=Portuguese
+The specified named color index is not present in the profile.
+.
+Language=Spanish
+The specified named color index is not present in the profile.
+.
+
 
 MessageId=2108
 Severity=Success
@@ -27062,6 +34329,13 @@ Language=Chinese
 Language=Taiwanese
 已成功建立網路連線，但必須提示使用者輸入不同於最初指定密碼的密碼。
 .
+Language=Portuguese
+The network connection was made successfully, but the user had to be prompted for a password other than the one originally specified.
+.
+Language=Spanish
+The network connection was made successfully, but the user had to be prompted for a password other than the one originally specified.
+.
+
 
 MessageId=2109
 Severity=Success
@@ -27088,6 +34362,13 @@ Language=Chinese
 Language=Taiwanese
 已使用預設認證成功建立網路連線。
 .
+Language=Portuguese
+The network connection was made successfully using default credentials.
+.
+Language=Spanish
+The network connection was made successfully using default credentials.
+.
+
 
 MessageId=2202
 Severity=Success
@@ -27114,6 +34395,13 @@ Language=Chinese
 Language=Taiwanese
 指定的使用者名稱無效。
 .
+Language=Portuguese
+The specified username is invalid.
+.
+Language=Spanish
+The specified username is invalid.
+.
+
 
 MessageId=2250
 Severity=Success
@@ -27140,6 +34428,13 @@ Language=Chinese
 Language=Taiwanese
 此網路連線不存在。
 .
+Language=Portuguese
+Esta conexão de rede não existe.
+.
+Language=Spanish
+Esta conexión de red no existe.
+.
+
 
 MessageId=2401
 Severity=Success
@@ -27166,6 +34461,13 @@ Language=Chinese
 Language=Taiwanese
 此網路連線有開啟的檔案或擱置中的要求。
 .
+Language=Portuguese
+Há arquivos abertos na conexão.
+.
+Language=Spanish
+Hay archivos abiertos en la conexión.
+.
+
 
 MessageId=2402
 Severity=Success
@@ -27192,6 +34494,13 @@ Language=Chinese
 Language=Taiwanese
 仍然存在使用中的連線。
 .
+Language=Portuguese
+Active connections still exist.
+.
+Language=Spanish
+Active connections still exist.
+.
+
 
 MessageId=2404
 Severity=Success
@@ -27218,6 +34527,13 @@ Language=Chinese
 Language=Taiwanese
 裝置正由使用中的處理程序使用，無法中斷連線。
 .
+Language=Portuguese
+O dispositivo está sendo usado por um processo ativo e não pode ser desconectado.
+.
+Language=Spanish
+Un proceso activo está usando el dispositivo y no se puede desconectar.
+.
+
 
 MessageId=3000
 Severity=Success
@@ -27244,6 +34560,13 @@ Language=Chinese
 Language=Taiwanese
 指定的列印監視器不明。
 .
+Language=Portuguese
+The specified print monitor is unknown.
+.
+Language=Spanish
+The specified print monitor is unknown.
+.
+
 
 MessageId=3001
 Severity=Success
@@ -27270,6 +34593,13 @@ Language=Chinese
 Language=Taiwanese
 指定的印表機驅動程式目前正在使用中。
 .
+Language=Portuguese
+The specified printer driver is currently in use.
+.
+Language=Spanish
+The specified printer driver is currently in use.
+.
+
 
 MessageId=3002
 Severity=Success
@@ -27296,6 +34626,13 @@ Language=Chinese
 Language=Taiwanese
 找不到多工緩衝處理檔案。
 .
+Language=Portuguese
+The spool file was not found.
+.
+Language=Spanish
+The spool file was not found.
+.
+
 
 MessageId=3003
 Severity=Success
@@ -27322,6 +34659,13 @@ Language=Chinese
 Language=Taiwanese
 尚未發出 StartDocPrinter 呼叫。
 .
+Language=Portuguese
+A StartDocPrinter call was not issued.
+.
+Language=Spanish
+A StartDocPrinter call was not issued.
+.
+
 
 MessageId=3004
 Severity=Success
@@ -27348,6 +34692,13 @@ Language=Chinese
 Language=Taiwanese
 尚未發出 AddJob 呼叫。
 .
+Language=Portuguese
+An AddJob call was not issued.
+.
+Language=Spanish
+An AddJob call was not issued.
+.
+
 
 MessageId=3005
 Severity=Success
@@ -27374,6 +34725,13 @@ Language=Chinese
 Language=Taiwanese
 已經安裝指定的列印處理器。
 .
+Language=Portuguese
+The specified print processor has already been installed.
+.
+Language=Spanish
+The specified print processor has already been installed.
+.
+
 
 MessageId=3006
 Severity=Success
@@ -27400,6 +34758,13 @@ Language=Chinese
 Language=Taiwanese
 已經安裝指定的列印監視器。
 .
+Language=Portuguese
+The specified print monitor has already been installed.
+.
+Language=Spanish
+The specified print monitor has already been installed.
+.
+
 
 MessageId=3007
 Severity=Success
@@ -27426,6 +34791,13 @@ Language=Chinese
 Language=Taiwanese
 指定的列印監視器沒有必要的功能。
 .
+Language=Portuguese
+The specified print monitor does not have the required functions.
+.
+Language=Spanish
+The specified print monitor does not have the required functions.
+.
+
 
 MessageId=3008
 Severity=Success
@@ -27452,6 +34824,13 @@ Language=Chinese
 Language=Taiwanese
 指定的列印監視器正在使用中。
 .
+Language=Portuguese
+The specified print monitor is currently in use.
+.
+Language=Spanish
+The specified print monitor is currently in use.
+.
+
 
 MessageId=3009
 Severity=Success
@@ -27478,6 +34857,13 @@ Language=Chinese
 Language=Taiwanese
 印表機佇列中有工作時，不允許執行要求的操作。
 .
+Language=Portuguese
+The requested operation is not allowed when there are jobs queued to the printer.
+.
+Language=Spanish
+The requested operation is not allowed when there are jobs queued to the printer.
+.
+
 
 MessageId=3010
 Severity=Success
@@ -27504,6 +34890,13 @@ Language=Chinese
 Language=Taiwanese
 要求的操作成功。系統重新啟動後，變更才會生效。
 .
+Language=Portuguese
+A operação foi bem-sucedida. As alterações só terão efeito depois que o sistema for reiniciado.
+.
+Language=Spanish
+La operación se completó correctamente. Los cambios se aplicarán después de reiniciar el sistema.
+.
+
 
 MessageId=3011
 Severity=Success
@@ -27530,6 +34923,13 @@ Language=Chinese
 Language=Taiwanese
 要求的操作成功。服務重新啟動後，變更才會生效。
 .
+Language=Portuguese
+The requested operation is successful. Changes will not be effective until the service is restarted.
+.
+Language=Spanish
+The requested operation is successful. Changes will not be effective until the service is restarted.
+.
+
 
 MessageId=3012
 Severity=Success
@@ -27556,6 +34956,13 @@ Language=Chinese
 Language=Taiwanese
 找不到印表機。
 .
+Language=Portuguese
+No printers were found.
+.
+Language=Spanish
+No printers were found.
+.
+
 
 MessageId=3013
 Severity=Success
@@ -27582,6 +34989,13 @@ Language=Chinese
 Language=Taiwanese
 已知印表機驅動程式不可靠。
 .
+Language=Portuguese
+The printer driver is known to be unreliable.
+.
+Language=Spanish
+The printer driver is known to be unreliable.
+.
+
 
 MessageId=3014
 Severity=Success
@@ -27608,6 +35022,13 @@ Language=Chinese
 Language=Taiwanese
 已知印表機驅動程式會損害系統。
 .
+Language=Portuguese
+The printer driver is known to harm the system.
+.
+Language=Spanish
+The printer driver is known to harm the system.
+.
+
 
 MessageId=3100
 Severity=Success
@@ -27634,6 +35055,13 @@ XML 包含对未定义实体的实体引用。
 Language=Taiwanese
 XML 包含未定義實體的實體參考。
 .
+Language=Portuguese
+The XML contains an entity reference to an undefined entity.
+.
+Language=Spanish
+The XML contains an entity reference to an undefined entity.
+.
+
 
 MessageId=3101
 Severity=Success
@@ -27660,6 +35088,13 @@ XML 包含格式不正确的实体引用。
 Language=Taiwanese
 XML 包含格式錯誤的實體參考。
 .
+Language=Portuguese
+The XML contains a malformed entity reference.
+.
+Language=Spanish
+The XML contains a malformed entity reference.
+.
+
 
 MessageId=3102
 Severity=Success
@@ -27687,6 +35122,13 @@ XML 包含 XML 中不允许的字符。
 Language=Taiwanese
 XML 包含 XML 不允許的字元。
 .
+Language=Portuguese
+The XML contains a character which is not permitted in XML.
+.
+Language=Spanish
+The XML contains a character which is not permitted in XML.
+.
+
 
 MessageId=3200
 Severity=Success
@@ -27713,6 +35155,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單在 (%1:%2,%3) 包含外部 Proxy Stub %1 的重複定義
 .
+Language=Portuguese
+The manifest contained a duplicate definition for external proxy stub %1 at (%1:%2,%3)
+.
+Language=Spanish
+The manifest contained a duplicate definition for external proxy stub %1 at (%1:%2,%3)
+.
+
 
 MessageId=3201
 Severity=Success
@@ -27739,6 +35188,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單已經包含 %4 的參考 - 在 (%1:%2,%3) 找到第二個參考
 .
+Language=Portuguese
+The manifest already contains a reference to %4 - a second reference was found at (%1:%2,%3)
+.
+Language=Spanish
+The manifest already contains a reference to %4 - a second reference was found at (%1:%2,%3)
+.
+
 
 MessageId=3202
 Severity=Success
@@ -27765,6 +35221,13 @@ Language=Chinese
 Language=Taiwanese
 位於 (%1:%2,%3) 的組件參考無效。
 .
+Language=Portuguese
+The assembly reference at (%1:%2,%3) is invalid.
+.
+Language=Spanish
+The assembly reference at (%1:%2,%3) is invalid.
+.
+
 
 MessageId=3203
 Severity=Success
@@ -27791,6 +35254,13 @@ Language=Chinese
 Language=Taiwanese
 位於 (%1:%2,%3) 的組件定義無效。
 .
+Language=Portuguese
+The assembly definition at (%1:%2,%3) is invalid.
+.
+Language=Spanish
+The assembly definition at (%1:%2,%3) is invalid.
+.
+
 
 MessageId=3204
 Severity=Success
@@ -27817,6 +35287,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單已經包含視窗類別 %4，在 (%1:%2,%3) 找到第二個宣告
 .
+Language=Portuguese
+The manifest already contained the window class %4, found a second declaration at (%1:%2,%3)
+.
+Language=Spanish
+The manifest already contained the window class %4, found a second declaration at (%1:%2,%3)
+.
+
 
 MessageId=3205
 Severity=Success
@@ -27843,6 +35320,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單已經宣告 progId %4，在 (%1:%2,%3) 找到第二個宣告
 .
+Language=Portuguese
+The manifest already declared the progId %4, found a second declaration at (%1:%2,%3)
+.
+Language=Spanish
+The manifest already declared the progId %4, found a second declaration at (%1:%2,%3)
+.
+
 
 MessageId=3206
 Severity=Success
@@ -27869,6 +35353,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單中只能有一個 noInherit 標記，在 (%1:%2,%3) 找到第二個標記
 .
+Language=Portuguese
+Only one noInherit tag may be present in a manifest, found a second tag at (%1:%2,%3)
+.
+Language=Spanish
+Only one noInherit tag may be present in a manifest, found a second tag at (%1:%2,%3)
+.
+
 
 MessageId=3207
 Severity=Success
@@ -27895,6 +35386,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單中只能有一個 noInheritable 標記，在 (%1:%2,%3) 找到第二個標記
 .
+Language=Portuguese
+Only one noInheritable tag may be present in a manifest, found a second tag at (%1:%2,%3)
+.
+Language=Spanish
+Only one noInheritable tag may be present in a manifest, found a second tag at (%1:%2,%3)
+.
+
 
 MessageId=3208
 Severity=Success
@@ -27921,6 +35419,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單在 (%1:%2,%3) 包含 COM 類別 %4 的重複宣告
 .
+Language=Portuguese
+The manifest contained a duplicate declaration of COM class %4 at (%1:%2,%3)
+.
+Language=Spanish
+The manifest contained a duplicate declaration of COM class %4 at (%1:%2,%3)
+.
+
 
 MessageId=3209
 Severity=Success
@@ -27947,6 +35452,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單已經宣告檔案 %4，在 (%1:%2,%3) 找到第二個定義
 .
+Language=Portuguese
+The manifest already declared the file %4, a second definition was found at (%1:%2,%3)
+.
+Language=Spanish
+The manifest already declared the file %4, a second definition was found at (%1:%2,%3)
+.
+
 
 MessageId=3210
 Severity=Success
@@ -27973,6 +35485,13 @@ CLR 代理项 %1 已定义，位于 (%1:%2,%3) 的第二个定义无效。
 Language=Taiwanese
 CLR 代理 %1 已經定義，位於 (%1:%2,%3) 的第二個定義無效。
 .
+Language=Portuguese
+CLR surrogate %1 was already defined, second definition at (%1:%2,%3) is invalid.
+.
+Language=Spanish
+CLR surrogate %1 was already defined, second definition at (%1:%2,%3) is invalid.
+.
+
 
 MessageId=3211
 Severity=Success
@@ -27999,6 +35518,13 @@ Language=Chinese
 Language=Taiwanese
 類型程式庫 %1 已經定義，位於 (%1:%2,%3) 的第二個定義無效。
 .
+Language=Portuguese
+Type library %1 was already defined, second definition at (%1:%2,%3) is invalid.
+.
+Language=Spanish
+Type library %1 was already defined, second definition at (%1:%2,%3) is invalid.
+.
+
 
 MessageId=3212
 Severity=Success
@@ -28025,6 +35551,13 @@ Language=Chinese
 Language=Taiwanese
 Proxy Stub 定義 %1 已經定義，位於 (%1:%2,%3) 的第二個定義無效。
 .
+Language=Portuguese
+Proxy stub definition %1 was already defined, second definition at (%1:%2,%3) is invalid.
+.
+Language=Spanish
+Proxy stub definition %1 was already defined, second definition at (%1:%2,%3) is invalid.
+.
+
 
 MessageId=3213
 Severity=Success
@@ -28051,6 +35584,13 @@ Language=Chinese
 Language=Taiwanese
 類別易記名稱 %4 已經使用，在 (%1:%2,%3) 找到的第二個定義無效。
 .
+Language=Portuguese
+Category friendly name %4 was already used, second definition was found at (%1:%2,%3) is invalid.
+.
+Language=Spanish
+Category friendly name %4 was already used, second definition was found at (%1:%2,%3) is invalid.
+.
+
 
 MessageId=3214
 Severity=Success
@@ -28077,6 +35617,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單中只能有一個最上層 assemblyIdentity 標記。在 (%1:%2,%3) 找到識別為 %4 的第二個標記
 .
+Language=Portuguese
+Only one top-level assemblyIdentity tag may be present in a manifest. A second tag with identity %4 was found at (%1:%2,%3)
+.
+Language=Spanish
+Only one top-level assemblyIdentity tag may be present in a manifest. A second tag with identity %4 was found at (%1:%2,%3)
+.
+
 
 MessageId=3215
 Severity=Success
@@ -28103,6 +35650,13 @@ Language=Chinese
 Language=Taiwanese
 在 (%1:%2,%3) 找到的資訊清單根項目不是預期的項目，或版本不正確。
 .
+Language=Portuguese
+The root element for a manifest found at (%1:%2,%3) was not expected or was of the wrong version.
+.
+Language=Spanish
+The root element for a manifest found at (%1:%2,%3) was not expected or was of the wrong version.
+.
+
 
 MessageId=3216
 Severity=Success
@@ -28129,6 +35683,13 @@ Language=Chinese
 Language=Taiwanese
 根據資訊清單結構描述，在 (%1:%2,%3) 找到的項目不是預期的項目。
 .
+Language=Portuguese
+The element found at (%1:%2,%3) was not expected according to the manifest schema.
+.
+Language=Spanish
+The element found at (%1:%2,%3) was not expected according to the manifest schema.
+.
+
 
 MessageId=3217
 Severity=Success
@@ -28155,6 +35716,13 @@ Language=Chinese
 Language=Taiwanese
 在 (%1:%2,%3) 找到的項目缺少必要的屬性 '%4'。如需詳細資訊，請參閱資訊清單結構描述
 .
+Language=Portuguese
+The element found at (%1:%2,%3) was missing the required attribute '%4'. See the manifest schema for more information
+.
+Language=Spanish
+The element found at (%1:%2,%3) was missing the required attribute '%4'. See the manifest schema for more information
+.
+
 
 MessageId=3218
 Severity=Success
@@ -28181,6 +35749,13 @@ Language=Chinese
 Language=Taiwanese
 根據結構描述，位於 (%1:%2,%3) 的屬性值 %4 無效。
 .
+Language=Portuguese
+The attribute value %4 at (%1:%2,%3) was invalid according to the schema.
+.
+Language=Spanish
+The attribute value %4 at (%1:%2,%3) was invalid according to the schema.
+.
+
 
 MessageId=3219
 Severity=Success
@@ -28207,6 +35782,13 @@ Language=Chinese
 Language=Taiwanese
 在來源文件中 (%1:%2,%3) 找到的 PCDATA 或 CDATA 不是父項目 %4 中預期的內容。
 .
+Language=Portuguese
+PCDATA or CDATA found at (%1:%2,%3) in the source document was not expected in the parent element %4.
+.
+Language=Spanish
+PCDATA or CDATA found at (%1:%2,%3) in the source document was not expected in the parent element %4.
+.
+
 
 MessageId=3220
 Severity=Success
@@ -28233,6 +35815,13 @@ Language=Chinese
 Language=Taiwanese
 位於 (%1:%2,%3)、文化特性為 %4、名稱為 %5 且值為 '%6' 的字串表項目與先前的項目重複。
 .
+Language=Portuguese
+The string table entry with culture %4, name %5, and value '%6' at (%1:%2,%3) duplicated a previous entry.
+.
+Language=Spanish
+The string table entry with culture %4, name %5, and value '%6' at (%1:%2,%3) duplicated a previous entry.
+.
+
 
 MessageId=4000
 Severity=Success
@@ -28259,6 +35848,13 @@ WINS 在处理命令时遇到错误。
 Language=Taiwanese
 WINS 在處理命令時發生錯誤。
 .
+Language=Portuguese
+WINS encountered an error while processing the command.
+.
+Language=Spanish
+WINS encountered an error while processing the command.
+.
+
 
 MessageId=4001
 Severity=Success
@@ -28285,6 +35881,13 @@ Language=Chinese
 Language=Taiwanese
 無法刪除本機 WINS。
 .
+Language=Portuguese
+The local WINS cannot be deleted.
+.
+Language=Spanish
+The local WINS cannot be deleted.
+.
+
 
 MessageId=4002
 Severity=Success
@@ -28311,6 +35914,13 @@ Language=Chinese
 Language=Taiwanese
 從檔案匯入失敗。
 .
+Language=Portuguese
+The importation from the file failed.
+.
+Language=Spanish
+The importation from the file failed.
+.
+
 
 MessageId=4003
 Severity=Success
@@ -28337,6 +35947,13 @@ Language=Chinese
 Language=Taiwanese
 備份失敗。先前是否進行過完整備份？
 .
+Language=Portuguese
+The backup failed. Was a full backup done before?
+.
+Language=Spanish
+The backup failed. Was a full backup done before?
+.
+
 
 MessageId=4004
 Severity=Success
@@ -28363,6 +35980,13 @@ Language=Chinese
 Language=Taiwanese
 備份失敗。請檢查您要將資料庫備份到的目錄。
 .
+Language=Portuguese
+The backup failed. Check the directory to which you are backing the database.
+.
+Language=Spanish
+The backup failed. Check the directory to which you are backing the database.
+.
+
 
 MessageId=4005
 Severity=Success
@@ -28389,6 +36013,13 @@ WINS 数据库中不存在该名称。
 Language=Taiwanese
 該名稱不存在於 WINS 資料庫中。
 .
+Language=Portuguese
+The name does not exist in the WINS database.
+.
+Language=Spanish
+The name does not exist in the WINS database.
+.
+
 
 MessageId=4006
 Severity=Success
@@ -28415,6 +36046,13 @@ Language=Chinese
 Language=Taiwanese
 不允許與未設定的夥伴進行複寫。
 .
+Language=Portuguese
+Replication with a nonconfigured partner is not allowed.
+.
+Language=Spanish
+Replication with a nonconfigured partner is not allowed.
+.
+
 
 MessageId=4100
 Severity=Success
@@ -28441,6 +36079,13 @@ DHCP 客户端获得了网络上已在使用的 IP 地址。在 DHCP 客户端�
 Language=Taiwanese
 DHCP 用戶端已取得網路上正在使用的 IP 位址。在 DHCP 用戶端能取得新位址之前，將會停用本機介面。
 .
+Language=Portuguese
+The DHCP client has obtained an IP address that is already in use on the network. The local interface will be disabled until the DHCP client can obtain a new address.
+.
+Language=Spanish
+The DHCP client has obtained an IP address that is already in use on the network. The local interface will be disabled until the DHCP client can obtain a new address.
+.
+
 
 MessageId=4200
 Severity=Success
@@ -28467,6 +36112,13 @@ WMI 数据提供程序无法将传递的 GUID 识别为有效。
 Language=Taiwanese
 WMI 資料提供者無法將傳遞的 GUID 辨識為有效。
 .
+Language=Portuguese
+The GUID passed was not recognized as valid by a WMI data provider.
+.
+Language=Spanish
+The GUID passed was not recognized as valid by a WMI data provider.
+.
+
 
 MessageId=4201
 Severity=Success
@@ -28493,6 +36145,13 @@ WMI 数据提供程序无法将传递的实例名识别为有效。
 Language=Taiwanese
 WMI 資料提供者無法將傳遞的執行個體名稱辨識為有效。
 .
+Language=Portuguese
+The instance name passed was not recognized as valid by a WMI data provider.
+.
+Language=Spanish
+The instance name passed was not recognized as valid by a WMI data provider.
+.
+
 
 MessageId=4202
 Severity=Success
@@ -28519,6 +36178,13 @@ WMI 数据提供程序无法将传递的数据项 ID 识别为有效。
 Language=Taiwanese
 WMI 資料提供者無法將傳遞的資料項目識別碼辨識為有效。
 .
+Language=Portuguese
+The data item ID passed was not recognized as valid by a WMI data provider.
+.
+Language=Spanish
+The data item ID passed was not recognized as valid by a WMI data provider.
+.
+
 
 MessageId=4203
 Severity=Success
@@ -28545,6 +36211,13 @@ Language=Chinese
 Language=Taiwanese
 無法完成 WMI 要求，應該重試。
 .
+Language=Portuguese
+The WMI request could not be completed and should be retried.
+.
+Language=Spanish
+The WMI request could not be completed and should be retried.
+.
+
 
 MessageId=4204
 Severity=Success
@@ -28571,6 +36244,13 @@ Language=Chinese
 Language=Taiwanese
 找不到 WMI 資料提供者。
 .
+Language=Portuguese
+The WMI data provider could not be located.
+.
+Language=Spanish
+The WMI data provider could not be located.
+.
+
 
 MessageId=4205
 Severity=Success
@@ -28597,6 +36277,13 @@ WMI 数据提供程序引用了尚未注册的实例集。
 Language=Taiwanese
 WMI 資料提供者參考到尚未登錄的執行個體集。
 .
+Language=Portuguese
+The WMI data provider references an instance set that has not been registered.
+.
+Language=Spanish
+The WMI data provider references an instance set that has not been registered.
+.
+
 
 MessageId=4206
 Severity=Success
@@ -28623,6 +36310,13 @@ Language=Chinese
 Language=Taiwanese
 WMI 資料區塊或事件通知已經啟用。
 .
+Language=Portuguese
+The WMI data block or event notification has already been enabled.
+.
+Language=Spanish
+The WMI data block or event notification has already been enabled.
+.
+
 
 MessageId=4207
 Severity=Success
@@ -28649,6 +36343,13 @@ WMI 数据块不再可用。
 Language=Taiwanese
 WMI 資料區塊已無法使用。
 .
+Language=Portuguese
+The WMI data block is no longer available.
+.
+Language=Spanish
+The WMI data block is no longer available.
+.
+
 
 MessageId=4208
 Severity=Success
@@ -28675,6 +36376,13 @@ WMI 数据服务不可用。
 Language=Taiwanese
 WMI 資料服務無法使用。
 .
+Language=Portuguese
+The WMI data service is not available.
+.
+Language=Spanish
+The WMI data service is not available.
+.
+
 
 MessageId=4209
 Severity=Success
@@ -28701,6 +36409,13 @@ WMI 数据提供程序未能执行请求。
 Language=Taiwanese
 WMI 資料提供者無法執行要求。
 .
+Language=Portuguese
+The WMI data provider failed to carry out the request.
+.
+Language=Spanish
+The WMI data provider failed to carry out the request.
+.
+
 
 MessageId=4210
 Severity=Success
@@ -28727,6 +36442,13 @@ WMI MOF 信息无效。
 Language=Taiwanese
 WMI MOF 資訊無效。
 .
+Language=Portuguese
+The WMI MOF information is not valid.
+.
+Language=Spanish
+The WMI MOF information is not valid.
+.
+
 
 MessageId=4211
 Severity=Success
@@ -28753,6 +36475,13 @@ WMI 注册信息无效。
 Language=Taiwanese
 WMI 登錄資訊無效。
 .
+Language=Portuguese
+The WMI registration information is not valid.
+.
+Language=Spanish
+The WMI registration information is not valid.
+.
+
 
 MessageId=4212
 Severity=Success
@@ -28779,6 +36508,13 @@ Language=Chinese
 Language=Taiwanese
 WMI 資料區塊或事件通知已經停用。
 .
+Language=Portuguese
+The WMI data block or event notification has already been disabled.
+.
+Language=Spanish
+The WMI data block or event notification has already been disabled.
+.
+
 
 MessageId=4213
 Severity=Success
@@ -28805,6 +36541,13 @@ WMI 数据项或数据块是只读的。
 Language=Taiwanese
 WMI 資料項目或資料區塊為唯讀。
 .
+Language=Portuguese
+The WMI data item or data block is read-only.
+.
+Language=Spanish
+The WMI data item or data block is read-only.
+.
+
 
 MessageId=4214
 Severity=Success
@@ -28831,6 +36574,13 @@ Language=Chinese
 Language=Taiwanese
 無法變更 WMI 資料項目或資料區塊。
 .
+Language=Portuguese
+The WMI data item or data block could not be changed.
+.
+Language=Spanish
+The WMI data item or data block could not be changed.
+.
+
 
 MessageId=4300
 Severity=Success
@@ -28857,6 +36607,13 @@ Language=Chinese
 Language=Taiwanese
 媒體識別碼不代表有效的媒體。
 .
+Language=Portuguese
+The media identifier does not represent a valid medium.
+.
+Language=Spanish
+The media identifier does not represent a valid medium.
+.
+
 
 MessageId=4301
 Severity=Success
@@ -28883,6 +36640,13 @@ Language=Chinese
 Language=Taiwanese
 媒體庫識別碼不代表有效的媒體庫。
 .
+Language=Portuguese
+The library identifier does not represent a valid library.
+.
+Language=Spanish
+The library identifier does not represent a valid library.
+.
+
 
 MessageId=4302
 Severity=Success
@@ -28909,6 +36673,13 @@ Language=Chinese
 Language=Taiwanese
 媒體集區識別碼不代表有效的媒體集區。
 .
+Language=Portuguese
+The media pool identifier does not represent a valid media pool.
+.
+Language=Spanish
+The media pool identifier does not represent a valid media pool.
+.
+
 
 MessageId=4303
 Severity=Success
@@ -28935,6 +36706,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟機與媒體不相容，或位於不同的媒體庫中。
 .
+Language=Portuguese
+The drive and medium are not compatible or exist in different libraries.
+.
+Language=Spanish
+The drive and medium are not compatible or exist in different libraries.
+.
+
 
 MessageId=4304
 Severity=Success
@@ -28961,6 +36739,13 @@ Language=Chinese
 Language=Taiwanese
 媒體目前位於離線媒體庫中，必須上線才能執行此操作。
 .
+Language=Portuguese
+The medium currently exists in an offline library and must be online to perform this operation.
+.
+Language=Spanish
+The medium currently exists in an offline library and must be online to perform this operation.
+.
+
 
 MessageId=4305
 Severity=Success
@@ -28987,6 +36772,13 @@ Language=Chinese
 Language=Taiwanese
 無法在離線媒體庫上執行此操作。
 .
+Language=Portuguese
+The operation cannot be performed on an offline library.
+.
+Language=Spanish
+The operation cannot be performed on an offline library.
+.
+
 
 MessageId=4306
 Severity=Success
@@ -29013,6 +36805,13 @@ Language=Chinese
 Language=Taiwanese
 媒體庫、磁碟機或媒體集區是空的。
 .
+Language=Portuguese
+The library, drive, or media pool is empty.
+.
+Language=Spanish
+The library, drive, or media pool is empty.
+.
+
 
 MessageId=4307
 Severity=Success
@@ -29039,6 +36838,13 @@ Language=Chinese
 Language=Taiwanese
 媒體庫、磁碟機或媒體集區必須是空的才能執行此操作。
 .
+Language=Portuguese
+The library, drive, or media pool must be empty to perform this operation.
+.
+Language=Spanish
+The library, drive, or media pool must be empty to perform this operation.
+.
+
 
 MessageId=4308
 Severity=Success
@@ -29065,6 +36871,13 @@ Language=Chinese
 Language=Taiwanese
 此媒體集區或媒體庫中目前沒有可用的媒體。
 .
+Language=Portuguese
+No media is currently available in this media pool or library.
+.
+Language=Spanish
+No media is currently available in this media pool or library.
+.
+
 
 MessageId=4309
 Severity=Success
@@ -29091,6 +36904,13 @@ Language=Chinese
 Language=Taiwanese
 此操作所需的資源已停用。
 .
+Language=Portuguese
+A resource required for this operation is disabled.
+.
+Language=Spanish
+A resource required for this operation is disabled.
+.
+
 
 MessageId=4310
 Severity=Success
@@ -29117,6 +36937,13 @@ Language=Chinese
 Language=Taiwanese
 媒體識別碼不代表有效的清潔器。
 .
+Language=Portuguese
+The media identifier does not represent a valid cleaner.
+.
+Language=Spanish
+The media identifier does not represent a valid cleaner.
+.
+
 
 MessageId=4311
 Severity=Success
@@ -29143,6 +36970,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟機無法清潔或不支援清潔。
 .
+Language=Portuguese
+The drive cannot be cleaned or does not support cleaning.
+.
+Language=Spanish
+The drive cannot be cleaned or does not support cleaning.
+.
+
 
 MessageId=4312
 Severity=Success
@@ -29169,6 +37003,13 @@ Language=Chinese
 Language=Taiwanese
 物件識別碼不代表有效的物件。
 .
+Language=Portuguese
+The object identifier does not represent a valid object.
+.
+Language=Spanish
+The object identifier does not represent a valid object.
+.
+
 
 MessageId=4313
 Severity=Success
@@ -29195,6 +37036,13 @@ Language=Chinese
 Language=Taiwanese
 無法讀取或寫入資料庫。
 .
+Language=Portuguese
+Unable to read from or write to the database.
+.
+Language=Spanish
+Unable to read from or write to the database.
+.
+
 
 MessageId=4314
 Severity=Success
@@ -29221,6 +37069,13 @@ Language=Chinese
 Language=Taiwanese
 資料庫已滿。
 .
+Language=Portuguese
+The database is full.
+.
+Language=Spanish
+The database is full.
+.
+
 
 MessageId=4315
 Severity=Success
@@ -29247,6 +37102,13 @@ Language=Chinese
 Language=Taiwanese
 媒體與裝置或媒體集區不相容。
 .
+Language=Portuguese
+The medium is not compatible with the device or media pool.
+.
+Language=Spanish
+The medium is not compatible with the device or media pool.
+.
+
 
 MessageId=4316
 Severity=Success
@@ -29273,6 +37135,13 @@ Language=Chinese
 Language=Taiwanese
 此操作所需的資源不存在。
 .
+Language=Portuguese
+The resource required for this operation does not exist.
+.
+Language=Spanish
+The resource required for this operation does not exist.
+.
+
 
 MessageId=4317
 Severity=Success
@@ -29299,6 +37168,13 @@ Language=Chinese
 Language=Taiwanese
 操作識別碼無效。
 .
+Language=Portuguese
+The operation identifier is not valid.
+.
+Language=Spanish
+The operation identifier is not valid.
+.
+
 
 MessageId=4318
 Severity=Success
@@ -29325,6 +37201,13 @@ Language=Chinese
 Language=Taiwanese
 媒體未掛載或尚未準備就緒。
 .
+Language=Portuguese
+The media is not mounted or ready for use.
+.
+Language=Spanish
+The media is not mounted or ready for use.
+.
+
 
 MessageId=4319
 Severity=Success
@@ -29351,6 +37234,13 @@ Language=Chinese
 Language=Taiwanese
 裝置尚未準備就緒。
 .
+Language=Portuguese
+The device is not ready for use.
+.
+Language=Spanish
+The device is not ready for use.
+.
+
 
 MessageId=4320
 Severity=Success
@@ -29377,6 +37267,13 @@ Language=Chinese
 Language=Taiwanese
 操作員或系統管理員已拒絕該要求。
 .
+Language=Portuguese
+The operator or administrator has refused the request.
+.
+Language=Spanish
+The operator or administrator has refused the request.
+.
+
 
 MessageId=4321
 Severity=Success
@@ -29403,6 +37300,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟機識別碼不代表有效的磁碟機。
 .
+Language=Portuguese
+The drive identifier does not represent a valid drive.
+.
+Language=Spanish
+The drive identifier does not represent a valid drive.
+.
+
 
 MessageId=4322
 Severity=Success
@@ -29429,6 +37333,13 @@ Language=Chinese
 Language=Taiwanese
 媒體庫已滿。沒有可用的插槽。
 .
+Language=Portuguese
+Library is full. No slot is available for use.
+.
+Language=Spanish
+Library is full. No slot is available for use.
+.
+
 
 MessageId=4323
 Severity=Success
@@ -29455,6 +37366,13 @@ Language=Chinese
 Language=Taiwanese
 傳輸器無法存取媒體。
 .
+Language=Portuguese
+The transport cannot access the medium.
+.
+Language=Spanish
+The transport cannot access the medium.
+.
+
 
 MessageId=4324
 Severity=Success
@@ -29481,6 +37399,13 @@ Language=Chinese
 Language=Taiwanese
 無法將媒體載入磁碟機中。
 .
+Language=Portuguese
+Unable to load the medium into the drive.
+.
+Language=Spanish
+Unable to load the medium into the drive.
+.
+
 
 MessageId=4325
 Severity=Success
@@ -29507,6 +37432,13 @@ Language=Chinese
 Language=Taiwanese
 無法擷取磁碟機的狀態。
 .
+Language=Portuguese
+Unable to retrieve status about the drive.
+.
+Language=Spanish
+Unable to retrieve status about the drive.
+.
+
 
 MessageId=4326
 Severity=Success
@@ -29533,6 +37465,13 @@ Language=Chinese
 Language=Taiwanese
 無法擷取插槽的狀態。
 .
+Language=Portuguese
+Unable to retrieve status about the slot.
+.
+Language=Spanish
+Unable to retrieve status about the slot.
+.
+
 
 MessageId=4327
 Severity=Success
@@ -29559,6 +37498,13 @@ Language=Chinese
 Language=Taiwanese
 無法擷取傳輸器的狀態。
 .
+Language=Portuguese
+Unable to retrieve status about the transport.
+.
+Language=Spanish
+Unable to retrieve status about the transport.
+.
+
 
 MessageId=4328
 Severity=Success
@@ -29585,6 +37531,13 @@ Language=Chinese
 Language=Taiwanese
 無法使用傳輸器，因為它已經在使用中。
 .
+Language=Portuguese
+Cannot use the transport because it is already in use.
+.
+Language=Spanish
+Cannot use the transport because it is already in use.
+.
+
 
 MessageId=4329
 Severity=Success
@@ -29611,6 +37564,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟或關閉插入/退出連接埠。
 .
+Language=Portuguese
+Unable to open or close the inject/eject port.
+.
+Language=Spanish
+Unable to open or close the inject/eject port.
+.
+
 
 MessageId=4330
 Severity=Success
@@ -29637,6 +37597,13 @@ Language=Chinese
 Language=Taiwanese
 無法退出媒體，因為它位於磁碟機中。
 .
+Language=Portuguese
+Unable to eject the media because it is in a drive.
+.
+Language=Spanish
+Unable to eject the media because it is in a drive.
+.
+
 
 MessageId=4331
 Severity=Success
@@ -29663,6 +37630,13 @@ Language=Chinese
 Language=Taiwanese
 已保留清潔插槽。
 .
+Language=Portuguese
+A cleaner slot is already reserved.
+.
+Language=Spanish
+A cleaner slot is already reserved.
+.
+
 
 MessageId=4332
 Severity=Success
@@ -29689,6 +37663,13 @@ Language=Chinese
 Language=Taiwanese
 未保留清潔插槽。
 .
+Language=Portuguese
+A cleaner slot is not reserved.
+.
+Language=Spanish
+A cleaner slot is not reserved.
+.
+
 
 MessageId=4333
 Severity=Success
@@ -29715,6 +37696,13 @@ Language=Chinese
 Language=Taiwanese
 清潔匣已執行最大次數的磁碟機清潔。
 .
+Language=Portuguese
+The cleaner cartridge has performed the maximum number of drive cleanings.
+.
+Language=Spanish
+The cleaner cartridge has performed the maximum number of drive cleanings.
+.
+
 
 MessageId=4334
 Severity=Success
@@ -29741,6 +37729,13 @@ Language=Chinese
 Language=Taiwanese
 非預期的媒體上識別碼。
 .
+Language=Portuguese
+Unexpected on-medium identifier.
+.
+Language=Spanish
+Unexpected on-medium identifier.
+.
+
 
 MessageId=4335
 Severity=Success
@@ -29767,6 +37762,13 @@ Language=Chinese
 Language=Taiwanese
 無法刪除此群組或資源中最後一個剩餘的項目。
 .
+Language=Portuguese
+The last remaining item in this group or resource cannot be deleted.
+.
+Language=Spanish
+The last remaining item in this group or resource cannot be deleted.
+.
+
 
 MessageId=4336
 Severity=Success
@@ -29793,6 +37795,13 @@ Language=Chinese
 Language=Taiwanese
 提供的訊息超過這個參數允許的大小上限。
 .
+Language=Portuguese
+The message provided exceeds the maximum size allowed for this parameter.
+.
+Language=Spanish
+The message provided exceeds the maximum size allowed for this parameter.
+.
+
 
 MessageId=4337
 Severity=Success
@@ -29819,6 +37828,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟區包含系統或分頁檔案。
 .
+Language=Portuguese
+The volume contains system or paging files.
+.
+Language=Spanish
+The volume contains system or paging files.
+.
+
 
 MessageId=4338
 Severity=Success
@@ -29845,6 +37861,13 @@ Language=Chinese
 Language=Taiwanese
 無法從這個媒體櫃移除媒體類型，因為媒體櫃中至少有一部磁碟機回報支援這個媒體類型。
 .
+Language=Portuguese
+The media type cannot be removed from this library since at least one drive in the library reports it can support this media type.
+.
+Language=Spanish
+The media type cannot be removed from this library since at least one drive in the library reports it can support this media type.
+.
+
 
 MessageId=4339
 Severity=Success
@@ -29871,6 +37894,13 @@ Language=Chinese
 Language=Taiwanese
 無法在這個系統上掛載這個離線媒體，因為沒有任何已啟用的可用磁碟機。
 .
+Language=Portuguese
+This offline media cannot be mounted on this system since no enabled drives are present which can be used.
+.
+Language=Spanish
+This offline media cannot be mounted on this system since no enabled drives are present which can be used.
+.
+
 
 MessageId=4340
 Severity=Success
@@ -29897,6 +37927,13 @@ Language=Chinese
 Language=Taiwanese
 磁帶櫃中有清潔卡匣。
 .
+Language=Portuguese
+A cleaner cartridge is present in the tape library.
+.
+Language=Spanish
+A cleaner cartridge is present in the tape library.
+.
+
 
 MessageId=4350
 Severity=Success
@@ -29923,6 +37960,13 @@ Language=Chinese
 Language=Taiwanese
 遠端儲存服務無法回收該檔案。
 .
+Language=Portuguese
+The remote storage service was not able to recall the file.
+.
+Language=Spanish
+The remote storage service was not able to recall the file.
+.
+
 
 MessageId=4351
 Severity=Success
@@ -29949,6 +37993,13 @@ Language=Chinese
 Language=Taiwanese
 遠端儲存服務目前無法運作。
 .
+Language=Portuguese
+The remote storage service is not operational at this time.
+.
+Language=Spanish
+The remote storage service is not operational at this time.
+.
+
 
 MessageId=4352
 Severity=Success
@@ -29975,6 +38026,13 @@ Language=Chinese
 Language=Taiwanese
 遠端儲存服務發生媒體錯誤。
 .
+Language=Portuguese
+The remote storage service encountered a media error.
+.
+Language=Spanish
+The remote storage service encountered a media error.
+.
+
 
 MessageId=4390
 Severity=Success
@@ -30001,6 +38059,13 @@ Language=Chinese
 Language=Taiwanese
 該檔案或目錄不是重新分析點。
 .
+Language=Portuguese
+O arquivo ou a pasta não é um ponto de nova análise.
+.
+Language=Spanish
+El archivo o la carpeta no es un punto de repetición de análisis.
+.
+
 
 MessageId=4391
 Severity=Success
@@ -30027,6 +38092,13 @@ Language=Chinese
 Language=Taiwanese
 無法設定重新分析點屬性，因為它與現有屬性衝突。
 .
+Language=Portuguese
+The reparse point attribute cannot be set because it conflicts with an existing attribute.
+.
+Language=Spanish
+The reparse point attribute cannot be set because it conflicts with an existing attribute.
+.
+
 
 MessageId=4392
 Severity=Success
@@ -30053,6 +38125,13 @@ Language=Chinese
 Language=Taiwanese
 重新分析點緩衝區中的資料無效。
 .
+Language=Portuguese
+The data present in the reparse point buffer is invalid.
+.
+Language=Spanish
+The data present in the reparse point buffer is invalid.
+.
+
 
 MessageId=4393
 Severity=Success
@@ -30079,6 +38158,13 @@ Language=Chinese
 Language=Taiwanese
 重新分析點緩衝區中的標記無效。
 .
+Language=Portuguese
+The tag present in the reparse point buffer is invalid.
+.
+Language=Spanish
+The tag present in the reparse point buffer is invalid.
+.
+
 
 MessageId=4394
 Severity=Success
@@ -30105,6 +38191,13 @@ Language=Chinese
 Language=Taiwanese
 要求中所指定的標記與重新分析點中的標記不符。
 .
+Language=Portuguese
+There is a mismatch between the tag specified in the request and the tag present in the reparse point.
+.
+Language=Spanish
+There is a mismatch between the tag specified in the request and the tag present in the reparse point.
+.
+
 
 MessageId=4500
 Severity=Success
@@ -30131,6 +38224,13 @@ Language=Chinese
 Language=Taiwanese
 這個磁碟區不支援單一執行個體儲存。
 .
+Language=Portuguese
+Single Instance Storage is not available on this volume.
+.
+Language=Spanish
+Single Instance Storage is not available on this volume.
+.
+
 
 MessageId=5001
 Severity=Success
@@ -30157,6 +38257,13 @@ Language=Chinese
 Language=Taiwanese
 無法將叢集資源移到另一個群組，因為有其他資源相依於它。
 .
+Language=Portuguese
+The cluster resource cannot be moved to another group because other resources are dependent on it.
+.
+Language=Spanish
+The cluster resource cannot be moved to another group because other resources are dependent on it.
+.
+
 
 MessageId=5002
 Severity=Success
@@ -30183,6 +38290,13 @@ Language=Chinese
 Language=Taiwanese
 找不到叢集資源相依性。
 .
+Language=Portuguese
+The cluster resource dependency cannot be found.
+.
+Language=Spanish
+The cluster resource dependency cannot be found.
+.
+
 
 MessageId=5003
 Severity=Success
@@ -30209,6 +38323,13 @@ Language=Chinese
 Language=Taiwanese
 無法使叢集資源相依於指定的資源，因為它已經相依。
 .
+Language=Portuguese
+The cluster resource cannot be made dependent on the specified resource because it is already dependent.
+.
+Language=Spanish
+The cluster resource cannot be made dependent on the specified resource because it is already dependent.
+.
+
 
 MessageId=5004
 Severity=Success
@@ -30235,6 +38356,13 @@ Language=Chinese
 Language=Taiwanese
 叢集資源不在線上。
 .
+Language=Portuguese
+The cluster resource is not online.
+.
+Language=Spanish
+The cluster resource is not online.
+.
+
 
 MessageId=5005
 Severity=Success
@@ -30261,6 +38389,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點無法執行這項作業。
 .
+Language=Portuguese
+A cluster node is not available for this operation.
+.
+Language=Spanish
+A cluster node is not available for this operation.
+.
+
 
 MessageId=5006
 Severity=Success
@@ -30287,6 +38422,13 @@ Language=Chinese
 Language=Taiwanese
 叢集資源無法使用。
 .
+Language=Portuguese
+The cluster resource is not available.
+.
+Language=Spanish
+The cluster resource is not available.
+.
+
 
 MessageId=5007
 Severity=Success
@@ -30313,6 +38455,13 @@ Language=Chinese
 Language=Taiwanese
 找不到叢集資源。
 .
+Language=Portuguese
+The cluster resource could not be found.
+.
+Language=Spanish
+The cluster resource could not be found.
+.
+
 
 MessageId=5008
 Severity=Success
@@ -30339,6 +38488,13 @@ Language=Chinese
 Language=Taiwanese
 正在關閉叢集。
 .
+Language=Portuguese
+The cluster is being shut down.
+.
+Language=Spanish
+The cluster is being shut down.
+.
+
 
 MessageId=5009
 Severity=Success
@@ -30365,6 +38521,13 @@ Language=Chinese
 Language=Taiwanese
 除非叢集節點已關閉，否則無法將該節點從叢集逐出。
 .
+Language=Portuguese
+A cluster node cannot be evicted from the cluster unless the node is down.
+.
+Language=Spanish
+A cluster node cannot be evicted from the cluster unless the node is down.
+.
+
 
 MessageId=5010
 Severity=Success
@@ -30391,6 +38554,13 @@ Language=Chinese
 Language=Taiwanese
 物件已經存在。
 .
+Language=Portuguese
+The object already exists.
+.
+Language=Spanish
+The object already exists.
+.
+
 
 MessageId=5011
 Severity=Success
@@ -30417,6 +38587,13 @@ Language=Chinese
 Language=Taiwanese
 物件已經在清單中。
 .
+Language=Portuguese
+The object is already in the list.
+.
+Language=Spanish
+The object is already in the list.
+.
+
 
 MessageId=5012
 Severity=Success
@@ -30443,6 +38620,13 @@ Language=Chinese
 Language=Taiwanese
 叢集群組無法接受任何新要求。
 .
+Language=Portuguese
+The cluster group is not available for any new requests.
+.
+Language=Spanish
+The cluster group is not available for any new requests.
+.
+
 
 MessageId=5013
 Severity=Success
@@ -30469,6 +38653,13 @@ Language=Chinese
 Language=Taiwanese
 找不到叢集群組。
 .
+Language=Portuguese
+The cluster group could not be found.
+.
+Language=Spanish
+The cluster group could not be found.
+.
+
 
 MessageId=5014
 Severity=Success
@@ -30495,6 +38686,13 @@ Language=Chinese
 Language=Taiwanese
 因為叢集群組不在線上，所以無法完成作業。
 .
+Language=Portuguese
+The operation could not be completed because the cluster group is not online.
+.
+Language=Spanish
+The operation could not be completed because the cluster group is not online.
+.
+
 
 MessageId=5015
 Severity=Success
@@ -30521,6 +38719,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點不是資源的擁有者。
 .
+Language=Portuguese
+The cluster node is not the owner of the resource.
+.
+Language=Spanish
+The cluster node is not the owner of the resource.
+.
+
 
 MessageId=5016
 Severity=Success
@@ -30547,6 +38752,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點不是群組的擁有者。
 .
+Language=Portuguese
+The cluster node is not the owner of the group.
+.
+Language=Spanish
+The cluster node is not the owner of the group.
+.
+
 
 MessageId=5017
 Severity=Success
@@ -30573,6 +38785,13 @@ Language=Chinese
 Language=Taiwanese
 無法在指定的資源監視器中建立叢集資源。
 .
+Language=Portuguese
+The cluster resource could not be created in the specified resource monitor.
+.
+Language=Spanish
+The cluster resource could not be created in the specified resource monitor.
+.
+
 
 MessageId=5018
 Severity=Success
@@ -30599,6 +38818,13 @@ Language=Chinese
 Language=Taiwanese
 資源監視器無法使叢集資源上線。
 .
+Language=Portuguese
+The cluster resource could not be brought online by the resource monitor.
+.
+Language=Spanish
+The cluster resource could not be brought online by the resource monitor.
+.
+
 
 MessageId=5019
 Severity=Success
@@ -30625,6 +38851,13 @@ Language=Chinese
 Language=Taiwanese
 因為叢集資源在線上，所以無法完成作業。
 .
+Language=Portuguese
+The operation could not be completed because the cluster resource is online.
+.
+Language=Spanish
+The operation could not be completed because the cluster resource is online.
+.
+
 
 MessageId=5020
 Severity=Success
@@ -30651,6 +38884,13 @@ Language=Chinese
 Language=Taiwanese
 無法刪除叢集資源或使其離線，因為它是仲裁資源。
 .
+Language=Portuguese
+The cluster resource could not be deleted or brought offline because it is the quorum resource.
+.
+Language=Spanish
+The cluster resource could not be deleted or brought offline because it is the quorum resource.
+.
+
 
 MessageId=5021
 Severity=Success
@@ -30677,6 +38917,13 @@ Language=Chinese
 Language=Taiwanese
 叢集無法使指定的資源成為仲裁資源，因為它無法作為仲裁資源。
 .
+Language=Portuguese
+The cluster could not make the specified resource a quorum resource because it is not capable of being a quorum resource.
+.
+Language=Spanish
+The cluster could not make the specified resource a quorum resource because it is not capable of being a quorum resource.
+.
+
 
 MessageId=5022
 Severity=Success
@@ -30703,6 +38950,13 @@ Language=Chinese
 Language=Taiwanese
 叢集軟體正在關閉。
 .
+Language=Portuguese
+The cluster software is shutting down.
+.
+Language=Spanish
+The cluster software is shutting down.
+.
+
 
 MessageId=5023
 Severity=Success
@@ -30729,6 +38983,13 @@ Language=Chinese
 Language=Taiwanese
 群組或資源的狀態不正確，無法執行要求的操作。
 .
+Language=Portuguese
+O grupo ou recurso não está no estado correto para executar a operação solicitada.
+.
+Language=Spanish
+El grupo o recurso no está en el estado correcto para realizar la operación solicitada.
+.
+
 
 MessageId=5024
 Severity=Success
@@ -30755,6 +39016,13 @@ Language=Chinese
 Language=Taiwanese
 內容已儲存，但必須等到下次資源上線時，所有變更才會生效。
 .
+Language=Portuguese
+The properties were stored but not all changes will take effect until the next time the resource is brought online.
+.
+Language=Spanish
+The properties were stored but not all changes will take effect until the next time the resource is brought online.
+.
+
 
 MessageId=5025
 Severity=Success
@@ -30781,6 +39049,13 @@ Language=Chinese
 Language=Taiwanese
 叢集無法使指定的資源成為仲裁資源，因為它不屬於共用儲存類別。
 .
+Language=Portuguese
+The cluster could not make the specified resource a quorum resource because it does not belong to a shared storage class.
+.
+Language=Spanish
+The cluster could not make the specified resource a quorum resource because it does not belong to a shared storage class.
+.
+
 
 MessageId=5026
 Severity=Success
@@ -30807,6 +39082,13 @@ Language=Chinese
 Language=Taiwanese
 無法刪除叢集資源，因為它是核心資源。
 .
+Language=Portuguese
+The cluster resource could not be deleted since it is a core resource.
+.
+Language=Spanish
+The cluster resource could not be deleted since it is a core resource.
+.
+
 
 MessageId=5027
 Severity=Success
@@ -30833,6 +39115,13 @@ Language=Chinese
 Language=Taiwanese
 仲裁資源上線失敗。
 .
+Language=Portuguese
+The quorum resource failed to come online.
+.
+Language=Spanish
+The quorum resource failed to come online.
+.
+
 
 MessageId=5028
 Severity=Success
@@ -30859,6 +39148,13 @@ Language=Chinese
 Language=Taiwanese
 無法成功建立或掛載仲裁記錄。
 .
+Language=Portuguese
+The quorum log could not be created or mounted successfully.
+.
+Language=Spanish
+The quorum log could not be created or mounted successfully.
+.
+
 
 MessageId=5029
 Severity=Success
@@ -30885,6 +39181,13 @@ Language=Chinese
 Language=Taiwanese
 叢集記錄已損毀。
 .
+Language=Portuguese
+The cluster log is corrupt.
+.
+Language=Spanish
+The cluster log is corrupt.
+.
+
 
 MessageId=5030
 Severity=Success
@@ -30911,6 +39214,13 @@ Language=Chinese
 Language=Taiwanese
 無法將記錄寫入叢集記錄，因為它超過大小上限。
 .
+Language=Portuguese
+The record could not be written to the cluster log since it exceeds the maximum size.
+.
+Language=Spanish
+The record could not be written to the cluster log since it exceeds the maximum size.
+.
+
 
 MessageId=5031
 Severity=Success
@@ -30937,6 +39247,13 @@ Language=Chinese
 Language=Taiwanese
 叢集記錄超過大小上限。
 .
+Language=Portuguese
+The cluster log exceeds its maximum size.
+.
+Language=Spanish
+The cluster log exceeds its maximum size.
+.
+
 
 MessageId=5032
 Severity=Success
@@ -30963,6 +39280,13 @@ Language=Chinese
 Language=Taiwanese
 在叢集記錄中找不到檢查點記錄。
 .
+Language=Portuguese
+No checkpoint record was found in the cluster log.
+.
+Language=Spanish
+No checkpoint record was found in the cluster log.
+.
+
 
 MessageId=5033
 Severity=Success
@@ -30989,6 +39313,13 @@ Language=Chinese
 Language=Taiwanese
 沒有足夠的最小所需磁碟空間可供記錄。
 .
+Language=Portuguese
+The minimum required disk space needed for logging is not available.
+.
+Language=Spanish
+The minimum required disk space needed for logging is not available.
+.
+
 
 MessageId=5034
 Severity=Success
@@ -31015,6 +39346,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點無法取得仲裁資源的控制權，因為該資源為另一個作用中節點所擁有。
 .
+Language=Portuguese
+The cluster node failed to take control of the quorum resource because the resource is owned by another active node.
+.
+Language=Spanish
+The cluster node failed to take control of the quorum resource because the resource is owned by another active node.
+.
+
 
 MessageId=5035
 Severity=Success
@@ -31041,6 +39379,13 @@ Language=Chinese
 Language=Taiwanese
 叢集網路無法執行這項作業。
 .
+Language=Portuguese
+A cluster network is not available for this operation.
+.
+Language=Spanish
+A cluster network is not available for this operation.
+.
+
 
 MessageId=5036
 Severity=Success
@@ -31067,6 +39412,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點無法執行這項作業。
 .
+Language=Portuguese
+A cluster node is not available for this operation.
+.
+Language=Spanish
+A cluster node is not available for this operation.
+.
+
 
 MessageId=5037
 Severity=Success
@@ -31093,6 +39445,13 @@ Language=Chinese
 Language=Taiwanese
 所有的叢集節點都必須在執行中，才能執行這項作業。
 .
+Language=Portuguese
+All cluster nodes must be running to perform this operation.
+.
+Language=Spanish
+All cluster nodes must be running to perform this operation.
+.
+
 
 MessageId=5038
 Severity=Success
@@ -31119,6 +39478,13 @@ Language=Chinese
 Language=Taiwanese
 叢集資源失敗。
 .
+Language=Portuguese
+A cluster resource failed.
+.
+Language=Spanish
+A cluster resource failed.
+.
+
 
 MessageId=5039
 Severity=Success
@@ -31145,6 +39511,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點無效。
 .
+Language=Portuguese
+The cluster node is not valid.
+.
+Language=Spanish
+The cluster node is not valid.
+.
+
 
 MessageId=5040
 Severity=Success
@@ -31171,6 +39544,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點已存在。
 .
+Language=Portuguese
+The cluster node already exists.
+.
+Language=Spanish
+The cluster node already exists.
+.
+
 
 MessageId=5041
 Severity=Success
@@ -31197,6 +39577,13 @@ Language=Chinese
 Language=Taiwanese
 有節點正在加入叢集。
 .
+Language=Portuguese
+A node is in the process of joining the cluster.
+.
+Language=Spanish
+A node is in the process of joining the cluster.
+.
+
 
 MessageId=5042
 Severity=Success
@@ -31223,6 +39610,13 @@ Language=Chinese
 Language=Taiwanese
 找不到叢集節點。
 .
+Language=Portuguese
+The cluster node was not found.
+.
+Language=Spanish
+The cluster node was not found.
+.
+
 
 MessageId=5043
 Severity=Success
@@ -31249,6 +39643,13 @@ Language=Chinese
 Language=Taiwanese
 找不到叢集本機節點資訊。
 .
+Language=Portuguese
+The cluster local node information was not found.
+.
+Language=Spanish
+The cluster local node information was not found.
+.
+
 
 MessageId=5044
 Severity=Success
@@ -31275,6 +39676,13 @@ Language=Chinese
 Language=Taiwanese
 叢集網路已存在。
 .
+Language=Portuguese
+The cluster network already exists.
+.
+Language=Spanish
+The cluster network already exists.
+.
+
 
 MessageId=5045
 Severity=Success
@@ -31301,6 +39709,13 @@ Language=Chinese
 Language=Taiwanese
 找不到叢集網路。
 .
+Language=Portuguese
+The cluster network was not found.
+.
+Language=Spanish
+The cluster network was not found.
+.
+
 
 MessageId=5046
 Severity=Success
@@ -31327,6 +39742,13 @@ Language=Chinese
 Language=Taiwanese
 叢集網路介面已存在。
 .
+Language=Portuguese
+The cluster network interface already exists.
+.
+Language=Spanish
+The cluster network interface already exists.
+.
+
 
 MessageId=5047
 Severity=Success
@@ -31353,6 +39775,13 @@ Language=Chinese
 Language=Taiwanese
 找不到叢集網路介面。
 .
+Language=Portuguese
+The cluster network interface was not found.
+.
+Language=Spanish
+The cluster network interface was not found.
+.
+
 
 MessageId=5048
 Severity=Success
@@ -31379,6 +39808,13 @@ Language=Chinese
 Language=Taiwanese
 叢集要求對此物件無效。
 .
+Language=Portuguese
+The cluster request is not valid for this object.
+.
+Language=Spanish
+The cluster request is not valid for this object.
+.
+
 
 MessageId=5049
 Severity=Success
@@ -31405,6 +39841,13 @@ Language=Chinese
 Language=Taiwanese
 叢集網路提供者無效。
 .
+Language=Portuguese
+The cluster network provider is not valid.
+.
+Language=Spanish
+The cluster network provider is not valid.
+.
+
 
 MessageId=5050
 Severity=Success
@@ -31431,6 +39874,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點已關閉。
 .
+Language=Portuguese
+The cluster node is down.
+.
+Language=Spanish
+The cluster node is down.
+.
+
 
 MessageId=5051
 Severity=Success
@@ -31457,6 +39907,13 @@ Language=Chinese
 Language=Taiwanese
 無法連線到叢集節點。
 .
+Language=Portuguese
+The cluster node is not reachable.
+.
+Language=Spanish
+The cluster node is not reachable.
+.
+
 
 MessageId=5052
 Severity=Success
@@ -31483,6 +39940,13 @@ Language=Chinese
 Language=Taiwanese
 該叢集節點不是叢集的成員。
 .
+Language=Portuguese
+The cluster node is not a member of the cluster.
+.
+Language=Spanish
+The cluster node is not a member of the cluster.
+.
+
 
 MessageId=5053
 Severity=Success
@@ -31509,6 +39973,13 @@ Language=Chinese
 Language=Taiwanese
 沒有正在進行的叢集加入作業。
 .
+Language=Portuguese
+A cluster join operation is not in progress.
+.
+Language=Spanish
+A cluster join operation is not in progress.
+.
+
 
 MessageId=5054
 Severity=Success
@@ -31535,6 +40006,13 @@ Language=Chinese
 Language=Taiwanese
 叢集網路無效。
 .
+Language=Portuguese
+The cluster network is not valid.
+.
+Language=Spanish
+The cluster network is not valid.
+.
+
 
 MessageId=5056
 Severity=Success
@@ -31561,6 +40039,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點已啟動。
 .
+Language=Portuguese
+The cluster node is up.
+.
+Language=Spanish
+The cluster node is up.
+.
+
 
 MessageId=5057
 Severity=Success
@@ -31587,6 +40072,13 @@ Language=Chinese
 Language=Taiwanese
 叢集 IP 位址已被使用。
 .
+Language=Portuguese
+The cluster IP address is already in use.
+.
+Language=Spanish
+The cluster IP address is already in use.
+.
+
 
 MessageId=5058
 Severity=Success
@@ -31613,6 +40105,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點未暫停。
 .
+Language=Portuguese
+The cluster node is not paused.
+.
+Language=Spanish
+The cluster node is not paused.
+.
+
 
 MessageId=5059
 Severity=Success
@@ -31639,6 +40138,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可用的叢集安全性內容。
 .
+Language=Portuguese
+No cluster security context is available.
+.
+Language=Spanish
+No cluster security context is available.
+.
+
 
 MessageId=5060
 Severity=Success
@@ -31665,6 +40171,13 @@ Language=Chinese
 Language=Taiwanese
 叢集網路未設定為用於叢集內部通訊。
 .
+Language=Portuguese
+The cluster network is not configured for internal cluster communication.
+.
+Language=Spanish
+The cluster network is not configured for internal cluster communication.
+.
+
 
 MessageId=5061
 Severity=Success
@@ -31691,6 +40204,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點已經啟動。
 .
+Language=Portuguese
+The cluster node is already up.
+.
+Language=Spanish
+The cluster node is already up.
+.
+
 
 MessageId=5062
 Severity=Success
@@ -31717,6 +40237,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點已經關閉。
 .
+Language=Portuguese
+The cluster node is already down.
+.
+Language=Spanish
+The cluster node is already down.
+.
+
 
 MessageId=5063
 Severity=Success
@@ -31743,6 +40270,13 @@ Language=Chinese
 Language=Taiwanese
 叢集網路已經上線。
 .
+Language=Portuguese
+The cluster network is already online.
+.
+Language=Spanish
+The cluster network is already online.
+.
+
 
 MessageId=5064
 Severity=Success
@@ -31769,6 +40303,13 @@ Language=Chinese
 Language=Taiwanese
 叢集網路已經離線。
 .
+Language=Portuguese
+The cluster network is already offline.
+.
+Language=Spanish
+The cluster network is already offline.
+.
+
 
 MessageId=5065
 Severity=Success
@@ -31795,6 +40336,13 @@ Language=Chinese
 Language=Taiwanese
 該叢集節點已是叢集的成員。
 .
+Language=Portuguese
+The cluster node is already a member of the cluster.
+.
+Language=Spanish
+The cluster node is already a member of the cluster.
+.
+
 
 MessageId=5066
 Severity=Success
@@ -31821,6 +40369,13 @@ Language=Chinese
 Language=Taiwanese
 此叢集網路是唯一設定用於兩個或多個使用中叢集節點之間內部通訊的網路。無法從此網路移除內部通訊功能。
 .
+Language=Portuguese
+The cluster network is the only one configured for internal cluster communication between two or more active cluster nodes. The internal communication capability cannot be removed from the network.
+.
+Language=Spanish
+The cluster network is the only one configured for internal cluster communication between two or more active cluster nodes. The internal communication capability cannot be removed from the network.
+.
+
 
 MessageId=5067
 Severity=Success
@@ -31847,6 +40402,13 @@ Language=Chinese
 Language=Taiwanese
 一個或多個叢集資源依賴此網路為用戶端提供服務。無法從此網路移除用戶端存取功能。
 .
+Language=Portuguese
+One or more cluster resources depend on the network to provide service to clients. The client access capability cannot be removed from the network.
+.
+Language=Spanish
+One or more cluster resources depend on the network to provide service to clients. The client access capability cannot be removed from the network.
+.
+
 
 MessageId=5068
 Severity=Success
@@ -31873,6 +40435,13 @@ Language=Chinese
 Language=Taiwanese
 無法對該叢集資源執行此作業，因為它是仲裁資源。您不能讓仲裁資源離線或修改其可能的擁有者清單。
 .
+Language=Portuguese
+This operation cannot be performed on the cluster resource as it the quorum resource. You may not bring the quorum resource offline or modify its possible owners list.
+.
+Language=Spanish
+This operation cannot be performed on the cluster resource as it the quorum resource. You may not bring the quorum resource offline or modify its possible owners list.
+.
+
 
 MessageId=5069
 Severity=Success
@@ -31899,6 +40468,13 @@ Language=Chinese
 Language=Taiwanese
 不允許叢集仲裁資源有任何相依性。
 .
+Language=Portuguese
+The cluster quorum resource is not allowed to have any dependencies.
+.
+Language=Spanish
+The cluster quorum resource is not allowed to have any dependencies.
+.
+
 
 MessageId=5070
 Severity=Success
@@ -31925,6 +40501,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點已暫停。
 .
+Language=Portuguese
+The cluster node is paused.
+.
+Language=Spanish
+The cluster node is paused.
+.
+
 
 MessageId=5071
 Severity=Success
@@ -31952,6 +40535,13 @@ Language=Chinese
 Language=Taiwanese
 無法讓叢集資源上線。擁有者節點無法執行此資源。
 .
+Language=Portuguese
+The cluster resource cannot be brought online. The owner node cannot run this resource.
+.
+Language=Spanish
+The cluster resource cannot be brought online. The owner node cannot run this resource.
+.
+
 
 MessageId=5072
 Severity=Success
@@ -31978,6 +40568,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點尚未準備好執行要求的作業。
 .
+Language=Portuguese
+The cluster node is not ready to perform the requested operation.
+.
+Language=Spanish
+The cluster node is not ready to perform the requested operation.
+.
+
 
 MessageId=5073
 Severity=Success
@@ -32004,6 +40601,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點正在關閉。
 .
+Language=Portuguese
+The cluster node is shutting down.
+.
+Language=Spanish
+The cluster node is shutting down.
+.
+
 
 MessageId=5074
 Severity=Success
@@ -32030,6 +40634,13 @@ Language=Chinese
 Language=Taiwanese
 叢集加入作業已中止。
 .
+Language=Portuguese
+The cluster join operation was aborted.
+.
+Language=Spanish
+The cluster join operation was aborted.
+.
+
 
 MessageId=5075
 Severity=Success
@@ -32056,6 +40667,13 @@ Language=Chinese
 Language=Taiwanese
 由於加入的節點與其發起節點之間的軟體版本不相容，叢集加入作業失敗。
 .
+Language=Portuguese
+The cluster join operation failed due to incompatible software versions between the joining node and its sponsor.
+.
+Language=Spanish
+The cluster join operation failed due to incompatible software versions between the joining node and its sponsor.
+.
+
 
 MessageId=5076
 Severity=Success
@@ -32082,6 +40700,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立此資源，因為叢集已達到其可監視的資源數量上限。
 .
+Language=Portuguese
+This resource cannot be created because the cluster has reached the limit on the number of resources it can monitor.
+.
+Language=Spanish
+This resource cannot be created because the cluster has reached the limit on the number of resources it can monitor.
+.
+
 
 MessageId=5077
 Severity=Success
@@ -32108,6 +40733,13 @@ Language=Chinese
 Language=Taiwanese
 在加入或建立叢集作業期間，系統組態已變更。加入或建立作業已中止。
 .
+Language=Portuguese
+The system configuration changed during the cluster join or form operation. The join or form operation was aborted.
+.
+Language=Spanish
+The system configuration changed during the cluster join or form operation. The join or form operation was aborted.
+.
+
 
 MessageId=5078
 Severity=Success
@@ -32134,6 +40766,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的資源類型。
 .
+Language=Portuguese
+The specified resource type was not found.
+.
+Language=Spanish
+The specified resource type was not found.
+.
+
 
 MessageId=5079
 Severity=Success
@@ -32160,6 +40799,13 @@ Language=Chinese
 Language=Taiwanese
 指定的節點不支援此類型的資源。這可能是因為版本不一致，或此節點上缺少資源 DLL 所致。
 .
+Language=Portuguese
+The specified node does not support a resource of this type. This may be due to version inconsistencies or due to the absence of the resource DLL on this node.
+.
+Language=Spanish
+The specified node does not support a resource of this type. This may be due to version inconsistencies or due to the absence of the resource DLL on this node.
+.
+
 
 MessageId=5080
 Severity=Success
@@ -32186,6 +40832,13 @@ Language=Chinese
 Language=Taiwanese
 此資源 DLL 不支援指定的資源名稱。這可能是因為提供給資源 DLL 的名稱錯誤（或已變更）。
 .
+Language=Portuguese
+The specified resource name is supported by this resource DLL. This may be due to a bad (or changed) name supplied to the resource DLL.
+.
+Language=Spanish
+The specified resource name is supported by this resource DLL. This may be due to a bad (or changed) name supplied to the resource DLL.
+.
+
 
 MessageId=5081
 Severity=Success
@@ -32212,6 +40865,13 @@ Language=Chinese
 Language=Taiwanese
 無法向 RPC 伺服器註冊任何驗證套件。
 .
+Language=Portuguese
+No authentication package could be registered with the RPC server.
+.
+Language=Spanish
+No authentication package could be registered with the RPC server.
+.
+
 
 MessageId=5082
 Severity=Success
@@ -32238,6 +40898,13 @@ Language=Chinese
 Language=Taiwanese
 無法讓該群組上線，因為該群組的擁有者不在該群組的慣用清單中。若要變更該群組的擁有者節點，請移動該群組。
 .
+Language=Portuguese
+You cannot bring the group online because the owner of the group is not in the preferred list for the group. To change the owner node for the group, move the group.
+.
+Language=Spanish
+You cannot bring the group online because the owner of the group is not in the preferred list for the group. To change the owner node for the group, move the group.
+.
+
 
 MessageId=5083
 Severity=Success
@@ -32264,6 +40931,13 @@ Language=Chinese
 Language=Taiwanese
 加入作業失敗，因為叢集資料庫序號已變更或與鎖定節點不相容。如果在加入期間叢集資料庫正在變更，則在加入作業期間可能會發生這種情況。
 .
+Language=Portuguese
+The join operation failed because the cluster database sequence number has changed or is incompatible with the locker node. This may happen during a join operation if the cluster database was changing during the join.
+.
+Language=Spanish
+The join operation failed because the cluster database sequence number has changed or is incompatible with the locker node. This may happen during a join operation if the cluster database was changing during the join.
+.
+
 
 MessageId=5084
 Severity=Success
@@ -32290,6 +40964,13 @@ Language=Chinese
 Language=Taiwanese
 當資源處於目前狀態時，資源監視器不允許執行失敗作業。如果資源處於擱置狀態，則可能會發生這種情況。
 .
+Language=Portuguese
+The resource monitor will not allow the fail operation to be performed while the resource is in its current state. This may happen if the resource is in a pending state.
+.
+Language=Spanish
+The resource monitor will not allow the fail operation to be performed while the resource is in its current state. This may happen if the resource is in a pending state.
+.
+
 
 MessageId=5085
 Severity=Success
@@ -32316,6 +40997,13 @@ Language=Chinese
 Language=Taiwanese
 非鎖定器程式碼收到保留鎖定以進行全域更新的要求。
 .
+Language=Portuguese
+A non locker code got a request to reserve the lock for making global updates.
+.
+Language=Spanish
+A non locker code got a request to reserve the lock for making global updates.
+.
+
 
 MessageId=5086
 Severity=Success
@@ -32342,6 +41030,13 @@ Language=Chinese
 Language=Taiwanese
 叢集服務找不到仲裁磁碟。
 .
+Language=Portuguese
+The quorum disk could not be located by the cluster service.
+.
+Language=Spanish
+The quorum disk could not be located by the cluster service.
+.
+
 
 MessageId=5087
 Severity=Success
@@ -32368,6 +41063,13 @@ Language=Chinese
 Language=Taiwanese
 備份的叢集資料庫可能已損毀。
 .
+Language=Portuguese
+The backup up cluster database is possibly corrupt.
+.
+Language=Spanish
+The backup up cluster database is possibly corrupt.
+.
+
 
 MessageId=5088
 Severity=Success
@@ -32394,6 +41096,13 @@ Language=Chinese
 Language=Taiwanese
 此叢集節點中已存在 DFS 根目錄。
 .
+Language=Portuguese
+A DFS root already exists in this cluster node.
+.
+Language=Spanish
+A DFS root already exists in this cluster node.
+.
+
 
 MessageId=5089
 Severity=Success
@@ -32420,6 +41129,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試修改資源內容失敗，因為它與另一個現有內容衝突。
 .
+Language=Portuguese
+An attempt to modify a resource property failed because it conflicts with another existing property.
+.
+Language=Spanish
+An attempt to modify a resource property failed because it conflicts with another existing property.
+.
+
 
 MessageId=5890
 Severity=Success
@@ -32446,6 +41162,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試執行與節點目前成員資格狀態不相容的操作。
 .
+Language=Portuguese
+An operation was attempted that is incompatible with the current membership state of the node.
+.
+Language=Spanish
+An operation was attempted that is incompatible with the current membership state of the node.
+.
+
 
 MessageId=5891
 Severity=Success
@@ -32472,6 +41195,13 @@ Language=Chinese
 Language=Taiwanese
 仲裁資源不包含仲裁記錄。
 .
+Language=Portuguese
+The quorum resource does not contain the quorum log.
+.
+Language=Spanish
+The quorum resource does not contain the quorum log.
+.
+
 
 MessageId=5892
 Severity=Success
@@ -32498,6 +41228,13 @@ Language=Chinese
 Language=Taiwanese
 成員資格引擎要求關閉此節點上的叢集服務。
 .
+Language=Portuguese
+The membership engine requested shutdown of the cluster service on this node.
+.
+Language=Spanish
+The membership engine requested shutdown of the cluster service on this node.
+.
+
 
 MessageId=5893
 Severity=Success
@@ -32524,6 +41261,13 @@ Language=Chinese
 Language=Taiwanese
 加入操作失敗，因為正在加入的節點之叢集執行個體識別碼與贊助節點的叢集執行個體識別碼不相符。
 .
+Language=Portuguese
+The join operation failed because the cluster instance ID of the joining node does not match the cluster instance ID of the sponsor node.
+.
+Language=Spanish
+The join operation failed because the cluster instance ID of the joining node does not match the cluster instance ID of the sponsor node.
+.
+
 
 MessageId=5894
 Severity=Success
@@ -32550,6 +41294,13 @@ Language=Chinese
 Language=Taiwanese
 找不到與指定 IP 位址相符的網路。請同時指定子網路遮罩和叢集網路。
 .
+Language=Portuguese
+A matching network for the specified IP address could not be found. Please also specify a subnet mask and a cluster network.
+.
+Language=Spanish
+A matching network for the specified IP address could not be found. Please also specify a subnet mask and a cluster network.
+.
+
 
 MessageId=5895
 Severity=Success
@@ -32576,6 +41327,13 @@ Language=Chinese
 Language=Taiwanese
 內容的實際資料類型與內容的預期資料類型不相符。
 .
+Language=Portuguese
+The actual data type of the property did not match the expected data type of the property.
+.
+Language=Spanish
+The actual data type of the property did not match the expected data type of the property.
+.
+
 
 MessageId=5896
 Severity=Success
@@ -32602,6 +41360,13 @@ Language=Chinese
 Language=Taiwanese
 已成功將叢集節點從叢集逐出，但尚未清除該節點。有可用的延伸狀態資訊可說明未清除該節點的原因。
 .
+Language=Portuguese
+The cluster node was evicted from the cluster successfully, but the node was not cleaned up. Extended status information explaining why the node was not cleaned up is available.
+.
+Language=Spanish
+The cluster node was evicted from the cluster successfully, but the node was not cleaned up. Extended status information explaining why the node was not cleaned up is available.
+.
+
 
 MessageId=5897
 Severity=Success
@@ -32628,6 +41393,13 @@ Language=Chinese
 Language=Taiwanese
 為資源的內容指定的兩個或多個參數值發生衝突。
 .
+Language=Portuguese
+Two or more parameter values specified for a resource's properties are in conflict.
+.
+Language=Spanish
+Two or more parameter values specified for a resource's properties are in conflict.
+.
+
 
 MessageId=5898
 Severity=Success
@@ -32654,6 +41426,13 @@ Language=Chinese
 Language=Taiwanese
 這部電腦無法成為叢集的成員。
 .
+Language=Portuguese
+This computer cannot be made a member of a cluster.
+.
+Language=Spanish
+This computer cannot be made a member of a cluster.
+.
+
 
 MessageId=5899
 Severity=Success
@@ -32680,6 +41459,13 @@ Language=Chinese
 Language=Taiwanese
 這部電腦無法成為叢集的成員，因為它未安裝正確版本的 Windows。
 .
+Language=Portuguese
+This computer cannot be made a member of a cluster because it does not have the correct version of Windows installed.
+.
+Language=Spanish
+This computer cannot be made a member of a cluster because it does not have the correct version of Windows installed.
+.
+
 
 MessageId=5900
 Severity=Success
@@ -32706,6 +41492,13 @@ Language=Chinese
 Language=Taiwanese
 無法使用指定的叢集名稱建立叢集，因為該叢集名稱已經在使用中。請為叢集指定其他名稱。
 .
+Language=Portuguese
+A cluster cannot be created with the specified cluster name because that cluster name is already in use. Specify a different name for the cluster.
+.
+Language=Spanish
+A cluster cannot be created with the specified cluster name because that cluster name is already in use. Specify a different name for the cluster.
+.
+
 
 MessageId=5901
 Severity=Success
@@ -32732,6 +41525,13 @@ Language=Chinese
 Language=Taiwanese
 已經認可叢集設定動作。
 .
+Language=Portuguese
+The cluster configuration action has already been committed.
+.
+Language=Spanish
+The cluster configuration action has already been committed.
+.
+
 
 MessageId=5902
 Severity=Success
@@ -32758,6 +41558,13 @@ Language=Chinese
 Language=Taiwanese
 無法回復叢集設定動作。
 .
+Language=Portuguese
+The cluster configuration action could not be rolled back.
+.
+Language=Spanish
+The cluster configuration action could not be rolled back.
+.
+
 
 MessageId=5903
 Severity=Success
@@ -32784,6 +41591,13 @@ Language=Chinese
 Language=Taiwanese
 指派給某個節點上系統磁碟的磁碟機代號與指派給另一個節點上磁碟的磁碟機代號發生衝突。
 .
+Language=Portuguese
+The drive letter assigned to a system disk on one node conflicted with the driver letter assigned to a disk on another node.
+.
+Language=Spanish
+The drive letter assigned to a system disk on one node conflicted with the driver letter assigned to a disk on another node.
+.
+
 
 MessageId=5904
 Severity=Success
@@ -32810,6 +41624,13 @@ Language=Chinese
 Language=Taiwanese
 叢集中的一個或多個節點正在執行不支援此作業的 Windows 版本。
 .
+Language=Portuguese
+One or more nodes in the cluster are running a version of Windows that does not support this operation.
+.
+Language=Spanish
+One or more nodes in the cluster are running a version of Windows that does not support this operation.
+.
+
 
 MessageId=5905
 Severity=Success
@@ -32836,6 +41657,13 @@ Language=Chinese
 Language=Taiwanese
 對應電腦帳戶的名稱與此資源的「網路名稱」不相符。
 .
+Language=Portuguese
+The name of the corresponding computer account doesn't match the Network Name for this resource.
+.
+Language=Spanish
+The name of the corresponding computer account doesn't match the Network Name for this resource.
+.
+
 
 MessageId=5906
 Severity=Success
@@ -32862,6 +41690,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可用的網路介面卡。
 .
+Language=Portuguese
+No network adapters are available.
+.
+Language=Spanish
+No network adapters are available.
+.
+
 
 MessageId=5907
 Severity=Success
@@ -32888,6 +41723,13 @@ Language=Chinese
 Language=Taiwanese
 叢集節點已遭毒化。
 .
+Language=Portuguese
+The cluster node has been poisoned.
+.
+Language=Spanish
+The cluster node has been poisoned.
+.
+
 
 MessageId=6000
 Severity=Success
@@ -32914,6 +41756,13 @@ Language=Chinese
 Language=Taiwanese
 無法加密指定的檔案。
 .
+Language=Portuguese
+The specified file could not be encrypted.
+.
+Language=Spanish
+The specified file could not be encrypted.
+.
+
 
 MessageId=6001
 Severity=Success
@@ -32940,6 +41789,13 @@ Language=Chinese
 Language=Taiwanese
 無法解密指定的檔案。
 .
+Language=Portuguese
+The specified file could not be decrypted.
+.
+Language=Spanish
+The specified file could not be decrypted.
+.
+
 
 MessageId=6002
 Severity=Success
@@ -32966,6 +41822,13 @@ Language=Chinese
 Language=Taiwanese
 指定的檔案已加密，且使用者沒有能力解密。
 .
+Language=Portuguese
+The specified file is encrypted and the user does not have the ability to decrypt it.
+.
+Language=Spanish
+The specified file is encrypted and the user does not have the ability to decrypt it.
+.
+
 
 MessageId=6003
 Severity=Success
@@ -32992,6 +41855,13 @@ Language=Chinese
 Language=Taiwanese
 沒有為此系統設定有效的加密復原原則。
 .
+Language=Portuguese
+There is no valid encryption recovery policy configured for this system.
+.
+Language=Spanish
+There is no valid encryption recovery policy configured for this system.
+.
+
 
 MessageId=6004
 Severity=Success
@@ -33018,6 +41888,13 @@ Language=Chinese
 Language=Taiwanese
 此系統未載入所需的加密驅動程式。
 .
+Language=Portuguese
+The required encryption driver is not loaded for this system.
+.
+Language=Spanish
+The required encryption driver is not loaded for this system.
+.
+
 
 MessageId=6005
 Severity=Success
@@ -33044,6 +41921,13 @@ Language=Chinese
 Language=Taiwanese
 該檔案所使用的加密驅動程式與目前載入的不同。
 .
+Language=Portuguese
+The file was encrypted with a different encryption driver than is currently loaded.
+.
+Language=Spanish
+The file was encrypted with a different encryption driver than is currently loaded.
+.
+
 
 MessageId=6006
 Severity=Success
@@ -33070,6 +41954,13 @@ Language=Chinese
 Language=Taiwanese
 沒有為使用者定義 EFS 金鑰。
 .
+Language=Portuguese
+There are no EFS keys defined for the user.
+.
+Language=Spanish
+There are no EFS keys defined for the user.
+.
+
 
 MessageId=6007
 Severity=Success
@@ -33096,6 +41987,13 @@ Language=Chinese
 Language=Taiwanese
 指定的檔案未加密。
 .
+Language=Portuguese
+The specified file is not encrypted.
+.
+Language=Spanish
+The specified file is not encrypted.
+.
+
 
 MessageId=6008
 Severity=Success
@@ -33122,6 +42020,13 @@ Language=Chinese
 Language=Taiwanese
 指定的檔案不是所定義的 EFS 匯出格式。
 .
+Language=Portuguese
+The specified file is not in the defined EFS export format.
+.
+Language=Spanish
+The specified file is not in the defined EFS export format.
+.
+
 
 MessageId=6009
 Severity=Success
@@ -33148,6 +42053,13 @@ Language=Chinese
 Language=Taiwanese
 指定的檔案是唯讀的。
 .
+Language=Portuguese
+The specified file is read-only.
+.
+Language=Spanish
+The specified file is read-only.
+.
+
 
 MessageId=6010
 Severity=Success
@@ -33174,6 +42086,13 @@ Language=Chinese
 Language=Taiwanese
 此目錄已停用加密。
 .
+Language=Portuguese
+The directory has been disabled for encryption.
+.
+Language=Spanish
+The directory has been disabled for encryption.
+.
+
 
 MessageId=6011
 Severity=Success
@@ -33200,6 +42119,13 @@ Language=Chinese
 Language=Taiwanese
 遠端加密作業不信任此伺服器。
 .
+Language=Portuguese
+The server is not trusted for remote encryption operation.
+.
+Language=Spanish
+The server is not trusted for remote encryption operation.
+.
+
 
 MessageId=6012
 Severity=Success
@@ -33226,6 +42152,13 @@ Language=Chinese
 Language=Taiwanese
 為此系統設定的復原原則包含無效的復原憑證。
 .
+Language=Portuguese
+Recovery policy configured for this system contains invalid recovery certificate.
+.
+Language=Spanish
+Recovery policy configured for this system contains invalid recovery certificate.
+.
+
 
 MessageId=6013
 Severity=Success
@@ -33252,6 +42185,13 @@ Language=Chinese
 Language=Taiwanese
 來源檔案上使用的加密演算法需要比目的檔案更大的金鑰緩衝區。
 .
+Language=Portuguese
+The encryption algorithm used on the source file needs a bigger key buffer than the one on the destination file.
+.
+Language=Spanish
+The encryption algorithm used on the source file needs a bigger key buffer than the one on the destination file.
+.
+
 
 MessageId=6014
 Severity=Success
@@ -33278,6 +42218,13 @@ Language=Chinese
 Language=Taiwanese
 該磁碟分割不支援檔案加密。
 .
+Language=Portuguese
+The disk partition does not support file encryption.
+.
+Language=Spanish
+The disk partition does not support file encryption.
+.
+
 
 MessageId=6015
 Severity=Success
@@ -33304,6 +42251,13 @@ Language=Chinese
 Language=Taiwanese
 此電腦已停用檔案加密。
 .
+Language=Portuguese
+This machine is disabled for file encryption.
+.
+Language=Spanish
+This machine is disabled for file encryption.
+.
+
 
 MessageId=6016
 Severity=Success
@@ -33330,6 +42284,13 @@ Language=Chinese
 Language=Taiwanese
 需要較新的系統才能解密此加密檔案。
 .
+Language=Portuguese
+A newer system is required to decrypt this encrypted file.
+.
+Language=Spanish
+A newer system is required to decrypt this encrypted file.
+.
+
 
 MessageId=6118
 Severity=Success
@@ -33356,6 +42317,13 @@ Language=Chinese
 Language=Taiwanese
 此工作群組的伺服器清單目前無法使用。
 .
+Language=Portuguese
+The list of servers for this workgroup is not currently available.
+.
+Language=Spanish
+The list of servers for this workgroup is not currently available.
+.
+
 
 MessageId=6200
 Severity=Success
@@ -33382,6 +42350,13 @@ Language=Chinese
 Language=Taiwanese
 工作排程器服務必須設定為在系統帳戶中執行才能正常運作。個別工作可設定為在其他帳戶中執行。
 .
+Language=Portuguese
+The Task Scheduler service must be configured to run in the System account to function properly. Individual tasks may be configured to run in other accounts.
+.
+Language=Spanish
+The Task Scheduler service must be configured to run in the System account to function properly. Individual tasks may be configured to run in other accounts.
+.
+
 
 MessageId=7001
 Severity=Success
@@ -33408,6 +42383,13 @@ Language=Chinese
 Language=Taiwanese
 指定的工作階段名稱無效。
 .
+Language=Portuguese
+The specified session name is invalid.
+.
+Language=Spanish
+The specified session name is invalid.
+.
+
 
 MessageId=7002
 Severity=Success
@@ -33434,6 +42416,13 @@ Language=Chinese
 Language=Taiwanese
 指定的通訊協定驅動程式無效。
 .
+Language=Portuguese
+The specified protocol driver is invalid.
+.
+Language=Spanish
+The specified protocol driver is invalid.
+.
+
 
 MessageId=7003
 Severity=Success
@@ -33460,6 +42449,13 @@ Language=Chinese
 Language=Taiwanese
 在系統路徑中找不到指定的通訊協定驅動程式。
 .
+Language=Portuguese
+The specified protocol driver was not found in the system path.
+.
+Language=Spanish
+The specified protocol driver was not found in the system path.
+.
+
 
 MessageId=7004
 Severity=Success
@@ -33486,6 +42482,13 @@ Language=Chinese
 Language=Taiwanese
 在系統路徑中找不到指定的終端機連線驅動程式。
 .
+Language=Portuguese
+The specified terminal connection driver was not found in the system path.
+.
+Language=Spanish
+The specified terminal connection driver was not found in the system path.
+.
+
 
 MessageId=7005
 Severity=Success
@@ -33512,6 +42515,13 @@ Language=Chinese
 Language=Taiwanese
 無法為此工作階段建立用於事件記錄的登錄機碼。
 .
+Language=Portuguese
+A registry key for event logging could not be created for this session.
+.
+Language=Spanish
+A registry key for event logging could not be created for this session.
+.
+
 
 MessageId=7006
 Severity=Success
@@ -33538,6 +42548,13 @@ Language=Chinese
 Language=Taiwanese
 系統上已存在同名的服務。
 .
+Language=Portuguese
+A service with the same name already exists on the system.
+.
+Language=Spanish
+A service with the same name already exists on the system.
+.
+
 
 MessageId=7007
 Severity=Success
@@ -33564,6 +42581,13 @@ Language=Chinese
 Language=Taiwanese
 此工作階段上有一個擱置中的關閉作業。
 .
+Language=Portuguese
+A close operation is pending on the session.
+.
+Language=Spanish
+A close operation is pending on the session.
+.
+
 
 MessageId=7008
 Severity=Success
@@ -33590,6 +42614,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可用的閒置輸出緩衝區。
 .
+Language=Portuguese
+There are no free output buffers available.
+.
+Language=Spanish
+There are no free output buffers available.
+.
+
 
 MessageId=7009
 Severity=Success
@@ -33616,6 +42647,13 @@ Language=Chinese
 Language=Taiwanese
 找不到 MODEM.INF 檔案。
 .
+Language=Portuguese
+The MODEM.INF file was not found.
+.
+Language=Spanish
+The MODEM.INF file was not found.
+.
+
 
 MessageId=7010
 Severity=Success
@@ -33642,6 +42680,13 @@ Language=Chinese
 Language=Taiwanese
 在 MODEM.INF 中找不到數據機名稱。
 .
+Language=Portuguese
+The modem name was not found in MODEM.INF.
+.
+Language=Spanish
+The modem name was not found in MODEM.INF.
+.
+
 
 MessageId=7011
 Severity=Success
@@ -33668,6 +42713,13 @@ Language=Chinese
 Language=Taiwanese
 數據機不接受傳送給它的命令。請確認設定的數據機名稱是否與連接的數據機相符。
 .
+Language=Portuguese
+The modem did not accept the command sent to it. Verify that the configured modem name matches the attached modem.
+.
+Language=Spanish
+The modem did not accept the command sent to it. Verify that the configured modem name matches the attached modem.
+.
+
 
 MessageId=7012
 Severity=Success
@@ -33694,6 +42746,13 @@ Language=Chinese
 Language=Taiwanese
 數據機未回應傳送給它的命令。請確認數據機已正確接線並開啟電源。
 .
+Language=Portuguese
+The modem did not respond to the command sent to it. Verify that the modem is properly cabled and powered on.
+.
+Language=Spanish
+The modem did not respond to the command sent to it. Verify that the modem is properly cabled and powered on.
+.
+
 
 MessageId=7013
 Severity=Success
@@ -33720,6 +42779,13 @@ Language=Chinese
 Language=Taiwanese
 載波偵測失敗，或是因為中斷連線而導致載波中斷。
 .
+Language=Portuguese
+Carrier detect has failed or carrier has been dropped due to disconnect.
+.
+Language=Spanish
+Carrier detect has failed or carrier has been dropped due to disconnect.
+.
+
 
 MessageId=7014
 Severity=Success
@@ -33746,6 +42812,13 @@ Language=Chinese
 Language=Taiwanese
 在規定的時間內未偵測到撥號音。請確認電話線已正確連接且運作正常。
 .
+Language=Portuguese
+Dial tone not detected within the required time. Verify that the phone cable is properly attached and functional.
+.
+Language=Spanish
+Dial tone not detected within the required time. Verify that the phone cable is properly attached and functional.
+.
+
 
 MessageId=7015
 Severity=Success
@@ -33772,6 +42845,13 @@ Language=Chinese
 Language=Taiwanese
 回撥時在遠端站台偵測到忙線訊號。
 .
+Language=Portuguese
+Busy signal detected at remote site on callback.
+.
+Language=Spanish
+Busy signal detected at remote site on callback.
+.
+
 
 MessageId=7016
 Severity=Success
@@ -33798,6 +42878,13 @@ Language=Chinese
 Language=Taiwanese
 回撥時在遠端站台偵測到語音。
 .
+Language=Portuguese
+Voice detected at remote site on callback.
+.
+Language=Spanish
+Voice detected at remote site on callback.
+.
+
 
 MessageId=7017
 Severity=Success
@@ -33824,6 +42911,13 @@ Language=Chinese
 Language=Taiwanese
 傳輸驅動程式錯誤
 .
+Language=Portuguese
+Transport driver error
+.
+Language=Spanish
+Transport driver error
+.
+
 
 MessageId=7022
 Severity=Success
@@ -33850,6 +42944,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的工作階段。
 .
+Language=Portuguese
+The specified session cannot be found.
+.
+Language=Spanish
+The specified session cannot be found.
+.
+
 
 MessageId=7023
 Severity=Success
@@ -33876,6 +42977,13 @@ Language=Chinese
 Language=Taiwanese
 指定的工作階段名稱已經在使用中。
 .
+Language=Portuguese
+The specified session name is already in use.
+.
+Language=Spanish
+The specified session name is already in use.
+.
+
 
 MessageId=7024
 Severity=Success
@@ -33902,6 +43010,13 @@ Language=Chinese
 Language=Taiwanese
 無法完成要求的操作，因為終端機連線目前正忙於處理連線、中斷連線、重設或刪除作業。
 .
+Language=Portuguese
+The requested operation cannot be completed because the terminal connection is currently busy processing a connect, disconnect, reset, or delete operation.
+.
+Language=Spanish
+The requested operation cannot be completed because the terminal connection is currently busy processing a connect, disconnect, reset, or delete operation.
+.
+
 
 MessageId=7025
 Severity=Success
@@ -33928,6 +43043,13 @@ Language=Chinese
 Language=Taiwanese
 已嘗試連線到目前用戶端不支援其視訊模式的工作階段。
 .
+Language=Portuguese
+An attempt has been made to connect to a session whose video mode is not supported by the current client.
+.
+Language=Spanish
+An attempt has been made to connect to a session whose video mode is not supported by the current client.
+.
+
 
 MessageId=7035
 Severity=Success
@@ -33954,6 +43076,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式嘗試啟用 DOS 圖形模式。不支援 DOS 圖形模式。
 .
+Language=Portuguese
+The application attempted to enable DOS graphics mode. DOS graphics mode is not supported.
+.
+Language=Spanish
+The application attempted to enable DOS graphics mode. DOS graphics mode is not supported.
+.
+
 
 MessageId=7037
 Severity=Success
@@ -33980,6 +43109,13 @@ Language=Chinese
 Language=Taiwanese
 您的互動式登入權限已停用。請連絡您的系統管理員。
 .
+Language=Portuguese
+Your interactive logon privilege has been disabled. Please contact your administrator.
+.
+Language=Spanish
+Your interactive logon privilege has been disabled. Please contact your administrator.
+.
+
 
 MessageId=7038
 Severity=Success
@@ -34006,6 +43142,13 @@ Language=Chinese
 Language=Taiwanese
 要求的作業只能在系統主控台上執行。這通常是因為驅動程式或系統 DLL 需要直接存取主控台所致。
 .
+Language=Portuguese
+The requested operation can be performed only on the system console. This is most often the result of a driver or system DLL requiring direct console access.
+.
+Language=Spanish
+The requested operation can be performed only on the system console. This is most often the result of a driver or system DLL requiring direct console access.
+.
+
 
 MessageId=7040
 Severity=Success
@@ -34032,6 +43175,13 @@ Language=Chinese
 Language=Taiwanese
 用戶端無法回應伺服器連線訊息。
 .
+Language=Portuguese
+The client failed to respond to the server connect message.
+.
+Language=Spanish
+The client failed to respond to the server connect message.
+.
+
 
 MessageId=7041
 Severity=Success
@@ -34058,6 +43208,13 @@ Language=Chinese
 Language=Taiwanese
 不支援中斷主控台工作階段的連線。
 .
+Language=Portuguese
+Disconnecting the console session is not supported.
+.
+Language=Spanish
+Disconnecting the console session is not supported.
+.
+
 
 MessageId=7042
 Severity=Success
@@ -34084,6 +43241,13 @@ Language=Chinese
 Language=Taiwanese
 不支援將已中斷連線的工作階段重新連線到主控台。
 .
+Language=Portuguese
+Reconnecting a disconnected session to the console is not supported.
+.
+Language=Spanish
+Reconnecting a disconnected session to the console is not supported.
+.
+
 
 MessageId=7044
 Severity=Success
@@ -34110,6 +43274,13 @@ Language=Chinese
 Language=Taiwanese
 從遠端控制另一個工作階段的要求遭到拒絕。
 .
+Language=Portuguese
+The request to control another session remotely was denied.
+.
+Language=Spanish
+The request to control another session remotely was denied.
+.
+
 
 MessageId=7045
 Severity=Success
@@ -34136,6 +43307,13 @@ Language=Chinese
 Language=Taiwanese
 要求的工作階段存取遭到拒絕。
 .
+Language=Portuguese
+The requested session access is denied.
+.
+Language=Spanish
+The requested session access is denied.
+.
+
 
 MessageId=7049
 Severity=Success
@@ -34162,6 +43340,13 @@ Language=Chinese
 Language=Taiwanese
 指定的終端機連線驅動程式無效。
 .
+Language=Portuguese
+The specified terminal connection driver is invalid.
+.
+Language=Spanish
+The specified terminal connection driver is invalid.
+.
+
 
 MessageId=7050
 Severity=Success
@@ -34189,6 +43374,13 @@ Language=Chinese
 Language=Taiwanese
 無法從遠端控制要求的工作階段。這可能是因為工作階段已中斷連線，或是目前沒有使用者登入。
 .
+Language=Portuguese
+The requested session cannot be controlled remotely. This may be because the session is disconnected or does not currently have a user logged on.
+.
+Language=Spanish
+The requested session cannot be controlled remotely. This may be because the session is disconnected or does not currently have a user logged on.
+.
+
 
 MessageId=7051
 Severity=Success
@@ -34215,6 +43407,13 @@ Language=Chinese
 Language=Taiwanese
 要求的工作階段未設定為允許遠端控制。
 .
+Language=Portuguese
+The requested session is not configured to allow remote control.
+.
+Language=Spanish
+The requested session is not configured to allow remote control.
+.
+
 
 MessageId=7052
 Severity=Success
@@ -34241,6 +43440,13 @@ Language=Chinese
 Language=Taiwanese
 您連線到此終端機伺服器的要求已遭拒絕。您的終端機伺服器用戶端授權號碼目前正由其他使用者使用。請致電您的系統管理員以取得唯一的授權號碼。
 .
+Language=Portuguese
+Your request to connect to this Terminal Server has been rejected. Your Terminal Server client license number is currently being used by another user. Please call your system administrator to obtain a unique license number.
+.
+Language=Spanish
+Your request to connect to this Terminal Server has been rejected. Your Terminal Server client license number is currently being used by another user. Please call your system administrator to obtain a unique license number.
+.
+
 
 MessageId=7053
 Severity=Success
@@ -34268,6 +43474,13 @@ Language=Chinese
 Language=Taiwanese
 您連線到此終端機伺服器的要求已遭拒絕。尚未為此終端機伺服器用戶端複本輸入終端機伺服器用戶端授權號碼。請連絡您的系統管理員。
 .
+Language=Portuguese
+Your request to connect to this Terminal Server has been rejected. Your Terminal Server client license number has not been entered for this copy of the Terminal Server client. Please contact your system administrator.
+.
+Language=Spanish
+Your request to connect to this Terminal Server has been rejected. Your Terminal Server client license number has not been entered for this copy of the Terminal Server client. Please contact your system administrator.
+.
+
 
 MessageId=7054
 Severity=Success
@@ -34294,6 +43507,13 @@ Language=Chinese
 Language=Taiwanese
 系統已達到其授權登入限制。請稍後再試。
 .
+Language=Portuguese
+The system has reached its licensed logon limit. Please try again later.
+.
+Language=Spanish
+The system has reached its licensed logon limit. Please try again later.
+.
+
 
 MessageId=7055
 Severity=Success
@@ -34320,6 +43540,13 @@ Language=Chinese
 Language=Taiwanese
 您使用的用戶端未獲得使用此系統的授權。您的登入要求遭到拒絕。
 .
+Language=Portuguese
+The client you are using is not licensed to use this system. Your logon request is denied.
+.
+Language=Spanish
+The client you are using is not licensed to use this system. Your logon request is denied.
+.
+
 
 MessageId=7056
 Severity=Success
@@ -34346,6 +43573,13 @@ Language=Chinese
 Language=Taiwanese
 系統授權已過期。您的登入要求遭到拒絕。
 .
+Language=Portuguese
+The system license has expired. Your logon request is denied.
+.
+Language=Spanish
+The system license has expired. Your logon request is denied.
+.
+
 
 MessageId=7057
 Severity=Success
@@ -34372,6 +43606,13 @@ Language=Chinese
 Language=Taiwanese
 無法終止遠端控制，因為目前並未從遠端控制指定的工作階段。
 .
+Language=Portuguese
+Remote control could not be terminated because the specified session is not currently being remotely controlled.
+.
+Language=Spanish
+Remote control could not be terminated because the specified session is not currently being remotely controlled.
+.
+
 
 MessageId=7058
 Severity=Success
@@ -34398,6 +43639,13 @@ Language=Chinese
 Language=Taiwanese
 主控台的遠端控制已終止，因為顯示模式已變更。不支援在遠端控制工作階段中變更顯示模式。
 .
+Language=Portuguese
+The remote control of the console was terminated because the display mode was changed. Changing the display mode in a remote control session is not supported.
+.
+Language=Spanish
+The remote control of the console was terminated because the display mode was changed. Changing the display mode in a remote control session is not supported.
+.
+
 
 MessageId=7059
 Severity=Success
@@ -34424,6 +43672,13 @@ Language=Chinese
 Language=Taiwanese
 此安裝的啟用已重設達最大次數上限。將不會清除您的啟用計時器。
 .
+Language=Portuguese
+Activation has already been reset the maximum number of times for this installation. Your activation timer will not be cleared.
+.
+Language=Spanish
+Activation has already been reset the maximum number of times for this installation. Your activation timer will not be cleared.
+.
+
 
 MessageId=7060
 Severity=Success
@@ -34450,6 +43705,13 @@ Language=Chinese
 Language=Taiwanese
 遠端登入目前已停用。
 .
+Language=Portuguese
+Remote logins are currently disabled.
+.
+Language=Spanish
+Remote logins are currently disabled.
+.
+
 
 MessageId=7061
 Severity=Success
@@ -34476,6 +43738,13 @@ Language=Chinese
 Language=Taiwanese
 您沒有存取此工作階段所需的適當加密層級。
 .
+Language=Portuguese
+You do not have the proper encryption level to access this Session.
+.
+Language=Spanish
+You do not have the proper encryption level to access this Session.
+.
+
 
 MessageId=7062
 Severity=Success
@@ -34502,6 +43771,13 @@ Language=Chinese
 Language=Taiwanese
 使用者 %s\\%s 目前已登入這部電腦。只有目前的使用者或系統管理員可以登入這部電腦。
 .
+Language=Portuguese
+The user %s\\%s is currently logged on to this computer. Only the current user or an administrator can log on to this computer.
+.
+Language=Spanish
+The user %s\\%s is currently logged on to this computer. Only the current user or an administrator can log on to this computer.
+.
+
 
 MessageId=7063
 Severity=Success
@@ -34528,6 +43804,13 @@ Language=Chinese
 Language=Taiwanese
 使用者 %s\\%s 已登入這部電腦的主控台。您目前沒有登入權限。若要解決此問題，請連絡 %s\\%s 並請他們登出。
 .
+Language=Portuguese
+The user %s\\%s is already logged on to the console of this computer. You do not have permission to log in at this time. To resolve this issue, contact %s\\%s and have them log off.
+.
+Language=Spanish
+The user %s\\%s is already logged on to the console of this computer. You do not have permission to log in at this time. To resolve this issue, contact %s\\%s and have them log off.
+.
+
 
 MessageId=7064
 Severity=Success
@@ -34554,6 +43837,13 @@ Language=Chinese
 Language=Taiwanese
 因為帳戶限制，所以無法讓您登入。
 .
+Language=Portuguese
+Unable to log you on because of an account restriction.
+.
+Language=Spanish
+Unable to log you on because of an account restriction.
+.
+
 
 MessageId=7065
 Severity=Success
@@ -34580,6 +43870,13 @@ RDP 协议组件 %2 在协议流中检测到错误，并已断开客户端连接
 Language=Taiwanese
 RDP 通訊協定元件 %2 在通訊協定資料流中偵測到錯誤，並已中斷用戶端連線。
 .
+Language=Portuguese
+The RDP protocol component %2 detected an error in the protocol stream and has disconnected the client.
+.
+Language=Spanish
+The RDP protocol component %2 detected an error in the protocol stream and has disconnected the client.
+.
+
 
 MessageId=7066
 Severity=Success
@@ -34606,6 +43903,13 @@ Language=Chinese
 Language=Taiwanese
 用戶端磁碟機對應服務已在終端機連線上連線。
 .
+Language=Portuguese
+The Client Drive Mapping Service Has Connected on Terminal Connection.
+.
+Language=Spanish
+The Client Drive Mapping Service Has Connected on Terminal Connection.
+.
+
 
 MessageId=7067
 Severity=Success
@@ -34632,6 +43936,13 @@ Language=Chinese
 Language=Taiwanese
 用戶端磁碟機對應服務已在終端機連線上中斷連線。
 .
+Language=Portuguese
+The Client Drive Mapping Service Has Disconnected on Terminal Connection.
+.
+Language=Spanish
+The Client Drive Mapping Service Has Disconnected on Terminal Connection.
+.
+
 
 MessageId=8001
 Severity=Success
@@ -34658,6 +43969,13 @@ Language=Chinese
 Language=Taiwanese
 檔案複寫服務 API 呼叫不正確。
 .
+Language=Portuguese
+The file replication service API was called incorrectly.
+.
+Language=Spanish
+The file replication service API was called incorrectly.
+.
+
 
 MessageId=8002
 Severity=Success
@@ -34684,6 +44002,13 @@ Language=Chinese
 Language=Taiwanese
 無法啟動檔案複寫服務。
 .
+Language=Portuguese
+The file replication service cannot be started.
+.
+Language=Spanish
+The file replication service cannot be started.
+.
+
 
 MessageId=8003
 Severity=Success
@@ -34710,6 +44035,13 @@ Language=Chinese
 Language=Taiwanese
 無法停止檔案複寫服務。
 .
+Language=Portuguese
+The file replication service cannot be stopped.
+.
+Language=Spanish
+The file replication service cannot be stopped.
+.
+
 
 MessageId=8004
 Severity=Success
@@ -34736,6 +44068,13 @@ Language=Chinese
 Language=Taiwanese
 檔案複寫服務 API 已終止要求。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service API terminated the request. The event log may have more information.
+.
+Language=Spanish
+The file replication service API terminated the request. The event log may have more information.
+.
+
 
 MessageId=8005
 Severity=Success
@@ -34762,6 +44101,13 @@ Language=Chinese
 Language=Taiwanese
 檔案複寫服務已終止要求。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service terminated the request. The event log may have more information.
+.
+Language=Spanish
+The file replication service terminated the request. The event log may have more information.
+.
+
 
 MessageId=8006
 Severity=Success
@@ -34788,6 +44134,13 @@ Language=Chinese
 Language=Taiwanese
 無法連絡檔案複寫服務。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service cannot be contacted. The event log may have more information.
+.
+Language=Spanish
+The file replication service cannot be contacted. The event log may have more information.
+.
+
 
 MessageId=8007
 Severity=Success
@@ -34814,6 +44167,13 @@ Language=Chinese
 Language=Taiwanese
 因為使用者的權限不足，檔案複寫服務無法滿足要求。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service cannot satisfy the request because the user has insufficient privileges. The event log may have more information.
+.
+Language=Spanish
+The file replication service cannot satisfy the request because the user has insufficient privileges. The event log may have more information.
+.
+
 
 MessageId=8008
 Severity=Success
@@ -34840,6 +44200,13 @@ Language=Chinese
 Language=Taiwanese
 因為沒有經過驗證的 RPC 可用，檔案複寫服務無法滿足要求。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service cannot satisfy the request because authenticated RPC is not available. The event log may have more information.
+.
+Language=Spanish
+The file replication service cannot satisfy the request because authenticated RPC is not available. The event log may have more information.
+.
+
 
 MessageId=8009
 Severity=Success
@@ -34866,6 +44233,13 @@ Language=Chinese
 Language=Taiwanese
 因為使用者在網域控制站上的權限不足，檔案複寫服務無法滿足要求。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service cannot satisfy the request because the user has insufficient privileges on the domain controller. The event log may have more information.
+.
+Language=Spanish
+The file replication service cannot satisfy the request because the user has insufficient privileges on the domain controller. The event log may have more information.
+.
+
 
 MessageId=8010
 Severity=Success
@@ -34892,6 +44266,13 @@ Language=Chinese
 Language=Taiwanese
 因為網域控制站上沒有經過驗證的 RPC 可用，檔案複寫服務無法滿足要求。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service cannot satisfy the request because authenticated RPC is not available on the domain controller. The event log may have more information.
+.
+Language=Spanish
+The file replication service cannot satisfy the request because authenticated RPC is not available on the domain controller. The event log may have more information.
+.
+
 
 MessageId=8011
 Severity=Success
@@ -34918,6 +44299,13 @@ Language=Chinese
 Language=Taiwanese
 檔案複寫服務無法與網域控制站上的檔案複寫服務通訊。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service cannot communicate with the file replication service on the domain controller. The event log may have more information.
+.
+Language=Spanish
+The file replication service cannot communicate with the file replication service on the domain controller. The event log may have more information.
+.
+
 
 MessageId=8012
 Severity=Success
@@ -34944,6 +44332,13 @@ Language=Chinese
 Language=Taiwanese
 網域控制站上的檔案複寫服務無法與這部電腦上的檔案複寫服務通訊。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service on the domain controller cannot communicate with the file replication service on this computer. The event log may have more information.
+.
+Language=Spanish
+The file replication service on the domain controller cannot communicate with the file replication service on this computer. The event log may have more information.
+.
+
 
 MessageId=8013
 Severity=Success
@@ -34970,6 +44365,13 @@ Language=Chinese
 Language=Taiwanese
 因為內部錯誤，檔案複寫服務無法填入系統磁碟區。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service cannot populate the system volume because of an internal error. The event log may have more information.
+.
+Language=Spanish
+The file replication service cannot populate the system volume because of an internal error. The event log may have more information.
+.
+
 
 MessageId=8014
 Severity=Success
@@ -34996,6 +44398,13 @@ Language=Chinese
 Language=Taiwanese
 因為內部逾時，檔案複寫服務無法填入系統磁碟區。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service cannot populate the system volume because of an internal timeout. The event log may have more information.
+.
+Language=Spanish
+The file replication service cannot populate the system volume because of an internal timeout. The event log may have more information.
+.
+
 
 MessageId=8015
 Severity=Success
@@ -35022,6 +44431,13 @@ Language=Chinese
 Language=Taiwanese
 檔案複寫服務無法處理要求。系統磁碟區正忙於先前的要求。
 .
+Language=Portuguese
+The file replication service cannot process the request. The system volume is busy with a previous request.
+.
+Language=Spanish
+The file replication service cannot process the request. The system volume is busy with a previous request.
+.
+
 
 MessageId=8016
 Severity=Success
@@ -35048,6 +44464,13 @@ Language=Chinese
 Language=Taiwanese
 因為內部錯誤，檔案複寫服務無法停止複寫系統磁碟區。事件記錄檔中可能有詳細資訊。
 .
+Language=Portuguese
+The file replication service cannot stop replicating the system volume because of an internal error. The event log may have more information.
+.
+Language=Spanish
+The file replication service cannot stop replicating the system volume because of an internal error. The event log may have more information.
+.
+
 
 MessageId=8017
 Severity=Success
@@ -35074,6 +44497,13 @@ Language=Chinese
 Language=Taiwanese
 檔案複寫服務偵測到無效的參數。
 .
+Language=Portuguese
+The file replication service detected an invalid parameter.
+.
+Language=Spanish
+The file replication service detected an invalid parameter.
+.
+
 
 MessageId=8200
 Severity=Success
@@ -35100,6 +44530,13 @@ Language=Chinese
 Language=Taiwanese
 安裝目錄服務時發生錯誤。如需詳細資訊，請參閱事件記錄檔。
 .
+Language=Portuguese
+An error occurred while installing the directory service. For more information, see the event log.
+.
+Language=Spanish
+An error occurred while installing the directory service. For more information, see the event log.
+.
+
 
 MessageId=8201
 Severity=Success
@@ -35126,6 +44563,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務已在本機評估群組成員資格。
 .
+Language=Portuguese
+The directory service evaluated group memberships locally.
+.
+Language=Spanish
+The directory service evaluated group memberships locally.
+.
+
 
 MessageId=8202
 Severity=Success
@@ -35152,6 +44596,13 @@ Language=Chinese
 Language=Taiwanese
 指定的目錄服務屬性或值不存在。
 .
+Language=Portuguese
+The specified directory service attribute or value does not exist.
+.
+Language=Spanish
+The specified directory service attribute or value does not exist.
+.
+
 
 MessageId=8203
 Severity=Success
@@ -35178,6 +44629,13 @@ Language=Chinese
 Language=Taiwanese
 指定給目錄服務的屬性語法無效。
 .
+Language=Portuguese
+The attribute syntax specified to the directory service is invalid.
+.
+Language=Spanish
+The attribute syntax specified to the directory service is invalid.
+.
+
 
 MessageId=8204
 Severity=Success
@@ -35204,6 +44662,13 @@ Language=Chinese
 Language=Taiwanese
 指定給目錄服務的屬性類型未定義。
 .
+Language=Portuguese
+The attribute type specified to the directory service is not defined.
+.
+Language=Spanish
+The attribute type specified to the directory service is not defined.
+.
+
 
 MessageId=8205
 Severity=Success
@@ -35230,6 +44695,13 @@ Language=Chinese
 Language=Taiwanese
 指定的目錄服務屬性或值已經存在。
 .
+Language=Portuguese
+The specified directory service attribute or value already exists.
+.
+Language=Spanish
+The specified directory service attribute or value already exists.
+.
+
 
 MessageId=8206
 Severity=Success
@@ -35256,6 +44728,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務忙碌中。
 .
+Language=Portuguese
+The directory service is busy.
+.
+Language=Spanish
+The directory service is busy.
+.
+
 
 MessageId=8207
 Severity=Success
@@ -35282,6 +44761,13 @@ Language=Chinese
 Language=Taiwanese
 無法使用目錄服務。
 .
+Language=Portuguese
+The directory service is unavailable.
+.
+Language=Spanish
+The directory service is unavailable.
+.
+
 
 MessageId=8208
 Severity=Success
@@ -35308,6 +44794,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法配置相對識別碼。
 .
+Language=Portuguese
+The directory service was unable to allocate a relative identifier.
+.
+Language=Spanish
+The directory service was unable to allocate a relative identifier.
+.
+
 
 MessageId=8209
 Severity=Success
@@ -35334,6 +44827,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務已耗盡相對識別碼集區。
 .
+Language=Portuguese
+The directory service has exhausted the pool of relative identifiers.
+.
+Language=Spanish
+The directory service has exhausted the pool of relative identifiers.
+.
+
 
 MessageId=8210
 Severity=Success
@@ -35360,6 +44860,13 @@ Language=Chinese
 Language=Taiwanese
 無法執行要求的操作，因為目錄服務不是該類型操作的主控。
 .
+Language=Portuguese
+The requested operation could not be performed because the directory service is not the master for that type of operation.
+.
+Language=Spanish
+The requested operation could not be performed because the directory service is not the master for that type of operation.
+.
+
 
 MessageId=8211
 Severity=Success
@@ -35386,6 +44893,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法初始化配置相對識別碼的子系統。
 .
+Language=Portuguese
+The directory service was unable to initialize the subsystem that allocates relative identifiers.
+.
+Language=Spanish
+The directory service was unable to initialize the subsystem that allocates relative identifiers.
+.
+
 
 MessageId=8212
 Severity=Success
@@ -35412,6 +44926,13 @@ Language=Chinese
 Language=Taiwanese
 要求的操作未滿足與物件類別相關聯的一或多個限制條件。
 .
+Language=Portuguese
+The requested operation did not satisfy one or more constraints associated with the class of the object.
+.
+Language=Spanish
+The requested operation did not satisfy one or more constraints associated with the class of the object.
+.
+
 
 MessageId=8213
 Severity=Success
@@ -35438,6 +44959,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務只能對分葉物件執行要求的操作。
 .
+Language=Portuguese
+The directory service can perform the requested operation only on a leaf object.
+.
+Language=Spanish
+The directory service can perform the requested operation only on a leaf object.
+.
+
 
 MessageId=8214
 Severity=Success
@@ -35464,6 +44992,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法對物件的 RDN 屬性執行要求的操作。
 .
+Language=Portuguese
+The directory service cannot perform the requested operation on the RDN attribute of an object.
+.
+Language=Spanish
+The directory service cannot perform the requested operation on the RDN attribute of an object.
+.
+
 
 MessageId=8215
 Severity=Success
@@ -35490,6 +45025,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務偵測到嘗試修改物件的物件類別。
 .
+Language=Portuguese
+The directory service detected an attempt to modify the object class of an object.
+.
+Language=Spanish
+The directory service detected an attempt to modify the object class of an object.
+.
+
 
 MessageId=8216
 Severity=Success
@@ -35516,6 +45058,13 @@ Language=Chinese
 Language=Taiwanese
 無法執行要求的跨網域移動操作。
 .
+Language=Portuguese
+The requested cross-domain move operation could not be performed.
+.
+Language=Spanish
+The requested cross-domain move operation could not be performed.
+.
+
 
 MessageId=8217
 Severity=Success
@@ -35542,6 +45091,13 @@ Language=Chinese
 Language=Taiwanese
 無法連絡全域編錄伺服器。
 .
+Language=Portuguese
+Unable to contact the global catalog server.
+.
+Language=Spanish
+Unable to contact the global catalog server.
+.
+
 
 MessageId=8218
 Severity=Success
@@ -35568,6 +45124,13 @@ Language=Chinese
 Language=Taiwanese
 原則物件是共用的，只能在根位置修改。
 .
+Language=Portuguese
+The policy object is shared and can only be modified at the root.
+.
+Language=Spanish
+The policy object is shared and can only be modified at the root.
+.
+
 
 MessageId=8219
 Severity=Success
@@ -35594,6 +45157,13 @@ Language=Chinese
 Language=Taiwanese
 原則物件不存在。
 .
+Language=Portuguese
+The policy object does not exist.
+.
+Language=Spanish
+The policy object does not exist.
+.
+
 
 MessageId=8220
 Severity=Success
@@ -35620,6 +45190,13 @@ Language=Chinese
 Language=Taiwanese
 要求的原則資訊只存在於目錄服務中。
 .
+Language=Portuguese
+The requested policy information is only in the directory service.
+.
+Language=Spanish
+The requested policy information is only in the directory service.
+.
+
 
 MessageId=8221
 Severity=Success
@@ -35646,6 +45223,13 @@ Language=Chinese
 Language=Taiwanese
 網域控制站升級目前處於使用中狀態。
 .
+Language=Portuguese
+A domain controller promotion is currently active.
+.
+Language=Spanish
+A domain controller promotion is currently active.
+.
+
 
 MessageId=8222
 Severity=Success
@@ -35672,6 +45256,13 @@ Language=Chinese
 Language=Taiwanese
 網域控制站升級目前未處於使用中狀態
 .
+Language=Portuguese
+A domain controller promotion is not currently active
+.
+Language=Spanish
+A domain controller promotion is not currently active
+.
+
 
 MessageId=8224
 Severity=Success
@@ -35698,6 +45289,13 @@ Language=Chinese
 Language=Taiwanese
 發生操作錯誤。
 .
+Language=Portuguese
+An operations error occurred.
+.
+Language=Spanish
+An operations error occurred.
+.
+
 
 MessageId=8225
 Severity=Success
@@ -35724,6 +45322,13 @@ Language=Chinese
 Language=Taiwanese
 發生通訊協定錯誤。
 .
+Language=Portuguese
+A protocol error occurred.
+.
+Language=Spanish
+A protocol error occurred.
+.
+
 
 MessageId=8226
 Severity=Success
@@ -35750,6 +45355,13 @@ Language=Chinese
 Language=Taiwanese
 已超過此要求的時間限制。
 .
+Language=Portuguese
+The time limit for this request was exceeded.
+.
+Language=Spanish
+The time limit for this request was exceeded.
+.
+
 
 MessageId=8227
 Severity=Success
@@ -35776,6 +45388,13 @@ Language=Chinese
 Language=Taiwanese
 已超過此要求的大小限制。
 .
+Language=Portuguese
+The size limit for this request was exceeded.
+.
+Language=Spanish
+The size limit for this request was exceeded.
+.
+
 
 MessageId=8228
 Severity=Success
@@ -35802,6 +45421,13 @@ Language=Chinese
 Language=Taiwanese
 已超過此要求的系統管理限制。
 .
+Language=Portuguese
+The administrative limit for this request was exceeded.
+.
+Language=Spanish
+The administrative limit for this request was exceeded.
+.
+
 
 MessageId=8229
 Severity=Success
@@ -35829,6 +45455,13 @@ Language=Chinese
 Language=Taiwanese
 比較回應為假。
 .
+Language=Portuguese
+The compare response was false.
+.
+Language=Spanish
+The compare response was false.
+.
+
 
 MessageId=8230
 Severity=Success
@@ -35855,6 +45488,13 @@ Language=Chinese
 Language=Taiwanese
 比較回應為真。
 .
+Language=Portuguese
+The compare response was true.
+.
+Language=Spanish
+The compare response was true.
+.
+
 
 MessageId=8231
 Severity=Success
@@ -35881,6 +45521,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器不支援要求的驗證方法。
 .
+Language=Portuguese
+The requested authentication method is not supported by the server.
+.
+Language=Spanish
+The requested authentication method is not supported by the server.
+.
+
 
 MessageId=8232
 Severity=Success
@@ -35907,6 +45554,13 @@ Language=Chinese
 Language=Taiwanese
 此伺服器需要更安全的驗證方法。
 .
+Language=Portuguese
+A more secure authentication method is required for this server.
+.
+Language=Spanish
+A more secure authentication method is required for this server.
+.
+
 
 MessageId=8233
 Severity=Success
@@ -35933,6 +45587,13 @@ Language=Chinese
 Language=Taiwanese
 驗證不當。
 .
+Language=Portuguese
+Inappropriate authentication.
+.
+Language=Spanish
+Inappropriate authentication.
+.
+
 
 MessageId=8234
 Severity=Success
@@ -35959,6 +45620,13 @@ Language=Chinese
 Language=Taiwanese
 驗證機制不明。
 .
+Language=Portuguese
+The authentication mechanism is unknown.
+.
+Language=Spanish
+The authentication mechanism is unknown.
+.
+
 
 MessageId=8235
 Severity=Success
@@ -35985,6 +45653,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器傳回了轉介。
 .
+Language=Portuguese
+A referral was returned from the server.
+.
+Language=Spanish
+A referral was returned from the server.
+.
+
 
 MessageId=8236
 Severity=Success
@@ -36011,6 +45686,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器不支援要求的重要擴充功能。
 .
+Language=Portuguese
+The server does not support the requested critical extension.
+.
+Language=Spanish
+The server does not support the requested critical extension.
+.
+
 
 MessageId=8237
 Severity=Success
@@ -36037,6 +45719,13 @@ Language=Chinese
 Language=Taiwanese
 此要求需要安全連線。
 .
+Language=Portuguese
+This request requires a secure connection.
+.
+Language=Spanish
+This request requires a secure connection.
+.
+
 
 MessageId=8238
 Severity=Success
@@ -36063,6 +45752,13 @@ Language=Chinese
 Language=Taiwanese
 比對不當。
 .
+Language=Portuguese
+Inappropriate matching.
+.
+Language=Spanish
+Inappropriate matching.
+.
+
 
 MessageId=8239
 Severity=Success
@@ -36089,6 +45785,13 @@ Language=Chinese
 Language=Taiwanese
 發生限制條件違規。
 .
+Language=Portuguese
+A constraint violation occurred.
+.
+Language=Spanish
+A constraint violation occurred.
+.
+
 
 MessageId=8240
 Severity=Success
@@ -36115,6 +45818,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器上沒有這個物件。
 .
+Language=Portuguese
+There is no such object on the server.
+.
+Language=Spanish
+There is no such object on the server.
+.
+
 
 MessageId=8241
 Severity=Success
@@ -36141,6 +45851,13 @@ Language=Chinese
 Language=Taiwanese
 別名發生問題。
 .
+Language=Portuguese
+There is an alias problem.
+.
+Language=Spanish
+There is an alias problem.
+.
+
 
 MessageId=8242
 Severity=Success
@@ -36167,6 +45884,13 @@ Language=Chinese
 Language=Taiwanese
 指定了無效的 dn 語法。
 .
+Language=Portuguese
+An invalid dn syntax has been specified.
+.
+Language=Spanish
+An invalid dn syntax has been specified.
+.
+
 
 MessageId=8243
 Severity=Success
@@ -36193,6 +45917,13 @@ Language=Chinese
 Language=Taiwanese
 該物件為分葉物件。
 .
+Language=Portuguese
+The object is a leaf object.
+.
+Language=Spanish
+The object is a leaf object.
+.
+
 
 MessageId=8244
 Severity=Success
@@ -36219,6 +45950,13 @@ Language=Chinese
 Language=Taiwanese
 取消參照別名時發生問題。
 .
+Language=Portuguese
+There is an alias dereferencing problem.
+.
+Language=Spanish
+There is an alias dereferencing problem.
+.
+
 
 MessageId=8245
 Severity=Success
@@ -36245,6 +45983,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器不願意處理該要求。
 .
+Language=Portuguese
+The server is unwilling to process the request.
+.
+Language=Spanish
+The server is unwilling to process the request.
+.
+
 
 MessageId=8246
 Severity=Success
@@ -36271,6 +46016,13 @@ Language=Chinese
 Language=Taiwanese
 偵測到迴圈。
 .
+Language=Portuguese
+A loop has been detected.
+.
+Language=Spanish
+A loop has been detected.
+.
+
 
 MessageId=8247
 Severity=Success
@@ -36297,6 +46049,13 @@ Language=Chinese
 Language=Taiwanese
 發生命名違規。
 .
+Language=Portuguese
+There is a naming violation.
+.
+Language=Spanish
+There is a naming violation.
+.
+
 
 MessageId=8248
 Severity=Success
@@ -36323,6 +46082,13 @@ Language=Chinese
 Language=Taiwanese
 結果集太大。
 .
+Language=Portuguese
+The result set is too large.
+.
+Language=Spanish
+The result set is too large.
+.
+
 
 MessageId=8249
 Severity=Success
@@ -36349,6 +46115,13 @@ Language=Chinese
 Language=Taiwanese
 該操作會影響多個 DSA
 .
+Language=Portuguese
+The operation affects multiple DSAs
+.
+Language=Spanish
+The operation affects multiple DSAs
+.
+
 
 MessageId=8250
 Severity=Success
@@ -36375,6 +46148,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器無法運作。
 .
+Language=Portuguese
+The server is not operational.
+.
+Language=Spanish
+The server is not operational.
+.
+
 
 MessageId=8251
 Severity=Success
@@ -36401,6 +46181,13 @@ Language=Chinese
 Language=Taiwanese
 發生本機錯誤。
 .
+Language=Portuguese
+A local error has occurred.
+.
+Language=Spanish
+A local error has occurred.
+.
+
 
 MessageId=8252
 Severity=Success
@@ -36427,6 +46214,13 @@ Language=Chinese
 Language=Taiwanese
 發生編碼錯誤。
 .
+Language=Portuguese
+An encoding error has occurred.
+.
+Language=Spanish
+An encoding error has occurred.
+.
+
 
 MessageId=8253
 Severity=Success
@@ -36453,6 +46247,13 @@ Language=Chinese
 Language=Taiwanese
 發生解碼錯誤。
 .
+Language=Portuguese
+A decoding error has occurred.
+.
+Language=Spanish
+A decoding error has occurred.
+.
+
 
 MessageId=8254
 Severity=Success
@@ -36479,6 +46280,13 @@ Language=Chinese
 Language=Taiwanese
 無法辨識搜尋篩選條件。
 .
+Language=Portuguese
+The search filter cannot be recognized.
+.
+Language=Spanish
+The search filter cannot be recognized.
+.
+
 
 MessageId=8255
 Severity=Success
@@ -36505,6 +46313,13 @@ Language=Chinese
 Language=Taiwanese
 一或多個參數不合法。
 .
+Language=Portuguese
+One or more parameters are illegal.
+.
+Language=Spanish
+One or more parameters are illegal.
+.
+
 
 MessageId=8256
 Severity=Success
@@ -36531,6 +46346,13 @@ Language=Chinese
 Language=Taiwanese
 不支援指定的方法。
 .
+Language=Portuguese
+The specified method is not supported.
+.
+Language=Spanish
+The specified method is not supported.
+.
+
 
 MessageId=8257
 Severity=Success
@@ -36557,6 +46379,13 @@ Language=Chinese
 Language=Taiwanese
 未傳回任何結果。
 .
+Language=Portuguese
+No results were returned.
+.
+Language=Spanish
+No results were returned.
+.
+
 
 MessageId=8258
 Severity=Success
@@ -36583,6 +46412,13 @@ Language=Chinese
 Language=Taiwanese
 伺服器不支援指定的控制項。
 .
+Language=Portuguese
+The specified control is not supported by the server.
+.
+Language=Spanish
+The specified control is not supported by the server.
+.
+
 
 MessageId=8259
 Severity=Success
@@ -36609,6 +46445,13 @@ Language=Chinese
 Language=Taiwanese
 用戶端偵測到轉介迴圈。
 .
+Language=Portuguese
+A referral loop was detected by the client.
+.
+Language=Spanish
+A referral loop was detected by the client.
+.
+
 
 MessageId=8260
 Severity=Success
@@ -36635,6 +46478,13 @@ Language=Chinese
 Language=Taiwanese
 超過預先設定的轉介限制。
 .
+Language=Portuguese
+The preset referral limit was exceeded.
+.
+Language=Spanish
+The preset referral limit was exceeded.
+.
+
 
 MessageId=8261
 Severity=Success
@@ -36661,6 +46511,13 @@ Language=Chinese
 Language=Taiwanese
 搜尋需要 SORT 控制項。
 .
+Language=Portuguese
+The search requires a SORT control.
+.
+Language=Spanish
+The search requires a SORT control.
+.
+
 
 MessageId=8262
 Severity=Success
@@ -36687,6 +46544,13 @@ Language=Chinese
 Language=Taiwanese
 搜尋結果超過指定的位移範圍。
 .
+Language=Portuguese
+The search results exceed the offset range specified.
+.
+Language=Spanish
+The search results exceed the offset range specified.
+.
+
 
 MessageId=8301
 Severity=Success
@@ -36713,6 +46577,13 @@ Language=Chinese
 Language=Taiwanese
 根物件必須是命名內容的開頭。根物件不能有具現化的父物件。
 .
+Language=Portuguese
+The root object must be the head of a naming context. The root object cannot have an instantiated parent.
+.
+Language=Spanish
+The root object must be the head of a naming context. The root object cannot have an instantiated parent.
+.
+
 
 MessageId=8302
 Severity=Success
@@ -36739,6 +46610,13 @@ Language=Chinese
 Language=Taiwanese
 無法執行新增複本操作。命名內容必須為可寫入，才能建立複本。
 .
+Language=Portuguese
+The add replica operation cannot be performed. The naming context must be writeable in order to create the replica.
+.
+Language=Spanish
+The add replica operation cannot be performed. The naming context must be writeable in order to create the replica.
+.
+
 
 MessageId=8303
 Severity=Success
@@ -36765,6 +46643,13 @@ Language=Chinese
 Language=Taiwanese
 發生對結構描述中未定義之屬性的參照。
 .
+Language=Portuguese
+A reference to an attribute that is not defined in the schema occurred.
+.
+Language=Spanish
+A reference to an attribute that is not defined in the schema occurred.
+.
+
 
 MessageId=8304
 Severity=Success
@@ -36791,6 +46676,13 @@ Language=Chinese
 Language=Taiwanese
 已超過物件的大小上限。
 .
+Language=Portuguese
+The maximum size of an object has been exceeded.
+.
+Language=Spanish
+The maximum size of an object has been exceeded.
+.
+
 
 MessageId=8305
 Severity=Success
@@ -36817,6 +46709,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試將物件新增至目錄，但使用的名稱已在使用中。
 .
+Language=Portuguese
+An attempt was made to add an object to the directory with a name that is already in use.
+.
+Language=Spanish
+An attempt was made to add an object to the directory with a name that is already in use.
+.
+
 
 MessageId=8306
 Severity=Success
@@ -36843,6 +46742,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試新增一個在結構描述中未定義 RDN 之類別的物件。
 .
+Language=Portuguese
+An attempt was made to add an object of a class that does not have an RDN defined in the schema.
+.
+Language=Spanish
+An attempt was made to add an object of a class that does not have an RDN defined in the schema.
+.
+
 
 MessageId=8307
 Severity=Success
@@ -36869,6 +46775,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試使用非結構描述中定義的 RDN 來新增物件。
 .
+Language=Portuguese
+An attempt was made to add an object using an RDN that is not the RDN defined in the schema.
+.
+Language=Spanish
+An attempt was made to add an object using an RDN that is not the RDN defined in the schema.
+.
+
 
 MessageId=8308
 Severity=Success
@@ -36895,6 +46808,13 @@ Language=Chinese
 Language=Taiwanese
 在物件上找不到任何要求的屬性。
 .
+Language=Portuguese
+None of the requested attributes were found on the objects.
+.
+Language=Spanish
+None of the requested attributes were found on the objects.
+.
+
 
 MessageId=8309
 Severity=Success
@@ -36921,6 +46841,13 @@ Language=Chinese
 Language=Taiwanese
 使用者緩衝區太小。
 .
+Language=Portuguese
+The user buffer is too small.
+.
+Language=Spanish
+The user buffer is too small.
+.
+
 
 MessageId=8310
 Severity=Success
@@ -36947,6 +46874,13 @@ Language=Chinese
 Language=Taiwanese
 操作中指定的屬性不存在於該物件上。
 .
+Language=Portuguese
+The attribute specified in the operation is not present on the object.
+.
+Language=Spanish
+The attribute specified in the operation is not present on the object.
+.
+
 
 MessageId=8311
 Severity=Success
@@ -36973,6 +46907,13 @@ Language=Chinese
 Language=Taiwanese
 不合法的修改操作。不允許修改的某些部分。
 .
+Language=Portuguese
+Illegal modify operation. Some aspect of the modification is not permitted.
+.
+Language=Spanish
+Illegal modify operation. Some aspect of the modification is not permitted.
+.
+
 
 MessageId=8312
 Severity=Success
@@ -36999,6 +46940,13 @@ Language=Chinese
 Language=Taiwanese
 指定的物件太大。
 .
+Language=Portuguese
+The specified object is too large.
+.
+Language=Spanish
+The specified object is too large.
+.
+
 
 MessageId=8313
 Severity=Success
@@ -37025,6 +46973,13 @@ Language=Chinese
 Language=Taiwanese
 指定的執行個體類型無效。
 .
+Language=Portuguese
+The specified instance type is not valid.
+.
+Language=Spanish
+The specified instance type is not valid.
+.
+
 
 MessageId=8314
 Severity=Success
@@ -37051,6 +47006,13 @@ Language=Chinese
 Language=Taiwanese
 必須在主要 DSA 上執行此操作。
 .
+Language=Portuguese
+The operation must be performed at a master DSA.
+.
+Language=Spanish
+The operation must be performed at a master DSA.
+.
+
 
 MessageId=8315
 Severity=Success
@@ -37077,6 +47039,13 @@ Language=Chinese
 Language=Taiwanese
 必須指定物件類別屬性。
 .
+Language=Portuguese
+The object class attribute must be specified.
+.
+Language=Spanish
+The object class attribute must be specified.
+.
+
 
 MessageId=8316
 Severity=Success
@@ -37103,6 +47072,13 @@ Language=Chinese
 Language=Taiwanese
 遺漏必要的屬性。
 .
+Language=Portuguese
+A required attribute is missing.
+.
+Language=Spanish
+A required attribute is missing.
+.
+
 
 MessageId=8317
 Severity=Success
@@ -37129,6 +47105,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試修改物件，以包含對其類別不合法的屬性
 .
+Language=Portuguese
+An attempt was made to modify an object to include an attribute that is not legal for its class
+.
+Language=Spanish
+An attempt was made to modify an object to include an attribute that is not legal for its class
+.
+
 
 MessageId=8318
 Severity=Success
@@ -37155,6 +47138,13 @@ Language=Chinese
 Language=Taiwanese
 指定的屬性已存在於該物件上。
 .
+Language=Portuguese
+The specified attribute is already present on the object.
+.
+Language=Spanish
+The specified attribute is already present on the object.
+.
+
 
 MessageId=8320
 Severity=Success
@@ -37181,6 +47171,13 @@ Language=Chinese
 Language=Taiwanese
 指定的屬性不存在，或沒有值。
 .
+Language=Portuguese
+The specified attribute is not present, or has no values.
+.
+Language=Spanish
+The specified attribute is not present, or has no values.
+.
+
 
 MessageId=8321
 Severity=Success
@@ -37207,6 +47204,13 @@ Language=Chinese
 Language=Taiwanese
 為只能有一個值的屬性指定了多個值。
 .
+Language=Portuguese
+Multiple values were specified for an attribute that can have only one value.
+.
+Language=Spanish
+Multiple values were specified for an attribute that can have only one value.
+.
+
 
 MessageId=8322
 Severity=Success
@@ -37233,6 +47237,13 @@ Language=Chinese
 Language=Taiwanese
 屬性的值不在可接受的值範圍內。
 .
+Language=Portuguese
+A value for the attribute was not in the acceptable range of values.
+.
+Language=Spanish
+A value for the attribute was not in the acceptable range of values.
+.
+
 
 MessageId=8323
 Severity=Success
@@ -37259,6 +47270,13 @@ Language=Chinese
 Language=Taiwanese
 指定的值已存在。
 .
+Language=Portuguese
+The specified value already exists.
+.
+Language=Spanish
+The specified value already exists.
+.
+
 
 MessageId=8324
 Severity=Success
@@ -37285,6 +47303,13 @@ Language=Chinese
 Language=Taiwanese
 因為物件上沒有該屬性，所以無法將其移除。
 .
+Language=Portuguese
+The attribute cannot be removed because it is not present on the object.
+.
+Language=Spanish
+The attribute cannot be removed because it is not present on the object.
+.
+
 
 MessageId=8325
 Severity=Success
@@ -37311,6 +47336,13 @@ Language=Chinese
 Language=Taiwanese
 因為物件上沒有該屬性值，所以無法將其移除。
 .
+Language=Portuguese
+The attribute value cannot be removed because it is not present on the object.
+.
+Language=Spanish
+The attribute value cannot be removed because it is not present on the object.
+.
+
 
 MessageId=8326
 Severity=Success
@@ -37337,6 +47369,13 @@ Language=Chinese
 Language=Taiwanese
 指定的根物件不能是子參照。
 .
+Language=Portuguese
+The specified root object cannot be a subref.
+.
+Language=Spanish
+The specified root object cannot be a subref.
+.
+
 
 MessageId=8327
 Severity=Success
@@ -37363,6 +47402,13 @@ Language=Chinese
 Language=Taiwanese
 不允許鏈結。
 .
+Language=Portuguese
+Chaining is not permitted.
+.
+Language=Spanish
+Chaining is not permitted.
+.
+
 
 MessageId=8328
 Severity=Success
@@ -37389,6 +47435,13 @@ Language=Chinese
 Language=Taiwanese
 不允許鏈結評估。
 .
+Language=Portuguese
+Chained evaluation is not permitted.
+.
+Language=Spanish
+Chained evaluation is not permitted.
+.
+
 
 MessageId=8329
 Severity=Success
@@ -37415,6 +47468,13 @@ Language=Chinese
 Language=Taiwanese
 無法執行操作，因為物件的父物件未具現化或已刪除。
 .
+Language=Portuguese
+The operation could not be performed because the object's parent is either uninstantiated or deleted.
+.
+Language=Spanish
+The operation could not be performed because the object's parent is either uninstantiated or deleted.
+.
+
 
 MessageId=8330
 Severity=Success
@@ -37441,6 +47501,13 @@ Language=Chinese
 Language=Taiwanese
 不允許使用別名作為父物件。別名是分葉物件。
 .
+Language=Portuguese
+Having a parent that is an alias is not permitted. Aliases are leaf objects.
+.
+Language=Spanish
+Having a parent that is an alias is not permitted. Aliases are leaf objects.
+.
+
 
 MessageId=8331
 Severity=Success
@@ -37467,6 +47534,13 @@ Language=Chinese
 Language=Taiwanese
 物件與父物件必須屬於相同類型，兩者皆為主要物件或兩者皆為複本。
 .
+Language=Portuguese
+The object and parent must be of the same type, either both masters or both replicas.
+.
+Language=Spanish
+The object and parent must be of the same type, either both masters or both replicas.
+.
+
 
 MessageId=8332
 Severity=Success
@@ -37493,6 +47567,13 @@ Language=Chinese
 Language=Taiwanese
 因為子物件存在，所以無法執行操作。此操作只能在分葉物件上執行。
 .
+Language=Portuguese
+The operation cannot be performed because child objects exist. This operation can only be performed on a leaf object.
+.
+Language=Spanish
+The operation cannot be performed because child objects exist. This operation can only be performed on a leaf object.
+.
+
 
 MessageId=8333
 Severity=Success
@@ -37519,6 +47600,13 @@ Language=Chinese
 Language=Taiwanese
 找不到目錄物件。
 .
+Language=Portuguese
+Directory object not found.
+.
+Language=Spanish
+Directory object not found.
+.
+
 
 MessageId=8334
 Severity=Success
@@ -37545,6 +47633,13 @@ Language=Chinese
 Language=Taiwanese
 遺漏已設定別名的物件。
 .
+Language=Portuguese
+The aliased object is missing.
+.
+Language=Spanish
+The aliased object is missing.
+.
+
 
 MessageId=8335
 Severity=Success
@@ -37571,6 +47666,13 @@ Language=Chinese
 Language=Taiwanese
 物件名稱的語法不正確。
 .
+Language=Portuguese
+The object name has bad syntax.
+.
+Language=Spanish
+The object name has bad syntax.
+.
+
 
 MessageId=8336
 Severity=Success
@@ -37597,6 +47699,13 @@ Language=Chinese
 Language=Taiwanese
 不允許別名參照另一個別名。
 .
+Language=Portuguese
+It is not permitted for an alias to refer to another alias.
+.
+Language=Spanish
+It is not permitted for an alias to refer to another alias.
+.
+
 
 MessageId=8337
 Severity=Success
@@ -37623,6 +47732,13 @@ Language=Chinese
 Language=Taiwanese
 無法取消參照別名。
 .
+Language=Portuguese
+The alias cannot be dereferenced.
+.
+Language=Spanish
+The alias cannot be dereferenced.
+.
+
 
 MessageId=8338
 Severity=Success
@@ -37649,6 +47765,13 @@ Language=Chinese
 Language=Taiwanese
 操作超出範圍。
 .
+Language=Portuguese
+The operation is out of scope.
+.
+Language=Spanish
+The operation is out of scope.
+.
+
 
 MessageId=8339
 Severity=Success
@@ -37675,6 +47798,13 @@ Language=Chinese
 Language=Taiwanese
 操作無法繼續，因為正在移除物件。
 .
+Language=Portuguese
+The operation cannot continue because the object is in the process of being removed.
+.
+Language=Spanish
+The operation cannot continue because the object is in the process of being removed.
+.
+
 
 MessageId=8340
 Severity=Success
@@ -37701,6 +47831,13 @@ Language=Chinese
 Language=Taiwanese
 無法刪除 DSA 物件。
 .
+Language=Portuguese
+The DSA object cannot be deleted.
+.
+Language=Spanish
+The DSA object cannot be deleted.
+.
+
 
 MessageId=8341
 Severity=Success
@@ -37727,6 +47864,13 @@ Language=Chinese
 Language=Taiwanese
 發生目錄服務錯誤。
 .
+Language=Portuguese
+A directory service error has occurred.
+.
+Language=Spanish
+A directory service error has occurred.
+.
+
 
 MessageId=8342
 Severity=Success
@@ -37753,6 +47897,13 @@ Language=Chinese
 Language=Taiwanese
 只能在內部主要 DSA 物件上執行此操作。
 .
+Language=Portuguese
+The operation can only be performed on an internal master DSA object.
+.
+Language=Spanish
+The operation can only be performed on an internal master DSA object.
+.
+
 
 MessageId=8343
 Severity=Success
@@ -37779,6 +47930,13 @@ Language=Chinese
 Language=Taiwanese
 物件必須屬於 DSA 類別。
 .
+Language=Portuguese
+The object must be of class DSA.
+.
+Language=Spanish
+The object must be of class DSA.
+.
+
 
 MessageId=8344
 Severity=Success
@@ -37805,6 +47963,13 @@ Language=Chinese
 Language=Taiwanese
 存取權限不足，無法執行操作。
 .
+Language=Portuguese
+Insufficient access rights to perform the operation.
+.
+Language=Spanish
+Insufficient access rights to perform the operation.
+.
+
 
 MessageId=8345
 Severity=Success
@@ -37831,6 +47996,13 @@ Language=Chinese
 Language=Taiwanese
 無法新增物件，因為父物件不在可能的上層清單中。
 .
+Language=Portuguese
+The object cannot be added because the parent is not on the list of possible superiors.
+.
+Language=Spanish
+The object cannot be added because the parent is not on the list of possible superiors.
+.
+
 
 MessageId=8346
 Severity=Success
@@ -37857,6 +48029,13 @@ Language=Chinese
 Language=Taiwanese
 不允許存取該屬性，因為該屬性為安全性帳戶管理員 (SAM) 所擁有。
 .
+Language=Portuguese
+Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM).
+.
+Language=Spanish
+Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM).
+.
+
 
 MessageId=8347
 Severity=Success
@@ -37883,6 +48062,13 @@ Language=Chinese
 Language=Taiwanese
 名稱包含太多部分。
 .
+Language=Portuguese
+The name has too many parts.
+.
+Language=Spanish
+The name has too many parts.
+.
+
 
 MessageId=8348
 Severity=Success
@@ -37909,6 +48095,13 @@ Language=Chinese
 Language=Taiwanese
 名稱太長。
 .
+Language=Portuguese
+The name is too long.
+.
+Language=Spanish
+The name is too long.
+.
+
 
 MessageId=8349
 Severity=Success
@@ -37935,6 +48128,13 @@ Language=Chinese
 Language=Taiwanese
 名稱值太長。
 .
+Language=Portuguese
+The name value is too long.
+.
+Language=Spanish
+The name value is too long.
+.
+
 
 MessageId=8350
 Severity=Success
@@ -37961,6 +48161,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務在剖析名稱時發生錯誤。
 .
+Language=Portuguese
+The directory service encountered an error parsing a name.
+.
+Language=Spanish
+The directory service encountered an error parsing a name.
+.
+
 
 MessageId=8351
 Severity=Success
@@ -37987,6 +48194,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法取得名稱的屬性類型。
 .
+Language=Portuguese
+The directory service cannot get the attribute type for a name.
+.
+Language=Spanish
+The directory service cannot get the attribute type for a name.
+.
+
 
 MessageId=8352
 Severity=Success
@@ -38013,6 +48227,13 @@ Language=Chinese
 Language=Taiwanese
 該名稱並未識別物件；該名稱識別幻影。
 .
+Language=Portuguese
+The name does not identify an object; the name identifies a phantom.
+.
+Language=Spanish
+The name does not identify an object; the name identifies a phantom.
+.
+
 
 MessageId=8353
 Severity=Success
@@ -38039,6 +48260,13 @@ Language=Chinese
 Language=Taiwanese
 安全性描述元太短。
 .
+Language=Portuguese
+The security descriptor is too short.
+.
+Language=Spanish
+The security descriptor is too short.
+.
+
 
 MessageId=8354
 Severity=Success
@@ -38065,6 +48293,13 @@ Language=Chinese
 Language=Taiwanese
 安全性描述元無效。
 .
+Language=Portuguese
+The security descriptor is invalid.
+.
+Language=Spanish
+The security descriptor is invalid.
+.
+
 
 MessageId=8355
 Severity=Success
@@ -38091,6 +48326,13 @@ Language=Chinese
 Language=Taiwanese
 無法為已刪除的物件建立名稱。
 .
+Language=Portuguese
+Failed to create name for deleted object.
+.
+Language=Spanish
+Failed to create name for deleted object.
+.
+
 
 MessageId=8356
 Severity=Success
@@ -38117,6 +48359,13 @@ Language=Chinese
 Language=Taiwanese
 新子參考的父項目必須存在。
 .
+Language=Portuguese
+The parent of a new subref must exist.
+.
+Language=Spanish
+The parent of a new subref must exist.
+.
+
 
 MessageId=8357
 Severity=Success
@@ -38143,6 +48392,13 @@ Language=Chinese
 Language=Taiwanese
 物件必須是命名內容。
 .
+Language=Portuguese
+The object must be a naming context.
+.
+Language=Spanish
+The object must be a naming context.
+.
+
 
 MessageId=8358
 Severity=Success
@@ -38169,6 +48425,13 @@ Language=Chinese
 Language=Taiwanese
 不允許新增系統所擁有的屬性。
 .
+Language=Portuguese
+It is not permitted to add an attribute which is owned by the system.
+.
+Language=Spanish
+It is not permitted to add an attribute which is owned by the system.
+.
+
 
 MessageId=8359
 Severity=Success
@@ -38195,6 +48458,13 @@ Language=Chinese
 Language=Taiwanese
 物件的類別必須是結構化的；您無法具現化抽象類別。
 .
+Language=Portuguese
+The class of the object must be structural; you cannot instantiate an abstract class.
+.
+Language=Spanish
+The class of the object must be structural; you cannot instantiate an abstract class.
+.
+
 
 MessageId=8360
 Severity=Success
@@ -38221,6 +48491,13 @@ Language=Chinese
 Language=Taiwanese
 找不到結構描述物件。
 .
+Language=Portuguese
+The schema object could not be found.
+.
+Language=Spanish
+The schema object could not be found.
+.
+
 
 MessageId=8361
 Severity=Success
@@ -38247,6 +48524,13 @@ Language=Chinese
 Language=Taiwanese
 已經存在具有此 GUID 的本機物件（非作用中或作用中）。
 .
+Language=Portuguese
+A local object with this GUID (dead or alive) already exists.
+.
+Language=Spanish
+A local object with this GUID (dead or alive) already exists.
+.
+
 
 MessageId=8362
 Severity=Success
@@ -38273,6 +48557,13 @@ Language=Chinese
 Language=Taiwanese
 無法對反向連結執行此操作。
 .
+Language=Portuguese
+The operation cannot be performed on a back link.
+.
+Language=Spanish
+The operation cannot be performed on a back link.
+.
+
 
 MessageId=8363
 Severity=Success
@@ -38299,6 +48590,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定命名內容的交叉參考。
 .
+Language=Portuguese
+The cross reference for the specified naming context could not be found.
+.
+Language=Spanish
+The cross reference for the specified naming context could not be found.
+.
+
 
 MessageId=8364
 Severity=Success
@@ -38325,6 +48623,13 @@ Language=Chinese
 Language=Taiwanese
 無法執行此操作，因為目錄服務正在關機。
 .
+Language=Portuguese
+The operation could not be performed because the directory service is shutting down.
+.
+Language=Spanish
+The operation could not be performed because the directory service is shutting down.
+.
+
 
 MessageId=8365
 Severity=Success
@@ -38351,6 +48656,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務要求無效。
 .
+Language=Portuguese
+The directory service request is invalid.
+.
+Language=Spanish
+The directory service request is invalid.
+.
+
 
 MessageId=8366
 Severity=Success
@@ -38377,6 +48689,13 @@ Language=Chinese
 Language=Taiwanese
 無法讀取角色擁有者屬性。
 .
+Language=Portuguese
+The role owner attribute could not be read.
+.
+Language=Spanish
+The role owner attribute could not be read.
+.
+
 
 MessageId=8367
 Severity=Success
@@ -38403,6 +48722,13 @@ Language=Chinese
 Language=Taiwanese
 要求的 FSMO 操作失敗。無法連線到目前的 FSMO 持有者。
 .
+Language=Portuguese
+The requested FSMO operation failed. The current FSMO holder could not be reached.
+.
+Language=Spanish
+The requested FSMO operation failed. The current FSMO holder could not be reached.
+.
+
 
 MessageId=8368
 Severity=Success
@@ -38429,6 +48755,13 @@ Language=Chinese
 Language=Taiwanese
 不允許跨命名內容修改 DN。
 .
+Language=Portuguese
+Modification of a DN across a naming context is not permitted.
+.
+Language=Spanish
+Modification of a DN across a naming context is not permitted.
+.
+
 
 MessageId=8369
 Severity=Success
@@ -38455,6 +48788,13 @@ Language=Chinese
 Language=Taiwanese
 無法修改該屬性，因為它為系統所擁有。
 .
+Language=Portuguese
+The attribute cannot be modified because it is owned by the system.
+.
+Language=Spanish
+The attribute cannot be modified because it is owned by the system.
+.
+
 
 MessageId=8370
 Severity=Success
@@ -38481,6 +48821,13 @@ Language=Chinese
 Language=Taiwanese
 只有複寫器才能執行此功能。
 .
+Language=Portuguese
+Only the replicator can perform this function.
+.
+Language=Spanish
+Only the replicator can perform this function.
+.
+
 
 MessageId=8371
 Severity=Success
@@ -38507,6 +48854,13 @@ Language=Chinese
 Language=Taiwanese
 未定義指定的類別。
 .
+Language=Portuguese
+The specified class is not defined.
+.
+Language=Spanish
+The specified class is not defined.
+.
+
 
 MessageId=8372
 Severity=Success
@@ -38533,6 +48887,13 @@ Language=Chinese
 Language=Taiwanese
 指定的類別不是子類別。
 .
+Language=Portuguese
+The specified class is not a subclass.
+.
+Language=Spanish
+The specified class is not a subclass.
+.
+
 
 MessageId=8373
 Severity=Success
@@ -38559,6 +48920,13 @@ Language=Chinese
 Language=Taiwanese
 名稱參考無效。
 .
+Language=Portuguese
+The name reference is invalid.
+.
+Language=Spanish
+The name reference is invalid.
+.
+
 
 MessageId=8374
 Severity=Success
@@ -38585,6 +48953,13 @@ Language=Chinese
 Language=Taiwanese
 交叉參考已存在。
 .
+Language=Portuguese
+A cross reference already exists.
+.
+Language=Spanish
+A cross reference already exists.
+.
+
 
 MessageId=8375
 Severity=Success
@@ -38611,6 +48986,13 @@ Language=Chinese
 Language=Taiwanese
 不允許刪除主交叉參考。
 .
+Language=Portuguese
+It is not permitted to delete a master cross reference.
+.
+Language=Spanish
+It is not permitted to delete a master cross reference.
+.
+
 
 MessageId=8376
 Severity=Success
@@ -38637,6 +49019,13 @@ Language=Chinese
 Language=Taiwanese
 僅在 NC 標頭上支援子樹狀目錄通知。
 .
+Language=Portuguese
+Subtree notifications are only supported on NC heads.
+.
+Language=Spanish
+Subtree notifications are only supported on NC heads.
+.
+
 
 MessageId=8377
 Severity=Success
@@ -38663,6 +49052,13 @@ Language=Chinese
 Language=Taiwanese
 通知篩選器太複雜。
 .
+Language=Portuguese
+Notification filter is too complex.
+.
+Language=Spanish
+Notification filter is too complex.
+.
+
 
 MessageId=8378
 Severity=Success
@@ -38689,6 +49085,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：重複的 RDN。
 .
+Language=Portuguese
+Schema update failed: duplicate RDN.
+.
+Language=Spanish
+Schema update failed: duplicate RDN.
+.
+
 
 MessageId=8379
 Severity=Success
@@ -38715,6 +49118,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：重複的 OID
 .
+Language=Portuguese
+Schema update failed: duplicate OID
+.
+Language=Spanish
+Schema update failed: duplicate OID
+.
+
 
 MessageId=8380
 Severity=Success
@@ -38741,6 +49151,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：重複的 MAPI 識別碼。
 .
+Language=Portuguese
+Schema update failed: duplicate MAPI identifier.
+.
+Language=Spanish
+Schema update failed: duplicate MAPI identifier.
+.
+
 
 MessageId=8381
 Severity=Success
@@ -38767,6 +49184,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：重複的 schema-id GUID。
 .
+Language=Portuguese
+Schema update failed: duplicate schema-id GUID.
+.
+Language=Spanish
+Schema update failed: duplicate schema-id GUID.
+.
+
 
 MessageId=8382
 Severity=Success
@@ -38793,6 +49217,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：重複的 LDAP 顯示名稱。
 .
+Language=Portuguese
+Schema update failed: duplicate LDAP display name.
+.
+Language=Spanish
+Schema update failed: duplicate LDAP display name.
+.
+
 
 MessageId=8383
 Severity=Success
@@ -38819,6 +49250,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：range-lower 小於 range upper
 .
+Language=Portuguese
+Schema update failed: range-lower less than range upper
+.
+Language=Spanish
+Schema update failed: range-lower less than range upper
+.
+
 
 MessageId=8384
 Severity=Success
@@ -38845,6 +49283,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：語法不符
 .
+Language=Portuguese
+Schema update failed: syntax mismatch
+.
+Language=Spanish
+Schema update failed: syntax mismatch
+.
+
 
 MessageId=8385
 Severity=Success
@@ -38871,6 +49316,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述刪除失敗：屬性已用於 must-contain
 .
+Language=Portuguese
+Schema deletion failed: attribute is used in must-contain
+.
+Language=Spanish
+Schema deletion failed: attribute is used in must-contain
+.
+
 
 MessageId=8386
 Severity=Success
@@ -38897,6 +49349,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述刪除失敗：屬性已用於 may-contain
 .
+Language=Portuguese
+Schema deletion failed: attribute is used in may-contain
+.
+Language=Spanish
+Schema deletion failed: attribute is used in may-contain
+.
+
 
 MessageId=8387
 Severity=Success
@@ -38923,6 +49382,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：may-contain 中的屬性不存在
 .
+Language=Portuguese
+Schema update failed: attribute in may-contain does not exist
+.
+Language=Spanish
+Schema update failed: attribute in may-contain does not exist
+.
+
 
 MessageId=8388
 Severity=Success
@@ -38949,6 +49415,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：must-contain 中的屬性不存在
 .
+Language=Portuguese
+Schema update failed: attribute in must-contain does not exist
+.
+Language=Spanish
+Schema update failed: attribute in must-contain does not exist
+.
+
 
 MessageId=8389
 Severity=Success
@@ -38975,6 +49448,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：aux-class 清單中的類別不存在或不是輔助類別
 .
+Language=Portuguese
+Schema update failed: class in aux-class list does not exist or is not an auxiliary class
+.
+Language=Spanish
+Schema update failed: class in aux-class list does not exist or is not an auxiliary class
+.
+
 
 MessageId=8390
 Severity=Success
@@ -39001,6 +49481,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：poss-superiors 中的類別不存在
 .
+Language=Portuguese
+Schema update failed: class in poss-superiors does not exist
+.
+Language=Spanish
+Schema update failed: class in poss-superiors does not exist
+.
+
 
 MessageId=8391
 Severity=Success
@@ -39027,6 +49514,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：subclassof 清單中的類別不存在或不符合階層規則
 .
+Language=Portuguese
+Schema update failed: class in subclassof list does not exist or does not satisfy hierarchy rules
+.
+Language=Spanish
+Schema update failed: class in subclassof list does not exist or does not satisfy hierarchy rules
+.
+
 
 MessageId=8392
 Severity=Success
@@ -39053,6 +49547,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：Rdn-Att-Id 的語法錯誤
 .
+Language=Portuguese
+Schema update failed: Rdn-Att-Id has wrong syntax
+.
+Language=Spanish
+Schema update failed: Rdn-Att-Id has wrong syntax
+.
+
 
 MessageId=8393
 Severity=Success
@@ -39079,6 +49580,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述刪除失敗：類別已用作輔助類別
 .
+Language=Portuguese
+Schema deletion failed: class is used as auxiliary class
+.
+Language=Spanish
+Schema deletion failed: class is used as auxiliary class
+.
+
 
 MessageId=8394
 Severity=Success
@@ -39105,6 +49613,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述刪除失敗：類別已用作子類別
 .
+Language=Portuguese
+Schema deletion failed: class is used as sub class
+.
+Language=Spanish
+Schema deletion failed: class is used as sub class
+.
+
 
 MessageId=8395
 Severity=Success
@@ -39131,6 +49646,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述刪除失敗：類別已用作可能的父類別
 .
+Language=Portuguese
+Schema deletion failed: class is used as poss superior
+.
+Language=Spanish
+Schema deletion failed: class is used as poss superior
+.
+
 
 MessageId=8396
 Severity=Success
@@ -39157,6 +49679,13 @@ Language=Chinese
 Language=Taiwanese
 在重新計算驗證快取時，結構描述更新失敗。
 .
+Language=Portuguese
+Schema update failed in recalculating validation cache.
+.
+Language=Spanish
+Schema update failed in recalculating validation cache.
+.
+
 
 MessageId=8397
 Severity=Success
@@ -39183,6 +49712,13 @@ Language=Chinese
 Language=Taiwanese
 樹狀目錄刪除尚未完成。
 .
+Language=Portuguese
+The tree deletion is not finished.
+.
+Language=Spanish
+The tree deletion is not finished.
+.
+
 
 MessageId=8398
 Severity=Success
@@ -39209,6 +49745,13 @@ Language=Chinese
 Language=Taiwanese
 無法執行要求的刪除操作。
 .
+Language=Portuguese
+The requested delete operation could not be performed.
+.
+Language=Spanish
+The requested delete operation could not be performed.
+.
+
 
 MessageId=8399
 Severity=Success
@@ -39235,6 +49778,13 @@ Language=Chinese
 Language=Taiwanese
 無法讀取結構描述記錄的控制類別識別碼。
 .
+Language=Portuguese
+Cannot read the governs class identifier for the schema record.
+.
+Language=Spanish
+Cannot read the governs class identifier for the schema record.
+.
+
 
 MessageId=8400
 Severity=Success
@@ -39261,6 +49811,13 @@ Language=Chinese
 Language=Taiwanese
 屬性結構描述的語法錯誤。
 .
+Language=Portuguese
+The attribute schema has bad syntax.
+.
+Language=Spanish
+The attribute schema has bad syntax.
+.
+
 
 MessageId=8401
 Severity=Success
@@ -39287,6 +49844,13 @@ Language=Chinese
 Language=Taiwanese
 無法快取該屬性。
 .
+Language=Portuguese
+The attribute could not be cached.
+.
+Language=Spanish
+The attribute could not be cached.
+.
+
 
 MessageId=8402
 Severity=Success
@@ -39313,6 +49877,13 @@ Language=Chinese
 Language=Taiwanese
 無法快取該類別。
 .
+Language=Portuguese
+The class could not be cached.
+.
+Language=Spanish
+The class could not be cached.
+.
+
 
 MessageId=8403
 Severity=Success
@@ -39339,6 +49910,13 @@ Language=Chinese
 Language=Taiwanese
 無法從快取中移除該屬性。
 .
+Language=Portuguese
+The attribute could not be removed from the cache.
+.
+Language=Spanish
+The attribute could not be removed from the cache.
+.
+
 
 MessageId=8404
 Severity=Success
@@ -39365,6 +49943,13 @@ Language=Chinese
 Language=Taiwanese
 無法從快取中移除該類別。
 .
+Language=Portuguese
+The class could not be removed from the cache.
+.
+Language=Spanish
+The class could not be removed from the cache.
+.
+
 
 MessageId=8405
 Severity=Success
@@ -39391,6 +49976,13 @@ Language=Chinese
 Language=Taiwanese
 無法讀取辨別名稱屬性。
 .
+Language=Portuguese
+The distinguished name attribute could not be read.
+.
+Language=Spanish
+The distinguished name attribute could not be read.
+.
+
 
 MessageId=8406
 Severity=Success
@@ -39417,6 +50009,13 @@ Language=Chinese
 Language=Taiwanese
 尚未為目錄服務設定上層參考。因此，目錄服務無法對這個樹系之外的物件發出參照。
 .
+Language=Portuguese
+No superior reference has been configured for the directory service. The directory service is therefore unable to issue referrals to objects outside this forest.
+.
+Language=Spanish
+No superior reference has been configured for the directory service. The directory service is therefore unable to issue referrals to objects outside this forest.
+.
+
 
 MessageId=8407
 Severity=Success
@@ -39443,6 +50042,13 @@ Language=Chinese
 Language=Taiwanese
 無法擷取執行個體類型屬性。
 .
+Language=Portuguese
+The instance type attribute could not be retrieved.
+.
+Language=Spanish
+The instance type attribute could not be retrieved.
+.
+
 
 MessageId=8408
 Severity=Success
@@ -39469,6 +50075,13 @@ Language=Chinese
 Language=Taiwanese
 發生內部錯誤。
 .
+Language=Portuguese
+An internal error has occurred.
+.
+Language=Spanish
+An internal error has occurred.
+.
+
 
 MessageId=8409
 Severity=Success
@@ -39495,6 +50108,13 @@ Language=Chinese
 Language=Taiwanese
 發生資料庫錯誤。
 .
+Language=Portuguese
+A database error has occurred.
+.
+Language=Spanish
+A database error has occurred.
+.
+
 
 MessageId=8410
 Severity=Success
@@ -39521,6 +50141,13 @@ Language=Chinese
 Language=Taiwanese
 遺漏屬性 GOVERNSID。
 .
+Language=Portuguese
+The attribute GOVERNSID is missing.
+.
+Language=Spanish
+The attribute GOVERNSID is missing.
+.
+
 
 MessageId=8411
 Severity=Success
@@ -39547,6 +50174,13 @@ Language=Chinese
 Language=Taiwanese
 遺漏預期的屬性。
 .
+Language=Portuguese
+An expected attribute is missing.
+.
+Language=Spanish
+An expected attribute is missing.
+.
+
 
 MessageId=8412
 Severity=Success
@@ -39573,6 +50207,13 @@ Language=Chinese
 Language=Taiwanese
 指定的命名內容遺漏交叉參考。
 .
+Language=Portuguese
+The specified naming context is missing a cross reference.
+.
+Language=Spanish
+The specified naming context is missing a cross reference.
+.
+
 
 MessageId=8413
 Severity=Success
@@ -39599,6 +50240,13 @@ Language=Chinese
 Language=Taiwanese
 發生安全性檢查錯誤。
 .
+Language=Portuguese
+A security checking error has occurred.
+.
+Language=Spanish
+A security checking error has occurred.
+.
+
 
 MessageId=8414
 Severity=Success
@@ -39625,6 +50273,13 @@ Language=Chinese
 Language=Taiwanese
 未載入結構描述。
 .
+Language=Portuguese
+The schema is not loaded.
+.
+Language=Spanish
+The schema is not loaded.
+.
+
 
 MessageId=8415
 Severity=Success
@@ -39651,6 +50306,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述配置失敗。請檢查電腦是否記憶體不足。
 .
+Language=Portuguese
+Schema allocation failed. Please check if the machine is running low on memory.
+.
+Language=Spanish
+Schema allocation failed. Please check if the machine is running low on memory.
+.
+
 
 MessageId=8416
 Severity=Success
@@ -39677,6 +50339,13 @@ Language=Chinese
 Language=Taiwanese
 無法取得屬性結構描述所需的語法。
 .
+Language=Portuguese
+Failed to obtain the required syntax for the attribute schema.
+.
+Language=Spanish
+Failed to obtain the required syntax for the attribute schema.
+.
+
 
 MessageId=8417
 Severity=Success
@@ -39703,6 +50372,13 @@ Language=Chinese
 Language=Taiwanese
 通用類別目錄驗證失敗。通用類別目錄無法使用或不支援此操作。目錄的某些部分目前無法使用。
 .
+Language=Portuguese
+The global catalog verification failed. The global catalog is not available or does not support the operation. Some part of the directory is currently not available.
+.
+Language=Spanish
+The global catalog verification failed. The global catalog is not available or does not support the operation. Some part of the directory is currently not available.
+.
+
 
 MessageId=8418
 Severity=Success
@@ -39729,6 +50405,13 @@ Language=Chinese
 Language=Taiwanese
 因為相關伺服器之間的結構描述不相符，複寫操作失敗。
 .
+Language=Portuguese
+The replication operation failed because of a schema mismatch between the servers involved.
+.
+Language=Spanish
+The replication operation failed because of a schema mismatch between the servers involved.
+.
+
 
 MessageId=8419
 Severity=Success
@@ -39755,6 +50438,13 @@ Language=Chinese
 Language=Taiwanese
 找不到 DSA 物件。
 .
+Language=Portuguese
+The DSA object could not be found.
+.
+Language=Spanish
+The DSA object could not be found.
+.
+
 
 MessageId=8420
 Severity=Success
@@ -39781,6 +50471,13 @@ Language=Chinese
 Language=Taiwanese
 找不到命名內容。
 .
+Language=Portuguese
+The naming context could not be found.
+.
+Language=Spanish
+The naming context could not be found.
+.
+
 
 MessageId=8421
 Severity=Success
@@ -39807,6 +50504,13 @@ Language=Chinese
 Language=Taiwanese
 在快取中找不到命名內容。
 .
+Language=Portuguese
+The naming context could not be found in the cache.
+.
+Language=Spanish
+The naming context could not be found in the cache.
+.
+
 
 MessageId=8422
 Severity=Success
@@ -39833,6 +50537,13 @@ Language=Chinese
 Language=Taiwanese
 無法擷取子物件。
 .
+Language=Portuguese
+The child object could not be retrieved.
+.
+Language=Spanish
+The child object could not be retrieved.
+.
+
 
 MessageId=8423
 Severity=Success
@@ -39859,6 +50570,13 @@ Language=Chinese
 Language=Taiwanese
 基於安全性原因，不允許進行此修改。
 .
+Language=Portuguese
+The modification was not permitted for security reasons.
+.
+Language=Spanish
+The modification was not permitted for security reasons.
+.
+
 
 MessageId=8424
 Severity=Success
@@ -39885,6 +50603,13 @@ Language=Chinese
 Language=Taiwanese
 此操作無法取代隱藏記錄。
 .
+Language=Portuguese
+The operation cannot replace the hidden record.
+.
+Language=Spanish
+The operation cannot replace the hidden record.
+.
+
 
 MessageId=8425
 Severity=Success
@@ -39911,6 +50636,13 @@ Language=Chinese
 Language=Taiwanese
 階層檔案無效。
 .
+Language=Portuguese
+The hierarchy file is invalid.
+.
+Language=Spanish
+The hierarchy file is invalid.
+.
+
 
 MessageId=8426
 Severity=Success
@@ -39937,6 +50669,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試建立階層資料表失敗。
 .
+Language=Portuguese
+The attempt to build the hierarchy table failed.
+.
+Language=Spanish
+The attempt to build the hierarchy table failed.
+.
+
 
 MessageId=8427
 Severity=Success
@@ -39963,6 +50702,13 @@ Language=Chinese
 Language=Taiwanese
 登錄中遺漏目錄設定參數。
 .
+Language=Portuguese
+The directory configuration parameter is missing from the registry.
+.
+Language=Spanish
+The directory configuration parameter is missing from the registry.
+.
+
 
 MessageId=8428
 Severity=Success
@@ -39989,6 +50735,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試計算通訊錄索引失敗。
 .
+Language=Portuguese
+The attempt to count the address book indices failed.
+.
+Language=Spanish
+The attempt to count the address book indices failed.
+.
+
 
 MessageId=8429
 Severity=Success
@@ -40015,6 +50768,13 @@ Language=Chinese
 Language=Taiwanese
 階層資料表配置失敗。
 .
+Language=Portuguese
+The allocation of the hierarchy table failed.
+.
+Language=Spanish
+The allocation of the hierarchy table failed.
+.
+
 
 MessageId=8430
 Severity=Success
@@ -40041,6 +50801,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務發生內部失敗。
 .
+Language=Portuguese
+The directory service encountered an internal failure.
+.
+Language=Spanish
+The directory service encountered an internal failure.
+.
+
 
 MessageId=8431
 Severity=Success
@@ -40067,6 +50834,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務發生未知的失敗。
 .
+Language=Portuguese
+The directory service encountered an unknown failure.
+.
+Language=Spanish
+The directory service encountered an unknown failure.
+.
+
 
 MessageId=8432
 Severity=Success
@@ -40093,6 +50867,13 @@ Language=Chinese
 Language=Taiwanese
 根物件需要 'top' 類別。
 .
+Language=Portuguese
+A root object requires a class of 'top'.
+.
+Language=Spanish
+A root object requires a class of 'top'.
+.
+
 
 MessageId=8433
 Severity=Success
@@ -40119,6 +50900,13 @@ Language=Chinese
 Language=Taiwanese
 此目錄伺服器正在關機，無法取得新浮動單一主機操作角色的擁有權。
 .
+Language=Portuguese
+This directory server is shutting down, and cannot take ownership of new floating single-master operation roles.
+.
+Language=Spanish
+This directory server is shutting down, and cannot take ownership of new floating single-master operation roles.
+.
+
 
 MessageId=8434
 Severity=Success
@@ -40145,6 +50933,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務遺漏必要的設定資訊，無法判斷浮動單一主機操作角色的擁有權。
 .
+Language=Portuguese
+The directory service is missing mandatory configuration information, and is unable to determine the ownership of floating single-master operation roles.
+.
+Language=Spanish
+The directory service is missing mandatory configuration information, and is unable to determine the ownership of floating single-master operation roles.
+.
+
 
 MessageId=8435
 Severity=Success
@@ -40171,6 +50966,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法將一或多個浮動單一主機操作角色的擁有權轉移至其他伺服器。
 .
+Language=Portuguese
+The directory service was unable to transfer ownership of one or more floating single-master operation roles to other servers.
+.
+Language=Spanish
+The directory service was unable to transfer ownership of one or more floating single-master operation roles to other servers.
+.
+
 
 MessageId=8436
 Severity=Success
@@ -40197,6 +50999,13 @@ Language=Chinese
 Language=Taiwanese
 複寫操作失敗。
 .
+Language=Portuguese
+The replication operation failed.
+.
+Language=Spanish
+The replication operation failed.
+.
+
 
 MessageId=8437
 Severity=Success
@@ -40223,6 +51032,13 @@ Language=Chinese
 Language=Taiwanese
 為此複寫操作指定了無效的參數。
 .
+Language=Portuguese
+An invalid parameter was specified for this replication operation.
+.
+Language=Spanish
+An invalid parameter was specified for this replication operation.
+.
+
 
 MessageId=8438
 Severity=Success
@@ -40249,6 +51065,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務目前過於忙碌，無法完成複寫操作。
 .
+Language=Portuguese
+The directory service is too busy to complete the replication operation at this time.
+.
+Language=Spanish
+The directory service is too busy to complete the replication operation at this time.
+.
+
 
 MessageId=8439
 Severity=Success
@@ -40275,6 +51098,13 @@ Language=Chinese
 Language=Taiwanese
 為此複寫操作指定的辨別名稱無效。
 .
+Language=Portuguese
+The distinguished name specified for this replication operation is invalid.
+.
+Language=Spanish
+The distinguished name specified for this replication operation is invalid.
+.
+
 
 MessageId=8440
 Severity=Success
@@ -40301,6 +51131,13 @@ Language=Chinese
 Language=Taiwanese
 為此複寫操作指定的命名內容無效。
 .
+Language=Portuguese
+The naming context specified for this replication operation is invalid.
+.
+Language=Spanish
+The naming context specified for this replication operation is invalid.
+.
+
 
 MessageId=8441
 Severity=Success
@@ -40327,6 +51164,13 @@ Language=Chinese
 Language=Taiwanese
 為此複寫操作指定的辨別名稱已存在。
 .
+Language=Portuguese
+The distinguished name specified for this replication operation already exists.
+.
+Language=Spanish
+The distinguished name specified for this replication operation already exists.
+.
+
 
 MessageId=8442
 Severity=Success
@@ -40353,6 +51197,13 @@ Language=Chinese
 Language=Taiwanese
 複寫系統發生內部錯誤。
 .
+Language=Portuguese
+The replication system encountered an internal error.
+.
+Language=Spanish
+The replication system encountered an internal error.
+.
+
 
 MessageId=8443
 Severity=Success
@@ -40379,6 +51230,13 @@ Language=Chinese
 Language=Taiwanese
 複寫操作發生資料庫不一致。
 .
+Language=Portuguese
+The replication operation encountered a database inconsistency.
+.
+Language=Spanish
+The replication operation encountered a database inconsistency.
+.
+
 
 MessageId=8444
 Severity=Success
@@ -40405,6 +51263,13 @@ Language=Chinese
 Language=Taiwanese
 無法連絡為此複寫操作指定的伺服器。
 .
+Language=Portuguese
+The server specified for this replication operation could not be contacted.
+.
+Language=Spanish
+The server specified for this replication operation could not be contacted.
+.
+
 
 MessageId=8445
 Severity=Success
@@ -40431,6 +51296,13 @@ Language=Chinese
 Language=Taiwanese
 複寫操作遇到具有無效執行個體類型的物件。
 .
+Language=Portuguese
+The replication operation encountered an object with an invalid instance type.
+.
+Language=Spanish
+The replication operation encountered an object with an invalid instance type.
+.
+
 
 MessageId=8446
 Severity=Success
@@ -40457,6 +51329,13 @@ Language=Chinese
 Language=Taiwanese
 複寫操作無法配置記憶體。
 .
+Language=Portuguese
+The replication operation failed to allocate memory.
+.
+Language=Spanish
+The replication operation failed to allocate memory.
+.
+
 
 MessageId=8447
 Severity=Success
@@ -40483,6 +51362,13 @@ Language=Chinese
 Language=Taiwanese
 複寫操作發生郵件系統錯誤。
 .
+Language=Portuguese
+The replication operation encountered an error with the mail system.
+.
+Language=Spanish
+The replication operation encountered an error with the mail system.
+.
+
 
 MessageId=8448
 Severity=Success
@@ -40509,6 +51395,13 @@ Language=Chinese
 Language=Taiwanese
 目標伺服器的複寫參考資訊已存在。
 .
+Language=Portuguese
+The replication reference information for the target server already exists.
+.
+Language=Spanish
+The replication reference information for the target server already exists.
+.
+
 
 MessageId=8449
 Severity=Success
@@ -40535,6 +51428,13 @@ Language=Chinese
 Language=Taiwanese
 目標伺服器的複寫參考資訊不存在。
 .
+Language=Portuguese
+The replication reference information for the target server does not exist.
+.
+Language=Spanish
+The replication reference information for the target server does not exist.
+.
+
 
 MessageId=8450
 Severity=Success
@@ -40561,6 +51461,13 @@ Language=Chinese
 Language=Taiwanese
 無法移除此命名內容，因為它已複寫至另一部伺服器。
 .
+Language=Portuguese
+The naming context cannot be removed because it is replicated to another server.
+.
+Language=Spanish
+The naming context cannot be removed because it is replicated to another server.
+.
+
 
 MessageId=8451
 Severity=Success
@@ -40587,6 +51494,13 @@ Language=Chinese
 Language=Taiwanese
 複寫操作發生資料庫錯誤。
 .
+Language=Portuguese
+The replication operation encountered a database error.
+.
+Language=Spanish
+The replication operation encountered a database error.
+.
+
 
 MessageId=8452
 Severity=Success
@@ -40613,6 +51527,13 @@ Language=Chinese
 Language=Taiwanese
 此命名內容正在移除中，或未從指定的伺服器複寫。
 .
+Language=Portuguese
+The naming context is in the process of being removed or is not replicated from the specified server.
+.
+Language=Spanish
+The naming context is in the process of being removed or is not replicated from the specified server.
+.
+
 
 MessageId=8453
 Severity=Success
@@ -40639,6 +51560,13 @@ Language=Chinese
 Language=Taiwanese
 複寫存取被拒。
 .
+Language=Portuguese
+Replication access was denied.
+.
+Language=Spanish
+Replication access was denied.
+.
+
 
 MessageId=8454
 Severity=Success
@@ -40665,6 +51593,13 @@ Language=Chinese
 Language=Taiwanese
 此版本的目錄服務不支援所要求的操作。
 .
+Language=Portuguese
+The requested operation is not supported by this version of the directory service.
+.
+Language=Spanish
+The requested operation is not supported by this version of the directory service.
+.
+
 
 MessageId=8455
 Severity=Success
@@ -40691,6 +51626,13 @@ Language=Chinese
 Language=Taiwanese
 複寫遠端程序呼叫已取消。
 .
+Language=Portuguese
+The replication remote procedure call was cancelled.
+.
+Language=Spanish
+The replication remote procedure call was cancelled.
+.
+
 
 MessageId=8456
 Severity=Success
@@ -40717,6 +51659,13 @@ Language=Chinese
 Language=Taiwanese
 來源伺服器目前拒絕複寫要求。
 .
+Language=Portuguese
+The source server is currently rejecting replication requests.
+.
+Language=Spanish
+The source server is currently rejecting replication requests.
+.
+
 
 MessageId=8457
 Severity=Success
@@ -40743,6 +51692,13 @@ Language=Chinese
 Language=Taiwanese
 目的地伺服器目前拒絕複寫要求。
 .
+Language=Portuguese
+The destination server is currently rejecting replication requests.
+.
+Language=Spanish
+The destination server is currently rejecting replication requests.
+.
+
 
 MessageId=8458
 Severity=Success
@@ -40769,6 +51725,13 @@ Language=Chinese
 Language=Taiwanese
 因為物件名稱衝突，複寫操作失敗。
 .
+Language=Portuguese
+The replication operation failed due to a collision of object names.
+.
+Language=Spanish
+The replication operation failed due to a collision of object names.
+.
+
 
 MessageId=8459
 Severity=Success
@@ -40795,6 +51758,13 @@ Language=Chinese
 Language=Taiwanese
 複寫來源已重新安裝。
 .
+Language=Portuguese
+The replication source has been reinstalled.
+.
+Language=Spanish
+The replication source has been reinstalled.
+.
+
 
 MessageId=8460
 Severity=Success
@@ -40821,6 +51791,13 @@ Language=Chinese
 Language=Taiwanese
 因為缺少所需的父物件，所以複寫作業失敗。
 .
+Language=Portuguese
+The replication operation failed because a required parent object is missing.
+.
+Language=Spanish
+The replication operation failed because a required parent object is missing.
+.
+
 
 MessageId=8461
 Severity=Success
@@ -40847,6 +51824,13 @@ Language=Chinese
 Language=Taiwanese
 複寫作業已被先佔。
 .
+Language=Portuguese
+The replication operation was preempted.
+.
+Language=Spanish
+The replication operation was preempted.
+.
+
 
 MessageId=8462
 Severity=Success
@@ -40873,6 +51857,13 @@ Language=Chinese
 Language=Taiwanese
 因為缺少更新，所以已放棄複寫同步處理嘗試。
 .
+Language=Portuguese
+The replication synchronization attempt was abandoned because of a lack of updates.
+.
+Language=Spanish
+The replication synchronization attempt was abandoned because of a lack of updates.
+.
+
 
 MessageId=8463
 Severity=Success
@@ -40899,6 +51890,13 @@ Language=Chinese
 Language=Taiwanese
 因為系統正在關機，所以複寫作業已終止。
 .
+Language=Portuguese
+The replication operation was terminated because the system is shutting down.
+.
+Language=Spanish
+The replication operation was terminated because the system is shutting down.
+.
+
 
 MessageId=8464
 Severity=Success
@@ -40925,6 +51923,13 @@ Language=Chinese
 Language=Taiwanese
 同步處理嘗試失敗，因為目的地 DC 目前正在等待從來源同步處理新的部分屬性。如果最近的結構描述變更修改了部分屬性集，這是正常情況。目的地部分屬性集不是來源部分屬性集的子集合。
 .
+Language=Portuguese
+Synchronization attempt failed because the destination DC is currently waiting to synchronize new partial attributes from source. This condition is normal if a recent schema change modified the partial attribute set. The destination partial attribute set is not a subset of the source partial attribute set.
+.
+Language=Spanish
+Synchronization attempt failed because the destination DC is currently waiting to synchronize new partial attributes from source. This condition is normal if a recent schema change modified the partial attribute set. The destination partial attribute set is not a subset of the source partial attribute set.
+.
+
 
 MessageId=8465
 Severity=Success
@@ -40951,6 +51956,13 @@ Language=Chinese
 Language=Taiwanese
 複寫同步處理嘗試失敗，因為主要複本嘗試從部分複本進行同步處理。
 .
+Language=Portuguese
+The replication synchronization attempt failed because a master replica attempted to sync from a partial replica.
+.
+Language=Spanish
+The replication synchronization attempt failed because a master replica attempted to sync from a partial replica.
+.
+
 
 MessageId=8466
 Severity=Success
@@ -40977,6 +51989,13 @@ Language=Chinese
 Language=Taiwanese
 已連絡此複寫作業指定的伺服器，但該伺服器無法連絡完成作業所需的其他伺服器。
 .
+Language=Portuguese
+The server specified for this replication operation was contacted, but that server was unable to contact an additional server needed to complete the operation.
+.
+Language=Spanish
+The server specified for this replication operation was contacted, but that server was unable to contact an additional server needed to complete the operation.
+.
+
 
 MessageId=8467
 Severity=Success
@@ -41003,6 +52022,13 @@ Language=Chinese
 Language=Taiwanese
 來源樹系的 Active Directory 結構描述版本與這台電腦上的 Active Directory 版本不相容。
 .
+Language=Portuguese
+The version of the Active Directory schema of the source forest is not compatible with the version of Active Directory on this computer.
+.
+Language=Spanish
+The version of the Active Directory schema of the source forest is not compatible with the version of Active Directory on this computer.
+.
+
 
 MessageId=8468
 Severity=Success
@@ -41029,6 +52055,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：已經存在具有相同連結識別碼的屬性。
 .
+Language=Portuguese
+Schema update failed: An attribute with the same link identifier already exists.
+.
+Language=Spanish
+Schema update failed: An attribute with the same link identifier already exists.
+.
+
 
 MessageId=8469
 Severity=Success
@@ -41055,6 +52088,13 @@ Language=Chinese
 Language=Taiwanese
 名稱轉譯：一般處理錯誤。
 .
+Language=Portuguese
+Name translation: Generic processing error.
+.
+Language=Spanish
+Name translation: Generic processing error.
+.
+
 
 MessageId=8470
 Severity=Success
@@ -41081,6 +52121,13 @@ Language=Chinese
 Language=Taiwanese
 名稱轉譯：找不到名稱或權限不足而無法看到名稱。
 .
+Language=Portuguese
+Name translation: Could not find the name or insufficient right to see name.
+.
+Language=Spanish
+Name translation: Could not find the name or insufficient right to see name.
+.
+
 
 MessageId=8471
 Severity=Success
@@ -41107,6 +52154,13 @@ Language=Chinese
 Language=Taiwanese
 名稱轉譯：輸入名稱對應到一個以上的輸出名稱。
 .
+Language=Portuguese
+Name translation: Input name mapped to more than one output name.
+.
+Language=Spanish
+Name translation: Input name mapped to more than one output name.
+.
+
 
 MessageId=8472
 Severity=Success
@@ -41133,6 +52187,13 @@ Language=Chinese
 Language=Taiwanese
 名稱轉譯：找到輸入名稱，但找不到關聯的輸出格式。
 .
+Language=Portuguese
+Name translation: Input name found, but not the associated output format.
+.
+Language=Spanish
+Name translation: Input name found, but not the associated output format.
+.
+
 
 MessageId=8473
 Severity=Success
@@ -41159,6 +52220,13 @@ Language=Chinese
 Language=Taiwanese
 名稱轉譯：無法完全解析，只找到網域。
 .
+Language=Portuguese
+Name translation: Unable to resolve completely, only the domain was found.
+.
+Language=Spanish
+Name translation: Unable to resolve completely, only the domain was found.
+.
+
 
 MessageId=8474
 Severity=Success
@@ -41185,6 +52253,13 @@ Language=Chinese
 Language=Taiwanese
 名稱轉譯：如果不透過網路，無法在用戶端執行純語法對應。
 .
+Language=Portuguese
+Name translation: Unable to perform purely syntactical mapping at the client without going out to the wire.
+.
+Language=Spanish
+Name translation: Unable to perform purely syntactical mapping at the client without going out to the wire.
+.
+
 
 MessageId=8475
 Severity=Success
@@ -41211,6 +52286,13 @@ Language=Chinese
 Language=Taiwanese
 不允許修改建構屬性。
 .
+Language=Portuguese
+Modification of a constructed attribute is not allowed.
+.
+Language=Spanish
+Modification of a constructed attribute is not allowed.
+.
+
 
 MessageId=8476
 Severity=Success
@@ -41237,6 +52319,13 @@ Language=Chinese
 Language=Taiwanese
 對於具有指定語法的屬性，指定的 OM-Object-Class 不正確。
 .
+Language=Portuguese
+The OM-Object-Class specified is incorrect for an attribute with the specified syntax.
+.
+Language=Spanish
+The OM-Object-Class specified is incorrect for an attribute with the specified syntax.
+.
+
 
 MessageId=8477
 Severity=Success
@@ -41263,6 +52352,13 @@ Language=Chinese
 Language=Taiwanese
 複寫要求已張貼；正在等待回覆。
 .
+Language=Portuguese
+The replication request has been posted; waiting for reply.
+.
+Language=Spanish
+The replication request has been posted; waiting for reply.
+.
+
 
 MessageId=8478
 Severity=Success
@@ -41289,6 +52385,13 @@ Language=Chinese
 Language=Taiwanese
 要求的作業需要目錄服務，但沒有可用的目錄服務。
 .
+Language=Portuguese
+The requested operation requires a directory service, and none was available.
+.
+Language=Spanish
+The requested operation requires a directory service, and none was available.
+.
+
 
 MessageId=8479
 Severity=Success
@@ -41315,6 +52418,13 @@ Language=Chinese
 Language=Taiwanese
 類別或屬性的 LDAP 顯示名稱包含非 ASCII 字元。
 .
+Language=Portuguese
+The LDAP display name of the class or attribute contains non-ASCII characters.
+.
+Language=Spanish
+The LDAP display name of the class or attribute contains non-ASCII characters.
+.
+
 
 MessageId=8480
 Severity=Success
@@ -41341,6 +52451,13 @@ Language=Chinese
 Language=Taiwanese
 要求的搜尋作業僅支援基底搜尋。
 .
+Language=Portuguese
+The requested search operation is only supported for base searches.
+.
+Language=Spanish
+The requested search operation is only supported for base searches.
+.
+
 
 MessageId=8481
 Severity=Success
@@ -41367,6 +52484,13 @@ Language=Chinese
 Language=Taiwanese
 搜尋無法從資料庫擷取屬性。
 .
+Language=Portuguese
+The search failed to retrieve attributes from the database.
+.
+Language=Spanish
+The search failed to retrieve attributes from the database.
+.
+
 
 MessageId=8482
 Severity=Success
@@ -41393,6 +52517,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新作業嘗試新增沒有對應正向連結的反向連結屬性。
 .
+Language=Portuguese
+The schema update operation tried to add a backward link attribute that has no corresponding forward link.
+.
+Language=Spanish
+The schema update operation tried to add a backward link attribute that has no corresponding forward link.
+.
+
 
 MessageId=8483
 Severity=Success
@@ -41419,6 +52550,13 @@ Language=Chinese
 Language=Taiwanese
 跨網域移動的來源和目的地對物件的 Epoch 號碼不一致。來源或目的地沒有該物件的最新版本。
 .
+Language=Portuguese
+Source and destination of a cross domain move do not agree on the object's epoch number. Either source or destination does not have the latest version of the object.
+.
+Language=Spanish
+Source and destination of a cross domain move do not agree on the object's epoch number. Either source or destination does not have the latest version of the object.
+.
+
 
 MessageId=8484
 Severity=Success
@@ -41445,6 +52583,13 @@ Language=Chinese
 Language=Taiwanese
 跨網域移動的來源和目的地對物件的目前名稱不一致。來源或目的地沒有該物件的最新版本。
 .
+Language=Portuguese
+Source and destination of a cross domain move do not agree on the object's current name. Either source or destination does not have the latest version of the object.
+.
+Language=Spanish
+Source and destination of a cross domain move do not agree on the object's current name. Either source or destination does not have the latest version of the object.
+.
+
 
 MessageId=8485
 Severity=Success
@@ -41471,6 +52616,13 @@ Language=Chinese
 Language=Taiwanese
 跨網域移動作業的來源和目的地相同。呼叫端應該使用本機移動作業，而不是跨網域移動作業。
 .
+Language=Portuguese
+Source and destination of a cross domain move operation are identical. Caller should use local move operation instead of cross domain move operation.
+.
+Language=Spanish
+Source and destination of a cross domain move operation are identical. Caller should use local move operation instead of cross domain move operation.
+.
+
 
 MessageId=8486
 Severity=Success
@@ -41497,6 +52649,13 @@ Language=Chinese
 Language=Taiwanese
 跨網域移動的來源和目的地對樹系中的命名內容不一致。來源或目的地沒有 Partitions 容器的最新版本。
 .
+Language=Portuguese
+Source and destination for a cross domain move are not in agreement on the naming contexts in the forest. Either source or destination does not have the latest version of the Partitions container.
+.
+Language=Spanish
+Source and destination for a cross domain move are not in agreement on the naming contexts in the forest. Either source or destination does not have the latest version of the Partitions container.
+.
+
 
 MessageId=8487
 Severity=Success
@@ -41523,6 +52682,13 @@ Language=Chinese
 Language=Taiwanese
 跨網域移動的目的地對目的地命名內容不具授權性。
 .
+Language=Portuguese
+Destination of a cross domain move is not authoritative for the destination naming context.
+.
+Language=Spanish
+Destination of a cross domain move is not authoritative for the destination naming context.
+.
+
 
 MessageId=8488
 Severity=Success
@@ -41549,6 +52715,13 @@ Language=Chinese
 Language=Taiwanese
 跨網域移動的來源和目的地對來源物件的識別不一致。來源或目的地沒有來源物件的最新版本。
 .
+Language=Portuguese
+Source and destination of a cross domain move do not agree on the identity of the source object. Either source or destination does not have the latest version of the source object.
+.
+Language=Spanish
+Source and destination of a cross domain move do not agree on the identity of the source object. Either source or destination does not have the latest version of the source object.
+.
+
 
 MessageId=8489
 Severity=Success
@@ -41575,6 +52748,13 @@ Language=Chinese
 Language=Taiwanese
 目的地伺服器已知跨網域移動的物件已遭刪除。來源伺服器沒有來源物件的最新版本。
 .
+Language=Portuguese
+Object being moved across domains is already known to be deleted by the destination server. The source server does not have the latest version of the source object.
+.
+Language=Spanish
+Object being moved across domains is already known to be deleted by the destination server. The source server does not have the latest version of the source object.
+.
+
 
 MessageId=8490
 Severity=Success
@@ -41601,6 +52781,13 @@ Language=Chinese
 Language=Taiwanese
 另一個需要獨佔存取 PDC PSMO 的作業已在進行中。
 .
+Language=Portuguese
+Another operation, which requires exclusive access to the PDC PSMO, is already in progress.
+.
+Language=Spanish
+Another operation, which requires exclusive access to the PDC PSMO, is already in progress.
+.
+
 
 MessageId=8491
 Severity=Success
@@ -41627,6 +52814,13 @@ Language=Chinese
 Language=Taiwanese
 跨網域移動作業失敗，導致移動的物件存在兩個版本 — 來源網域及目標網域中各一個。必須移除目標物件，才能將系統還原為一致的狀態。
 .
+Language=Portuguese
+A cross domain move operation failed such that the two versions of the moved object exist - one each in the source and destination domains. The destination object needs to be removed to restore the system to a consistent state.
+.
+Language=Spanish
+A cross domain move operation failed such that the two versions of the moved object exist - one each in the source and destination domains. The destination object needs to be removed to restore the system to a consistent state.
+.
+
 
 MessageId=8492
 Severity=Success
@@ -41653,6 +52847,13 @@ Language=Chinese
 Language=Taiwanese
 此物件不可跨越網域界限移動，原因可能是不允許此類別進行跨網域移動，或是此物件具有某些特殊性質（例如：信任帳戶或受限制的 RID），使其無法移動。
 .
+Language=Portuguese
+This object may not be moved across domain boundaries either because cross domain moves for this class are disallowed, or the object has some special characteristics, e.g.: trust account or restricted RID, which prevent its move.
+.
+Language=Spanish
+This object may not be moved across domain boundaries either because cross domain moves for this class are disallowed, or the object has some special characteristics, e.g.: trust account or restricted RID, which prevent its move.
+.
+
 
 MessageId=8493
 Severity=Success
@@ -41679,6 +52880,13 @@ Language=Chinese
 Language=Taiwanese
 無法跨越網域界限移動具有成員資格的物件，因為一旦移動，將會違反帳戶群組的成員資格條件。請從所有帳戶群組成員資格中移除該物件，然後再試一次。
 .
+Language=Portuguese
+Can't move objects with memberships across domain boundaries as once moved, this would violate the membership conditions of the account group. Remove the object from any account group memberships and retry.
+.
+Language=Spanish
+Can't move objects with memberships across domain boundaries as once moved, this would violate the membership conditions of the account group. Remove the object from any account group memberships and retry.
+.
+
 
 MessageId=8494
 Severity=Success
@@ -41705,6 +52913,13 @@ Language=Chinese
 Language=Taiwanese
 命名內容標頭必須是另一個命名內容標頭的直接子系，而不能是內部節點的子系。
 .
+Language=Portuguese
+A naming context head must be the immediate child of another naming context head, not of an interior node.
+.
+Language=Spanish
+A naming context head must be the immediate child of another naming context head, not of an interior node.
+.
+
 
 MessageId=8495
 Severity=Success
@@ -41723,7 +52938,7 @@ Language=Romanian
 The directory cannot validate the proposed naming context name because it does not hold a replica of the naming context above the proposed naming context. Please ensure that the domain naming master role is held by a server that is configured as a global catalog server, and that the server is up to date with its replication partners. (Applies only to Windows 2000 Domain Naming masters)
 .
 Language=Japanese
-ディレクトリが提案されたネーミング コンテキストの上のネーミング コンテキストのレプリカを保持していないため、提案されたネーミング コンテキスト名を検証できません。グローバルカタログサーバーとして構成されているサーバーによってドメインネーミングマスターの役割が保持され、そのサーバーがレプリケーションパートナーと最新であることを確認してください。 (LiberNT 2000ドメイン ネーミング マスターにのみ適用されます) 。
+ディレクトリが提案されたネーミング コンテキストの上のネーミング コンテキストのレプリカを保持していないため、提案されたネーミング コンテキスト名を検証できません。グローバルカタログサーバーとして構成されているサーバーによってドメインネーミングマスターの役割が保持され、そのサーバーがレプリケーションパートナーと最新であることを確認してください。 (RVW OS 2000ドメイン ネーミング マスターにのみ適用されます) 。
 .
 Language=Chinese
 目录无法验证所建议的命名上下文名称，因为它没有保存所建议命名上下文之上的命名上下文的副本。请确保域命名主机角色由配置为全局编录服务器的服务器担任，并且该服务器与其复制伙伴保持同步。（仅适用于 Windows 2000 域命名主机）
@@ -41731,6 +52946,13 @@ Language=Chinese
 Language=Taiwanese
 目錄無法驗證建議的命名內容名稱，因為它並未保留位於建議命名內容之上的命名內容複本。請確認網域命名主機角色是由設定為全域編錄伺服器的伺服器所擔任，且該伺服器與其複寫夥伴保持最新狀態。（僅適用於 Windows 2000 網域命名主機）
 .
+Language=Portuguese
+The directory cannot validate the proposed naming context name because it does not hold a replica of the naming context above the proposed naming context. Please ensure that the domain naming master role is held by a server that is configured as a global catalog server, and that the server is up to date with its replication partners. (Applies only to Windows 2000 Domain Naming masters)
+.
+Language=Spanish
+The directory cannot validate the proposed naming context name because it does not hold a replica of the naming context above the proposed naming context. Please ensure that the domain naming master role is held by a server that is configured as a global catalog server, and that the server is up to date with its replication partners. (Applies only to Windows 2000 Domain Naming masters)
+.
+
 
 MessageId=8496
 Severity=Success
@@ -41757,6 +52979,13 @@ Language=Chinese
 Language=Taiwanese
 目標網域必須處於原生模式。
 .
+Language=Portuguese
+Destination domain must be in native mode.
+.
+Language=Spanish
+Destination domain must be in native mode.
+.
+
 
 MessageId=8497
 Severity=Success
@@ -41783,6 +53012,13 @@ Language=Chinese
 Language=Taiwanese
 無法執行該作業，因為伺服器在相關網域中沒有基礎結構容器。
 .
+Language=Portuguese
+The operation cannot be performed because the server does not have an infrastructure container in the domain of interest.
+.
+Language=Spanish
+The operation cannot be performed because the server does not have an infrastructure container in the domain of interest.
+.
+
 
 MessageId=8498
 Severity=Success
@@ -41809,6 +53045,13 @@ Language=Chinese
 Language=Taiwanese
 不允許跨網域移動非空的帳戶群組。
 .
+Language=Portuguese
+Cross-domain move of non-empty account groups is not allowed.
+.
+Language=Spanish
+Cross-domain move of non-empty account groups is not allowed.
+.
+
 
 MessageId=8499
 Severity=Success
@@ -41835,6 +53078,13 @@ Language=Chinese
 Language=Taiwanese
 不允許跨網域移動非空的資源群組。
 .
+Language=Portuguese
+Cross-domain move of non-empty resource groups is not allowed.
+.
+Language=Spanish
+Cross-domain move of non-empty resource groups is not allowed.
+.
+
 
 MessageId=8500
 Severity=Success
@@ -41861,6 +53111,13 @@ Language=Chinese
 Language=Taiwanese
 屬性的搜尋旗標無效。ANR 位元僅對 Unicode 或 Teletex 字串的屬性有效。
 .
+Language=Portuguese
+The search flags for the attribute are invalid. The ANR bit is valid only on attributes of Unicode or Teletex strings.
+.
+Language=Spanish
+The search flags for the attribute are invalid. The ANR bit is valid only on attributes of Unicode or Teletex strings.
+.
+
 
 MessageId=8501
 Severity=Success
@@ -41887,6 +53144,13 @@ Language=Chinese
 Language=Taiwanese
 不允許從含有 NC 標頭作為子代的物件開始進行樹狀刪除。
 .
+Language=Portuguese
+Tree deletions starting at an object which has an NC head as a descendant are not allowed.
+.
+Language=Spanish
+Tree deletions starting at an object which has an NC head as a descendant are not allowed.
+.
+
 
 MessageId=8502
 Severity=Success
@@ -41913,6 +53177,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法鎖定樹狀目錄以準備進行樹狀刪除，因為該樹狀目錄正在使用中。
 .
+Language=Portuguese
+The directory service failed to lock a tree in preparation for a tree deletion because the tree was in use.
+.
+Language=Spanish
+The directory service failed to lock a tree in preparation for a tree deletion because the tree was in use.
+.
+
 
 MessageId=8503
 Severity=Success
@@ -41939,6 +53210,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務在嘗試進行樹狀刪除時，無法識別要刪除的物件清單。
 .
+Language=Portuguese
+The directory service failed to identify the list of objects to delete while attempting a tree deletion.
+.
+Language=Spanish
+The directory service failed to identify the list of objects to delete while attempting a tree deletion.
+.
+
 
 MessageId=8504
 Severity=Success
@@ -41973,6 +53251,15 @@ Language=Taiwanese
 安全性帳戶管理員初始化失敗，因為發生下列錯誤：%1。
 錯誤狀態：0x%2。請按一下「確定」關閉系統並重新啟動進入目錄服務還原模式。請檢查事件記錄檔以取得詳細資訊。
 .
+Language=Portuguese
+Security Accounts Manager initialization failed because of the following error: %1.
+Error Status: 0x%2. Click OK to shut down the system and reboot into Directory Services Restore Mode. Check the event log for detailed information.
+.
+Language=Spanish
+Security Accounts Manager initialization failed because of the following error: %1.
+Error Status: 0x%2. Click OK to shut down the system and reboot into Directory Services Restore Mode. Check the event log for detailed information.
+.
+
 
 MessageId=8505
 Severity=Success
@@ -41999,6 +53286,13 @@ Language=Chinese
 Language=Taiwanese
 只有系統管理員才能修改管理群組的成員清單。
 .
+Language=Portuguese
+Only an administrator can modify the membership list of an administrative group.
+.
+Language=Spanish
+Only an administrator can modify the membership list of an administrative group.
+.
+
 
 MessageId=8506
 Severity=Success
@@ -42025,6 +53319,13 @@ Language=Chinese
 Language=Taiwanese
 無法變更網域控制站帳戶的主要群組 ID。
 .
+Language=Portuguese
+Cannot change the primary group ID of a domain controller account.
+.
+Language=Spanish
+Cannot change the primary group ID of a domain controller account.
+.
+
 
 MessageId=8507
 Severity=Success
@@ -42051,6 +53352,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試修改基礎結構描述。
 .
+Language=Portuguese
+An attempt is made to modify the base schema.
+.
+Language=Spanish
+An attempt is made to modify the base schema.
+.
+
 
 MessageId=8508
 Severity=Success
@@ -42077,6 +53385,13 @@ Language=Chinese
 Language=Taiwanese
 不允許將新的必要屬性新增至現有類別、從現有類別中刪除必要屬性，或將非反向連結屬性的選擇性屬性新增至特殊類別 Top（無論是直接或透過繼承，例如透過新增或刪除輔助類別）。
 .
+Language=Portuguese
+Adding a new mandatory attribute to an existing class, deleting a mandatory attribute from an existing class, or adding an optional attribute to the special class Top that is not a backlink attribute (directly or through inheritance, for example, by adding or deleting an auxiliary class) is not allowed.
+.
+Language=Spanish
+Adding a new mandatory attribute to an existing class, deleting a mandatory attribute from an existing class, or adding an optional attribute to the special class Top that is not a backlink attribute (directly or through inheritance, for example, by adding or deleting an auxiliary class) is not allowed.
+.
+
 
 MessageId=8509
 Severity=Success
@@ -42103,6 +53418,13 @@ Language=Chinese
 Language=Taiwanese
 不允許在此 DC 上進行結構描述更新，因為此 DC 不是結構描述 FSMO 角色擁有者。
 .
+Language=Portuguese
+Schema update is not allowed on this DC because the DC is not the schema FSMO Role Owner.
+.
+Language=Spanish
+Schema update is not allowed on this DC because the DC is not the schema FSMO Role Owner.
+.
+
 
 MessageId=8510
 Severity=Success
@@ -42129,6 +53451,13 @@ Language=Chinese
 Language=Taiwanese
 無法在結構描述容器下建立此類別的物件。您只能在結構描述容器下建立屬性結構描述和類別結構描述物件。
 .
+Language=Portuguese
+An object of this class cannot be created under the schema container. You can only create attribute-schema and class-schema objects under the schema container.
+.
+Language=Spanish
+An object of this class cannot be created under the schema container. You can only create attribute-schema and class-schema objects under the schema container.
+.
+
 
 MessageId=8511
 Severity=Success
@@ -42155,6 +53484,13 @@ Language=Chinese
 Language=Taiwanese
 複本/子系安裝無法取得來源 DC 上結構描述容器的 objectVersion 屬性。結構描述容器上缺少該屬性，或是所提供的認證沒有讀取它的權限。
 .
+Language=Portuguese
+The replica/child install failed to get the objectVersion attribute on the schema container on the source DC. Either the attribute is missing on the schema container or the credentials supplied do not have permission to read it.
+.
+Language=Spanish
+The replica/child install failed to get the objectVersion attribute on the schema container on the source DC. Either the attribute is missing on the schema container or the credentials supplied do not have permission to read it.
+.
+
 
 MessageId=8512
 Severity=Success
@@ -42181,6 +53517,13 @@ Language=Chinese
 Language=Taiwanese
 複本/子系安裝無法讀取 system32 目錄中 schema.ini 檔案之 SCHEMA 區段內的 objectVersion 屬性。
 .
+Language=Portuguese
+The replica/child install failed to read the objectVersion attribute in the SCHEMA section of the file schema.ini in the system32 directory.
+.
+Language=Spanish
+The replica/child install failed to read the objectVersion attribute in the SCHEMA section of the file schema.ini in the system32 directory.
+.
+
 
 MessageId=8513
 Severity=Success
@@ -42207,6 +53550,13 @@ Language=Chinese
 Language=Taiwanese
 指定的群組類型無效。
 .
+Language=Portuguese
+The specified group type is invalid.
+.
+Language=Spanish
+The specified group type is invalid.
+.
+
 
 MessageId=8514
 Severity=Success
@@ -42233,6 +53583,13 @@ Language=Chinese
 Language=Taiwanese
 如果群組已啟用安全性，則無法在混合網域中巢狀化全域群組。
 .
+Language=Portuguese
+Cannot nest global groups in a mixed domain if the group is security-enabled.
+.
+Language=Spanish
+Cannot nest global groups in a mixed domain if the group is security-enabled.
+.
+
 
 MessageId=8515
 Severity=Success
@@ -42259,6 +53616,13 @@ Language=Chinese
 Language=Taiwanese
 如果群組已啟用安全性，則無法在混合網域中巢狀化本機群組。
 .
+Language=Portuguese
+Cannot nest local groups in a mixed domain if the group is security-enabled.
+.
+Language=Spanish
+Cannot nest local groups in a mixed domain if the group is security-enabled.
+.
+
 
 MessageId=8516
 Severity=Success
@@ -42285,6 +53649,13 @@ Language=Chinese
 Language=Taiwanese
 全域群組不能將本機群組作為成員。
 .
+Language=Portuguese
+A global group cannot have a local group as a member.
+.
+Language=Spanish
+A global group cannot have a local group as a member.
+.
+
 
 MessageId=8517
 Severity=Success
@@ -42311,6 +53682,13 @@ Language=Chinese
 Language=Taiwanese
 全域群組不能有萬用群組作為成員。
 .
+Language=Portuguese
+A global group cannot have a universal group as a member.
+.
+Language=Spanish
+A global group cannot have a universal group as a member.
+.
+
 
 MessageId=8518
 Severity=Success
@@ -42337,6 +53715,13 @@ Language=Chinese
 Language=Taiwanese
 萬用群組不能有本機群組作為成員。
 .
+Language=Portuguese
+A universal group cannot have a local group as a member.
+.
+Language=Spanish
+A universal group cannot have a local group as a member.
+.
+
 
 MessageId=8519
 Severity=Success
@@ -42363,6 +53748,13 @@ Language=Chinese
 Language=Taiwanese
 全域群組不能有跨網域成員。
 .
+Language=Portuguese
+A global group cannot have a cross-domain member.
+.
+Language=Spanish
+A global group cannot have a cross-domain member.
+.
+
 
 MessageId=8520
 Severity=Success
@@ -42389,6 +53781,13 @@ Language=Chinese
 Language=Taiwanese
 本機群組不能有另一個跨網域的本機群組作為成員。
 .
+Language=Portuguese
+A local group cannot have another cross-domain local group as a member.
+.
+Language=Spanish
+A local group cannot have another cross-domain local group as a member.
+.
+
 
 MessageId=8521
 Severity=Success
@@ -42415,6 +53814,13 @@ Language=Chinese
 Language=Taiwanese
 具有主要成員的群組無法變更為已停用安全性的群組。
 .
+Language=Portuguese
+A group with primary members cannot change to a security-disabled group.
+.
+Language=Spanish
+A group with primary members cannot change to a security-disabled group.
+.
+
 
 MessageId=8522
 Severity=Success
@@ -42441,6 +53847,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述快取載入無法轉換類別結構描述物件上的字串預設 SD。
 .
+Language=Portuguese
+The schema cache load failed to convert the string default SD on a class-schema object.
+.
+Language=Spanish
+The schema cache load failed to convert the string default SD on a class-schema object.
+.
+
 
 MessageId=8523
 Severity=Success
@@ -42459,7 +53872,7 @@ Language=Romanian
 Only DSAs configured to be Global Catalog servers should be allowed to hold the Domain Naming Master FSMO role. (Applies only to Windows 2000 servers)
 .
 Language=Japanese
-グローバルカタログサーバーとして構成されたDSAのみがドメインネーミングマスターFSMOロールを保持できます。 (LiberNT 2000サーバーにのみ適用されます) 。
+グローバルカタログサーバーとして構成されたDSAのみがドメインネーミングマスターFSMOロールを保持できます。 (RVW OS 2000サーバーにのみ適用されます) 。
 .
 Language=Chinese
 只应允许配置为全局编录服务器的 DSA 持有域命名主机 FSMO 角色。（仅适用于 Windows 2000 服务器）
@@ -42467,6 +53880,13 @@ Language=Chinese
 Language=Taiwanese
 應該只允許設定為通用類別目錄伺服器的 DSA 持有網域命名主機 FSMO 角色。（只適用於 Windows 2000 伺服器）
 .
+Language=Portuguese
+Only DSAs configured to be Global Catalog servers should be allowed to hold the Domain Naming Master FSMO role. (Applies only to Windows 2000 servers)
+.
+Language=Spanish
+Only DSAs configured to be Global Catalog servers should be allowed to hold the Domain Naming Master FSMO role. (Applies only to Windows 2000 servers)
+.
+
 
 MessageId=8524
 Severity=Success
@@ -42493,6 +53913,13 @@ Language=Chinese
 Language=Taiwanese
 因為 DNS 查閱失敗，所以無法繼續執行 DSA 操作。
 .
+Language=Portuguese
+The DSA operation is unable to proceed because of a DNS lookup failure.
+.
+Language=Spanish
+The DSA operation is unable to proceed because of a DNS lookup failure.
+.
+
 
 MessageId=8525
 Severity=Success
@@ -42519,6 +53946,13 @@ Language=Chinese
 Language=Taiwanese
 處理物件的 DNS 主機名稱變更時，服務主要名稱值無法保持同步。
 .
+Language=Portuguese
+While processing a change to the DNS Host Name for an object, the Service Principal Name values could not be kept in sync.
+.
+Language=Spanish
+While processing a change to the DNS Host Name for an object, the Service Principal Name values could not be kept in sync.
+.
+
 
 MessageId=8526
 Severity=Success
@@ -42545,6 +53979,13 @@ Language=Chinese
 Language=Taiwanese
 無法讀取安全性描述元屬性。
 .
+Language=Portuguese
+The Security Descriptor attribute could not be read.
+.
+Language=Spanish
+The Security Descriptor attribute could not be read.
+.
+
 
 MessageId=8527
 Severity=Success
@@ -42571,6 +54012,13 @@ Language=Chinese
 Language=Taiwanese
 找不到要求的物件，但找到具有該索引鍵的物件。
 .
+Language=Portuguese
+The object requested was not found, but an object with that key was found.
+.
+Language=Spanish
+The object requested was not found, but an object with that key was found.
+.
+
 
 MessageId=8528
 Severity=Success
@@ -42597,6 +54045,13 @@ Language=Chinese
 Language=Taiwanese
 正在新增的連結屬性語法不正確。向前連結只能使用語法 2.5.5.1、2.5.5.7 和 2.5.5.14，反向連結只能使用語法 2.5.5.1。
 .
+Language=Portuguese
+The syntax of the linked attributed being added is incorrect. Forward links can only have syntax 2.5.5.1, 2.5.5.7, and 2.5.5.14, and backlinks can only have syntax 2.5.5.1.
+.
+Language=Spanish
+The syntax of the linked attributed being added is incorrect. Forward links can only have syntax 2.5.5.1, 2.5.5.7, and 2.5.5.14, and backlinks can only have syntax 2.5.5.1.
+.
+
 
 MessageId=8529
 Severity=Success
@@ -42623,6 +54078,13 @@ Language=Chinese
 Language=Taiwanese
 安全性帳戶管理員需要取得開機密碼。
 .
+Language=Portuguese
+Security Account Manager needs to get the boot password.
+.
+Language=Spanish
+Security Account Manager needs to get the boot password.
+.
+
 
 MessageId=8530
 Severity=Success
@@ -42649,6 +54111,13 @@ Language=Chinese
 Language=Taiwanese
 安全性帳戶管理員需要從軟碟片取得開機金鑰。
 .
+Language=Portuguese
+Security Account Manager needs to get the boot key from floppy disk.
+.
+Language=Spanish
+Security Account Manager needs to get the boot key from floppy disk.
+.
+
 
 MessageId=8531
 Severity=Success
@@ -42675,6 +54144,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法啟動。
 .
+Language=Portuguese
+Directory Service cannot start.
+.
+Language=Spanish
+Directory Service cannot start.
+.
+
 
 MessageId=8532
 Severity=Success
@@ -42701,6 +54177,13 @@ Language=Chinese
 Language=Taiwanese
 無法啟動目錄服務。
 .
+Language=Portuguese
+Directory Services could not start.
+.
+Language=Spanish
+Directory Services could not start.
+.
+
 
 MessageId=8533
 Severity=Success
@@ -42727,6 +54210,13 @@ Language=Chinese
 Language=Taiwanese
 用戶端與伺服器之間的連線需要封包隱私權或更佳的層級。
 .
+Language=Portuguese
+The connection between client and server requires packet privacy or better.
+.
+Language=Spanish
+The connection between client and server requires packet privacy or better.
+.
+
 
 MessageId=8534
 Severity=Success
@@ -42753,6 +54243,13 @@ Language=Chinese
 Language=Taiwanese
 來源網域不可與目的地位於同一個樹系中。
 .
+Language=Portuguese
+The source domain may not be in the same forest as destination.
+.
+Language=Spanish
+The source domain may not be in the same forest as destination.
+.
+
 
 MessageId=8535
 Severity=Success
@@ -42779,6 +54276,13 @@ Language=Chinese
 Language=Taiwanese
 目的地網域必須位於樹系中。
 .
+Language=Portuguese
+The destination domain must be in the forest.
+.
+Language=Spanish
+The destination domain must be in the forest.
+.
+
 
 MessageId=8536
 Severity=Success
@@ -42805,6 +54309,13 @@ Language=Chinese
 Language=Taiwanese
 這個操作需要啟用目的地網域稽核。
 .
+Language=Portuguese
+The operation requires that destination domain auditing be enabled.
+.
+Language=Spanish
+The operation requires that destination domain auditing be enabled.
+.
+
 
 MessageId=8537
 Severity=Success
@@ -42831,6 +54342,13 @@ Language=Chinese
 Language=Taiwanese
 這個操作找不到來源網域的 DC。
 .
+Language=Portuguese
+The operation couldn't locate a DC for the source domain.
+.
+Language=Spanish
+The operation couldn't locate a DC for the source domain.
+.
+
 
 MessageId=8538
 Severity=Success
@@ -42857,6 +54375,13 @@ Language=Chinese
 Language=Taiwanese
 來源物件必須是群組或使用者。
 .
+Language=Portuguese
+The source object must be a group or user.
+.
+Language=Spanish
+The source object must be a group or user.
+.
+
 
 MessageId=8539
 Severity=Success
@@ -42883,6 +54408,13 @@ Language=Chinese
 Language=Taiwanese
 來源物件的 SID 已經存在於目的地樹系中。
 .
+Language=Portuguese
+The source object's SID already exists in destination forest.
+.
+Language=Spanish
+The source object's SID already exists in destination forest.
+.
+
 
 MessageId=8540
 Severity=Success
@@ -42909,6 +54441,13 @@ Language=Chinese
 Language=Taiwanese
 來源物件與目的地物件必須是相同類型。
 .
+Language=Portuguese
+The source and destination object must be of the same type.
+.
+Language=Spanish
+The source and destination object must be of the same type.
+.
+
 
 MessageId=8541
 Severity=Success
@@ -42943,6 +54482,15 @@ Language=Taiwanese
 安全性帳戶管理員初始化失敗，因為發生下列錯誤：%1。
 錯誤狀態：0x%2。請按一下 [確定] 關閉系統，並重新啟動進入安全模式。請查看事件記錄檔以取得詳細資訊。
 .
+Language=Portuguese
+Security Accounts Manager initialization failed because of the following error: %1.
+Error Status: 0x%2. Click OK to shut down the system and reboot into Safe Mode. Check the event log for detailed information.
+.
+Language=Spanish
+Security Accounts Manager initialization failed because of the following error: %1.
+Error Status: 0x%2. Click OK to shut down the system and reboot into Safe Mode. Check the event log for detailed information.
+.
+
 
 MessageId=8542
 Severity=Success
@@ -42969,6 +54517,13 @@ Language=Chinese
 Language=Taiwanese
 複寫要求中無法包含結構描述資訊。
 .
+Language=Portuguese
+Schema information could not be included in the replication request.
+.
+Language=Spanish
+Schema information could not be included in the replication request.
+.
+
 
 MessageId=8543
 Severity=Success
@@ -42995,6 +54550,13 @@ Language=Chinese
 Language=Taiwanese
 由於結構描述不相容，無法完成複寫操作。
 .
+Language=Portuguese
+The replication operation could not be completed due to a schema incompatibility.
+.
+Language=Spanish
+The replication operation could not be completed due to a schema incompatibility.
+.
+
 
 MessageId=8544
 Severity=Success
@@ -43021,6 +54583,13 @@ Language=Chinese
 Language=Taiwanese
 由於先前的結構描述不相容，無法完成複寫操作。
 .
+Language=Portuguese
+The replication operation could not be completed due to a previous schema incompatibility.
+.
+Language=Spanish
+The replication operation could not be completed due to a previous schema incompatibility.
+.
+
 
 MessageId=8545
 Severity=Success
@@ -43047,6 +54616,13 @@ Language=Chinese
 Language=Taiwanese
 無法套用複寫更新，因為來源或目的地尚未收到有關最近跨網域移動操作的資訊。
 .
+Language=Portuguese
+The replication update could not be applied because either the source or the destination has not yet received information regarding a recent cross-domain move operation.
+.
+Language=Spanish
+The replication update could not be applied because either the source or the destination has not yet received information regarding a recent cross-domain move operation.
+.
+
 
 MessageId=8546
 Severity=Success
@@ -43073,6 +54649,13 @@ Language=Chinese
 Language=Taiwanese
 無法刪除要求的網域，因為仍有裝載此網域的網域控制站。
 .
+Language=Portuguese
+The requested domain could not be deleted because there exist domain controllers that still host this domain.
+.
+Language=Spanish
+The requested domain could not be deleted because there exist domain controllers that still host this domain.
+.
+
 
 MessageId=8547
 Severity=Success
@@ -43099,6 +54682,13 @@ Language=Chinese
 Language=Taiwanese
 要求的操作只能在通用類別目錄伺服器上執行。
 .
+Language=Portuguese
+The requested operation can be performed only on a global catalog server.
+.
+Language=Spanish
+The requested operation can be performed only on a global catalog server.
+.
+
 
 MessageId=8548
 Severity=Success
@@ -43125,6 +54715,13 @@ Language=Chinese
 Language=Taiwanese
 本機群組只能成為相同網域中其他本機群組的成員。
 .
+Language=Portuguese
+A local group can only be a member of other local groups in the same domain.
+.
+Language=Spanish
+A local group can only be a member of other local groups in the same domain.
+.
+
 
 MessageId=8549
 Severity=Success
@@ -43151,6 +54748,13 @@ Language=Chinese
 Language=Taiwanese
 外部安全性主體不能成為萬用群組的成員。
 .
+Language=Portuguese
+Foreign security principals cannot be members of universal groups.
+.
+Language=Spanish
+Foreign security principals cannot be members of universal groups.
+.
+
 
 MessageId=8550
 Severity=Success
@@ -43177,6 +54781,13 @@ Language=Chinese
 Language=Taiwanese
 基於安全性原因，不允許將該屬性複寫到 GC。
 .
+Language=Portuguese
+The attribute is not allowed to be replicated to the GC because of security reasons.
+.
+Language=Spanish
+The attribute is not allowed to be replicated to the GC because of security reasons.
+.
+
 
 MessageId=8551
 Severity=Success
@@ -43203,6 +54814,13 @@ Language=Chinese
 Language=Taiwanese
 無法取得 PDC 的檢查點，因為目前正在處理的修改過多。
 .
+Language=Portuguese
+The checkpoint with the PDC could not be taken because there are too many modifications being processed currently.
+.
+Language=Spanish
+The checkpoint with the PDC could not be taken because there are too many modifications being processed currently.
+.
+
 
 MessageId=8552
 Severity=Success
@@ -43229,6 +54847,13 @@ Language=Chinese
 Language=Taiwanese
 這個操作需要啟用來源網域稽核。
 .
+Language=Portuguese
+The operation requires that source domain auditing be enabled.
+.
+Language=Spanish
+The operation requires that source domain auditing be enabled.
+.
+
 
 MessageId=8553
 Severity=Success
@@ -43255,6 +54880,13 @@ Language=Chinese
 Language=Taiwanese
 只能於網域命名內容內建立安全性主體物件。
 .
+Language=Portuguese
+Security principal objects can only be created inside domain naming contexts.
+.
+Language=Spanish
+Security principal objects can only be created inside domain naming contexts.
+.
+
 
 MessageId=8554
 Severity=Success
@@ -43281,6 +54913,13 @@ Language=Chinese
 Language=Taiwanese
 因為提供的主機名稱格式不符合要求，所以無法建構服務主要名稱（SPN）。
 .
+Language=Portuguese
+A Service Principal Name (SPN) could not be constructed because the provided hostname is not in the necessary format.
+.
+Language=Spanish
+A Service Principal Name (SPN) could not be constructed because the provided hostname is not in the necessary format.
+.
+
 
 MessageId=8555
 Severity=Success
@@ -43307,6 +54946,13 @@ Language=Chinese
 Language=Taiwanese
 傳遞的篩選器使用了建構的屬性。
 .
+Language=Portuguese
+A Filter was passed that uses constructed attributes.
+.
+Language=Spanish
+A Filter was passed that uses constructed attributes.
+.
+
 
 MessageId=8556
 Severity=Success
@@ -43333,6 +54979,13 @@ unicodePwd 属性值必须用双引号括起来。
 Language=Taiwanese
 unicodePwd 屬性值必須用雙引號括起來。
 .
+Language=Portuguese
+The unicodePwd attribute value must be enclosed in double quotes.
+.
+Language=Spanish
+The unicodePwd attribute value must be enclosed in double quotes.
+.
+
 
 MessageId=8557
 Severity=Success
@@ -43359,6 +55012,13 @@ Language=Chinese
 Language=Taiwanese
 您的電腦無法加入網域。您已超過允許在此網域中建立的電腦帳戶數目上限。請連絡您的系統管理員以重設或增加此限制。
 .
+Language=Portuguese
+Your computer could not be joined to the domain. You have exceeded the maximum number of computer accounts you are allowed to create in this domain. Contact your system administrator to have this limit reset or increased.
+.
+Language=Spanish
+Your computer could not be joined to the domain. You have exceeded the maximum number of computer accounts you are allowed to create in this domain. Contact your system administrator to have this limit reset or increased.
+.
+
 
 MessageId=8558
 Severity=Success
@@ -43385,6 +55045,13 @@ Language=Chinese
 Language=Taiwanese
 基於安全性原因，必須在目的地 DC 上執行此操作。
 .
+Language=Portuguese
+For security reasons, the operation must be run on the destination DC.
+.
+Language=Spanish
+For security reasons, the operation must be run on the destination DC.
+.
+
 
 MessageId=8559
 Severity=Success
@@ -43411,6 +55078,13 @@ Language=Chinese
 Language=Taiwanese
 基於安全性理由，來源網域控制站必須是 NT4SP4 或更新版本。
 .
+Language=Portuguese
+For security reasons, the source DC must be NT4SP4 or greater.
+.
+Language=Spanish
+For security reasons, the source DC must be NT4SP4 or greater.
+.
+
 
 MessageId=8560
 Severity=Success
@@ -43437,6 +55111,13 @@ Language=Chinese
 Language=Taiwanese
 樹狀刪除作業期間無法刪除重要的目錄服務系統物件。樹狀刪除可能已部分執行。
 .
+Language=Portuguese
+Critical Directory Service System objects cannot be deleted during tree delete operations. The tree delete may have been partially performed.
+.
+Language=Spanish
+Critical Directory Service System objects cannot be deleted during tree delete operations. The tree delete may have been partially performed.
+.
+
 
 MessageId=8561
 Severity=Success
@@ -43471,6 +55152,15 @@ Language=Taiwanese
 由於下列錯誤，目錄服務無法啟動：%1。
 錯誤狀態：0x%2。請按一下「確定」以關閉系統。您可以使用修復主控台進一步診斷系統。
 .
+Language=Portuguese
+Directory Services could not start because of the following error: %1.
+Error Status: 0x%2. Please click OK to shutdown the system. You can use the recovery console to diagnose the system further.
+.
+Language=Spanish
+Directory Services could not start because of the following error: %1.
+Error Status: 0x%2. Please click OK to shutdown the system. You can use the recovery console to diagnose the system further.
+.
+
 
 MessageId=8562
 Severity=Success
@@ -43505,6 +55195,15 @@ Language=Taiwanese
 由於下列錯誤，安全性帳戶管理員初始化失敗：%1。
 錯誤狀態：0x%2。請按一下「確定」以關閉系統。您可以使用修復主控台進一步診斷系統。
 .
+Language=Portuguese
+Security Accounts Manager initialization failed because of the following error: %1.
+Error Status: 0x%2. Please click OK to shutdown the system. You can use the recovery console to diagnose the system further.
+.
+Language=Spanish
+Security Accounts Manager initialization failed because of the following error: %1.
+Error Status: 0x%2. Please click OK to shutdown the system. You can use the recovery console to diagnose the system further.
+.
+
 
 MessageId=8563
 Severity=Success
@@ -43531,6 +55230,13 @@ Language=Chinese
 Language=Taiwanese
 安裝的作業系統版本與目前的樹系功能等級不相容。您必須升級至新版本的作業系統，此伺服器才能成為此樹系中的網域控制站。
 .
+Language=Portuguese
+The version of the operating system installed is incompatible with the current forest functional level. You must upgrade to a new version of the operating system before this server can become a domain controller in this forest.
+.
+Language=Spanish
+The version of the operating system installed is incompatible with the current forest functional level. You must upgrade to a new version of the operating system before this server can become a domain controller in this forest.
+.
+
 
 MessageId=8564
 Severity=Success
@@ -43557,6 +55263,13 @@ Language=Chinese
 Language=Taiwanese
 安裝的作業系統版本與目前的網域功能等級不相容。您必須升級至新版本的作業系統，此伺服器才能成為此網域中的網域控制站。
 .
+Language=Portuguese
+The version of the operating system installed is incompatible with the current domain functional level. You must upgrade to a new version of the operating system before this server can become a domain controller in this domain.
+.
+Language=Spanish
+The version of the operating system installed is incompatible with the current domain functional level. You must upgrade to a new version of the operating system before this server can become a domain controller in this domain.
+.
+
 
 MessageId=8565
 Severity=Success
@@ -43583,6 +55296,13 @@ Language=Chinese
 Language=Taiwanese
 此伺服器上安裝的此作業系統版本已不再支援目前的樹系功能等級。您必須先提升樹系功能等級，此伺服器才能成為此樹系中的網域控制站。
 .
+Language=Portuguese
+This version of the operating system installed on this server no longer supports the current forest functional level. You must raise the forest functional level before this server can become a domain controller in this forest.
+.
+Language=Spanish
+This version of the operating system installed on this server no longer supports the current forest functional level. You must raise the forest functional level before this server can become a domain controller in this forest.
+.
+
 
 MessageId=8566
 Severity=Success
@@ -43609,6 +55329,13 @@ Language=Chinese
 Language=Taiwanese
 此伺服器上安裝的此作業系統版本已不再支援目前的網域功能等級。您必須先提升網域功能等級，此伺服器才能成為此網域中的網域控制站。
 .
+Language=Portuguese
+This version of the operating system installed on this server no longer supports the current domain functional level. You must raise the domain functional level before this server can become a domain controller in this domain.
+.
+Language=Spanish
+This version of the operating system installed on this server no longer supports the current domain functional level. You must raise the domain functional level before this server can become a domain controller in this domain.
+.
+
 
 MessageId=8567
 Severity=Success
@@ -43635,6 +55362,13 @@ Language=Chinese
 Language=Taiwanese
 此伺服器上安裝的作業系統版本與網域或樹系的功能等級不相容。
 .
+Language=Portuguese
+The version of the operating system installed on this server is incompatible with the functional level of the domain or forest.
+.
+Language=Spanish
+The version of the operating system installed on this server is incompatible with the functional level of the domain or forest.
+.
+
 
 MessageId=8568
 Severity=Success
@@ -43661,6 +55395,13 @@ Language=Chinese
 Language=Taiwanese
 無法將網域（或樹系）的功能等級提升至要求的值，因為網域（或樹系）中存在一個或多個處於較低不相容功能等級的網域控制站。
 .
+Language=Portuguese
+The functional level of the domain (or forest) cannot be raised to the requested value, because there exist one or more domain controllers in the domain (or forest) that are at a lower incompatible functional level.
+.
+Language=Spanish
+The functional level of the domain (or forest) cannot be raised to the requested value, because there exist one or more domain controllers in the domain (or forest) that are at a lower incompatible functional level.
+.
+
 
 MessageId=8569
 Severity=Success
@@ -43687,6 +55428,13 @@ Language=Chinese
 Language=Taiwanese
 無法將樹系功能等級提升至要求的等級，因為一個或多個網域仍處於混合網域模式。樹系中的所有網域都必須處於原生模式，您才能提升樹系功能等級。
 .
+Language=Portuguese
+The forest functional level cannot be raised to the requested level since one or more domains are still in mixed domain mode. All domains in the forest must be in native mode before you can raise the forest functional level.
+.
+Language=Spanish
+The forest functional level cannot be raised to the requested level since one or more domains are still in mixed domain mode. All domains in the forest must be in native mode before you can raise the forest functional level.
+.
+
 
 MessageId=8570
 Severity=Success
@@ -43713,6 +55461,13 @@ Language=Chinese
 Language=Taiwanese
 不支援要求的排序順序。
 .
+Language=Portuguese
+The sort order requested is not supported.
+.
+Language=Spanish
+The sort order requested is not supported.
+.
+
 
 MessageId=8571
 Severity=Success
@@ -43739,6 +55494,13 @@ Language=Chinese
 Language=Taiwanese
 要求的名稱已作為唯一識別碼存在。
 .
+Language=Portuguese
+The requested name already exists as a unique identifier.
+.
+Language=Spanish
+The requested name already exists as a unique identifier.
+.
+
 
 MessageId=8572
 Severity=Success
@@ -43765,6 +55527,13 @@ Language=Chinese
 Language=Taiwanese
 該電腦帳戶是在 NT4 之前建立的。必須重新建立該帳戶。
 .
+Language=Portuguese
+The machine account was created pre-NT4. The account needs to be recreated.
+.
+Language=Spanish
+The machine account was created pre-NT4. The account needs to be recreated.
+.
+
 
 MessageId=8573
 Severity=Success
@@ -43791,6 +55560,13 @@ Language=Chinese
 Language=Taiwanese
 資料庫的版本存放區不足。
 .
+Language=Portuguese
+The database is out of version store.
+.
+Language=Spanish
+The database is out of version store.
+.
+
 
 MessageId=8574
 Severity=Success
@@ -43817,6 +55593,13 @@ Language=Chinese
 Language=Taiwanese
 無法繼續作業，因為使用了多個衝突的控制項。
 .
+Language=Portuguese
+Unable to continue operation because multiple conflicting controls were used.
+.
+Language=Spanish
+Unable to continue operation because multiple conflicting controls were used.
+.
+
 
 MessageId=8575
 Severity=Success
@@ -43843,6 +55626,13 @@ Language=Chinese
 Language=Taiwanese
 找不到此磁碟分割的有效安全性描述元參考網域。
 .
+Language=Portuguese
+Unable to find a valid security descriptor reference domain for this partition.
+.
+Language=Spanish
+Unable to find a valid security descriptor reference domain for this partition.
+.
+
 
 MessageId=8576
 Severity=Success
@@ -43869,6 +55659,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：連結識別碼已保留。
 .
+Language=Portuguese
+Schema update failed: The link identifier is reserved.
+.
+Language=Spanish
+Schema update failed: The link identifier is reserved.
+.
+
 
 MessageId=8577
 Severity=Success
@@ -43895,6 +55692,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：沒有可用的連結識別碼。
 .
+Language=Portuguese
+Schema update failed: There are no link identifiers available.
+.
+Language=Spanish
+Schema update failed: There are no link identifiers available.
+.
+
 
 MessageId=8578
 Severity=Success
@@ -43921,6 +55725,13 @@ Language=Chinese
 Language=Taiwanese
 帳戶群組不能包含萬用群組作為成員。
 .
+Language=Portuguese
+An account group cannot have a universal group as a member.
+.
+Language=Spanish
+An account group cannot have a universal group as a member.
+.
+
 
 MessageId=8579
 Severity=Success
@@ -43947,6 +55758,13 @@ Language=Chinese
 Language=Taiwanese
 不允許對命名內容標頭或唯讀物件執行重新命名或移動作業。
 .
+Language=Portuguese
+Rename or move operations on naming context heads or read-only objects are not allowed.
+.
+Language=Spanish
+Rename or move operations on naming context heads or read-only objects are not allowed.
+.
+
 
 MessageId=8580
 Severity=Success
@@ -43973,6 +55791,13 @@ Language=Chinese
 Language=Taiwanese
 不允許對結構描述命名內容中的物件執行移動作業。
 .
+Language=Portuguese
+Move operations on objects in the schema naming context are not allowed.
+.
+Language=Spanish
+Move operations on objects in the schema naming context are not allowed.
+.
+
 
 MessageId=8581
 Severity=Success
@@ -43999,6 +55824,13 @@ Language=Chinese
 Language=Taiwanese
 已在此物件上設定系統旗標，不允許移動或重新命名該物件。
 .
+Language=Portuguese
+A system flag has been set on the object and does not allow the object to be moved or renamed.
+.
+Language=Spanish
+A system flag has been set on the object and does not allow the object to be moved or renamed.
+.
+
 
 MessageId=8582
 Severity=Success
@@ -44025,6 +55857,13 @@ Language=Chinese
 Language=Taiwanese
 不允許此物件變更其祖父系容器。不禁止移動此物件，但只限於移動到同層級容器。
 .
+Language=Portuguese
+This object is not allowed to change its grandparent container. Moves are not forbidden on this object, but are restricted to sibling containers.
+.
+Language=Spanish
+This object is not allowed to change its grandparent container. Moves are not forbidden on this object, but are restricted to sibling containers.
+.
+
 
 MessageId=8583
 Severity=Success
@@ -44051,6 +55890,13 @@ Language=Chinese
 Language=Taiwanese
 無法完全解析，已產生指向另一個樹系的轉介。
 .
+Language=Portuguese
+Unable to resolve completely, a referral to another forest is generated.
+.
+Language=Spanish
+Unable to resolve completely, a referral to another forest is generated.
+.
+
 
 MessageId=8584
 Severity=Success
@@ -44077,6 +55923,13 @@ Language=Chinese
 Language=Taiwanese
 標準伺服器不支援要求的動作。
 .
+Language=Portuguese
+The requested action is not supported on standard server.
+.
+Language=Spanish
+The requested action is not supported on standard server.
+.
+
 
 MessageId=8585
 Severity=Success
@@ -44103,6 +55956,13 @@ Language=Chinese
 Language=Taiwanese
 無法存取位於遠端伺服器上的 Active Directory 磁碟分割。請確定至少有一部伺服器正在為該磁碟分割執行。
 .
+Language=Portuguese
+Could not access a partition of the Active Directory located on a remote server. Make sure at least one server is running for the partition in question.
+.
+Language=Spanish
+Could not access a partition of the Active Directory located on a remote server. Make sure at least one server is running for the partition in question.
+.
+
 
 MessageId=8586
 Severity=Success
@@ -44129,6 +55989,13 @@ Language=Chinese
 Language=Taiwanese
 目錄無法驗證擬議的命名內容（或磁碟分割）名稱，因為它未保留複本，也無法連絡擬議命名內容之上的命名內容的複本。請確保上層命名內容已在 DNS 中正確註冊，且網域命名主機至少可以連線到此命名內容的一個複本。
 .
+Language=Portuguese
+The directory cannot validate the proposed naming context (or partition) name because it does not hold a replica nor can it contact a replica of the naming context above the proposed naming context. Please ensure that the parent naming context is properly registered in DNS, and at least one replica of this naming context is reachable by the Domain Naming master.
+.
+Language=Spanish
+The directory cannot validate the proposed naming context (or partition) name because it does not hold a replica nor can it contact a replica of the naming context above the proposed naming context. Please ensure that the parent naming context is properly registered in DNS, and at least one replica of this naming context is reachable by the Domain Naming master.
+.
+
 
 MessageId=8587
 Severity=Success
@@ -44155,6 +56022,13 @@ Language=Chinese
 Language=Taiwanese
 已超過此要求的執行緒限制。
 .
+Language=Portuguese
+The thread limit for this request was exceeded.
+.
+Language=Spanish
+The thread limit for this request was exceeded.
+.
+
 
 MessageId=8588
 Severity=Success
@@ -44181,6 +56055,13 @@ Language=Chinese
 Language=Taiwanese
 通用類別目錄伺服器不在最近的站台中。
 .
+Language=Portuguese
+The Global catalog server is not in the closet site.
+.
+Language=Spanish
+The Global catalog server is not in the closet site.
+.
+
 
 MessageId=8589
 Severity=Success
@@ -44207,6 +56088,13 @@ DS 无法派生用于对目标服务器进行相互身份验证的服务主体�
 Language=Taiwanese
 DS 無法衍生用於與目標伺服器相互驗證的服務主要名稱（SPN），因為本機 DS 資料庫中對應的伺服器物件沒有 serverReference 屬性。
 .
+Language=Portuguese
+The DS cannot derive a service principal name (SPN) with which to mutually authenticate the target server because the corresponding server object in the local DS database has no serverReference attribute.
+.
+Language=Spanish
+The DS cannot derive a service principal name (SPN) with which to mutually authenticate the target server because the corresponding server object in the local DS database has no serverReference attribute.
+.
+
 
 MessageId=8590
 Severity=Success
@@ -44233,6 +56121,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法進入單一使用者模式。
 .
+Language=Portuguese
+The Directory Service failed to enter single user mode.
+.
+Language=Spanish
+The Directory Service failed to enter single user mode.
+.
+
 
 MessageId=8591
 Severity=Success
@@ -44259,6 +56154,13 @@ Language=Chinese
 Language=Taiwanese
 因為語法錯誤，目錄服務無法剖析指令碼。
 .
+Language=Portuguese
+The Directory Service cannot parse the script because of a syntax error.
+.
+Language=Spanish
+The Directory Service cannot parse the script because of a syntax error.
+.
+
 
 MessageId=8592
 Severity=Success
@@ -44285,6 +56187,13 @@ Language=Chinese
 Language=Taiwanese
 因為發生錯誤，目錄服務無法處理指令碼。
 .
+Language=Portuguese
+The Directory Service cannot process the script because of an error.
+.
+Language=Spanish
+The Directory Service cannot process the script because of an error.
+.
+
 
 MessageId=8593
 Severity=Success
@@ -44311,6 +56220,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法執行要求的作業，因為涉及的伺服器屬於不同的複寫時期（這通常與正在進行的網域重新命名有關）。
 .
+Language=Portuguese
+The directory service cannot perform the requested operation because the servers involved are of different replication epochs (which is usually related to a domain rename that is in progress).
+.
+Language=Spanish
+The directory service cannot perform the requested operation because the servers involved are of different replication epochs (which is usually related to a domain rename that is in progress).
+.
+
 
 MessageId=8594
 Severity=Success
@@ -44337,6 +56253,13 @@ Language=Chinese
 Language=Taiwanese
 由於伺服器擴充功能資訊變更，必須重新交涉目錄服務繫結。
 .
+Language=Portuguese
+The directory service binding must be renegotiated due to a change in the server extensions information.
+.
+Language=Spanish
+The directory service binding must be renegotiated due to a change in the server extensions information.
+.
+
 
 MessageId=8595
 Severity=Success
@@ -44363,6 +56286,13 @@ Language=Chinese
 Language=Taiwanese
 不允許對已停用的交叉參考執行作業。
 .
+Language=Portuguese
+Operation not allowed on a disabled cross ref.
+.
+Language=Spanish
+Operation not allowed on a disabled cross ref.
+.
+
 
 MessageId=8596
 Severity=Success
@@ -44389,6 +56319,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：沒有可用的 msDS-IntId 值。
 .
+Language=Portuguese
+Schema update failed: No values for msDS-IntId are available.
+.
+Language=Spanish
+Schema update failed: No values for msDS-IntId are available.
+.
+
 
 MessageId=8597
 Severity=Success
@@ -44415,6 +56352,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述更新失敗：msDS-IntId 重複。請重試該作業。
 .
+Language=Portuguese
+Schema update failed: Duplicate msDS-IntId. Retry the operation.
+.
+Language=Spanish
+Schema update failed: Duplicate msDS-IntId. Retry the operation.
+.
+
 
 MessageId=8598
 Severity=Success
@@ -44441,6 +56385,13 @@ Language=Chinese
 Language=Taiwanese
 結構描述刪除失敗：屬性已用於 rDNAttID 中。
 .
+Language=Portuguese
+Schema deletion failed: attribute is used in rDNAttID.
+.
+Language=Spanish
+Schema deletion failed: attribute is used in rDNAttID.
+.
+
 
 MessageId=8599
 Severity=Success
@@ -44467,6 +56418,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法授權該要求。
 .
+Language=Portuguese
+The directory service failed to authorize the request.
+.
+Language=Spanish
+The directory service failed to authorize the request.
+.
+
 
 MessageId=8600
 Severity=Success
@@ -44493,6 +56451,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法處理指令碼，因為它無效。
 .
+Language=Portuguese
+The Directory Service cannot process the script because it is invalid.
+.
+Language=Spanish
+The Directory Service cannot process the script because it is invalid.
+.
+
 
 MessageId=8601
 Severity=Success
@@ -44519,6 +56484,13 @@ Language=Chinese
 Language=Taiwanese
 在網域命名主機 FSMO 上遠端建立交叉參考作業失敗。該作業的錯誤位於擴充資料中。
 .
+Language=Portuguese
+The remote create cross reference operation failed on the Domain Naming Master FSMO. The operation's error is in the extended data.
+.
+Language=Spanish
+The remote create cross reference operation failed on the Domain Naming Master FSMO. The operation's error is in the extended data.
+.
+
 
 MessageId=8602
 Severity=Success
@@ -44545,6 +56517,13 @@ Language=Chinese
 Language=Taiwanese
 本機正在使用具有相同名稱的交叉參考。
 .
+Language=Portuguese
+A cross reference is in use locally with the same name.
+.
+Language=Spanish
+A cross reference is in use locally with the same name.
+.
+
 
 MessageId=8603
 Severity=Success
@@ -44571,6 +56550,13 @@ DS 无法派生用于对目标服务器进行相互身份验证的服务主体�
 Language=Taiwanese
 DS 無法衍生用於與目標伺服器相互驗證的服務主要名稱（SPN），因為已從樹系中刪除該伺服器的網域。
 .
+Language=Portuguese
+The DS cannot derive a service principal name (SPN) with which to mutually authenticate the target server because the server's domain has been deleted from the forest.
+.
+Language=Spanish
+The DS cannot derive a service principal name (SPN) with which to mutually authenticate the target server because the server's domain has been deleted from the forest.
+.
+
 
 MessageId=8604
 Severity=Success
@@ -44597,6 +56583,13 @@ Language=Chinese
 Language=Taiwanese
 可寫入的 NC 防止此 DC 降級。
 .
+Language=Portuguese
+Writeable NCs prevent this DC from demoting.
+.
+Language=Spanish
+Writeable NCs prevent this DC from demoting.
+.
+
 
 MessageId=8605
 Severity=Success
@@ -44623,6 +56616,13 @@ Language=Chinese
 Language=Taiwanese
 要求的物件具有非唯一的識別碼，無法擷取。
 .
+Language=Portuguese
+The requested object has a non-unique identifier and cannot be retrieved.
+.
+Language=Spanish
+The requested object has a non-unique identifier and cannot be retrieved.
+.
+
 
 MessageId=8606
 Severity=Success
@@ -44649,6 +56649,13 @@ Language=Chinese
 Language=Taiwanese
 提供的屬性不足，無法建立物件。此物件可能不存在，因為它可能已被刪除且已經過記憶體回收。
 .
+Language=Portuguese
+Insufficient attributes were given to create an object. This object may not exist because it may have been deleted and already garbage collected.
+.
+Language=Spanish
+Insufficient attributes were given to create an object. This object may not exist because it may have been deleted and already garbage collected.
+.
+
 
 MessageId=8607
 Severity=Success
@@ -44675,6 +56682,13 @@ Language=Chinese
 Language=Taiwanese
 由於對所要求群組類型的屬性限制，無法轉換該群組。
 .
+Language=Portuguese
+The group cannot be converted due to attribute restrictions on the requested group type.
+.
+Language=Spanish
+The group cannot be converted due to attribute restrictions on the requested group type.
+.
+
 
 MessageId=8608
 Severity=Success
@@ -44701,6 +56715,13 @@ Language=Chinese
 Language=Taiwanese
 不允許跨網域移動非空白的基本應用程式群組。
 .
+Language=Portuguese
+Cross-domain move of non-empty basic application groups is not allowed.
+.
+Language=Spanish
+Cross-domain move of non-empty basic application groups is not allowed.
+.
+
 
 MessageId=8609
 Severity=Success
@@ -44727,6 +56748,13 @@ Language=Chinese
 Language=Taiwanese
 不允許跨網域移動非空白的查詢型應用程式群組。
 .
+Language=Portuguese
+Cross-domain move on non-empty query based application groups is not allowed.
+.
+Language=Spanish
+Cross-domain move on non-empty query based application groups is not allowed.
+.
+
 
 MessageId=8610
 Severity=Success
@@ -44753,6 +56781,13 @@ Language=Chinese
 Language=Taiwanese
 無法驗證角色擁有者，因為最近未複寫其磁碟分割。
 .
+Language=Portuguese
+The role owner could not be verified because replication of its partition has not occurred recently.
+.
+Language=Spanish
+The role owner could not be verified because replication of its partition has not occurred recently.
+.
+
 
 MessageId=8611
 Severity=Success
@@ -44779,6 +56814,13 @@ Language=Chinese
 Language=Taiwanese
 重新導向已知物件容器的目標容器不能已經是特殊容器。
 .
+Language=Portuguese
+The target container for a redirection of a well-known object container cannot already be a special container.
+.
+Language=Spanish
+The target container for a redirection of a well-known object container cannot already be a special container.
+.
+
 
 MessageId=8612
 Severity=Success
@@ -44805,6 +56847,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法執行要求的作業，因為網域重新命名作業正在進行中。
 .
+Language=Portuguese
+The Directory Service cannot perform the requested operation because a domain rename operation is in progress.
+.
+Language=Spanish
+The Directory Service cannot perform the requested operation because a domain rename operation is in progress.
+.
+
 
 MessageId=8613
 Severity=Success
@@ -44831,6 +56880,13 @@ Active Directory 在所请求的新分区名称下面检测到 Active Directory 
 Language=Taiwanese
 Active Directory 在要求的新磁碟分割名稱之下偵測到 Active Directory 子磁碟分割。Active Directory 的磁碟分割階層必須以由上而下的方式建立。
 .
+Language=Portuguese
+The Active Directory detected an Active Directory child partition below the requested new partition name. The Active Directory's partition hierarchy must be created in a top-down method.
+.
+Language=Spanish
+The Active Directory detected an Active Directory child partition below the requested new partition name. The Active Directory's partition hierarchy must be created in a top-down method.
+.
+
 
 MessageId=8614
 Severity=Success
@@ -44857,6 +56913,13 @@ Active Directory 无法与此服务器复制，因为自上次与此服务器复
 Language=Taiwanese
 Active Directory 無法與此伺服器複寫，因為自上次與此伺服器複寫以來經過的時間已超過標記存留期。
 .
+Language=Portuguese
+The Active Directory cannot replicate with this server because the time since the last replication with this server has exceeded the tombstone lifetime.
+.
+Language=Spanish
+The Active Directory cannot replicate with this server because the time since the last replication with this server has exceeded the tombstone lifetime.
+.
+
 
 MessageId=8615
 Severity=Success
@@ -44883,6 +56946,13 @@ Language=Chinese
 Language=Taiwanese
 不允許對系統容器下的物件執行要求的作業。
 .
+Language=Portuguese
+The requested operation is not allowed on an object under the system container.
+.
+Language=Spanish
+The requested operation is not allowed on an object under the system container.
+.
+
 
 MessageId=8616
 Severity=Success
@@ -44909,6 +56979,13 @@ LDAP 服务器的网络发送队列已满，因为客户端处理其请求结果
 Language=Taiwanese
 LDAP 伺服器的網路傳送佇列已滿，因為用戶端處理其要求結果的速度不夠快。在用戶端趕上之前，將不再處理任何要求。如果用戶端未趕上，將會中斷連線。
 .
+Language=Portuguese
+The LDAP servers network send queue has filled up because the client is not processing the results of its requests fast enough. No more requests will be processed until the client catches up. If the client does not catch up then it will be disconnected.
+.
+Language=Spanish
+The LDAP servers network send queue has filled up because the client is not processing the results of its requests fast enough. No more requests will be processed until the client catches up. If the client does not catch up then it will be disconnected.
+.
+
 
 MessageId=8617
 Severity=Success
@@ -44935,6 +57012,13 @@ Language=Chinese
 Language=Taiwanese
 排程的複寫並未進行，因為系統太忙碌，無法在排程時間範圍內執行要求。複寫佇列已超過負荷。請考慮減少夥伴數目或降低排程的複寫頻率。
 .
+Language=Portuguese
+The scheduled replication did not take place because the system was too busy to execute the request within the schedule window. The replication queue is overloaded. Consider reducing the number of partners or decreasing the scheduled replication frequency.
+.
+Language=Spanish
+The scheduled replication did not take place because the system was too busy to execute the request within the schedule window. The replication queue is overloaded. Consider reducing the number of partners or decreasing the scheduled replication frequency.
+.
+
 
 MessageId=9001
 Severity=Success
@@ -44961,6 +57045,13 @@ DNS 服务器无法解释格式。
 Language=Taiwanese
 DNS 伺服器無法解譯格式。
 .
+Language=Portuguese
+DNS server unable to interpret format.
+.
+Language=Spanish
+DNS server unable to interpret format.
+.
+
 
 MessageId=9002
 Severity=Success
@@ -44987,6 +57078,13 @@ DNS 服务器失败。
 Language=Taiwanese
 DNS 伺服器失敗。
 .
+Language=Portuguese
+DNS server failure.
+.
+Language=Spanish
+DNS server failure.
+.
+
 
 MessageId=9003
 Severity=Success
@@ -45013,6 +57111,13 @@ DNS 名称不存在。
 Language=Taiwanese
 DNS 名稱不存在。
 .
+Language=Portuguese
+DNS name does not exist.
+.
+Language=Spanish
+DNS name does not exist.
+.
+
 
 MessageId=9004
 Severity=Success
@@ -45039,6 +57144,13 @@ Language=Chinese
 Language=Taiwanese
 名稱伺服器不支援 DNS 要求。
 .
+Language=Portuguese
+DNS request not supported by name server.
+.
+Language=Spanish
+DNS request not supported by name server.
+.
+
 
 MessageId=9005
 Severity=Success
@@ -45065,6 +57177,13 @@ DNS 操作被拒绝。
 Language=Taiwanese
 DNS 作業被拒絕。
 .
+Language=Portuguese
+DNS operation refused.
+.
+Language=Spanish
+DNS operation refused.
+.
+
 
 MessageId=9006
 Severity=Success
@@ -45091,6 +57210,13 @@ Language=Chinese
 Language=Taiwanese
 不應該存在的 DNS 名稱確實存在。
 .
+Language=Portuguese
+DNS name that ought not exist, does exist.
+.
+Language=Spanish
+DNS name that ought not exist, does exist.
+.
+
 
 MessageId=9007
 Severity=Success
@@ -45117,6 +57243,13 @@ Language=Chinese
 Language=Taiwanese
 不應該存在的 DNS RR 集確實存在。
 .
+Language=Portuguese
+DNS RR set that ought not exist, does exist.
+.
+Language=Spanish
+DNS RR set that ought not exist, does exist.
+.
+
 
 MessageId=9008
 Severity=Success
@@ -45143,6 +57276,13 @@ Language=Chinese
 Language=Taiwanese
 應該存在的 DNS RR 集不存在。
 .
+Language=Portuguese
+DNS RR set that ought to exist, does not exist.
+.
+Language=Spanish
+DNS RR set that ought to exist, does not exist.
+.
+
 
 MessageId=9009
 Severity=Success
@@ -45169,6 +57309,13 @@ DNS 服务器对区域没有权威性。
 Language=Taiwanese
 DNS 伺服器對區域沒有權威性。
 .
+Language=Portuguese
+DNS server not authoritative for zone.
+.
+Language=Spanish
+DNS server not authoritative for zone.
+.
+
 
 MessageId=9010
 Severity=Success
@@ -45195,6 +57342,13 @@ Language=Chinese
 Language=Taiwanese
 更新或必要條件中的 DNS 名稱不在區域中。
 .
+Language=Portuguese
+DNS name in update or prereq is not in zone.
+.
+Language=Spanish
+DNS name in update or prereq is not in zone.
+.
+
 
 MessageId=9016
 Severity=Success
@@ -45221,6 +57375,13 @@ DNS 签名验证失败。
 Language=Taiwanese
 DNS 簽章驗證失敗。
 .
+Language=Portuguese
+DNS signature failed to verify.
+.
+Language=Spanish
+DNS signature failed to verify.
+.
+
 
 MessageId=9017
 Severity=Success
@@ -45247,6 +57408,13 @@ DNS 密钥错误。
 Language=Taiwanese
 DNS 金鑰錯誤。
 .
+Language=Portuguese
+DNS bad key.
+.
+Language=Spanish
+DNS bad key.
+.
+
 
 MessageId=9018
 Severity=Success
@@ -45273,6 +57441,13 @@ DNS 签名有效期已过。
 Language=Taiwanese
 DNS 簽章有效期限已過。
 .
+Language=Portuguese
+DNS signature validity expired.
+.
+Language=Spanish
+DNS signature validity expired.
+.
+
 
 MessageId=9501
 Severity=Success
@@ -45299,6 +57474,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定 DNS 查詢的記錄。
 .
+Language=Portuguese
+No records found for given DNS query.
+.
+Language=Spanish
+No records found for given DNS query.
+.
+
 
 MessageId=9502
 Severity=Success
@@ -45325,6 +57507,13 @@ Language=Chinese
 Language=Taiwanese
 錯誤的 DNS 封包。
 .
+Language=Portuguese
+Bad DNS packet.
+.
+Language=Spanish
+Bad DNS packet.
+.
+
 
 MessageId=9503
 Severity=Success
@@ -45351,6 +57540,13 @@ Language=Chinese
 Language=Taiwanese
 沒有 DNS 封包。
 .
+Language=Portuguese
+No DNS packet.
+.
+Language=Spanish
+No DNS packet.
+.
+
 
 MessageId=9504
 Severity=Success
@@ -45377,6 +57573,13 @@ DNS 错误，请检查 rcode。
 Language=Taiwanese
 DNS 錯誤，請檢查 rcode。
 .
+Language=Portuguese
+DNS error, check rcode.
+.
+Language=Spanish
+DNS error, check rcode.
+.
+
 
 MessageId=9505
 Severity=Success
@@ -45403,6 +57606,13 @@ Language=Chinese
 Language=Taiwanese
 不安全的 DNS 封包。
 .
+Language=Portuguese
+Unsecured DNS packet.
+.
+Language=Spanish
+Unsecured DNS packet.
+.
+
 
 MessageId=9551
 Severity=Success
@@ -45429,6 +57639,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 DNS 類型。
 .
+Language=Portuguese
+Invalid DNS type.
+.
+Language=Spanish
+Invalid DNS type.
+.
+
 
 MessageId=9552
 Severity=Success
@@ -45455,6 +57672,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 IP 位址。
 .
+Language=Portuguese
+Invalid IP address.
+.
+Language=Spanish
+Invalid IP address.
+.
+
 
 MessageId=9553
 Severity=Success
@@ -45481,6 +57705,13 @@ Language=Chinese
 Language=Taiwanese
 無效的內容。
 .
+Language=Portuguese
+Invalid property.
+.
+Language=Spanish
+Invalid property.
+.
+
 
 MessageId=9554
 Severity=Success
@@ -45507,6 +57738,13 @@ Language=Chinese
 Language=Taiwanese
 請稍後再嘗試 DNS 作業。
 .
+Language=Portuguese
+Try DNS operation again later.
+.
+Language=Spanish
+Try DNS operation again later.
+.
+
 
 MessageId=9555
 Severity=Success
@@ -45533,6 +57771,13 @@ Language=Chinese
 Language=Taiwanese
 指定名稱及類型的記錄不是唯一的。
 .
+Language=Portuguese
+Record for given name and type is not unique.
+.
+Language=Spanish
+Record for given name and type is not unique.
+.
+
 
 MessageId=9556
 Severity=Success
@@ -45559,6 +57804,13 @@ DNS 名称不符合 RFC 规范。
 Language=Taiwanese
 DNS 名稱不符合 RFC 規格。
 .
+Language=Portuguese
+DNS name does not comply with RFC specifications.
+.
+Language=Spanish
+DNS name does not comply with RFC specifications.
+.
+
 
 MessageId=9557
 Severity=Success
@@ -45585,6 +57837,13 @@ DNS 名称是完全限定的 DNS 名称。
 Language=Taiwanese
 DNS 名稱是完整合格的 DNS 名稱。
 .
+Language=Portuguese
+DNS name is a fully-qualified DNS name.
+.
+Language=Spanish
+DNS name is a fully-qualified DNS name.
+.
+
 
 MessageId=9558
 Severity=Success
@@ -45611,6 +57870,13 @@ DNS 名称带点（多标签）。
 Language=Taiwanese
 DNS 名稱帶有圓點（多標籤）。
 .
+Language=Portuguese
+DNS name is dotted (multi-label).
+.
+Language=Spanish
+DNS name is dotted (multi-label).
+.
+
 
 MessageId=9559
 Severity=Success
@@ -45638,6 +57904,13 @@ DNS 名称是单一部分名称。
 Language=Taiwanese
 DNS 名稱是單一部分名稱。
 .
+Language=Portuguese
+DNS name is a single-part name.
+.
+Language=Spanish
+DNS name is a single-part name.
+.
+
 
 MessageId=9560
 Severity=Success
@@ -45664,6 +57937,13 @@ DNS 名称包含无效字符。
 Language=Taiwanese
 DNS 名稱包含無效字元。
 .
+Language=Portuguese
+DSN name contains an invalid character.
+.
+Language=Spanish
+DSN name contains an invalid character.
+.
+
 
 MessageId=9561
 Severity=Success
@@ -45690,6 +57970,13 @@ DNS 名称全部为数字。
 Language=Taiwanese
 DNS 名稱完全是數字。
 .
+Language=Portuguese
+DNS name is entirely numeric.
+.
+Language=Spanish
+DNS name is entirely numeric.
+.
+
 
 MessageId=9562
 Severity=Success
@@ -45716,6 +58003,13 @@ DNS 根服务器上不允许所请求的操作。
 Language=Taiwanese
 DNS 根伺服器上不允許要求的作業。
 .
+Language=Portuguese
+The operation requested is not permitted on a DNS root server.
+.
+Language=Spanish
+The operation requested is not permitted on a DNS root server.
+.
+
 
 MessageId=9563
 Severity=Success
@@ -45742,6 +58036,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立記錄，因為此部分的 DNS 命名空間已委派給另一台伺服器。
 .
+Language=Portuguese
+The record could not be created because this part of the DNS namespace has been delegated to another server.
+.
+Language=Spanish
+The record could not be created because this part of the DNS namespace has been delegated to another server.
+.
+
 
 MessageId=9564
 Severity=Success
@@ -45768,6 +58069,13 @@ DNS 服务器找不到一组根提示。
 Language=Taiwanese
 DNS 伺服器找不到一組根提示。
 .
+Language=Portuguese
+The DNS server could not find a set of root hints.
+.
+Language=Spanish
+The DNS server could not find a set of root hints.
+.
+
 
 MessageId=9565
 Severity=Success
@@ -45794,6 +58102,13 @@ DNS 服务器找到根提示，但它们在所有适配器上不一致。
 Language=Taiwanese
 DNS 伺服器找到根提示，但它們在所有介面卡上並不一致。
 .
+Language=Portuguese
+The DNS server found root hints but they were not consistent across all adapters.
+.
+Language=Spanish
+The DNS server found root hints but they were not consistent across all adapters.
+.
+
 
 MessageId=9601
 Severity=Success
@@ -45820,6 +58135,13 @@ DNS 区域不存在。
 Language=Taiwanese
 DNS 區域不存在。
 .
+Language=Portuguese
+DNS zone does not exist.
+.
+Language=Spanish
+DNS zone does not exist.
+.
+
 
 MessageId=9602
 Severity=Success
@@ -45846,6 +58168,13 @@ DNS 区域信息不可用。
 Language=Taiwanese
 DNS 區域資訊無法使用。
 .
+Language=Portuguese
+DNS zone information not available.
+.
+Language=Spanish
+DNS zone information not available.
+.
+
 
 MessageId=9603
 Severity=Success
@@ -45872,6 +58201,13 @@ Language=Chinese
 Language=Taiwanese
 對 DNS 區域的無效作業。
 .
+Language=Portuguese
+Invalid operation for DNS zone.
+.
+Language=Spanish
+Invalid operation for DNS zone.
+.
+
 
 MessageId=9604
 Severity=Success
@@ -45898,6 +58234,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 DNS 區域設定。
 .
+Language=Portuguese
+Invalid DNS zone configuration.
+.
+Language=Spanish
+Invalid DNS zone configuration.
+.
+
 
 MessageId=9605
 Severity=Success
@@ -45924,6 +58267,13 @@ DNS 区域没有起始授权机构（SOA）记录。
 Language=Taiwanese
 DNS 區域沒有授權起始（SOA）記錄。
 .
+Language=Portuguese
+DNS zone has no start of authority (SOA) record.
+.
+Language=Spanish
+DNS zone has no start of authority (SOA) record.
+.
+
 
 MessageId=9606
 Severity=Success
@@ -45950,6 +58300,13 @@ DNS 区域没有名称服务器（NS）记录。
 Language=Taiwanese
 DNS 區域沒有名稱伺服器（NS）記錄。
 .
+Language=Portuguese
+DNS zone has no name server (NS) record.
+.
+Language=Spanish
+DNS zone has no name server (NS) record.
+.
+
 
 MessageId=9607
 Severity=Success
@@ -45976,6 +58333,13 @@ DNS 区域已锁定。
 Language=Taiwanese
 DNS 區域已鎖定。
 .
+Language=Portuguese
+DNS zone is locked.
+.
+Language=Spanish
+DNS zone is locked.
+.
+
 
 MessageId=9608
 Severity=Success
@@ -46002,6 +58366,13 @@ DNS 区域创建失败。
 Language=Taiwanese
 DNS 區域建立失敗。
 .
+Language=Portuguese
+DNS zone creation failed.
+.
+Language=Spanish
+DNS zone creation failed.
+.
+
 
 MessageId=9609
 Severity=Success
@@ -46028,6 +58399,13 @@ DNS 区域已存在。
 Language=Taiwanese
 DNS 區域已經存在。
 .
+Language=Portuguese
+DNS zone already exists.
+.
+Language=Spanish
+DNS zone already exists.
+.
+
 
 MessageId=9610
 Severity=Success
@@ -46054,6 +58432,13 @@ DNS 自动区域已存在。
 Language=Taiwanese
 DNS 自動區域已經存在。
 .
+Language=Portuguese
+DNS automatic zone already exists.
+.
+Language=Spanish
+DNS automatic zone already exists.
+.
+
 
 MessageId=9611
 Severity=Success
@@ -46080,6 +58465,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 DNS 區域類型。
 .
+Language=Portuguese
+Invalid DNS zone type.
+.
+Language=Spanish
+Invalid DNS zone type.
+.
+
 
 MessageId=9612
 Severity=Success
@@ -46106,6 +58498,13 @@ Language=Chinese
 Language=Taiwanese
 次要 DNS 區域需要主要 IP 位址。
 .
+Language=Portuguese
+Secondary DNS zone requires master IP address.
+.
+Language=Spanish
+Secondary DNS zone requires master IP address.
+.
+
 
 MessageId=9613
 Severity=Success
@@ -46132,6 +58531,13 @@ DNS 区域不是辅助区域。
 Language=Taiwanese
 DNS 區域不是次要區域。
 .
+Language=Portuguese
+DNS zone not secondary.
+.
+Language=Spanish
+DNS zone not secondary.
+.
+
 
 MessageId=9614
 Severity=Success
@@ -46158,6 +58564,13 @@ Language=Chinese
 Language=Taiwanese
 需要次要 IP 位址。
 .
+Language=Portuguese
+Need secondary IP address.
+.
+Language=Spanish
+Need secondary IP address.
+.
+
 
 MessageId=9615
 Severity=Success
@@ -46184,6 +58597,13 @@ WINS 初始化失败。
 Language=Taiwanese
 WINS 初始化失敗。
 .
+Language=Portuguese
+WINS initialization failed.
+.
+Language=Spanish
+WINS initialization failed.
+.
+
 
 MessageId=9616
 Severity=Success
@@ -46210,6 +58630,13 @@ Language=Chinese
 Language=Taiwanese
 需要 WINS 伺服器。
 .
+Language=Portuguese
+Need WINS servers.
+.
+Language=Spanish
+Need WINS servers.
+.
+
 
 MessageId=9617
 Severity=Success
@@ -46236,6 +58663,13 @@ NBTSTAT 初始化调用失败。
 Language=Taiwanese
 NBTSTAT 初始化呼叫失敗。
 .
+Language=Portuguese
+NBTSTAT initialization call failed.
+.
+Language=Spanish
+NBTSTAT initialization call failed.
+.
+
 
 MessageId=9618
 Severity=Success
@@ -46262,6 +58696,13 @@ Language=Chinese
 Language=Taiwanese
 起始授權單位 (SOA) 的刪除無效
 .
+Language=Portuguese
+Invalid delete of start of authority (SOA)
+.
+Language=Spanish
+Invalid delete of start of authority (SOA)
+.
+
 
 MessageId=9619
 Severity=Success
@@ -46288,6 +58729,13 @@ Language=Chinese
 Language=Taiwanese
 該名稱的條件式轉寄區域已經存在。
 .
+Language=Portuguese
+A conditional forwarding zone already exists for that name.
+.
+Language=Spanish
+A conditional forwarding zone already exists for that name.
+.
+
 
 MessageId=9620
 Severity=Success
@@ -46314,6 +58762,13 @@ Language=Chinese
 Language=Taiwanese
 這個區域必須設定一個或多個主要 DNS 伺服器 IP 位址。
 .
+Language=Portuguese
+This zone must be configured with one or more master DNS server IP addresses.
+.
+Language=Spanish
+This zone must be configured with one or more master DNS server IP addresses.
+.
+
 
 MessageId=9621
 Severity=Success
@@ -46340,6 +58795,13 @@ Language=Chinese
 Language=Taiwanese
 無法執行此操作，因為這個區域已關閉。
 .
+Language=Portuguese
+The operation cannot be performed because this zone is shutdown.
+.
+Language=Spanish
+The operation cannot be performed because this zone is shutdown.
+.
+
 
 MessageId=9651
 Severity=Success
@@ -46366,6 +58828,13 @@ Language=Chinese
 Language=Taiwanese
 主要 DNS 區域需要資料檔案。
 .
+Language=Portuguese
+Primary DNS zone requires datafile.
+.
+Language=Spanish
+Primary DNS zone requires datafile.
+.
+
 
 MessageId=9652
 Severity=Success
@@ -46392,6 +58861,13 @@ DNS 区域的数据文件名无效。
 Language=Taiwanese
 DNS 區域的資料檔案名稱無效。
 .
+Language=Portuguese
+Invalid datafile name for DNS zone.
+.
+Language=Spanish
+Invalid datafile name for DNS zone.
+.
+
 
 MessageId=9653
 Severity=Success
@@ -46418,6 +58894,13 @@ Language=Chinese
 Language=Taiwanese
 開啟 DNS 區域的資料檔案失敗。
 .
+Language=Portuguese
+Failed to open datafile for DNS zone.
+.
+Language=Spanish
+Failed to open datafile for DNS zone.
+.
+
 
 MessageId=9654
 Severity=Success
@@ -46444,6 +58927,13 @@ Language=Chinese
 Language=Taiwanese
 寫入 DNS 區域的資料檔案失敗。
 .
+Language=Portuguese
+Failed to write datafile for DNS zone.
+.
+Language=Spanish
+Failed to write datafile for DNS zone.
+.
+
 
 MessageId=9655
 Severity=Success
@@ -46470,6 +58960,13 @@ Language=Chinese
 Language=Taiwanese
 讀取 DNS 區域的資料檔案時失敗。
 .
+Language=Portuguese
+Failure while reading datafile for DNS zone.
+.
+Language=Spanish
+Failure while reading datafile for DNS zone.
+.
+
 
 MessageId=9701
 Severity=Success
@@ -46496,6 +58993,13 @@ DNS 记录不存在。
 Language=Taiwanese
 DNS 記錄不存在。
 .
+Language=Portuguese
+DNS record does not exist.
+.
+Language=Spanish
+DNS record does not exist.
+.
+
 
 MessageId=9702
 Severity=Success
@@ -46522,6 +59026,13 @@ DNS 记录格式错误。
 Language=Taiwanese
 DNS 記錄格式錯誤。
 .
+Language=Portuguese
+DNS record format error.
+.
+Language=Spanish
+DNS record format error.
+.
+
 
 MessageId=9703
 Severity=Success
@@ -46548,6 +59059,13 @@ Language=Chinese
 Language=Taiwanese
 在 DNS 中建立節點失敗。
 .
+Language=Portuguese
+Node creation failure in DNS.
+.
+Language=Spanish
+Node creation failure in DNS.
+.
+
 
 MessageId=9704
 Severity=Success
@@ -46574,6 +59092,13 @@ Language=Chinese
 Language=Taiwanese
 未知的 DNS 記錄類型。
 .
+Language=Portuguese
+Unknown DNS record type.
+.
+Language=Spanish
+Unknown DNS record type.
+.
+
 
 MessageId=9705
 Severity=Success
@@ -46600,6 +59125,13 @@ DNS 记录超时。
 Language=Taiwanese
 DNS 記錄逾時。
 .
+Language=Portuguese
+DNS record timed out.
+.
+Language=Spanish
+DNS record timed out.
+.
+
 
 MessageId=9706
 Severity=Success
@@ -46626,6 +59158,13 @@ Language=Chinese
 Language=Taiwanese
 名稱不在 DNS 區域中。
 .
+Language=Portuguese
+Name not in DNS zone.
+.
+Language=Spanish
+Name not in DNS zone.
+.
+
 
 MessageId=9707
 Severity=Success
@@ -46652,6 +59191,13 @@ Language=Chinese
 Language=Taiwanese
 偵測到 CNAME 迴圈。
 .
+Language=Portuguese
+CNAME loop detected.
+.
+Language=Spanish
+CNAME loop detected.
+.
+
 
 MessageId=9708
 Severity=Success
@@ -46678,6 +59224,13 @@ Language=Chinese
 Language=Taiwanese
 節點是一個 CNAME DNS 記錄。
 .
+Language=Portuguese
+Node is a CNAME DNS record.
+.
+Language=Spanish
+Node is a CNAME DNS record.
+.
+
 
 MessageId=9709
 Severity=Success
@@ -46704,6 +59257,13 @@ Language=Chinese
 Language=Taiwanese
 指定名稱的 CNAME 記錄已經存在。
 .
+Language=Portuguese
+A CNAME record already exists for given name.
+.
+Language=Spanish
+A CNAME record already exists for given name.
+.
+
 
 MessageId=9710
 Severity=Success
@@ -46730,6 +59290,13 @@ Language=Chinese
 Language=Taiwanese
 記錄只位於 DNS 區域根目錄。
 .
+Language=Portuguese
+Record only at DNS zone root.
+.
+Language=Spanish
+Record only at DNS zone root.
+.
+
 
 MessageId=9711
 Severity=Success
@@ -46756,6 +59323,13 @@ DNS 记录已存在。
 Language=Taiwanese
 DNS 記錄已經存在。
 .
+Language=Portuguese
+DNS record already exists.
+.
+Language=Spanish
+DNS record already exists.
+.
+
 
 MessageId=9712
 Severity=Success
@@ -46782,6 +59356,13 @@ Language=Chinese
 Language=Taiwanese
 次要 DNS 區域資料錯誤。
 .
+Language=Portuguese
+Secondary DNS zone data error.
+.
+Language=Spanish
+Secondary DNS zone data error.
+.
+
 
 MessageId=9713
 Severity=Success
@@ -46808,6 +59389,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立 DNS 快取資料。
 .
+Language=Portuguese
+Could not create DNS cache data.
+.
+Language=Spanish
+Could not create DNS cache data.
+.
+
 
 MessageId=9714
 Severity=Success
@@ -46834,6 +59422,13 @@ DNS 名称不存在。
 Language=Taiwanese
 DNS 名稱不存在。
 .
+Language=Portuguese
+DNS name does not exist.
+.
+Language=Spanish
+DNS name does not exist.
+.
+
 
 MessageId=9715
 Severity=Success
@@ -46860,6 +59455,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立指標 (PTR) 記錄。
 .
+Language=Portuguese
+Could not create pointer (PTR) record.
+.
+Language=Spanish
+Could not create pointer (PTR) record.
+.
+
 
 MessageId=9716
 Severity=Success
@@ -46886,6 +59488,13 @@ DNS 域已取消删除。
 Language=Taiwanese
 DNS 網域已取消刪除。
 .
+Language=Portuguese
+DNS domain was undeleted.
+.
+Language=Spanish
+DNS domain was undeleted.
+.
+
 
 MessageId=9717
 Severity=Success
@@ -46912,6 +59521,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務無法使用。
 .
+Language=Portuguese
+The directory service is unavailable.
+.
+Language=Spanish
+The directory service is unavailable.
+.
+
 
 MessageId=9718
 Severity=Success
@@ -46938,6 +59554,13 @@ Language=Chinese
 Language=Taiwanese
 目錄服務中已存在 DNS 區域。
 .
+Language=Portuguese
+DNS zone already exists in the directory service.
+.
+Language=Spanish
+DNS zone already exists in the directory service.
+.
+
 
 MessageId=9719
 Severity=Success
@@ -46964,6 +59587,13 @@ DNS 服务器未为目录服务集成的 DNS 区域创建或读取启动文件�
 Language=Taiwanese
 DNS 伺服器沒有為整合目錄服務的 DNS 區域建立或讀取開機檔案。
 .
+Language=Portuguese
+DNS server not creating or reading the boot file for the directory service integrated DNS zone.
+.
+Language=Spanish
+DNS server not creating or reading the boot file for the directory service integrated DNS zone.
+.
+
 
 MessageId=9751
 Severity=Success
@@ -46990,6 +59620,13 @@ DNS AXFR (区域传送) 已完成。
 Language=Taiwanese
 DNS AXFR (區域傳送) 已完成。
 .
+Language=Portuguese
+DNS AXFR (zone transfer) complete.
+.
+Language=Spanish
+DNS AXFR (zone transfer) complete.
+.
+
 
 MessageId=9752
 Severity=Success
@@ -47016,6 +59653,13 @@ DNS 区域传送失败。
 Language=Taiwanese
 DNS 區域傳送失敗。
 .
+Language=Portuguese
+DNS zone transfer failed.
+.
+Language=Spanish
+DNS zone transfer failed.
+.
+
 
 MessageId=9753
 Severity=Success
@@ -47042,6 +59686,13 @@ Language=Chinese
 Language=Taiwanese
 已新增本機 WINS 伺服器。
 .
+Language=Portuguese
+Added local WINS server.
+.
+Language=Spanish
+Added local WINS server.
+.
+
 
 MessageId=9801
 Severity=Success
@@ -47068,6 +59719,13 @@ Language=Chinese
 Language=Taiwanese
 安全更新呼叫需要繼續更新要求。
 .
+Language=Portuguese
+Secure update call needs to continue update request.
+.
+Language=Spanish
+Secure update call needs to continue update request.
+.
+
 
 MessageId=9851
 Severity=Success
@@ -47094,6 +59752,13 @@ Language=Chinese
 Language=Taiwanese
 未安裝 TCP/IP 網路通訊協定。
 .
+Language=Portuguese
+TCP/IP network protocol not installed.
+.
+Language=Spanish
+TCP/IP network protocol not installed.
+.
+
 
 MessageId=9852
 Severity=Success
@@ -47120,6 +59785,13 @@ Language=Chinese
 Language=Taiwanese
 未為本機系統設定 DNS 伺服器。
 .
+Language=Portuguese
+No DNS servers configured for local system.
+.
+Language=Spanish
+No DNS servers configured for local system.
+.
+
 
 MessageId=9901
 Severity=Success
@@ -47146,6 +59818,13 @@ Language=Chinese
 Language=Taiwanese
 指定的目錄磁碟分割不存在。
 .
+Language=Portuguese
+The specified directory partition does not exist.
+.
+Language=Spanish
+The specified directory partition does not exist.
+.
+
 
 MessageId=9902
 Severity=Success
@@ -47172,6 +59851,13 @@ Language=Chinese
 Language=Taiwanese
 指定的目錄磁碟分割已經存在。
 .
+Language=Portuguese
+The specified directory partition already exists.
+.
+Language=Spanish
+The specified directory partition already exists.
+.
+
 
 MessageId=9903
 Severity=Success
@@ -47198,6 +59884,13 @@ DNS 服务器未在指定的目录分区中登记。
 Language=Taiwanese
 DNS 伺服器未登記在指定的目錄磁碟分割中。
 .
+Language=Portuguese
+The DNS server is not enlisted in the specified directory partition.
+.
+Language=Spanish
+The DNS server is not enlisted in the specified directory partition.
+.
+
 
 MessageId=9904
 Severity=Success
@@ -47224,6 +59917,13 @@ DNS 服务器已在指定的目录分区中登记。
 Language=Taiwanese
 DNS 伺服器已經登記在指定的目錄磁碟分割中。
 .
+Language=Portuguese
+The DNS server is already enlisted in the specified directory partition.
+.
+Language=Spanish
+The DNS server is already enlisted in the specified directory partition.
+.
+
 
 MessageId=9905
 Severity=Success
@@ -47250,6 +59950,13 @@ Language=Chinese
 Language=Taiwanese
 目錄磁碟分割目前無法使用。請稍候幾分鐘後再試一次。
 .
+Language=Portuguese
+The directory partition is not available at this time. Please wait a few minutes and try again.
+.
+Language=Spanish
+The directory partition is not available at this time. Please wait a few minutes and try again.
+.
+
 
 MessageId=9906
 Severity=Success
@@ -47268,7 +59975,7 @@ Language=Romanian
 The application directory partition operation failed. The domain controller holding the domain naming master role is down or unable to service the request or is not running Windows Server 2003.
 .
 Language=Japanese
-ドメインネーミングマスターFSMOロールに到達できなかったため、操作は失敗しました。ドメイン ネーミング マスター FSMO ロールを保持するドメイン コントローラーがダウンしているか、要求を処理できないか、LiberNT Server 2003 以降が実行されていません。
+ドメインネーミングマスターFSMOロールに到達できなかったため、操作は失敗しました。ドメイン ネーミング マスター FSMO ロールを保持するドメイン コントローラーがダウンしているか、要求を処理できないか、RVW OS Server 2003 以降が実行されていません。
 .
 Language=Chinese
 应用程序目录分区操作失败。持有域命名主机角色的域控制器已关闭或无法处理该请求，或者未运行 Windows Server 2003。
@@ -47276,6 +59983,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式目錄磁碟分割作業失敗。擁有網域命名主機角色的網域控制站已關機或無法處理要求，或未執行 Windows Server 2003。
 .
+Language=Portuguese
+The application directory partition operation failed. The domain controller holding the domain naming master role is down or unable to service the request or is not running Windows Server 2003.
+.
+Language=Spanish
+The application directory partition operation failed. The domain controller holding the domain naming master role is down or unable to service the request or is not running Windows Server 2003.
+.
+
 
 MessageId=10004
 Severity=Success
@@ -47302,6 +60016,13 @@ Language=Chinese
 Language=Taiwanese
 呼叫 WSACancelBlockingCall 中斷了封鎖作業。
 .
+Language=Portuguese
+A blocking operation was interrupted by a call to WSACancelBlockingCall.
+.
+Language=Spanish
+A blocking operation was interrupted by a call to WSACancelBlockingCall.
+.
+
 
 MessageId=10009
 Severity=Success
@@ -47328,6 +60049,13 @@ Language=Chinese
 Language=Taiwanese
 提供的檔案控制代碼無效。
 .
+Language=Portuguese
+The file handle supplied is not valid.
+.
+Language=Spanish
+The file handle supplied is not valid.
+.
+
 
 MessageId=10013
 Severity=Success
@@ -47354,6 +60082,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試以存取權限不允許的方式存取通訊端。
 .
+Language=Portuguese
+An attempt was made to access a socket in a way forbidden by its access permissions.
+.
+Language=Spanish
+An attempt was made to access a socket in a way forbidden by its access permissions.
+.
+
 
 MessageId=10014
 Severity=Success
@@ -47380,6 +60115,13 @@ Language=Chinese
 Language=Taiwanese
 系統在嘗試於呼叫中使用指標引數時，偵測到無效的指標位址。
 .
+Language=Portuguese
+The system detected an invalid pointer address in attempting to use a pointer argument in a call.
+.
+Language=Spanish
+The system detected an invalid pointer address in attempting to use a pointer argument in a call.
+.
+
 
 MessageId=10022
 Severity=Success
@@ -47406,6 +60148,13 @@ Language=Chinese
 Language=Taiwanese
 提供了一個無效的引數。
 .
+Language=Portuguese
+An invalid argument was supplied.
+.
+Language=Spanish
+An invalid argument was supplied.
+.
+
 
 MessageId=10024
 Severity=Success
@@ -47432,6 +60181,13 @@ Language=Chinese
 Language=Taiwanese
 開啟太多通訊端。
 .
+Language=Portuguese
+Too many open sockets.
+.
+Language=Spanish
+Too many open sockets.
+.
+
 
 MessageId=10035
 Severity=Success
@@ -47458,6 +60214,13 @@ Language=Chinese
 Language=Taiwanese
 無法立即完成非封鎖通訊端作業。
 .
+Language=Portuguese
+A non-blocking socket operation could not be completed immediately.
+.
+Language=Spanish
+A non-blocking socket operation could not be completed immediately.
+.
+
 
 MessageId=10036
 Severity=Success
@@ -47484,6 +60247,13 @@ Language=Chinese
 Language=Taiwanese
 目前正在執行封鎖作業。
 .
+Language=Portuguese
+A blocking operation is currently executing.
+.
+Language=Spanish
+A blocking operation is currently executing.
+.
+
 
 MessageId=10037
 Severity=Success
@@ -47510,6 +60280,13 @@ Language=Chinese
 Language=Taiwanese
 在已經有作業正在進行的非封鎖通訊端上嘗試進行作業。
 .
+Language=Portuguese
+An operation was attempted on a non-blocking socket that already had an operation in progress.
+.
+Language=Spanish
+An operation was attempted on a non-blocking socket that already had an operation in progress.
+.
+
 
 MessageId=10038
 Severity=Success
@@ -47536,6 +60313,13 @@ Language=Chinese
 Language=Taiwanese
 在不是通訊端的項目上嘗試進行作業。
 .
+Language=Portuguese
+An operation was attempted on something that is not a socket.
+.
+Language=Spanish
+An operation was attempted on something that is not a socket.
+.
+
 
 MessageId=10039
 Severity=Success
@@ -47562,6 +60346,13 @@ Language=Chinese
 Language=Taiwanese
 在通訊端上的作業中遺漏了必要的位址。
 .
+Language=Portuguese
+A required address was omitted from an operation on a socket.
+.
+Language=Spanish
+A required address was omitted from an operation on a socket.
+.
+
 
 MessageId=10040
 Severity=Success
@@ -47588,6 +60379,13 @@ Language=Chinese
 Language=Taiwanese
 在資料包通訊端上傳送的訊息大於內部訊息緩衝區或其他網路限制，或用來接收資料包的緩衝區小於資料包本身。
 .
+Language=Portuguese
+A message sent on a datagram socket was larger than the internal message buffer or some other network limit, or the buffer used to receive a datagram into was smaller than the datagram itself.
+.
+Language=Spanish
+A message sent on a datagram socket was larger than the internal message buffer or some other network limit, or the buffer used to receive a datagram into was smaller than the datagram itself.
+.
+
 
 MessageId=10041
 Severity=Success
@@ -47614,6 +60412,13 @@ Language=Chinese
 Language=Taiwanese
 通訊端函式呼叫中指定的通訊協定，不支援所要求通訊端類型的語意。
 .
+Language=Portuguese
+A protocol was specified in the socket function call that does not support the semantics of the socket type requested.
+.
+Language=Spanish
+A protocol was specified in the socket function call that does not support the semantics of the socket type requested.
+.
+
 
 MessageId=10042
 Severity=Success
@@ -47640,6 +60445,13 @@ Language=Chinese
 Language=Taiwanese
 在 getsockopt 或 setsockopt 呼叫中指定了不明、無效或不支援的選項或層級。
 .
+Language=Portuguese
+An unknown, invalid, or unsupported option or level was specified in a getsockopt or setsockopt call.
+.
+Language=Spanish
+An unknown, invalid, or unsupported option or level was specified in a getsockopt or setsockopt call.
+.
+
 
 MessageId=10043
 Severity=Success
@@ -47666,6 +60478,13 @@ Language=Chinese
 Language=Taiwanese
 要求的通訊協定尚未設定到系統中，或不存在該通訊協定的實作。
 .
+Language=Portuguese
+The requested protocol has not been configured into the system, or no implementation for it exists.
+.
+Language=Spanish
+The requested protocol has not been configured into the system, or no implementation for it exists.
+.
+
 
 MessageId=10044
 Severity=Success
@@ -47692,6 +60511,13 @@ Language=Chinese
 Language=Taiwanese
 此位址系列中不支援指定的通訊端類型。
 .
+Language=Portuguese
+The support for the specified socket type does not exist in this address family.
+.
+Language=Spanish
+The support for the specified socket type does not exist in this address family.
+.
+
 
 MessageId=10045
 Severity=Success
@@ -47718,6 +60544,13 @@ Language=Chinese
 Language=Taiwanese
 所參考的物件類型不支援嘗試的操作。
 .
+Language=Portuguese
+The attempted operation is not supported for the type of object referenced.
+.
+Language=Spanish
+The attempted operation is not supported for the type of object referenced.
+.
+
 
 MessageId=10046
 Severity=Success
@@ -47744,6 +60577,13 @@ Language=Chinese
 Language=Taiwanese
 通訊協定系列尚未設定到系統中，或不存在該通訊協定系列的實作。
 .
+Language=Portuguese
+The protocol family has not been configured into the system or no implementation for it exists.
+.
+Language=Spanish
+The protocol family has not been configured into the system or no implementation for it exists.
+.
+
 
 MessageId=10047
 Severity=Success
@@ -47770,6 +60610,13 @@ Language=Chinese
 Language=Taiwanese
 使用了與要求通訊協定不相容的位址。
 .
+Language=Portuguese
+An address incompatible with the requested protocol was used.
+.
+Language=Spanish
+An address incompatible with the requested protocol was used.
+.
+
 
 MessageId=10048
 Severity=Success
@@ -47796,6 +60643,13 @@ Language=Chinese
 Language=Taiwanese
 通常每個通訊端位址（通訊協定/網路位址/連接埠）僅允許使用一次。
 .
+Language=Portuguese
+Only one usage of each socket address (protocol/network address/port) is normally permitted.
+.
+Language=Spanish
+Only one usage of each socket address (protocol/network address/port) is normally permitted.
+.
+
 
 MessageId=10049
 Severity=Success
@@ -47822,6 +60676,13 @@ Language=Chinese
 Language=Taiwanese
 要求的位址在其內容中無效。
 .
+Language=Portuguese
+The requested address is not valid in its context.
+.
+Language=Spanish
+The requested address is not valid in its context.
+.
+
 
 MessageId=10050
 Severity=Success
@@ -47848,6 +60709,13 @@ Language=Chinese
 Language=Taiwanese
 通訊端操作遇到已停用的網路。
 .
+Language=Portuguese
+A socket operation encountered a dead network.
+.
+Language=Spanish
+A socket operation encountered a dead network.
+.
+
 
 MessageId=10051
 Severity=Success
@@ -47874,6 +60742,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試對無法連線的網路執行通訊端操作。
 .
+Language=Portuguese
+A socket operation was attempted to an unreachable network.
+.
+Language=Spanish
+A socket operation was attempted to an unreachable network.
+.
+
 
 MessageId=10052
 Severity=Success
@@ -47900,6 +60775,13 @@ Language=Chinese
 Language=Taiwanese
 因為保持運作活動在操作進行時偵測到失敗，連線已經中斷。
 .
+Language=Portuguese
+The connection has been broken due to keep-alive activity detecting a failure while the operation was in progress.
+.
+Language=Spanish
+The connection has been broken due to keep-alive activity detecting a failure while the operation was in progress.
+.
+
 
 MessageId=10053
 Severity=Success
@@ -47926,6 +60808,13 @@ Language=Chinese
 Language=Taiwanese
 您主機中的軟體已中止建立的連線。
 .
+Language=Portuguese
+An established connection was aborted by the software in your host machine.
+.
+Language=Spanish
+An established connection was aborted by the software in your host machine.
+.
+
 
 MessageId=10054
 Severity=Success
@@ -47952,6 +60841,13 @@ Language=Chinese
 Language=Taiwanese
 遠端主機已強制關閉一個現存的連線。
 .
+Language=Portuguese
+An existing connection was forcibly closed by the remote host.
+.
+Language=Spanish
+An existing connection was forcibly closed by the remote host.
+.
+
 
 MessageId=10055
 Severity=Success
@@ -47978,6 +60874,13 @@ Language=Chinese
 Language=Taiwanese
 因為系統緩衝區空間不足或佇列已滿，無法執行通訊端上的操作。
 .
+Language=Portuguese
+An operation on a socket could not be performed because the system lacked sufficient buffer space or because a queue was full.
+.
+Language=Spanish
+An operation on a socket could not be performed because the system lacked sufficient buffer space or because a queue was full.
+.
+
 
 MessageId=10056
 Severity=Success
@@ -48004,6 +60907,13 @@ Language=Chinese
 Language=Taiwanese
 在已經連線的通訊端上提出了連線要求。
 .
+Language=Portuguese
+A connect request was made on an already connected socket.
+.
+Language=Spanish
+A connect request was made on an already connected socket.
+.
+
 
 MessageId=10057
 Severity=Success
@@ -48030,6 +60940,13 @@ Language=Chinese
 Language=Taiwanese
 因為通訊端尚未連線，而且（使用 sendto 呼叫在資料包通訊端上傳送時）沒有提供位址，所以不允許傳送或接收資料的要求。
 .
+Language=Portuguese
+A request to send or receive data was disallowed because the socket is not connected and (when sending on a datagram socket using a sendto call) no address was supplied.
+.
+Language=Spanish
+A request to send or receive data was disallowed because the socket is not connected and (when sending on a datagram socket using a sendto call) no address was supplied.
+.
+
 
 MessageId=10058
 Severity=Success
@@ -48056,6 +60973,13 @@ Language=Chinese
 Language=Taiwanese
 因為先前的 shutdown 呼叫已將該通訊端在該方向上關閉，所以不允許傳送或接收資料的要求。
 .
+Language=Portuguese
+A request to send or receive data was disallowed because the socket had already been shut down in that direction with a previous shutdown call.
+.
+Language=Spanish
+A request to send or receive data was disallowed because the socket had already been shut down in that direction with a previous shutdown call.
+.
+
 
 MessageId=10059
 Severity=Success
@@ -48082,6 +61006,13 @@ Language=Chinese
 Language=Taiwanese
 對某個核心物件的參考太多。
 .
+Language=Portuguese
+Too many references to some kernel object.
+.
+Language=Spanish
+Too many references to some kernel object.
+.
+
 
 MessageId=10060
 Severity=Success
@@ -48108,6 +61039,13 @@ Language=Chinese
 Language=Taiwanese
 連線嘗試失敗，因為連線對象在一段時間後並未正確回應，或是連線的主機沒有回應而導致已建立的連線失敗。
 .
+Language=Portuguese
+A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.
+.
+Language=Spanish
+A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.
+.
+
 
 MessageId=10061
 Severity=Success
@@ -48134,6 +61072,13 @@ Language=Chinese
 Language=Taiwanese
 無法連線，因為目標電腦拒絕連線。
 .
+Language=Portuguese
+No connection could be made because the target machine actively refused it.
+.
+Language=Spanish
+No connection could be made because the target machine actively refused it.
+.
+
 
 MessageId=10062
 Severity=Success
@@ -48160,6 +61105,13 @@ Language=Chinese
 Language=Taiwanese
 無法轉譯名稱。
 .
+Language=Portuguese
+Cannot translate name.
+.
+Language=Spanish
+Cannot translate name.
+.
+
 
 MessageId=10063
 Severity=Success
@@ -48186,6 +61138,13 @@ Language=Chinese
 Language=Taiwanese
 名稱元件或名稱太長。
 .
+Language=Portuguese
+Name component or name was too long.
+.
+Language=Spanish
+Name component or name was too long.
+.
+
 
 MessageId=10064
 Severity=Success
@@ -48212,6 +61171,13 @@ Language=Chinese
 Language=Taiwanese
 因為目的地主機已關閉，通訊端操作失敗。
 .
+Language=Portuguese
+A socket operation failed because the destination host was down.
+.
+Language=Spanish
+A socket operation failed because the destination host was down.
+.
+
 
 MessageId=10065
 Severity=Success
@@ -48238,6 +61204,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試對無法連線的主機執行通訊端操作。
 .
+Language=Portuguese
+A socket operation was attempted to an unreachable host.
+.
+Language=Spanish
+A socket operation was attempted to an unreachable host.
+.
+
 
 MessageId=10066
 Severity=Success
@@ -48264,6 +61237,13 @@ Language=Chinese
 Language=Taiwanese
 無法移除非空的目錄。
 .
+Language=Portuguese
+Cannot remove a directory that is not empty.
+.
+Language=Spanish
+Cannot remove a directory that is not empty.
+.
+
 
 MessageId=10067
 Severity=Success
@@ -48282,7 +61262,7 @@ Language=Romanian
 A Windows Sockets implementation may have a limit on the number of applications that may use it simultaneously.
 .
 Language=Japanese
-LiberNT ソケットの実装では、同時に使用できるアプリケーションの数に制限がある場合があります。
+RVW OS ソケットの実装では、同時に使用できるアプリケーションの数に制限がある場合があります。
 .
 Language=Chinese
 Windows 套接字实现可能对同时可以使用的应用程序数量有所限制。
@@ -48290,6 +61270,13 @@ Windows 套接字实现可能对同时可以使用的应用程序数量有所限
 Language=Taiwanese
 Windows Sockets 實作可能會限制可同時使用的應用程式數目。
 .
+Language=Portuguese
+A Windows Sockets implementation may have a limit on the number of applications that may use it simultaneously.
+.
+Language=Spanish
+A Windows Sockets implementation may have a limit on the number of applications that may use it simultaneously.
+.
+
 
 MessageId=10068
 Severity=Success
@@ -48316,6 +61303,13 @@ Language=Chinese
 Language=Taiwanese
 配額用盡。
 .
+Language=Portuguese
+Ran out of quota.
+.
+Language=Spanish
+Ran out of quota.
+.
+
 
 MessageId=10069
 Severity=Success
@@ -48342,6 +61336,13 @@ Language=Chinese
 Language=Taiwanese
 磁碟配額用盡。
 .
+Language=Portuguese
+Ran out of disk quota.
+.
+Language=Spanish
+Ran out of disk quota.
+.
+
 
 MessageId=10070
 Severity=Success
@@ -48368,6 +61369,13 @@ Language=Chinese
 Language=Taiwanese
 檔案控制代碼參考不再可用。
 .
+Language=Portuguese
+File handle reference is no longer available.
+.
+Language=Spanish
+File handle reference is no longer available.
+.
+
 
 MessageId=10071
 Severity=Success
@@ -48394,6 +61402,13 @@ Language=Chinese
 Language=Taiwanese
 本機上沒有可用的項目。
 .
+Language=Portuguese
+Item is not available locally.
+.
+Language=Spanish
+Item is not available locally.
+.
+
 
 MessageId=10091
 Severity=Success
@@ -48420,6 +61435,13 @@ Language=Chinese
 Language=Taiwanese
 WSAStartup 目前無法運作，因為用來提供網路服務的基礎系統目前無法使用。
 .
+Language=Portuguese
+WSAStartup cannot function at this time because the underlying system it uses to provide network services is currently unavailable.
+.
+Language=Spanish
+WSAStartup cannot function at this time because the underlying system it uses to provide network services is currently unavailable.
+.
+
 
 MessageId=10092
 Severity=Success
@@ -48438,7 +61460,7 @@ Language=Romanian
 The Windows Sockets version requested is not supported.
 .
 Language=Japanese
-要求された LiberNT ソケットのバージョンはサポートされていません。
+要求された RVW OS ソケットのバージョンはサポートされていません。
 .
 Language=Chinese
 不支持请求的 Windows 套接字版本。
@@ -48446,6 +61468,13 @@ Language=Chinese
 Language=Taiwanese
 不支援要求的 Windows Sockets 版本。
 .
+Language=Portuguese
+The Windows Sockets version requested is not supported.
+.
+Language=Spanish
+The Windows Sockets version requested is not supported.
+.
+
 
 MessageId=10093
 Severity=Success
@@ -48472,6 +61501,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式尚未呼叫 WSAStartup，或 WSAStartup 失敗。
 .
+Language=Portuguese
+Either the application has not called WSAStartup, or WSAStartup failed.
+.
+Language=Spanish
+Either the application has not called WSAStartup, or WSAStartup failed.
+.
+
 
 MessageId=10101
 Severity=Success
@@ -48498,6 +61534,13 @@ Language=Chinese
 Language=Taiwanese
 由 WSARecv 或 WSARecvFrom 傳回，指出遠端已經起始順利關閉順序。
 .
+Language=Portuguese
+Returned by WSARecv or WSARecvFrom to indicate the remote party has initiated a graceful shutdown sequence.
+.
+Language=Spanish
+Returned by WSARecv or WSARecvFrom to indicate the remote party has initiated a graceful shutdown sequence.
+.
+
 
 MessageId=10102
 Severity=Success
@@ -48524,6 +61567,13 @@ WSALookupServiceNext 无法返回更多结果。
 Language=Taiwanese
 WSALookupServiceNext 無法傳回其他結果。
 .
+Language=Portuguese
+No more results can be returned by WSALookupServiceNext.
+.
+Language=Spanish
+No more results can be returned by WSALookupServiceNext.
+.
+
 
 MessageId=10103
 Severity=Success
@@ -48550,6 +61600,13 @@ Language=Chinese
 Language=Taiwanese
 仍在處理此呼叫時，就呼叫了 WSALookupServiceEnd。此呼叫已取消。
 .
+Language=Portuguese
+A call to WSALookupServiceEnd was made while this call was still processing. The call has been canceled.
+.
+Language=Spanish
+A call to WSALookupServiceEnd was made while this call was still processing. The call has been canceled.
+.
+
 
 MessageId=10104
 Severity=Success
@@ -48576,6 +61633,13 @@ Language=Chinese
 Language=Taiwanese
 程序呼叫表無效。
 .
+Language=Portuguese
+The procedure call table is invalid.
+.
+Language=Spanish
+The procedure call table is invalid.
+.
+
 
 MessageId=10105
 Severity=Success
@@ -48602,6 +61666,13 @@ Language=Chinese
 Language=Taiwanese
 要求的服務提供者無效。
 .
+Language=Portuguese
+The requested service provider is invalid.
+.
+Language=Spanish
+The requested service provider is invalid.
+.
+
 
 MessageId=10106
 Severity=Success
@@ -48628,6 +61699,13 @@ Language=Chinese
 Language=Taiwanese
 無法載入或初始化要求的服務提供者。
 .
+Language=Portuguese
+The requested service provider could not be loaded or initialized.
+.
+Language=Spanish
+The requested service provider could not be loaded or initialized.
+.
+
 
 MessageId=10107
 Severity=Success
@@ -48654,6 +61732,13 @@ Language=Chinese
 Language=Taiwanese
 不應失敗的系統呼叫失敗。
 .
+Language=Portuguese
+A system call that should never fail has failed.
+.
+Language=Spanish
+A system call that should never fail has failed.
+.
+
 
 MessageId=10108
 Severity=Success
@@ -48680,6 +61765,13 @@ Language=Chinese
 Language=Taiwanese
 沒有此已知服務。在指定的命名空間中找不到此服務。
 .
+Language=Portuguese
+No such service is known. The service cannot be found in the specified name space.
+.
+Language=Spanish
+No such service is known. The service cannot be found in the specified name space.
+.
+
 
 MessageId=10109
 Severity=Success
@@ -48706,6 +61798,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的類別。
 .
+Language=Portuguese
+The specified class was not found.
+.
+Language=Spanish
+The specified class was not found.
+.
+
 
 MessageId=10110
 Severity=Success
@@ -48732,6 +61831,13 @@ WSALookupServiceNext 无法再返回更多结果。
 Language=Taiwanese
 WSALookupServiceNext 無法傳回更多結果。
 .
+Language=Portuguese
+No more results can be returned by WSALookupServiceNext.
+.
+Language=Spanish
+No more results can be returned by WSALookupServiceNext.
+.
+
 
 MessageId=10111
 Severity=Success
@@ -48758,6 +61864,13 @@ Language=Chinese
 Language=Taiwanese
 仍在處理此呼叫時，就呼叫了 WSALookupServiceEnd。此呼叫已取消。
 .
+Language=Portuguese
+A call to WSALookupServiceEnd was made while this call was still processing. The call has been canceled.
+.
+Language=Spanish
+A call to WSALookupServiceEnd was made while this call was still processing. The call has been canceled.
+.
+
 
 MessageId=10112
 Severity=Success
@@ -48784,6 +61897,13 @@ Language=Chinese
 Language=Taiwanese
 資料庫查詢失敗，因為遭到主動拒絕。
 .
+Language=Portuguese
+A database query failed because it was actively refused.
+.
+Language=Spanish
+A database query failed because it was actively refused.
+.
+
 
 MessageId=11001
 Severity=Success
@@ -48810,6 +61930,13 @@ Language=Chinese
 Language=Taiwanese
 找不到這樣的主機。
 .
+Language=Portuguese
+No such host is known.
+.
+Language=Spanish
+No such host is known.
+.
+
 
 MessageId=11002
 Severity=Success
@@ -48836,6 +61963,13 @@ Language=Chinese
 Language=Taiwanese
 這通常是在主機名稱解析期間發生的暫時錯誤，表示本機伺服器未收到授權伺服器的回應。
 .
+Language=Portuguese
+This is usually a temporary error during hostname resolution and means that the local server did not receive a response from an authoritative server.
+.
+Language=Spanish
+This is usually a temporary error during hostname resolution and means that the local server did not receive a response from an authoritative server.
+.
+
 
 MessageId=11003
 Severity=Success
@@ -48862,6 +61996,13 @@ Language=Chinese
 Language=Taiwanese
 在資料庫查閱期間發生無法復原的錯誤。
 .
+Language=Portuguese
+A non-recoverable error occurred during a database lookup.
+.
+Language=Spanish
+A non-recoverable error occurred during a database lookup.
+.
+
 
 MessageId=11004
 Severity=Success
@@ -48888,6 +62029,13 @@ Language=Chinese
 Language=Taiwanese
 要求的名稱有效，但找不到要求類型的資料。
 .
+Language=Portuguese
+The requested name is valid, but no data of the requested type was found.
+.
+Language=Spanish
+The requested name is valid, but no data of the requested type was found.
+.
+
 
 MessageId=11005
 Severity=Success
@@ -48914,6 +62062,13 @@ Language=Chinese
 Language=Taiwanese
 至少已有一個保留到達。
 .
+Language=Portuguese
+At least one reserve has arrived.
+.
+Language=Spanish
+At least one reserve has arrived.
+.
+
 
 MessageId=11006
 Severity=Success
@@ -48940,6 +62095,13 @@ Language=Chinese
 Language=Taiwanese
 至少已有一個路徑到達。
 .
+Language=Portuguese
+At least one path has arrived.
+.
+Language=Spanish
+At least one path has arrived.
+.
+
 
 MessageId=11007
 Severity=Success
@@ -48966,6 +62128,13 @@ Language=Chinese
 Language=Taiwanese
 沒有傳送者。
 .
+Language=Portuguese
+There are no senders.
+.
+Language=Spanish
+There are no senders.
+.
+
 
 MessageId=11008
 Severity=Success
@@ -48992,6 +62161,13 @@ Language=Chinese
 Language=Taiwanese
 沒有接收者。
 .
+Language=Portuguese
+There are no receivers.
+.
+Language=Spanish
+There are no receivers.
+.
+
 
 MessageId=11009
 Severity=Success
@@ -49018,6 +62194,13 @@ Language=Chinese
 Language=Taiwanese
 已確認保留。
 .
+Language=Portuguese
+Reserve has been confirmed.
+.
+Language=Spanish
+Reserve has been confirmed.
+.
+
 
 MessageId=11010
 Severity=Success
@@ -49044,6 +62227,13 @@ Language=Chinese
 Language=Taiwanese
 因資源不足而發生錯誤。
 .
+Language=Portuguese
+Error due to lack of resources.
+.
+Language=Spanish
+Error due to lack of resources.
+.
+
 
 MessageId=11011
 Severity=Success
@@ -49070,6 +62260,13 @@ Language=Chinese
 Language=Taiwanese
 因系統管理原因遭到拒絕 - 錯誤的認證。
 .
+Language=Portuguese
+Rejected for administrative reasons - bad credentials.
+.
+Language=Spanish
+Rejected for administrative reasons - bad credentials.
+.
+
 
 MessageId=11012
 Severity=Success
@@ -49096,6 +62293,13 @@ Language=Chinese
 Language=Taiwanese
 未知或衝突的樣式。
 .
+Language=Portuguese
+Unknown or conflicting style.
+.
+Language=Spanish
+Unknown or conflicting style.
+.
+
 
 MessageId=11013
 Severity=Success
@@ -49122,6 +62326,13 @@ filterspec 或 providerspecific 缓冲区的某部分存在一般性问题。
 Language=Taiwanese
 filterspec 或 providerspecific 緩衝區的某些部分發生一般性問題。
 .
+Language=Portuguese
+Problem with some part of the filterspec or providerspecific buffer in general.
+.
+Language=Spanish
+Problem with some part of the filterspec or providerspecific buffer in general.
+.
+
 
 MessageId=11014
 Severity=Success
@@ -49148,6 +62359,13 @@ flowspec 的某部分存在问题。
 Language=Taiwanese
 flowspec 的某些部分發生問題。
 .
+Language=Portuguese
+Problem with some part of the flowspec.
+.
+Language=Spanish
+Problem with some part of the flowspec.
+.
+
 
 MessageId=11015
 Severity=Success
@@ -49174,6 +62392,13 @@ Language=Chinese
 Language=Taiwanese
 一般 QOS 錯誤。
 .
+Language=Portuguese
+General QOS error.
+.
+Language=Spanish
+General QOS error.
+.
+
 
 MessageId=11016
 Severity=Success
@@ -49200,6 +62425,13 @@ Language=Chinese
 Language=Taiwanese
 在 flowspec 中發現無效或無法識別的服務類型。
 .
+Language=Portuguese
+An invalid or unrecognized service type was found in the flowspec.
+.
+Language=Spanish
+An invalid or unrecognized service type was found in the flowspec.
+.
+
 
 MessageId=11017
 Severity=Success
@@ -49226,6 +62458,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 結構中發現無效或不一致的 flowspec。
 .
+Language=Portuguese
+An invalid or inconsistent flowspec was found in the QOS structure.
+.
+Language=Spanish
+An invalid or inconsistent flowspec was found in the QOS structure.
+.
+
 
 MessageId=11018
 Severity=Success
@@ -49252,6 +62491,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 QOS 提供者特定緩衝區。
 .
+Language=Portuguese
+Invalid QOS provider-specific buffer.
+.
+Language=Spanish
+Invalid QOS provider-specific buffer.
+.
+
 
 MessageId=11019
 Severity=Success
@@ -49278,6 +62524,13 @@ Language=Chinese
 Language=Taiwanese
 使用了無效的 QOS 篩選器樣式。
 .
+Language=Portuguese
+An invalid QOS filter style was used.
+.
+Language=Spanish
+An invalid QOS filter style was used.
+.
+
 
 MessageId=11020
 Severity=Success
@@ -49304,6 +62557,13 @@ Language=Chinese
 Language=Taiwanese
 使用了無效的 QOS 篩選器類型。
 .
+Language=Portuguese
+An invalid QOS filter type was used.
+.
+Language=Spanish
+An invalid QOS filter type was used.
+.
+
 
 MessageId=11021
 Severity=Success
@@ -49330,6 +62590,13 @@ Language=Chinese
 Language=Taiwanese
 在 FLOWDESCRIPTOR 中指定的 QOS FILTERSPEC 數目不正確。
 .
+Language=Portuguese
+An incorrect number of QOS FILTERSPECs were specified in the FLOWDESCRIPTOR.
+.
+Language=Spanish
+An incorrect number of QOS FILTERSPECs were specified in the FLOWDESCRIPTOR.
+.
+
 
 MessageId=11022
 Severity=Success
@@ -49356,6 +62623,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 提供者特定緩衝區中指定了含有無效 ObjectLength 欄位的物件。
 .
+Language=Portuguese
+An object with an invalid ObjectLength field was specified in the QOS provider-specific buffer.
+.
+Language=Spanish
+An object with an invalid ObjectLength field was specified in the QOS provider-specific buffer.
+.
+
 
 MessageId=11023
 Severity=Success
@@ -49382,6 +62656,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 結構中指定的流程描述元數目不正確。
 .
+Language=Portuguese
+An incorrect number of flow descriptors was specified in the QOS structure.
+.
+Language=Spanish
+An incorrect number of flow descriptors was specified in the QOS structure.
+.
+
 
 MessageId=11024
 Severity=Success
@@ -49408,6 +62689,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 提供者特定緩衝區中發現無法識別的物件。
 .
+Language=Portuguese
+An unrecognized object was found in the QOS provider-specific buffer.
+.
+Language=Spanish
+An unrecognized object was found in the QOS provider-specific buffer.
+.
+
 
 MessageId=11025
 Severity=Success
@@ -49434,6 +62722,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 提供者特定緩衝區中發現無效的原則物件。
 .
+Language=Portuguese
+An invalid policy object was found in the QOS provider-specific buffer.
+.
+Language=Spanish
+An invalid policy object was found in the QOS provider-specific buffer.
+.
+
 
 MessageId=11026
 Severity=Success
@@ -49460,6 +62755,13 @@ Language=Chinese
 Language=Taiwanese
 在流程描述元清單中發現無效的 QOS 流程描述元。
 .
+Language=Portuguese
+An invalid QOS flow descriptor was found in the flow descriptor list.
+.
+Language=Spanish
+An invalid QOS flow descriptor was found in the flow descriptor list.
+.
+
 
 MessageId=11027
 Severity=Success
@@ -49486,6 +62788,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 提供者特定緩衝區中發現無效或不一致的 flowspec。
 .
+Language=Portuguese
+An invalid or inconsistent flowspec was found in the QOS provider-specific buffer.
+.
+Language=Spanish
+An invalid or inconsistent flowspec was found in the QOS provider-specific buffer.
+.
+
 
 MessageId=11028
 Severity=Success
@@ -49512,6 +62821,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 提供者特定緩衝區中發現無效的 FILTERSPEC。
 .
+Language=Portuguese
+An invalid FILTERSPEC was found in the QOS provider-specific buffer.
+.
+Language=Spanish
+An invalid FILTERSPEC was found in the QOS provider-specific buffer.
+.
+
 
 MessageId=11029
 Severity=Success
@@ -49538,6 +62854,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 提供者特定緩衝區中發現無效的整形捨棄模式物件。
 .
+Language=Portuguese
+An invalid shape discard mode object was found in the QOS provider-specific buffer.
+.
+Language=Spanish
+An invalid shape discard mode object was found in the QOS provider-specific buffer.
+.
+
 
 MessageId=11030
 Severity=Success
@@ -49564,6 +62887,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 提供者特定緩衝區中發現無效的整形速率物件。
 .
+Language=Portuguese
+An invalid shaping rate object was found in the QOS provider-specific buffer.
+.
+Language=Spanish
+An invalid shaping rate object was found in the QOS provider-specific buffer.
+.
+
 
 MessageId=11031
 Severity=Success
@@ -49590,6 +62920,13 @@ Language=Chinese
 Language=Taiwanese
 在 QOS 提供者特定緩衝區中發現保留的原則項目。
 .
+Language=Portuguese
+A reserved policy element was found in the QOS provider-specific buffer.
+.
+Language=Spanish
+A reserved policy element was found in the QOS provider-specific buffer.
+.
+
 
 MessageId=13000
 Severity=Success
@@ -49616,6 +62953,13 @@ Language=Chinese
 Language=Taiwanese
 指定的快速模式原則已經存在。
 .
+Language=Portuguese
+The specified quick mode policy already exists.
+.
+Language=Spanish
+The specified quick mode policy already exists.
+.
+
 
 MessageId=13001
 Severity=Success
@@ -49642,6 +62986,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的快速模式原則。
 .
+Language=Portuguese
+The specified quick mode policy was not found.
+.
+Language=Spanish
+The specified quick mode policy was not found.
+.
+
 
 MessageId=13002
 Severity=Success
@@ -49668,6 +63019,13 @@ Language=Chinese
 Language=Taiwanese
 指定的快速模式原則正在使用中。
 .
+Language=Portuguese
+The specified quick mode policy is being used.
+.
+Language=Spanish
+The specified quick mode policy is being used.
+.
+
 
 MessageId=13003
 Severity=Success
@@ -49694,6 +63052,13 @@ Language=Chinese
 Language=Taiwanese
 指定的主模式原則已經存在。
 .
+Language=Portuguese
+The specified main mode policy already exists.
+.
+Language=Spanish
+The specified main mode policy already exists.
+.
+
 
 MessageId=13004
 Severity=Success
@@ -49720,6 +63085,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的主模式原則。
 .
+Language=Portuguese
+The specified main mode policy was not found.
+.
+Language=Spanish
+The specified main mode policy was not found.
+.
+
 
 MessageId=13005
 Severity=Success
@@ -49746,6 +63118,13 @@ Language=Chinese
 Language=Taiwanese
 指定的主模式原則正在使用中。
 .
+Language=Portuguese
+The specified main mode policy is being used.
+.
+Language=Spanish
+The specified main mode policy is being used.
+.
+
 
 MessageId=13006
 Severity=Success
@@ -49772,6 +63151,13 @@ Language=Chinese
 Language=Taiwanese
 指定的主模式篩選器已經存在。
 .
+Language=Portuguese
+The specified main mode filter already exists.
+.
+Language=Spanish
+The specified main mode filter already exists.
+.
+
 
 MessageId=13007
 Severity=Success
@@ -49798,6 +63184,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的主模式篩選器。
 .
+Language=Portuguese
+The specified main mode filter was not found.
+.
+Language=Spanish
+The specified main mode filter was not found.
+.
+
 
 MessageId=13008
 Severity=Success
@@ -49824,6 +63217,13 @@ Language=Chinese
 Language=Taiwanese
 指定的傳輸模式篩選器已經存在。
 .
+Language=Portuguese
+The specified transport mode filter already exists.
+.
+Language=Spanish
+The specified transport mode filter already exists.
+.
+
 
 MessageId=13009
 Severity=Success
@@ -49850,6 +63250,13 @@ Language=Chinese
 Language=Taiwanese
 指定的傳輸模式篩選器不存在。
 .
+Language=Portuguese
+The specified transport mode filter does not exist.
+.
+Language=Spanish
+The specified transport mode filter does not exist.
+.
+
 
 MessageId=13010
 Severity=Success
@@ -49876,6 +63283,13 @@ Language=Chinese
 Language=Taiwanese
 指定的主模式驗證清單存在。
 .
+Language=Portuguese
+The specified main mode authentication list exists.
+.
+Language=Spanish
+The specified main mode authentication list exists.
+.
+
 
 MessageId=13011
 Severity=Success
@@ -49902,6 +63316,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的主模式驗證清單。
 .
+Language=Portuguese
+The specified main mode authentication list was not found.
+.
+Language=Spanish
+The specified main mode authentication list was not found.
+.
+
 
 MessageId=13012
 Severity=Success
@@ -49928,6 +63349,13 @@ Language=Chinese
 Language=Taiwanese
 指定的快速模式原則正在使用中。
 .
+Language=Portuguese
+The specified quick mode policy is being used.
+.
+Language=Spanish
+The specified quick mode policy is being used.
+.
+
 
 MessageId=13013
 Severity=Success
@@ -49954,6 +63382,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的主模式原則。
 .
+Language=Portuguese
+The specified main mode policy was not found.
+.
+Language=Spanish
+The specified main mode policy was not found.
+.
+
 
 MessageId=13014
 Severity=Success
@@ -49980,6 +63415,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的快速模式原則。
 .
+Language=Portuguese
+The specified quick mode policy was not found.
+.
+Language=Spanish
+The specified quick mode policy was not found.
+.
+
 
 MessageId=13015
 Severity=Success
@@ -50006,6 +63448,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單檔案包含一或多個語法錯誤。
 .
+Language=Portuguese
+The manifest file contains one or more syntax errors.
+.
+Language=Spanish
+The manifest file contains one or more syntax errors.
+.
+
 
 MessageId=13016
 Severity=Success
@@ -50032,6 +63481,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式嘗試啟用已停用的啟用內容。
 .
+Language=Portuguese
+The application attempted to activate a disabled activation context.
+.
+Language=Spanish
+The application attempted to activate a disabled activation context.
+.
+
 
 MessageId=13017
 Severity=Success
@@ -50058,6 +63514,13 @@ Language=Chinese
 Language=Taiwanese
 在任何使用中的啟用內容中都找不到要求的查閱索引鍵。
 .
+Language=Portuguese
+The requested lookup key was not found in any active activation context.
+.
+Language=Spanish
+The requested lookup key was not found in any active activation context.
+.
+
 
 MessageId=13018
 Severity=Success
@@ -50084,6 +63547,13 @@ Language=Chinese
 Language=Taiwanese
 主模式篩選器正在等待刪除。
 .
+Language=Portuguese
+The Main Mode filter is pending deletion.
+.
+Language=Spanish
+The Main Mode filter is pending deletion.
+.
+
 
 MessageId=13019
 Severity=Success
@@ -50110,6 +63580,13 @@ Language=Chinese
 Language=Taiwanese
 傳輸篩選器正在等待刪除。
 .
+Language=Portuguese
+The transport filter is pending deletion.
+.
+Language=Spanish
+The transport filter is pending deletion.
+.
+
 
 MessageId=13020
 Severity=Success
@@ -50136,6 +63613,13 @@ Language=Chinese
 Language=Taiwanese
 通道篩選器正在等待刪除。
 .
+Language=Portuguese
+The tunnel filter is pending deletion.
+.
+Language=Spanish
+The tunnel filter is pending deletion.
+.
+
 
 MessageId=13021
 Severity=Success
@@ -50162,6 +63646,13 @@ Language=Chinese
 Language=Taiwanese
 主模式原則正在等候刪除。
 .
+Language=Portuguese
+The Main Mode policy is pending deletion.
+.
+Language=Spanish
+The Main Mode policy is pending deletion.
+.
+
 
 MessageId=13022
 Severity=Success
@@ -50188,6 +63679,13 @@ Language=Chinese
 Language=Taiwanese
 主模式驗證組合正在等候刪除。
 .
+Language=Portuguese
+The Main Mode authentication bundle is pending deletion.
+.
+Language=Spanish
+The Main Mode authentication bundle is pending deletion.
+.
+
 
 MessageId=13023
 Severity=Success
@@ -50214,6 +63712,13 @@ Language=Chinese
 Language=Taiwanese
 快速模式原則正在等候刪除。
 .
+Language=Portuguese
+The Quick Mode policy is pending deletion.
+.
+Language=Spanish
+The Quick Mode policy is pending deletion.
+.
+
 
 MessageId=13024
 Severity=Success
@@ -50240,6 +63745,13 @@ Language=Chinese
 Language=Taiwanese
 已成功新增主模式原則，但不支援部分要求的建議。
 .
+Language=Portuguese
+The Main Mode policy was successfully added, but some of the requested offers are not supported.
+.
+Language=Spanish
+The Main Mode policy was successfully added, but some of the requested offers are not supported.
+.
+
 
 MessageId=13025
 Severity=Success
@@ -50266,6 +63778,13 @@ Language=Chinese
 Language=Taiwanese
 已成功新增快速模式原則，但不支援部分要求的建議。
 .
+Language=Portuguese
+The Quick Mode policy was successfully added, but some of the requested offers are not supported.
+.
+Language=Spanish
+The Quick Mode policy was successfully added, but some of the requested offers are not supported.
+.
+
 
 MessageId=13801
 Severity=Success
@@ -50292,6 +63811,13 @@ Language=Chinese
 Language=Taiwanese
 不接受 IKE 驗證認證。
 .
+Language=Portuguese
+IKE authentication credentials are unacceptable.
+.
+Language=Spanish
+IKE authentication credentials are unacceptable.
+.
+
 
 MessageId=13802
 Severity=Success
@@ -50318,6 +63844,13 @@ Language=Chinese
 Language=Taiwanese
 不接受 IKE 安全性屬性。
 .
+Language=Portuguese
+IKE security attributes are unacceptable.
+.
+Language=Spanish
+IKE security attributes are unacceptable.
+.
+
 
 MessageId=13803
 Severity=Success
@@ -50344,6 +63877,13 @@ Language=Chinese
 Language=Taiwanese
 正在進行 IKE 交涉。
 .
+Language=Portuguese
+IKE Negotiation in progress.
+.
+Language=Spanish
+IKE Negotiation in progress.
+.
+
 
 MessageId=13804
 Severity=Success
@@ -50370,6 +63910,13 @@ Language=Chinese
 Language=Taiwanese
 一般處理錯誤。
 .
+Language=Portuguese
+General processing error.
+.
+Language=Spanish
+General processing error.
+.
+
 
 MessageId=13805
 Severity=Success
@@ -50396,6 +63943,13 @@ Language=Chinese
 Language=Taiwanese
 交涉逾時。
 .
+Language=Portuguese
+Negotiation timed out.
+.
+Language=Spanish
+Negotiation timed out.
+.
+
 
 MessageId=13806
 Severity=Success
@@ -50422,6 +63976,13 @@ IKE 未能找到有效的计算机证书。
 Language=Taiwanese
 IKE 找不到有效的電腦憑證。
 .
+Language=Portuguese
+IKE failed to find valid machine certificate.
+.
+Language=Spanish
+IKE failed to find valid machine certificate.
+.
+
 
 MessageId=13807
 Severity=Success
@@ -50448,6 +64009,13 @@ Language=Chinese
 Language=Taiwanese
 在建立完成之前，對等端已刪除 IKE SA。
 .
+Language=Portuguese
+IKE SA deleted by peer before establishment completed.
+.
+Language=Spanish
+IKE SA deleted by peer before establishment completed.
+.
+
 
 MessageId=13808
 Severity=Success
@@ -50474,6 +64042,13 @@ Language=Chinese
 Language=Taiwanese
 在建立完成之前已刪除 IKE SA。
 .
+Language=Portuguese
+IKE SA deleted before establishment completed.
+.
+Language=Spanish
+IKE SA deleted before establishment completed.
+.
+
 
 MessageId=13809
 Severity=Success
@@ -50500,6 +64075,13 @@ Language=Chinese
 Language=Taiwanese
 交涉要求在佇列中等待太久。
 .
+Language=Portuguese
+Negotiation request sat in Queue too long.
+.
+Language=Spanish
+Negotiation request sat in Queue too long.
+.
+
 
 MessageId=13810
 Severity=Success
@@ -50526,6 +64108,13 @@ Language=Chinese
 Language=Taiwanese
 交涉要求在佇列中等待太久。
 .
+Language=Portuguese
+Negotiation request sat in Queue too long.
+.
+Language=Spanish
+Negotiation request sat in Queue too long.
+.
+
 
 MessageId=13811
 Severity=Success
@@ -50552,6 +64141,13 @@ Language=Chinese
 Language=Taiwanese
 交涉要求在佇列中等待太久。
 .
+Language=Portuguese
+Negotiation request sat in Queue too long.
+.
+Language=Spanish
+Negotiation request sat in Queue too long.
+.
+
 
 MessageId=13812
 Severity=Success
@@ -50578,6 +64174,13 @@ Language=Chinese
 Language=Taiwanese
 交涉要求在佇列中等待太久。
 .
+Language=Portuguese
+Negotiation request sat in Queue too long.
+.
+Language=Spanish
+Negotiation request sat in Queue too long.
+.
+
 
 MessageId=13813
 Severity=Success
@@ -50604,6 +64207,13 @@ Language=Chinese
 Language=Taiwanese
 對等端沒有回應。
 .
+Language=Portuguese
+No response from peer.
+.
+Language=Spanish
+No response from peer.
+.
+
 
 MessageId=13814
 Severity=Success
@@ -50630,6 +64240,13 @@ Language=Chinese
 Language=Taiwanese
 交涉時間過長。
 .
+Language=Portuguese
+Negotiation took too long.
+.
+Language=Spanish
+Negotiation took too long.
+.
+
 
 MessageId=13815
 Severity=Success
@@ -50656,6 +64273,13 @@ Language=Chinese
 Language=Taiwanese
 交涉時間過長。
 .
+Language=Portuguese
+Negotiation took too long.
+.
+Language=Spanish
+Negotiation took too long.
+.
+
 
 MessageId=13816
 Severity=Success
@@ -50682,6 +64306,13 @@ Language=Chinese
 Language=Taiwanese
 發生未知的錯誤。
 .
+Language=Portuguese
+Unknown error occurred.
+.
+Language=Spanish
+Unknown error occurred.
+.
+
 
 MessageId=13817
 Severity=Success
@@ -50708,6 +64339,13 @@ Language=Chinese
 Language=Taiwanese
 憑證撤銷檢查失敗。
 .
+Language=Portuguese
+Certificate Revocation Check failed.
+.
+Language=Spanish
+Certificate Revocation Check failed.
+.
+
 
 MessageId=13818
 Severity=Success
@@ -50734,6 +64372,13 @@ Language=Chinese
 Language=Taiwanese
 無效的憑證金鑰使用方式。
 .
+Language=Portuguese
+Invalid certificate key usage.
+.
+Language=Spanish
+Invalid certificate key usage.
+.
+
 
 MessageId=13819
 Severity=Success
@@ -50760,6 +64405,13 @@ Language=Chinese
 Language=Taiwanese
 無效的憑證類型。
 .
+Language=Portuguese
+Invalid certificate type.
+.
+Language=Spanish
+Invalid certificate type.
+.
+
 
 MessageId=13820
 Severity=Success
@@ -50786,6 +64438,13 @@ Language=Chinese
 Language=Taiwanese
 沒有與電腦憑證相關聯的私密金鑰。
 .
+Language=Portuguese
+No private key associated with machine certificate.
+.
+Language=Spanish
+No private key associated with machine certificate.
+.
+
 
 MessageId=13822
 Severity=Success
@@ -50812,6 +64471,13 @@ Diffie-Hellman 计算失败。
 Language=Taiwanese
 Diffie-Hellman 計算失敗。
 .
+Language=Portuguese
+Failure in Diffie-Hellman computation.
+.
+Language=Spanish
+Failure in Diffie-Hellman computation.
+.
+
 
 MessageId=13824
 Severity=Success
@@ -50838,6 +64504,13 @@ Language=Chinese
 Language=Taiwanese
 無效的標頭。
 .
+Language=Portuguese
+Invalid header.
+.
+Language=Spanish
+Invalid header.
+.
+
 
 MessageId=13825
 Severity=Success
@@ -50864,6 +64537,13 @@ Language=Chinese
 Language=Taiwanese
 未設定原則。
 .
+Language=Portuguese
+No policy configured.
+.
+Language=Spanish
+No policy configured.
+.
+
 
 MessageId=13826
 Severity=Success
@@ -50890,6 +64570,13 @@ Language=Chinese
 Language=Taiwanese
 無法驗證簽章。
 .
+Language=Portuguese
+Failed to verify signature.
+.
+Language=Spanish
+Failed to verify signature.
+.
+
 
 MessageId=13827
 Severity=Success
@@ -50916,6 +64603,13 @@ Language=Chinese
 Language=Taiwanese
 無法使用 Kerberos 進行驗證。
 .
+Language=Portuguese
+Failed to authenticate using Kerberos.
+.
+Language=Spanish
+Failed to authenticate using Kerberos.
+.
+
 
 MessageId=13828
 Severity=Success
@@ -50942,6 +64636,13 @@ Language=Chinese
 Language=Taiwanese
 對等方的憑證沒有公開金鑰。
 .
+Language=Portuguese
+Peer's certificate did not have a public key.
+.
+Language=Spanish
+Peer's certificate did not have a public key.
+.
+
 
 MessageId=13829
 Severity=Success
@@ -50968,6 +64669,13 @@ Language=Chinese
 Language=Taiwanese
 處理錯誤承載時發生錯誤。
 .
+Language=Portuguese
+Error processing error payload.
+.
+Language=Spanish
+Error processing error payload.
+.
+
 
 MessageId=13830
 Severity=Success
@@ -50994,6 +64702,13 @@ Language=Chinese
 Language=Taiwanese
 處理 SA 承載時發生錯誤。
 .
+Language=Portuguese
+Error processing SA payload.
+.
+Language=Spanish
+Error processing SA payload.
+.
+
 
 MessageId=13831
 Severity=Success
@@ -51020,6 +64735,13 @@ Language=Chinese
 Language=Taiwanese
 處理提議承載時發生錯誤。
 .
+Language=Portuguese
+Error processing Proposal payload.
+.
+Language=Spanish
+Error processing Proposal payload.
+.
+
 
 MessageId=13832
 Severity=Success
@@ -51046,6 +64768,13 @@ Language=Chinese
 Language=Taiwanese
 處理轉換承載時發生錯誤。
 .
+Language=Portuguese
+Error processing Transform payload.
+.
+Language=Spanish
+Error processing Transform payload.
+.
+
 
 MessageId=13833
 Severity=Success
@@ -51072,6 +64801,13 @@ Language=Chinese
 Language=Taiwanese
 處理 KE 承載時發生錯誤。
 .
+Language=Portuguese
+Error processing KE payload.
+.
+Language=Spanish
+Error processing KE payload.
+.
+
 
 MessageId=13834
 Severity=Success
@@ -51098,6 +64834,13 @@ Language=Chinese
 Language=Taiwanese
 處理 ID 承載時發生錯誤。
 .
+Language=Portuguese
+Error processing ID payload.
+.
+Language=Spanish
+Error processing ID payload.
+.
+
 
 MessageId=13835
 Severity=Success
@@ -51124,6 +64867,13 @@ Language=Chinese
 Language=Taiwanese
 處理 Cert 承載時發生錯誤。
 .
+Language=Portuguese
+Error processing Cert payload.
+.
+Language=Spanish
+Error processing Cert payload.
+.
+
 
 MessageId=13836
 Severity=Success
@@ -51150,6 +64900,13 @@ Language=Chinese
 Language=Taiwanese
 處理憑證要求承載時發生錯誤。
 .
+Language=Portuguese
+Error processing Certificate Request payload.
+.
+Language=Spanish
+Error processing Certificate Request payload.
+.
+
 
 MessageId=13837
 Severity=Success
@@ -51176,6 +64933,13 @@ Language=Chinese
 Language=Taiwanese
 處理雜湊承載時發生錯誤。
 .
+Language=Portuguese
+Error processing Hash payload.
+.
+Language=Spanish
+Error processing Hash payload.
+.
+
 
 MessageId=13838
 Severity=Success
@@ -51202,6 +64966,13 @@ Language=Chinese
 Language=Taiwanese
 處理簽章承載時發生錯誤。
 .
+Language=Portuguese
+Error processing Signature payload.
+.
+Language=Spanish
+Error processing Signature payload.
+.
+
 
 MessageId=13839
 Severity=Success
@@ -51228,6 +64999,13 @@ Language=Chinese
 Language=Taiwanese
 處理 Nonce 承載時發生錯誤。
 .
+Language=Portuguese
+Error processing Nonce payload.
+.
+Language=Spanish
+Error processing Nonce payload.
+.
+
 
 MessageId=13840
 Severity=Success
@@ -51254,6 +65032,13 @@ Language=Chinese
 Language=Taiwanese
 處理通知承載時發生錯誤。
 .
+Language=Portuguese
+Error processing Notify payload.
+.
+Language=Spanish
+Error processing Notify payload.
+.
+
 
 MessageId=13841
 Severity=Success
@@ -51280,6 +65065,13 @@ Language=Chinese
 Language=Taiwanese
 處理刪除承載時發生錯誤。
 .
+Language=Portuguese
+Error processing Delete Payload.
+.
+Language=Spanish
+Error processing Delete Payload.
+.
+
 
 MessageId=13842
 Severity=Success
@@ -51306,6 +65098,13 @@ Language=Chinese
 Language=Taiwanese
 處理 VendorId 承載時發生錯誤。
 .
+Language=Portuguese
+Error processing VendorId payload.
+.
+Language=Spanish
+Error processing VendorId payload.
+.
+
 
 MessageId=13843
 Severity=Success
@@ -51332,6 +65131,13 @@ Language=Chinese
 Language=Taiwanese
 收到無效的承載。
 .
+Language=Portuguese
+Invalid payload received.
+.
+Language=Spanish
+Invalid payload received.
+.
+
 
 MessageId=13844
 Severity=Success
@@ -51358,6 +65164,13 @@ Language=Chinese
 Language=Taiwanese
 已載入軟式 SA。
 .
+Language=Portuguese
+Soft SA loaded.
+.
+Language=Spanish
+Soft SA loaded.
+.
+
 
 MessageId=13845
 Severity=Success
@@ -51384,6 +65197,13 @@ Language=Chinese
 Language=Taiwanese
 軟式 SA 已卸除。
 .
+Language=Portuguese
+Soft SA torn down.
+.
+Language=Spanish
+Soft SA torn down.
+.
+
 
 MessageId=13846
 Severity=Success
@@ -51410,6 +65230,13 @@ Language=Chinese
 Language=Taiwanese
 收到無效的 Cookie。
 .
+Language=Portuguese
+Invalid cookie received.
+.
+Language=Spanish
+Invalid cookie received.
+.
+
 
 MessageId=13847
 Severity=Success
@@ -51436,6 +65263,13 @@ Language=Chinese
 Language=Taiwanese
 對等方無法傳送有效的電腦憑證。
 .
+Language=Portuguese
+Peer failed to send valid machine certificate.
+.
+Language=Spanish
+Peer failed to send valid machine certificate.
+.
+
 
 MessageId=13848
 Severity=Success
@@ -51462,6 +65296,13 @@ Language=Chinese
 Language=Taiwanese
 對等方憑證的憑證撤銷檢查失敗。
 .
+Language=Portuguese
+Certification Revocation check of peer's certificate failed.
+.
+Language=Spanish
+Certification Revocation check of peer's certificate failed.
+.
+
 
 MessageId=13849
 Severity=Success
@@ -51488,6 +65329,13 @@ Language=Chinese
 Language=Taiwanese
 新原則使以舊原則建立的 SA 無效。
 .
+Language=Portuguese
+New policy invalidated SAs formed with old policy.
+.
+Language=Spanish
+New policy invalidated SAs formed with old policy.
+.
+
 
 MessageId=13850
 Severity=Success
@@ -51514,6 +65362,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可用的主模式 IKE 原則。
 .
+Language=Portuguese
+There is no available Main Mode IKE policy.
+.
+Language=Spanish
+There is no available Main Mode IKE policy.
+.
+
 
 MessageId=13851
 Severity=Success
@@ -51540,6 +65395,13 @@ Language=Chinese
 Language=Taiwanese
 無法啟用 TCB 權限。
 .
+Language=Portuguese
+Failed to enabled TCB privilege.
+.
+Language=Spanish
+Failed to enabled TCB privilege.
+.
+
 
 MessageId=13852
 Severity=Success
@@ -51566,6 +65428,13 @@ Language=Chinese
 Language=Taiwanese
 無法載入 SECURITY.DLL。
 .
+Language=Portuguese
+Failed to load SECURITY.DLL.
+.
+Language=Spanish
+Failed to load SECURITY.DLL.
+.
+
 
 MessageId=13853
 Severity=Success
@@ -51592,6 +65461,13 @@ Language=Chinese
 Language=Taiwanese
 無法從 SSPI 取得安全性函式資料表分派位址。
 .
+Language=Portuguese
+Failed to obtain security function table dispatch address from SSPI.
+.
+Language=Spanish
+Failed to obtain security function table dispatch address from SSPI.
+.
+
 
 MessageId=13854
 Severity=Success
@@ -51618,6 +65494,13 @@ Language=Chinese
 Language=Taiwanese
 無法查詢 Kerberos 封裝以取得最大權杖大小。
 .
+Language=Portuguese
+Failed to query Kerberos package to obtain max token size.
+.
+Language=Spanish
+Failed to query Kerberos package to obtain max token size.
+.
+
 
 MessageId=13855
 Severity=Success
@@ -51644,6 +65527,13 @@ Language=Chinese
 Language=Taiwanese
 無法取得 ISAKMP/ERROR_IPSEC_IKE 服務的 Kerberos 伺服器認證。Kerberos 驗證將無法運作。最可能的原因是缺乏網域成員資格。如果您的電腦是工作群組的成員，這是正常現象。
 .
+Language=Portuguese
+Failed to obtain Kerberos server credentials for ISAKMP/ERROR_IPSEC_IKE service. Kerberos authentication will not function. The most likely reason for this is lack of domain membership. This is normal if your computer is a member of a workgroup.
+.
+Language=Spanish
+Failed to obtain Kerberos server credentials for ISAKMP/ERROR_IPSEC_IKE service. Kerberos authentication will not function. The most likely reason for this is lack of domain membership. This is normal if your computer is a member of a workgroup.
+.
+
 
 MessageId=13856
 Severity=Success
@@ -51670,6 +65560,13 @@ Language=Chinese
 Language=Taiwanese
 無法判斷 ISAKMP/ERROR_IPSEC_IKE 服務的 SSPI 主體名稱（QueryCredentialsAttributes）。
 .
+Language=Portuguese
+Failed to determine SSPI principal name for ISAKMP/ERROR_IPSEC_IKE service (QueryCredentialsAttributes).
+.
+Language=Spanish
+Failed to determine SSPI principal name for ISAKMP/ERROR_IPSEC_IKE service (QueryCredentialsAttributes).
+.
+
 
 MessageId=13857
 Severity=Success
@@ -51696,6 +65593,13 @@ Language=Chinese
 Language=Taiwanese
 無法從 IPSec 驅動程式取得連入 SA 的新 SPI。最常見的原因是驅動程式沒有正確的篩選器。請檢查您的原則以驗證篩選器。
 .
+Language=Portuguese
+Failed to obtain new SPI for the inbound SA from IPSec driver. The most common cause for this is that the driver does not have the correct filter. Check your policy to verify the filters.
+.
+Language=Spanish
+Failed to obtain new SPI for the inbound SA from IPSec driver. The most common cause for this is that the driver does not have the correct filter. Check your policy to verify the filters.
+.
+
 
 MessageId=13858
 Severity=Success
@@ -51722,6 +65626,13 @@ Language=Chinese
 Language=Taiwanese
 指定的篩選器無效。
 .
+Language=Portuguese
+Given filter is invalid.
+.
+Language=Spanish
+Given filter is invalid.
+.
+
 
 MessageId=13859
 Severity=Success
@@ -51748,6 +65659,13 @@ Language=Chinese
 Language=Taiwanese
 記憶體配置失敗。
 .
+Language=Portuguese
+Memory allocation failed.
+.
+Language=Spanish
+Memory allocation failed.
+.
+
 
 MessageId=13860
 Severity=Success
@@ -51774,6 +65692,13 @@ Language=Chinese
 Language=Taiwanese
 無法將安全性關聯新增至 IPSec 驅動程式。最常見的原因是 IKE 交涉花費太長時間才完成。如果問題持續發生，請降低發生錯誤電腦的負載。
 .
+Language=Portuguese
+Failed to add Security Association to IPSec Driver. The most common cause for this is if the IKE negotiation took too long to complete. If the problem persists, reduce the load on the faulting machine.
+.
+Language=Spanish
+Failed to add Security Association to IPSec Driver. The most common cause for this is if the IKE negotiation took too long to complete. If the problem persists, reduce the load on the faulting machine.
+.
+
 
 MessageId=13861
 Severity=Success
@@ -51800,6 +65725,13 @@ Language=Chinese
 Language=Taiwanese
 無效的原則。
 .
+Language=Portuguese
+Invalid policy.
+.
+Language=Spanish
+Invalid policy.
+.
+
 
 MessageId=13862
 Severity=Success
@@ -51826,6 +65758,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 DOI。
 .
+Language=Portuguese
+Invalid DOI.
+.
+Language=Spanish
+Invalid DOI.
+.
+
 
 MessageId=13863
 Severity=Success
@@ -51852,6 +65791,13 @@ Language=Chinese
 Language=Taiwanese
 無效的情況。
 .
+Language=Portuguese
+Invalid situation.
+.
+Language=Spanish
+Invalid situation.
+.
+
 
 MessageId=13864
 Severity=Success
@@ -51878,6 +65824,13 @@ Diffie-Hellman 失败。
 Language=Taiwanese
 Diffie-Hellman 失敗。
 .
+Language=Portuguese
+Diffie-Hellman failure.
+.
+Language=Spanish
+Diffie-Hellman failure.
+.
+
 
 MessageId=13865
 Severity=Success
@@ -51904,6 +65857,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 Diffie-Hellman 群組。
 .
+Language=Portuguese
+Invalid Diffie-Hellman group.
+.
+Language=Spanish
+Invalid Diffie-Hellman group.
+.
+
 
 MessageId=13866
 Severity=Success
@@ -51930,6 +65890,13 @@ Language=Chinese
 Language=Taiwanese
 加密承載時發生錯誤。
 .
+Language=Portuguese
+Error encrypting payload.
+.
+Language=Spanish
+Error encrypting payload.
+.
+
 
 MessageId=13867
 Severity=Success
@@ -51956,6 +65923,13 @@ Language=Chinese
 Language=Taiwanese
 解密承載時發生錯誤。
 .
+Language=Portuguese
+Error decrypting payload.
+.
+Language=Spanish
+Error decrypting payload.
+.
+
 
 MessageId=13868
 Severity=Success
@@ -51982,6 +65956,13 @@ Language=Chinese
 Language=Taiwanese
 原則符合錯誤。
 .
+Language=Portuguese
+Policy match error.
+.
+Language=Spanish
+Policy match error.
+.
+
 
 MessageId=13869
 Severity=Success
@@ -52008,6 +65989,13 @@ Language=Chinese
 Language=Taiwanese
 不支援的 ID。
 .
+Language=Portuguese
+Unsupported ID.
+.
+Language=Spanish
+Unsupported ID.
+.
+
 
 MessageId=13870
 Severity=Success
@@ -52034,6 +66022,13 @@ Language=Chinese
 Language=Taiwanese
 雜湊驗證失敗。
 .
+Language=Portuguese
+Hash verification failed.
+.
+Language=Spanish
+Hash verification failed.
+.
+
 
 MessageId=13871
 Severity=Success
@@ -52060,6 +66055,13 @@ Language=Chinese
 Language=Taiwanese
 無效的雜湊演算法。
 .
+Language=Portuguese
+Invalid hash algorithm.
+.
+Language=Spanish
+Invalid hash algorithm.
+.
+
 
 MessageId=13872
 Severity=Success
@@ -52086,6 +66088,13 @@ Language=Chinese
 Language=Taiwanese
 無效的雜湊大小。
 .
+Language=Portuguese
+Invalid hash size.
+.
+Language=Spanish
+Invalid hash size.
+.
+
 
 MessageId=13873
 Severity=Success
@@ -52112,6 +66121,13 @@ Language=Chinese
 Language=Taiwanese
 無效的加密演算法。
 .
+Language=Portuguese
+Invalid encryption algorithm.
+.
+Language=Spanish
+Invalid encryption algorithm.
+.
+
 
 MessageId=13874
 Severity=Success
@@ -52138,6 +66154,13 @@ Language=Chinese
 Language=Taiwanese
 無效的驗證演算法。
 .
+Language=Portuguese
+Invalid authentication algorithm.
+.
+Language=Spanish
+Invalid authentication algorithm.
+.
+
 
 MessageId=13875
 Severity=Success
@@ -52164,6 +66187,13 @@ Language=Chinese
 Language=Taiwanese
 無效的憑證簽章。
 .
+Language=Portuguese
+Invalid certificate signature.
+.
+Language=Spanish
+Invalid certificate signature.
+.
+
 
 MessageId=13876
 Severity=Success
@@ -52190,6 +66220,13 @@ Language=Chinese
 Language=Taiwanese
 載入失敗。
 .
+Language=Portuguese
+Load failed.
+.
+Language=Spanish
+Load failed.
+.
+
 
 MessageId=13877
 Severity=Success
@@ -52216,6 +66253,13 @@ Language=Chinese
 Language=Taiwanese
 已透過 RPC 呼叫刪除。
 .
+Language=Portuguese
+Deleted via RPC call.
+.
+Language=Spanish
+Deleted via RPC call.
+.
+
 
 MessageId=13878
 Severity=Success
@@ -52242,6 +66286,13 @@ Language=Chinese
 Language=Taiwanese
 為了執行重新初始化而建立的暫時狀態。這並非真正的失敗。
 .
+Language=Portuguese
+Temporary state created to perform reinit. This is not a real failure.
+.
+Language=Spanish
+Temporary state created to perform reinit. This is not a real failure.
+.
+
 
 MessageId=13879
 Severity=Success
@@ -52260,7 +66311,7 @@ Language=Romanian
 The lifetime value received in the Responder Lifetime Notify is below the Windows 2000 configured minimum value. Please fix the policy on the peer machine.
 .
 Language=Japanese
-レスポンダライフタイム通知で受信したライフタイム値が、LiberNT 2000で設定されている最小値を下回っています。対向マシンのポリシーを修正してください。
+レスポンダライフタイム通知で受信したライフタイム値が、RVW OS 2000で設定されている最小値を下回っています。対向マシンのポリシーを修正してください。
 .
 Language=Chinese
 在响应方生存期通知中收到的生存期值低于 Windows 2000 配置的最小值。请修复对等计算机上的策略。
@@ -52268,6 +66319,13 @@ Language=Chinese
 Language=Taiwanese
 在回應端存留時間通知中收到的存留時間值低於 Windows 2000 設定的最小值。請修正對等電腦上的原則。
 .
+Language=Portuguese
+The lifetime value received in the Responder Lifetime Notify is below the Windows 2000 configured minimum value. Please fix the policy on the peer machine.
+.
+Language=Spanish
+The lifetime value received in the Responder Lifetime Notify is below the Windows 2000 configured minimum value. Please fix the policy on the peer machine.
+.
+
 
 MessageId=13881
 Severity=Success
@@ -52294,6 +66352,13 @@ Language=Chinese
 Language=Taiwanese
 憑證中的金鑰長度對於設定的安全性需求而言太小。
 .
+Language=Portuguese
+Key length in certificate is too small for configured security requirements.
+.
+Language=Spanish
+Key length in certificate is too small for configured security requirements.
+.
+
 
 MessageId=13882
 Severity=Success
@@ -52320,6 +66385,13 @@ Language=Chinese
 Language=Taiwanese
 已超過與對等方建立的 MM SA 數目上限。
 .
+Language=Portuguese
+Max number of established MM SAs to peer exceeded.
+.
+Language=Spanish
+Max number of established MM SAs to peer exceeded.
+.
+
 
 MessageId=13883
 Severity=Success
@@ -52346,6 +66418,13 @@ IKE 收到禁用协商的策略。
 Language=Taiwanese
 IKE 收到停用交涉的原則。
 .
+Language=Portuguese
+IKE received a policy that disables negotiation.
+.
+Language=Spanish
+IKE received a policy that disables negotiation.
+.
+
 
 MessageId=13884
 Severity=Success
@@ -52372,6 +66451,13 @@ ERROR_IPSEC_IKE_NEG_STATUS_END
 Language=Taiwanese
 ERROR_IPSEC_IKE_NEG_STATUS_END
 .
+Language=Portuguese
+ERROR_IPSEC_IKE_NEG_STATUS_END
+.
+Language=Spanish
+ERROR_IPSEC_IKE_NEG_STATUS_END
+.
+
 
 MessageId=14000
 Severity=Success
@@ -52398,6 +66484,13 @@ Language=Chinese
 Language=Taiwanese
 啟用內容中沒有要求的區段。
 .
+Language=Portuguese
+The requested section was not present in the activation context.
+.
+Language=Spanish
+The requested section was not present in the activation context.
+.
+
 
 MessageId=14001
 Severity=Success
@@ -52424,6 +66517,13 @@ Language=Chinese
 Language=Taiwanese
 因為應用程式設定不正確，所以無法啟動此應用程式。重新安裝應用程式可能可以解決此問題。
 .
+Language=Portuguese
+O aplicativo não pôde ser iniciado porque sua configuração lado a lado está incorreta. Consulte o log de eventos do aplicativo para obter mais detalhes.
+.
+Language=Spanish
+La aplicación no se pudo iniciar porque su configuración en paralelo no es correcta. Consulte el registro de eventos de la aplicación para obtener más detalles.
+.
+
 
 MessageId=14002
 Severity=Success
@@ -52450,6 +66550,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式繫結資料格式無效。
 .
+Language=Portuguese
+The application binding data format is invalid.
+.
+Language=Spanish
+The application binding data format is invalid.
+.
+
 
 MessageId=14003
 Severity=Success
@@ -52476,6 +66583,13 @@ Language=Chinese
 Language=Taiwanese
 您的系統上並未安裝參照的組件。
 .
+Language=Portuguese
+The referenced assembly is not installed on your system.
+.
+Language=Spanish
+The referenced assembly is not installed on your system.
+.
+
 
 MessageId=14004
 Severity=Success
@@ -52502,6 +66616,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單檔案開頭沒有必要的標記和格式資訊。
 .
+Language=Portuguese
+The manifest file does not begin with the required tag and format information.
+.
+Language=Spanish
+The manifest file does not begin with the required tag and format information.
+.
+
 
 MessageId=14005
 Severity=Success
@@ -52528,6 +66649,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單檔案包含一或多個語法錯誤。
 .
+Language=Portuguese
+The manifest file contains one or more syntax errors.
+.
+Language=Spanish
+The manifest file contains one or more syntax errors.
+.
+
 
 MessageId=14006
 Severity=Success
@@ -52554,6 +66682,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式嘗試啟用已停用的啟用內容。
 .
+Language=Portuguese
+The application attempted to activate a disabled activation context.
+.
+Language=Spanish
+The application attempted to activate a disabled activation context.
+.
+
 
 MessageId=14007
 Severity=Success
@@ -52580,6 +66715,13 @@ Language=Chinese
 Language=Taiwanese
 在任何作用中的啟用內容中都找不到要求的查閱索引鍵。
 .
+Language=Portuguese
+The requested lookup key was not found in any active activation context.
+.
+Language=Spanish
+The requested lookup key was not found in any active activation context.
+.
+
 
 MessageId=14008
 Severity=Success
@@ -52606,6 +66748,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式需要的元件版本與另一個已經在使用中的元件版本衝突。
 .
+Language=Portuguese
+A component version required by the application conflicts with another component version already active.
+.
+Language=Spanish
+A component version required by the application conflicts with another component version already active.
+.
+
 
 MessageId=14009
 Severity=Success
@@ -52632,6 +66781,13 @@ Language=Chinese
 Language=Taiwanese
 要求的啟用內容區段類型與使用的查詢 API 不相符。
 .
+Language=Portuguese
+The type requested activation context section does not match the query API used.
+.
+Language=Spanish
+The type requested activation context section does not match the query API used.
+.
+
 
 MessageId=14010
 Severity=Success
@@ -52658,6 +66814,13 @@ Language=Chinese
 Language=Taiwanese
 系統資源不足，必須為目前的執行緒停用隔離啟用。
 .
+Language=Portuguese
+Lack of system resources has required isolated activation to be disabled for the current thread of execution.
+.
+Language=Spanish
+Lack of system resources has required isolated activation to be disabled for the current thread of execution.
+.
+
 
 MessageId=14011
 Severity=Success
@@ -52684,6 +66847,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試設定處理程序預設啟用內容失敗，因為已經設定了處理程序預設啟用內容。
 .
+Language=Portuguese
+An attempt to set the process default activation context failed because the process default activation context was already set.
+.
+Language=Spanish
+An attempt to set the process default activation context failed because the process default activation context was already set.
+.
+
 
 MessageId=14012
 Severity=Success
@@ -52710,6 +66880,13 @@ Language=Chinese
 Language=Taiwanese
 無法辨識指定的編碼群組識別碼。
 .
+Language=Portuguese
+The encoding group identifier specified is not recognized.
+.
+Language=Spanish
+The encoding group identifier specified is not recognized.
+.
+
 
 MessageId=14013
 Severity=Success
@@ -52736,6 +66913,13 @@ Language=Chinese
 Language=Taiwanese
 無法辨識要求的編碼。
 .
+Language=Portuguese
+The encoding requested is not recognized.
+.
+Language=Spanish
+The encoding requested is not recognized.
+.
+
 
 MessageId=14014
 Severity=Success
@@ -52762,6 +66946,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單包含無效 URI 的參照。
 .
+Language=Portuguese
+The manifest contains a reference to an invalid URI.
+.
+Language=Spanish
+The manifest contains a reference to an invalid URI.
+.
+
 
 MessageId=14015
 Severity=Success
@@ -52788,6 +66979,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式資訊清單包含未安裝的相依組件參照。
 .
+Language=Portuguese
+The application manifest contains a reference to a dependent assembly which is not installed.
+.
+Language=Spanish
+The application manifest contains a reference to a dependent assembly which is not installed.
+.
+
 
 MessageId=14016
 Severity=Success
@@ -52814,6 +67012,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式所使用組件的資訊清單包含未安裝的相依組件參照。
 .
+Language=Portuguese
+The manifest for an assembly used by the application has a reference to a dependent assembly which is not installed.
+.
+Language=Spanish
+The manifest for an assembly used by the application has a reference to a dependent assembly which is not installed.
+.
+
 
 MessageId=14017
 Severity=Success
@@ -52840,6 +67045,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單包含無效的組件識別屬性。
 .
+Language=Portuguese
+The manifest contains an attribute for the assembly identity which is not valid.
+.
+Language=Spanish
+The manifest contains an attribute for the assembly identity which is not valid.
+.
+
 
 MessageId=14018
 Severity=Success
@@ -52866,6 +67078,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單的 assembly 元素上遺漏必要的預設命名空間規格。
 .
+Language=Portuguese
+The manifest is missing the required default namespace specification on the assembly element.
+.
+Language=Spanish
+The manifest is missing the required default namespace specification on the assembly element.
+.
+
 
 MessageId=14019
 Severity=Success
@@ -52892,6 +67111,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單在組件元素上指定了預設的命名空間，但其值不是 \"urn:schemas-microsoft-com:asm.v1\"。
 .
+Language=Portuguese
+The manifest has a default namespace specified on the assembly element but its value is not \"urn:schemas-microsoft-com:asm.v1\".
+.
+Language=Spanish
+The manifest has a default namespace specified on the assembly element but its value is not \"urn:schemas-microsoft-com:asm.v1\".
+.
+
 
 MessageId=14020
 Severity=Success
@@ -52918,6 +67144,13 @@ Language=Chinese
 Language=Taiwanese
 私用資訊清單探查已跨過與重新分析點關聯的路徑。
 .
+Language=Portuguese
+The private manifest probe has crossed the reparse-point-associated path.
+.
+Language=Spanish
+The private manifest probe has crossed the reparse-point-associated path.
+.
+
 
 MessageId=14021
 Severity=Success
@@ -52944,6 +67177,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式資訊清單直接或間接參照的兩個或多個元件含有相同名稱的檔案。
 .
+Language=Portuguese
+Two or more components referenced directly or indirectly by the application manifest have files by the same name.
+.
+Language=Spanish
+Two or more components referenced directly or indirectly by the application manifest have files by the same name.
+.
+
 
 MessageId=14022
 Severity=Success
@@ -52970,6 +67210,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式資訊清單直接或間接參照的兩個或多個元件含有相同名稱的視窗類別。
 .
+Language=Portuguese
+Two or more components referenced directly or indirectly by the application manifest have window classes with the same name.
+.
+Language=Spanish
+Two or more components referenced directly or indirectly by the application manifest have window classes with the same name.
+.
+
 
 MessageId=14023
 Severity=Success
@@ -52996,6 +67243,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式資訊清單直接或間接參照的兩個或多個元件含有相同的 COM 伺服器 CLSID。
 .
+Language=Portuguese
+Two or more components referenced directly or indirectly by the application manifest have the same COM server CLSIDs.
+.
+Language=Spanish
+Two or more components referenced directly or indirectly by the application manifest have the same COM server CLSIDs.
+.
+
 
 MessageId=14024
 Severity=Success
@@ -53022,6 +67276,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式資訊清單直接或間接參照的兩個或多個元件含有相同 COM 介面 IID 的代理程式。
 .
+Language=Portuguese
+Two or more components referenced directly or indirectly by the application manifest have proxies for the same COM interface IIDs.
+.
+Language=Spanish
+Two or more components referenced directly or indirectly by the application manifest have proxies for the same COM interface IIDs.
+.
+
 
 MessageId=14025
 Severity=Success
@@ -53048,6 +67309,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式資訊清單直接或間接參照的兩個或多個元件含有相同的 COM 類型程式庫 TLBID。
 .
+Language=Portuguese
+Two or more components referenced directly or indirectly by the application manifest have the same COM type library TLBIDs.
+.
+Language=Spanish
+Two or more components referenced directly or indirectly by the application manifest have the same COM type library TLBIDs.
+.
+
 
 MessageId=14026
 Severity=Success
@@ -53074,6 +67342,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式資訊清單直接或間接參照的兩個或多個元件含有相同的 COM ProgID。
 .
+Language=Portuguese
+Two or more components referenced directly or indirectly by the application manifest have the same COM ProgIDs.
+.
+Language=Spanish
+Two or more components referenced directly or indirectly by the application manifest have the same COM ProgIDs.
+.
+
 
 MessageId=14027
 Severity=Success
@@ -53100,6 +67375,13 @@ Language=Chinese
 Language=Taiwanese
 應用程式資訊清單直接或間接參照的兩個或多個元件為同一元件的不同版本，這是不允許的。
 .
+Language=Portuguese
+Two or more components referenced directly or indirectly by the application manifest are different versions of the same component which is not permitted.
+.
+Language=Spanish
+Two or more components referenced directly or indirectly by the application manifest are different versions of the same component which is not permitted.
+.
+
 
 MessageId=14028
 Severity=Success
@@ -53126,6 +67408,13 @@ Language=Chinese
 Language=Taiwanese
 元件的檔案與元件資訊清單中提供的驗證資訊不符。
 .
+Language=Portuguese
+A component's file does not match the verification information present in the component manifest.
+.
+Language=Spanish
+A component's file does not match the verification information present in the component manifest.
+.
+
 
 MessageId=14029
 Severity=Success
@@ -53152,6 +67441,13 @@ Language=Chinese
 Language=Taiwanese
 原則資訊清單包含一個或多個語法錯誤。
 .
+Language=Portuguese
+The policy manifest contains one or more syntax errors.
+.
+Language=Spanish
+The policy manifest contains one or more syntax errors.
+.
+
 
 MessageId=14030
 Severity=Success
@@ -53178,6 +67474,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：預期為字串常值，但找不到開頭引號字元。
 .
+Language=Portuguese
+Manifest Parse Error : A string literal was expected, but no opening quote character was found.
+.
+Language=Spanish
+Manifest Parse Error : A string literal was expected, but no opening quote character was found.
+.
+
 
 MessageId=14031
 Severity=Success
@@ -53204,6 +67507,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：註解中使用了不正確的語法。
 .
+Language=Portuguese
+Manifest Parse Error : Incorrect syntax was used in a comment.
+.
+Language=Spanish
+Manifest Parse Error : Incorrect syntax was used in a comment.
+.
+
 
 MessageId=14032
 Severity=Success
@@ -53230,6 +67540,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：名稱以無效的字元開頭。
 .
+Language=Portuguese
+Manifest Parse Error : A name was started with an invalid character.
+.
+Language=Spanish
+Manifest Parse Error : A name was started with an invalid character.
+.
+
 
 MessageId=14033
 Severity=Success
@@ -53256,6 +67573,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：名稱包含無效的字元。
 .
+Language=Portuguese
+Manifest Parse Error : A name contained an invalid character.
+.
+Language=Spanish
+Manifest Parse Error : A name contained an invalid character.
+.
+
 
 MessageId=14034
 Severity=Success
@@ -53282,6 +67606,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：字串常值包含無效的字元。
 .
+Language=Portuguese
+Manifest Parse Error : A string literal contained an invalid character.
+.
+Language=Spanish
+Manifest Parse Error : A string literal contained an invalid character.
+.
+
 
 MessageId=14035
 Severity=Success
@@ -53308,6 +67639,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：XML 宣告的語法無效。
 .
+Language=Portuguese
+Manifest Parse Error : Invalid syntax for an XML declaration.
+.
+Language=Spanish
+Manifest Parse Error : Invalid syntax for an XML declaration.
+.
+
 
 MessageId=14036
 Severity=Success
@@ -53334,6 +67672,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：在文字內容中發現無效的字元。
 .
+Language=Portuguese
+Manifest Parse Error : An invalid character was found in text content.
+.
+Language=Spanish
+Manifest Parse Error : An invalid character was found in text content.
+.
+
 
 MessageId=14037
 Severity=Success
@@ -53360,6 +67705,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：缺少必要的空白字元。
 .
+Language=Portuguese
+Manifest Parse Error : Required white space was missing.
+.
+Language=Spanish
+Manifest Parse Error : Required white space was missing.
+.
+
 
 MessageId=14038
 Severity=Success
@@ -53386,6 +67738,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：預期為字元 '>'。
 .
+Language=Portuguese
+Manifest Parse Error : The character '>' was expected.
+.
+Language=Spanish
+Manifest Parse Error : The character '>' was expected.
+.
+
 
 MessageId=14039
 Severity=Success
@@ -53412,6 +67771,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：預期為分號字元。
 .
+Language=Portuguese
+Manifest Parse Error : A semi colon character was expected.
+.
+Language=Spanish
+Manifest Parse Error : A semi colon character was expected.
+.
+
 
 MessageId=14040
 Severity=Success
@@ -53438,6 +67804,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：括號不成對。
 .
+Language=Portuguese
+Manifest Parse Error : Unbalanced parentheses.
+.
+Language=Spanish
+Manifest Parse Error : Unbalanced parentheses.
+.
+
 
 MessageId=14041
 Severity=Success
@@ -53464,6 +67837,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：內部錯誤。
 .
+Language=Portuguese
+Manifest Parse Error : Internal error.
+.
+Language=Spanish
+Manifest Parse Error : Internal error.
+.
+
 
 MessageId=14042
 Severity=Success
@@ -53490,6 +67870,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：此位置不允許使用空白字元。
 .
+Language=Portuguese
+Manifest Parse Error : White space is not allowed at this location.
+.
+Language=Spanish
+Manifest Parse Error : White space is not allowed at this location.
+.
+
 
 MessageId=14043
 Severity=Success
@@ -53516,6 +67903,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：在目前編碼的無效狀態下到達檔案結尾。
 .
+Language=Portuguese
+Manifest Parse Error : End of file reached in invalid state for current encoding.
+.
+Language=Spanish
+Manifest Parse Error : End of file reached in invalid state for current encoding.
+.
+
 
 MessageId=14044
 Severity=Success
@@ -53542,6 +67936,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：缺少括號。
 .
+Language=Portuguese
+Manifest Parse Error : Missing parenthesis.
+.
+Language=Spanish
+Manifest Parse Error : Missing parenthesis.
+.
+
 
 MessageId=14045
 Severity=Success
@@ -53568,6 +67969,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：缺少單結尾引號或雙結尾引號字元（\' 或 \"）。
 .
+Language=Portuguese
+Manifest Parse Error : A single or double closing quote character (\' or \") is missing.
+.
+Language=Spanish
+Manifest Parse Error : A single or double closing quote character (\' or \") is missing.
+.
+
 
 MessageId=14046
 Severity=Success
@@ -53594,6 +68002,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：名稱中不允許有多個冒號。
 .
+Language=Portuguese
+Manifest Parse Error : Multiple colons are not allowed in a name.
+.
+Language=Spanish
+Manifest Parse Error : Multiple colons are not allowed in a name.
+.
+
 
 MessageId=14047
 Severity=Success
@@ -53620,6 +68035,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：無效的十進位數字字元。
 .
+Language=Portuguese
+Manifest Parse Error : Invalid character for decimal digit.
+.
+Language=Spanish
+Manifest Parse Error : Invalid character for decimal digit.
+.
+
 
 MessageId=14048
 Severity=Success
@@ -53646,6 +68068,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：無效的十六進位數字字元。
 .
+Language=Portuguese
+Manifest Parse Error : Invalid character for hexadecimal digit.
+.
+Language=Spanish
+Manifest Parse Error : Invalid character for hexadecimal digit.
+.
+
 
 MessageId=14049
 Severity=Success
@@ -53672,6 +68101,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：此平台的 Unicode 字元值無效。
 .
+Language=Portuguese
+Manifest Parse Error : Invalid Unicode character value for this platform.
+.
+Language=Spanish
+Manifest Parse Error : Invalid Unicode character value for this platform.
+.
+
 
 MessageId=14050
 Severity=Success
@@ -53698,6 +68134,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：預期為空白字元或 '?'。
 .
+Language=Portuguese
+Manifest Parse Error : Expecting white space or '?'.
+.
+Language=Spanish
+Manifest Parse Error : Expecting white space or '?'.
+.
+
 
 MessageId=14051
 Severity=Success
@@ -53724,6 +68167,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：此位置不預期出現結束標記。
 .
+Language=Portuguese
+Manifest Parse Error : End tag was not expected at this location.
+.
+Language=Spanish
+Manifest Parse Error : End tag was not expected at this location.
+.
+
 
 MessageId=14052
 Severity=Success
@@ -53750,6 +68200,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：下列標記未關閉：%1。
 .
+Language=Portuguese
+Manifest Parse Error : The following tags were not closed: %1.
+.
+Language=Spanish
+Manifest Parse Error : The following tags were not closed: %1.
+.
+
 
 MessageId=14053
 Severity=Success
@@ -53776,6 +68233,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：重複的屬性。
 .
+Language=Portuguese
+Manifest Parse Error : Duplicate attribute.
+.
+Language=Spanish
+Manifest Parse Error : Duplicate attribute.
+.
+
 
 MessageId=14054
 Severity=Success
@@ -53802,6 +68266,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：XML 文件中只允許有一個最上層元素。
 .
+Language=Portuguese
+Manifest Parse Error : Only one top level element is allowed in an XML document.
+.
+Language=Spanish
+Manifest Parse Error : Only one top level element is allowed in an XML document.
+.
+
 
 MessageId=14055
 Severity=Success
@@ -53828,6 +68299,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：在文件的最上層無效。
 .
+Language=Portuguese
+Manifest Parse Error : Invalid at the top level of the document.
+.
+Language=Spanish
+Manifest Parse Error : Invalid at the top level of the document.
+.
+
 
 MessageId=14056
 Severity=Success
@@ -53854,6 +68332,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：無效的 XML 宣告。
 .
+Language=Portuguese
+Manifest Parse Error : Invalid XML declaration.
+.
+Language=Spanish
+Manifest Parse Error : Invalid XML declaration.
+.
+
 
 MessageId=14057
 Severity=Success
@@ -53880,6 +68365,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：XML 文件必須有最上層元素。
 .
+Language=Portuguese
+Manifest Parse Error : XML document must have a top level element.
+.
+Language=Spanish
+Manifest Parse Error : XML document must have a top level element.
+.
+
 
 MessageId=14058
 Severity=Success
@@ -53906,6 +68398,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：非預期的檔案結尾。
 .
+Language=Portuguese
+Manifest Parse Error : Unexpected end of file.
+.
+Language=Spanish
+Manifest Parse Error : Unexpected end of file.
+.
+
 
 MessageId=14059
 Severity=Success
@@ -53932,6 +68431,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：參數實體無法在內部子集的標記宣告內使用。
 .
+Language=Portuguese
+Manifest Parse Error : Parameter entities cannot be used inside markup declarations in an internal subset.
+.
+Language=Spanish
+Manifest Parse Error : Parameter entities cannot be used inside markup declarations in an internal subset.
+.
+
 
 MessageId=14060
 Severity=Success
@@ -53958,6 +68464,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：元素未關閉。
 .
+Language=Portuguese
+Manifest Parse Error : Element was not closed.
+.
+Language=Spanish
+Manifest Parse Error : Element was not closed.
+.
+
 
 MessageId=14061
 Severity=Success
@@ -53984,6 +68497,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：結束元素缺少字元 '>'。
 .
+Language=Portuguese
+Manifest Parse Error : End element was missing the character '>'.
+.
+Language=Spanish
+Manifest Parse Error : End element was missing the character '>'.
+.
+
 
 MessageId=14062
 Severity=Success
@@ -54010,6 +68530,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：字串常值未關閉。
 .
+Language=Portuguese
+Manifest Parse Error : A string literal was not closed.
+.
+Language=Spanish
+Manifest Parse Error : A string literal was not closed.
+.
+
 
 MessageId=14063
 Severity=Success
@@ -54036,6 +68563,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：註解未關閉。
 .
+Language=Portuguese
+Manifest Parse Error : A comment was not closed.
+.
+Language=Spanish
+Manifest Parse Error : A comment was not closed.
+.
+
 
 MessageId=14064
 Severity=Success
@@ -54062,6 +68596,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：宣告未關閉。
 .
+Language=Portuguese
+Manifest Parse Error : A declaration was not closed.
+.
+Language=Spanish
+Manifest Parse Error : A declaration was not closed.
+.
+
 
 MessageId=14065
 Severity=Success
@@ -54088,6 +68629,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：CDATA 區段未關閉。
 .
+Language=Portuguese
+Manifest Parse Error : A CDATA section was not closed.
+.
+Language=Spanish
+Manifest Parse Error : A CDATA section was not closed.
+.
+
 
 MessageId=14066
 Severity=Success
@@ -54114,6 +68662,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：命名空間前置詞不允許以保留字串 \"xml\" 開頭。
 .
+Language=Portuguese
+Manifest Parse Error : The namespace prefix is not allowed to start with the reserved string \"xml\".
+.
+Language=Spanish
+Manifest Parse Error : The namespace prefix is not allowed to start with the reserved string \"xml\".
+.
+
 
 MessageId=14067
 Severity=Success
@@ -54140,6 +68695,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：系統不支援指定的編碼。
 .
+Language=Portuguese
+Manifest Parse Error : System does not support the specified encoding.
+.
+Language=Spanish
+Manifest Parse Error : System does not support the specified encoding.
+.
+
 
 MessageId=14068
 Severity=Success
@@ -54166,6 +68728,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：不支援從目前的編碼切換至指定的編碼。
 .
+Language=Portuguese
+Manifest Parse Error : Switch from current encoding to specified encoding not supported.
+.
+Language=Spanish
+Manifest Parse Error : Switch from current encoding to specified encoding not supported.
+.
+
 
 MessageId=14069
 Severity=Success
@@ -54192,6 +68761,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：名稱 'xml' 為保留名稱，且必須為小寫。
 .
+Language=Portuguese
+Manifest Parse Error : The name 'xml' is reserved and must be lower case.
+.
+Language=Spanish
+Manifest Parse Error : The name 'xml' is reserved and must be lower case.
+.
+
 
 MessageId=14070
 Severity=Success
@@ -54218,6 +68794,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：standalone 屬性的值必須為 'yes' 或 'no'。
 .
+Language=Portuguese
+Manifest Parse Error : The standalone attribute must have the value 'yes' or 'no'.
+.
+Language=Spanish
+Manifest Parse Error : The standalone attribute must have the value 'yes' or 'no'.
+.
+
 
 MessageId=14071
 Severity=Success
@@ -54244,6 +68827,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：standalone 屬性無法用於外部實體。
 .
+Language=Portuguese
+Manifest Parse Error : The standalone attribute cannot be used in external entities.
+.
+Language=Spanish
+Manifest Parse Error : The standalone attribute cannot be used in external entities.
+.
+
 
 MessageId=14072
 Severity=Success
@@ -54270,6 +68860,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：無效的版本號碼。
 .
+Language=Portuguese
+Manifest Parse Error : Invalid version number.
+.
+Language=Spanish
+Manifest Parse Error : Invalid version number.
+.
+
 
 MessageId=14073
 Severity=Success
@@ -54296,6 +68893,13 @@ Language=Chinese
 Language=Taiwanese
 資訊清單剖析錯誤：屬性與屬性值之間遺漏等號。
 .
+Language=Portuguese
+Manifest Parse Error : Missing equals sign between attribute and attribute value.
+.
+Language=Spanish
+Manifest Parse Error : Missing equals sign between attribute and attribute value.
+.
+
 
 MessageId=14074
 Severity=Success
@@ -54322,6 +68926,13 @@ Language=Chinese
 Language=Taiwanese
 組件保護錯誤：無法復原指定的組件。
 .
+Language=Portuguese
+Assembly Protection Error: Unable to recover the specified assembly.
+.
+Language=Spanish
+Assembly Protection Error: Unable to recover the specified assembly.
+.
+
 
 MessageId=14075
 Severity=Success
@@ -54348,6 +68959,13 @@ Language=Chinese
 Language=Taiwanese
 組件保護錯誤：組件的公開金鑰太短而不允許。
 .
+Language=Portuguese
+Assembly Protection Error: The public key for an assembly was too short to be allowed.
+.
+Language=Spanish
+Assembly Protection Error: The public key for an assembly was too short to be allowed.
+.
+
 
 MessageId=14076
 Severity=Success
@@ -54374,6 +68992,13 @@ Language=Chinese
 Language=Taiwanese
 組件保護錯誤：組件的類別目錄無效，或與組件的資訊清單不相符。
 .
+Language=Portuguese
+Assembly Protection Error: The catalog for an assembly is not valid, or does not match the assembly's manifest.
+.
+Language=Spanish
+Assembly Protection Error: The catalog for an assembly is not valid, or does not match the assembly's manifest.
+.
+
 
 MessageId=14077
 Severity=Success
@@ -54400,6 +69025,13 @@ Language=Chinese
 Language=Taiwanese
 無法將 HRESULT 轉譯成對應的 Win32 錯誤碼。
 .
+Language=Portuguese
+An HRESULT could not be translated to a corresponding Win32 error code.
+.
+Language=Spanish
+An HRESULT could not be translated to a corresponding Win32 error code.
+.
+
 
 MessageId=14078
 Severity=Success
@@ -54426,6 +69058,13 @@ Language=Chinese
 Language=Taiwanese
 組件保護錯誤：遺漏組件的類別目錄。
 .
+Language=Portuguese
+Assembly Protection Error: The catalog for an assembly is missing.
+.
+Language=Spanish
+Assembly Protection Error: The catalog for an assembly is missing.
+.
+
 
 MessageId=14079
 Severity=Success
@@ -54452,6 +69091,13 @@ Language=Chinese
 Language=Taiwanese
 提供的組件識別缺少此內容中必須存在的一或多個屬性。
 .
+Language=Portuguese
+The supplied assembly identity is missing one or more attributes which must be present in this context.
+.
+Language=Spanish
+The supplied assembly identity is missing one or more attributes which must be present in this context.
+.
+
 
 MessageId=14080
 Severity=Success
@@ -54478,6 +69124,13 @@ Language=Chinese
 Language=Taiwanese
 提供的組件識別有一或多個屬性名稱包含 XML 名稱中不允許的字元。
 .
+Language=Portuguese
+The supplied assembly identity has one or more attribute names that contain characters not permitted in XML names.
+.
+Language=Spanish
+The supplied assembly identity has one or more attribute names that contain characters not permitted in XML names.
+.
+
 
 MessageId=14081
 Severity=Success
@@ -54504,6 +69157,13 @@ Language=Chinese
 Language=Taiwanese
 找不到參考的組件。
 .
+Language=Portuguese
+The referenced assembly could not be found.
+.
+Language=Spanish
+The referenced assembly could not be found.
+.
+
 
 MessageId=14082
 Severity=Success
@@ -54530,6 +69190,13 @@ Language=Chinese
 Language=Taiwanese
 執行中執行緒的啟用內容啟用堆疊已損毀。
 .
+Language=Portuguese
+The activation context activation stack for the running thread of execution is corrupt.
+.
+Language=Spanish
+The activation context activation stack for the running thread of execution is corrupt.
+.
+
 
 MessageId=14083
 Severity=Success
@@ -54556,6 +69223,13 @@ Language=Chinese
 Language=Taiwanese
 此處理程序或執行緒的應用程式隔離中繼資料已損毀。
 .
+Language=Portuguese
+The application isolation metadata for this process or thread has become corrupt.
+.
+Language=Spanish
+The application isolation metadata for this process or thread has become corrupt.
+.
+
 
 MessageId=14084
 Severity=Success
@@ -54582,6 +69256,13 @@ Language=Chinese
 Language=Taiwanese
 正在停用的啟用內容並非最近啟用的啟用內容。
 .
+Language=Portuguese
+The activation context being deactivated is not the most recently activated one.
+.
+Language=Spanish
+The activation context being deactivated is not the most recently activated one.
+.
+
 
 MessageId=14085
 Severity=Success
@@ -54608,6 +69289,13 @@ Language=Chinese
 Language=Taiwanese
 正在停用的啟用內容對於目前的執行執行緒並非使用中。
 .
+Language=Portuguese
+The activation context being deactivated is not active for the current thread of execution.
+.
+Language=Spanish
+The activation context being deactivated is not active for the current thread of execution.
+.
+
 
 MessageId=14086
 Severity=Success
@@ -54634,6 +69322,13 @@ Language=Chinese
 Language=Taiwanese
 正在停用的啟用內容已經停用。
 .
+Language=Portuguese
+The activation context being deactivated has already been deactivated.
+.
+Language=Spanish
+The activation context being deactivated has already been deactivated.
+.
+
 
 MessageId=14087
 Severity=Success
@@ -54660,6 +69355,13 @@ Language=Chinese
 Language=Taiwanese
 隔離設施使用的元件已要求終止處理程序。
 .
+Language=Portuguese
+A component used by the isolation facility has requested to terminate the process.
+.
+Language=Spanish
+A component used by the isolation facility has requested to terminate the process.
+.
+
 
 MessageId=14088
 Severity=Success
@@ -54686,6 +69388,13 @@ Language=Chinese
 Language=Taiwanese
 核心模式元件正在釋放啟用內容的參考。
 .
+Language=Portuguese
+A kernel mode component is releasing a reference on an activation context.
+.
+Language=Spanish
+A kernel mode component is releasing a reference on an activation context.
+.
+
 
 MessageId=14089
 Severity=Success
@@ -54712,6 +69421,13 @@ Language=Chinese
 Language=Taiwanese
 無法產生系統預設組件的啟用內容。
 .
+Language=Portuguese
+The activation context of system default assembly could not be generated.
+.
+Language=Spanish
+The activation context of system default assembly could not be generated.
+.
+
 
 MessageId=14090
 Severity=Success
@@ -54738,6 +69454,13 @@ Language=Chinese
 Language=Taiwanese
 識別中屬性的值不在合法範圍內。
 .
+Language=Portuguese
+The value of an attribute in an identity is not within the legal range.
+.
+Language=Spanish
+The value of an attribute in an identity is not within the legal range.
+.
+
 
 MessageId=14091
 Severity=Success
@@ -54764,6 +69487,13 @@ Language=Chinese
 Language=Taiwanese
 識別中屬性的名稱不在合法範圍內。
 .
+Language=Portuguese
+The name of an attribute in an identity is not within the legal range.
+.
+Language=Spanish
+The name of an attribute in an identity is not within the legal range.
+.
+
 
 MessageId=14092
 Severity=Success
@@ -54790,6 +69520,13 @@ Language=Chinese
 Language=Taiwanese
 識別包含相同屬性的兩個定義。
 .
+Language=Portuguese
+An identity contains two definitions for the same attribute.
+.
+Language=Spanish
+An identity contains two definitions for the same attribute.
+.
+
 
 MessageId=14093
 Severity=Success
@@ -54816,6 +69553,13 @@ Language=Chinese
 Language=Taiwanese
 識別字串格式錯誤。這可能是因為結尾逗號、超過兩個未命名屬性、遺漏屬性名稱或遺漏屬性值所致。
 .
+Language=Portuguese
+The identity string is malformed. This may be due to a trailing comma, more than two unnamed attributes, missing attribute name or missing attribute value.
+.
+Language=Spanish
+The identity string is malformed. This may be due to a trailing comma, more than two unnamed attributes, missing attribute name or missing attribute value.
+.
+
 
 MessageId=15000
 Severity=Success
@@ -54842,6 +69586,13 @@ Language=Chinese
 Language=Taiwanese
 指定的通道路徑無效。
 .
+Language=Portuguese
+The specified channel path is invalid.
+.
+Language=Spanish
+The specified channel path is invalid.
+.
+
 
 MessageId=15001
 Severity=Success
@@ -54868,6 +69619,13 @@ Language=Chinese
 Language=Taiwanese
 指定的查詢無效。
 .
+Language=Portuguese
+The specified query is invalid.
+.
+Language=Spanish
+The specified query is invalid.
+.
+
 
 MessageId=15002
 Severity=Success
@@ -54894,6 +69652,13 @@ Language=Chinese
 Language=Taiwanese
 在資源中找不到發行者中繼資料。
 .
+Language=Portuguese
+The publisher metadata cannot be found in the resource.
+.
+Language=Spanish
+The publisher metadata cannot be found in the resource.
+.
+
 
 MessageId=15003
 Severity=Success
@@ -54920,6 +69685,13 @@ Language=Chinese
 Language=Taiwanese
 在資源中找不到事件定義的範本 (錯誤 = %1)。
 .
+Language=Portuguese
+The template for an event definition cannot be found in the resource (error = %1).
+.
+Language=Spanish
+The template for an event definition cannot be found in the resource (error = %1).
+.
+
 
 MessageId=15004
 Severity=Success
@@ -54946,6 +69718,13 @@ Language=Chinese
 Language=Taiwanese
 指定的發行者名稱無效。
 .
+Language=Portuguese
+The specified publisher name is invalid.
+.
+Language=Spanish
+The specified publisher name is invalid.
+.
+
 
 MessageId=15005
 Severity=Success
@@ -54972,6 +69751,13 @@ Language=Chinese
 Language=Taiwanese
 發行者引發的事件資料與發行者資訊清單中的事件範本定義不相容。
 .
+Language=Portuguese
+The event data raised by the publisher is not compatible with the event template definition in the publisher's manifest.
+.
+Language=Spanish
+The event data raised by the publisher is not compatible with the event template definition in the publisher's manifest.
+.
+
 
 MessageId=15007
 Severity=Success
@@ -54998,6 +69784,13 @@ Language=Chinese
 Language=Taiwanese
 找不到指定的通道。
 .
+Language=Portuguese
+The specified channel could not be found.
+.
+Language=Spanish
+The specified channel could not be found.
+.
+
 
 MessageId=15008
 Severity=Success
@@ -55024,6 +69817,13 @@ Language=Chinese
 Language=Taiwanese
 指定的 XML 文字格式不正確。請參閱擴充錯誤以取得詳細資訊。
 .
+Language=Portuguese
+The specified XML text was not well-formed. See Extended Error for more details.
+.
+Language=Spanish
+The specified XML text was not well-formed. See Extended Error for more details.
+.
+
 
 MessageId=15009
 Severity=Success
@@ -55050,6 +69850,13 @@ Language=Chinese
 Language=Taiwanese
 直接通道的事件會直接傳送到記錄檔，因此無法訂閱。
 .
+Language=Portuguese
+The events for a direct channel go directly to a log file and cannot be subscribed to.
+.
+Language=Spanish
+The events for a direct channel go directly to a log file and cannot be subscribed to.
+.
+
 
 MessageId=15010
 Severity=Success
@@ -55076,6 +69883,13 @@ Language=Chinese
 Language=Taiwanese
 設定錯誤。
 .
+Language=Portuguese
+Configuration error.
+.
+Language=Spanish
+Configuration error.
+.
+
 
 MessageId=15011
 Severity=Success
@@ -55102,6 +69916,13 @@ Language=Chinese
 Language=Taiwanese
 查詢結果已過時或無效，必須重新建立。這可能是因為建立查詢結果後記錄已清除或循環覆寫所致。
 .
+Language=Portuguese
+The query result is stale or invalid and must be recreated. This may be due to the log being cleared or rolling over after the query result was created.
+.
+Language=Spanish
+The query result is stale or invalid and must be recreated. This may be due to the log being cleared or rolling over after the query result was created.
+.
+
 
 MessageId=15012
 Severity=Success
@@ -55128,6 +69949,13 @@ Language=Chinese
 Language=Taiwanese
 查詢結果目前位於無效的位置。
 .
+Language=Portuguese
+The query result is currently at an invalid position.
+.
+Language=Spanish
+The query result is currently at an invalid position.
+.
+
 
 MessageId=15013
 Severity=Success
@@ -55154,6 +69982,13 @@ Language=Chinese
 Language=Taiwanese
 已登錄的 MSXML 不支援驗證。
 .
+Language=Portuguese
+Registered MSXML doesn't support validation.
+.
+Language=Spanish
+Registered MSXML doesn't support validation.
+.
+
 
 MessageId=15014
 Severity=Success
@@ -55180,6 +70015,13 @@ Language=Chinese
 Language=Taiwanese
 只有當運算式評估為節點集且不屬於另一個變更範圍作業的一部分時，運算式後面才可以接著變更範圍作業。
 .
+Language=Portuguese
+An expression can only be followed by a change-of-scope operation if the expression evaluates to a node set and is not already part of another change-of-scope operation.
+.
+Language=Spanish
+An expression can only be followed by a change-of-scope operation if the expression evaluates to a node set and is not already part of another change-of-scope operation.
+.
+
 
 MessageId=15015
 Severity=Success
@@ -55206,6 +70048,13 @@ Language=Chinese
 Language=Taiwanese
 無法從不代表元素集的詞彙執行步驟作業。
 .
+Language=Portuguese
+Cannot perform a step operation from a term that does not represent an element set.
+.
+Language=Spanish
+Cannot perform a step operation from a term that does not represent an element set.
+.
+
 
 MessageId=15016
 Severity=Success
@@ -55232,6 +70081,13 @@ Language=Chinese
 Language=Taiwanese
 二元運算子的左側引數必須是屬性、節點或變數。右側引數必須是常數。
 .
+Language=Portuguese
+Left-hand side arguments to binary operators must be either attributes, nodes or variables. Right-hand side arguments must be constants.
+.
+Language=Spanish
+Left-hand side arguments to binary operators must be either attributes, nodes or variables. Right-hand side arguments must be constants.
+.
+
 
 MessageId=15017
 Severity=Success
@@ -55258,6 +70114,13 @@ Language=Chinese
 Language=Taiwanese
 步驟作業必須包含節點測試，或在述詞的情況下，包含用來測試前面節點集中每個節點的代數運算式。
 .
+Language=Portuguese
+A step operation must involve a node test or, in the case of a predicate, an algebraic expression against which to test each node in the preceeding node set.
+.
+Language=Spanish
+A step operation must involve a node test or, in the case of a predicate, an algebraic expression against which to test each node in the preceeding node set.
+.
+
 
 MessageId=15018
 Severity=Success
@@ -55284,6 +70147,13 @@ Language=Chinese
 Language=Taiwanese
 目前不支援此資料類型。
 .
+Language=Portuguese
+This data type is currently unsupported.
+.
+Language=Spanish
+This data type is currently unsupported.
+.
+
 
 MessageId=15019
 Severity=Success
@@ -55310,6 +70180,13 @@ Language=Chinese
 Language=Taiwanese
 位置 %1!d! 發生語法錯誤
 .
+Language=Portuguese
+A syntax error occurred at position %1!d!
+.
+Language=Spanish
+A syntax error occurred at position %1!d!
+.
+
 
 MessageId=15020
 Severity=Success
@@ -55336,6 +70213,13 @@ Language=Chinese
 Language=Taiwanese
 此篩選器實作不支援這個運算子。
 .
+Language=Portuguese
+This operator is unsupported by this implementation of the filter.
+.
+Language=Spanish
+This operator is unsupported by this implementation of the filter.
+.
+
 
 MessageId=15021
 Severity=Success
@@ -55362,6 +70246,13 @@ Language=Chinese
 Language=Taiwanese
 遇到未預期的權杖。
 .
+Language=Portuguese
+An unexpected token was encountered.
+.
+Language=Spanish
+An unexpected token was encountered.
+.
+
 
 MessageId=15022
 Severity=Success
@@ -55388,6 +70279,13 @@ Language=Chinese
 Language=Taiwanese
 無法在已啟用的直接通道上執行所要求的作業。必須先停用此通道。
 .
+Language=Portuguese
+The requested operation cannot be performed over an enabled direct channel. The channel must first be disabled.
+.
+Language=Spanish
+The requested operation cannot be performed over an enabled direct channel. The channel must first be disabled.
+.
+
 
 MessageId=15023
 Severity=Success
@@ -55414,6 +70312,13 @@ Language=Chinese
 Language=Taiwanese
 通道屬性 %1 包含無效的值。該值的類型無效、超出其有效範圍、無法變更，或不支援這種類型的通道。
 .
+Language=Portuguese
+Channel property %1 contains an invalid value. The value has an invalid type, is outside of its valid range, cannot be changed, or is not supported by this type of channel.
+.
+Language=Spanish
+Channel property %1 contains an invalid value. The value has an invalid type, is outside of its valid range, cannot be changed, or is not supported by this type of channel.
+.
+
 
 MessageId=15024
 Severity=Success
@@ -55440,6 +70345,13 @@ Language=Chinese
 Language=Taiwanese
 發行者屬性 %1 包含無效的值。該值的類型無效、超出其有效範圍、無法變更，或不支援這種類型的發行者。
 .
+Language=Portuguese
+Publisher property %1 contains an invalid value. The value has an invalid type, is outside of its valid range, cannot be changed, or is not supported by this type of publisher.
+.
+Language=Spanish
+Publisher property %1 contains an invalid value. The value has an invalid type, is outside of its valid range, cannot be changed, or is not supported by this type of publisher.
+.
+
 
 MessageId=15025
 Severity=Success
@@ -55466,6 +70378,13 @@ Language=Chinese
 Language=Taiwanese
 通道啟用失敗。
 .
+Language=Portuguese
+The channel failed to activate.
+.
+Language=Spanish
+The channel failed to activate.
+.
+
 
 MessageId=15026
 Severity=Success
@@ -55492,6 +70411,13 @@ XPath 表达式超出了支持的复杂度。请简化表达式或将其拆分�
 Language=Taiwanese
 XPath 運算式超過支援的複雜度。請簡化運算式或將其拆分成多個運算式。
 .
+Language=Portuguese
+The XPath expression exceeded the supported complexity. Simplify the expression or split it into multiple expressions.
+.
+Language=Spanish
+The XPath expression exceeded the supported complexity. Simplify the expression or split it into multiple expressions.
+.
+
 
 MessageId=15027
 Severity=Success
@@ -55518,6 +70444,13 @@ Language=Chinese
 Language=Taiwanese
 訊息資源存在，但在訊息表中找不到該訊息。
 .
+Language=Portuguese
+The message resource is present but the message was not found in the message table.
+.
+Language=Spanish
+The message resource is present but the message was not found in the message table.
+.
+
 
 MessageId=15028
 Severity=Success
@@ -55544,6 +70477,13 @@ Language=Chinese
 Language=Taiwanese
 找不到所需訊息的訊息識別碼。
 .
+Language=Portuguese
+The message ID for the desired message could not be found.
+.
+Language=Spanish
+The message ID for the desired message could not be found.
+.
+
 
 MessageId=15029
 Severity=Success
@@ -55570,6 +70510,13 @@ Language=Chinese
 Language=Taiwanese
 找不到插入索引（%1）的替代字串。
 .
+Language=Portuguese
+The substitution string for insert index (%1) could not be found.
+.
+Language=Spanish
+The substitution string for insert index (%1) could not be found.
+.
+
 
 MessageId=15030
 Severity=Success
@@ -55596,6 +70543,13 @@ Language=Chinese
 Language=Taiwanese
 找不到參數參考（%1）的描述字串。
 .
+Language=Portuguese
+The description string for parameter reference (%1) could not be found.
+.
+Language=Spanish
+The description string for parameter reference (%1) could not be found.
+.
+
 
 MessageId=15031
 Severity=Success
@@ -55622,6 +70576,13 @@ Language=Chinese
 Language=Taiwanese
 已達到取代次數上限。
 .
+Language=Portuguese
+The maximum number of replacements has been reached.
+.
+Language=Spanish
+The maximum number of replacements has been reached.
+.
+
 
 MessageId=15032
 Severity=Success
@@ -55648,6 +70609,13 @@ Language=Chinese
 Language=Taiwanese
 找不到事件識別碼（%1）的事件定義。
 .
+Language=Portuguese
+The event definition could not be found for event ID (%1).
+.
+Language=Spanish
+The event definition could not be found for event ID (%1).
+.
+
 
 MessageId=15033
 Severity=Success
@@ -55674,6 +70642,13 @@ Language=Chinese
 Language=Taiwanese
 所需訊息的地區設定專屬資源不存在。
 .
+Language=Portuguese
+The locale specific resource for the desired message is not present.
+.
+Language=Spanish
+The locale specific resource for the desired message is not present.
+.
+
 
 MessageId=15034
 Severity=Success
@@ -55700,6 +70675,13 @@ Language=Chinese
 Language=Taiwanese
 該資源太舊，不受支援。
 .
+Language=Portuguese
+The resource is too old and is not supported.
+.
+Language=Spanish
+The resource is too old and is not supported.
+.
+
 
 MessageId=15035
 Severity=Success
@@ -55726,6 +70708,13 @@ Language=Chinese
 Language=Taiwanese
 該資源太新，不受支援。
 .
+Language=Portuguese
+The resource is too new and is not supported.
+.
+Language=Spanish
+The resource is too new and is not supported.
+.
+
 
 MessageId=15036
 Severity=Success
@@ -55752,6 +70741,13 @@ Language=Chinese
 Language=Taiwanese
 無法開啟查詢中索引為 %1!d! 的通道。
 .
+Language=Portuguese
+The channel at index %1!d! of the query can't be opened.
+.
+Language=Spanish
+The channel at index %1!d! of the query can't be opened.
+.
+
 
 MessageId=15037
 Severity=Success
@@ -55778,6 +70774,13 @@ Language=Chinese
 Language=Taiwanese
 發行者已停用，其資源無法使用。這通常會在發行者正在解除安裝或升級時發生。
 .
+Language=Portuguese
+The publisher has been disabled and its resource is not available. This usually occurs when the publisher is in the process of being uninstalled or upgraded.
+.
+Language=Spanish
+The publisher has been disabled and its resource is not available. This usually occurs when the publisher is in the process of being uninstalled or upgraded.
+.
+
 
 MessageId=15038
 Severity=Success
@@ -55804,6 +70807,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試建立超出其有效範圍的數值類型。
 .
+Language=Portuguese
+Attempted to create a numeric type that is outside of its valid range.
+.
+Language=Spanish
+Attempted to create a numeric type that is outside of its valid range.
+.
+
 
 MessageId=0x4001
 Severity=Warning
@@ -55830,6 +70840,13 @@ Language=Chinese
 Language=Taiwanese
 尚未實作
 .
+Language=Portuguese
+Not implemented
+.
+Language=Spanish
+Not implemented
+.
+
 
 MessageId=0x4004
 Severity=Warning
@@ -55856,6 +70873,13 @@ Language=Chinese
 Language=Taiwanese
 作業已中止
 .
+Language=Portuguese
+Operation aborted
+.
+Language=Spanish
+Operation aborted
+.
+
 
 MessageId=0x4005
 Severity=Warning
@@ -55882,6 +70906,13 @@ Language=Chinese
 Language=Taiwanese
 未指定的錯誤
 .
+Language=Portuguese
+Unspecified error
+.
+Language=Spanish
+Unspecified error
+.
+
 
 MessageId=0xFFFF
 Severity=Warning
@@ -55908,6 +70939,13 @@ Language=Chinese
 Language=Taiwanese
 嚴重失敗
 .
+Language=Portuguese
+Catastrophic failure
+.
+Language=Spanish
+Catastrophic failure
+.
+
 
 MessageId=0x000E
 Severity=Warning
@@ -55934,6 +70972,13 @@ Language=Chinese
 Language=Taiwanese
 記憶體不足
 .
+Language=Portuguese
+Não há memória suficiente para concluir esta operação.
+.
+Language=Spanish
+No hay memoria suficiente para completar esta operación.
+.
+
 
 MessageId=0x0057
 Severity=Warning
@@ -55960,6 +71005,13 @@ Language=Chinese
 Language=Taiwanese
 一或多個引數無效
 .
+Language=Portuguese
+O parâmetro está incorreto.
+.
+Language=Spanish
+El parámetro no es correcto.
+.
+
 
 MessageId=0x0006
 Severity=Warning
@@ -55986,6 +71038,13 @@ Language=Chinese
 Language=Taiwanese
 無效的控制代碼
 .
+Language=Portuguese
+O identificador é inválido.
+.
+Language=Spanish
+El identificador no es válido.
+.
+
 
 MessageId=0x0005
 Severity=Warning
@@ -56011,6 +71070,12 @@ Language=Chinese
 .
 Language=Taiwanese
 一般存取遭拒錯誤
+.
+Language=Portuguese
+Acesso negado.
+.
+Language=Spanish
+Acceso denegado.
 .
 
 
@@ -56039,6 +71104,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 OLEVERB 結構
 .
+Language=Portuguese
+A operação foi concluída com êxito.
+.
+Language=Spanish
+La operación se completó correctamente.
+.
+
 
 MessageId=0x0001
 Severity=Warning
@@ -56066,6 +71138,13 @@ Language=Chinese
 Language=Taiwanese
 無效的建議旗標
 .
+Language=Portuguese
+Função incorreta.
+.
+Language=Spanish
+Función incorrecta.
+.
+
 
 MessageId=0x0002
 Severity=Warning
@@ -56092,6 +71171,13 @@ Language=Chinese
 Language=Taiwanese
 由於遺失相關資料，無法繼續列舉
 .
+Language=Portuguese
+O sistema não encontrou o arquivo especificado.
+.
+Language=Spanish
+El sistema no encuentra el archivo especificado.
+.
+
 
 MessageId=0x0003
 Severity=Warning
@@ -56118,6 +71204,13 @@ Language=Chinese
 Language=Taiwanese
 此實作不接受建議
 .
+Language=Portuguese
+O sistema não encontrou o caminho especificado.
+.
+Language=Spanish
+El sistema no encuentra la ruta especificada.
+.
+
 
 MessageId=0x0004
 Severity=Warning
@@ -56145,6 +71238,13 @@ Language=Chinese
 Language=Taiwanese
 沒有此連線識別碼的連線
 .
+Language=Portuguese
+O sistema não pode abrir o arquivo.
+.
+Language=Spanish
+El sistema no puede abrir el archivo.
+.
+
 
 MessageId=0x0005
 Severity=Warning
@@ -56171,6 +71271,13 @@ Language=Chinese
 Language=Taiwanese
 需要執行物件才能執行此操作
 .
+Language=Portuguese
+Acesso negado.
+.
+Language=Spanish
+Acceso denegado.
+.
+
 
 MessageId=0x0006
 Severity=Warning
@@ -56197,6 +71304,13 @@ Language=Chinese
 Language=Taiwanese
 沒有可供操作的快取
 .
+Language=Portuguese
+O identificador é inválido.
+.
+Language=Spanish
+El identificador no es válido.
+.
+
 
 MessageId=0x0007
 Severity=Warning
@@ -56223,6 +71337,13 @@ Language=Chinese
 Language=Taiwanese
 未初始化的物件
 .
+Language=Portuguese
+Uninitialized object
+.
+Language=Spanish
+Uninitialized object
+.
+
 
 MessageId=0x0008
 Severity=Warning
@@ -56250,6 +71371,13 @@ Language=Chinese
 Language=Taiwanese
 連結物件的來源類別已變更
 .
+Language=Portuguese
+Não há memória suficiente para processar este comando.
+.
+Language=Spanish
+No hay memoria suficiente para procesar este comando.
+.
+
 
 MessageId=0x0009
 Severity=Warning
@@ -56276,6 +71404,13 @@ Language=Chinese
 Language=Taiwanese
 無法取得物件的 Moniker
 .
+Language=Portuguese
+Not able to get the moniker of the object
+.
+Language=Spanish
+Not able to get the moniker of the object
+.
+
 
 MessageId=0x000A
 Severity=Warning
@@ -56302,6 +71437,13 @@ Language=Chinese
 Language=Taiwanese
 無法繫結至來源
 .
+Language=Portuguese
+Not able to bind to the source
+.
+Language=Spanish
+Not able to bind to the source
+.
+
 
 MessageId=0x000B
 Severity=Warning
@@ -56328,6 +71470,13 @@ Language=Chinese
 Language=Taiwanese
 物件為靜態；不允許執行操作
 .
+Language=Portuguese
+Foi feita uma tentativa de carregar um programa com um formato incorreto.
+.
+Language=Spanish
+Se intentó cargar un programa con un formato incorrecto.
+.
+
 
 MessageId=0x000C
 Severity=Warning
@@ -56354,6 +71503,13 @@ Language=Chinese
 Language=Taiwanese
 使用者已從儲存對話方塊取消
 .
+Language=Portuguese
+User canceled out of save dialog
+.
+Language=Spanish
+User canceled out of save dialog
+.
+
 
 MessageId=0x000D
 Severity=Warning
@@ -56380,6 +71536,13 @@ Language=Chinese
 Language=Taiwanese
 無效的矩形
 .
+Language=Portuguese
+Os dados são inválidos.
+.
+Language=Spanish
+Los datos no son válidos.
+.
+
 
 MessageId=0x000E
 Severity=Warning
@@ -56406,6 +71569,13 @@ compobj.dll 版本太旧，无法满足已初始化的 ole2.dll 的要求
 Language=Taiwanese
 compobj.dll 版本太舊，無法搭配已初始化的 ole2.dll 使用
 .
+Language=Portuguese
+Não há memória suficiente para concluir esta operação.
+.
+Language=Spanish
+No hay memoria suficiente para completar esta operación.
+.
+
 
 MessageId=0x000F
 Severity=Warning
@@ -56432,6 +71602,13 @@ Language=Chinese
 Language=Taiwanese
 無效的視窗控制代碼
 .
+Language=Portuguese
+O sistema não encontrou a unidade especificada.
+.
+Language=Spanish
+El sistema no encuentra la unidad especificada.
+.
+
 
 MessageId=0x0010
 Severity=Warning
@@ -56458,6 +71635,13 @@ Language=Chinese
 Language=Taiwanese
 物件未處於任何就地作用中狀態
 .
+Language=Portuguese
+A pasta não pode ser removida.
+.
+Language=Spanish
+No se puede quitar la carpeta.
+.
+
 
 MessageId=0x0011
 Severity=Warning
@@ -56484,6 +71668,13 @@ Language=Chinese
 Language=Taiwanese
 無法轉換物件
 .
+Language=Portuguese
+O sistema não pode mover o arquivo para uma unidade de disco diferente.
+.
+Language=Spanish
+El sistema no puede mover el archivo a otra unidad de disco.
+.
+
 
 MessageId=0x0012
 Severity=Warning
@@ -56510,6 +71701,13 @@ Language=Chinese
 Language=Taiwanese
 由於尚未指定物件的儲存空間，因此無法執行操作
 .
+Language=Portuguese
+Não há mais arquivos.
+.
+Language=Spanish
+No hay más archivos.
+.
+
 
 MessageId=0x0064
 Severity=Warning
@@ -56536,6 +71734,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 FORMATETC 結構
 .
+Language=Portuguese
+Invalid FORMATETC structure
+.
+Language=Spanish
+Invalid FORMATETC structure
+.
+
 
 MessageId=0x0065
 Severity=Warning
@@ -56562,6 +71767,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 DVTARGETDEVICE 結構
 .
+Language=Portuguese
+Invalid DVTARGETDEVICE structure
+.
+Language=Spanish
+Invalid DVTARGETDEVICE structure
+.
+
 
 MessageId=0x0066
 Severity=Warning
@@ -56588,6 +71800,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 STDGMEDIUM 結構
 .
+Language=Portuguese
+Invalid STDGMEDIUM structure
+.
+Language=Spanish
+Invalid STDGMEDIUM structure
+.
+
 
 MessageId=0x0067
 Severity=Warning
@@ -56614,6 +71833,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 STATDATA 結構
 .
+Language=Portuguese
+Invalid STATDATA structure
+.
+Language=Spanish
+Invalid STATDATA structure
+.
+
 
 MessageId=0x0068
 Severity=Warning
@@ -56640,6 +71866,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 lindex
 .
+Language=Portuguese
+Invalid lindex
+.
+Language=Spanish
+Invalid lindex
+.
+
 
 MessageId=0x0069
 Severity=Warning
@@ -56666,6 +71899,13 @@ Language=Chinese
 Language=Taiwanese
 無效的 tymed
 .
+Language=Portuguese
+Invalid tymed
+.
+Language=Spanish
+Invalid tymed
+.
+
 
 MessageId=0x006A
 Severity=Warning
@@ -56692,6 +71932,13 @@ Language=Chinese
 Language=Taiwanese
 無效的剪貼簿格式
 .
+Language=Portuguese
+Invalid clipboard format
+.
+Language=Spanish
+Invalid clipboard format
+.
+
 
 MessageId=0x006B
 Severity=Warning
@@ -56718,6 +71965,13 @@ Language=Chinese
 Language=Taiwanese
 無效的外觀
 .
+Language=Portuguese
+Invalid aspect(s)
+.
+Language=Spanish
+Invalid aspect(s)
+.
+
 
 MessageId=0x006C
 Severity=Warning
@@ -56744,6 +71998,13 @@ DVTARGETDEVICE 结构的 tdSize 参数无效
 Language=Taiwanese
 DVTARGETDEVICE 結構的 tdSize 參數無效
 .
+Language=Portuguese
+O disco está em uso ou foi bloqueado por outro processo.
+.
+Language=Spanish
+El disco está en uso o bloqueado por otro proceso.
+.
+
 
 MessageId=0x006D
 Severity=Warning
@@ -56770,6 +72031,13 @@ Language=Chinese
 Language=Taiwanese
 物件不支援 IViewObject 介面
 .
+Language=Portuguese
+O pipe foi finalizado.
+.
+Language=Spanish
+La canalización ha terminado.
+.
+
 
 MessageId=0x0100
 Severity=Warning
@@ -56796,6 +72064,13 @@ Language=Chinese
 Language=Taiwanese
 嘗試撤銷尚未註冊的置放目標
 .
+Language=Portuguese
+Trying to revoke a drop target that has not been registered
+.
+Language=Spanish
+Trying to revoke a drop target that has not been registered
+.
+
 
 MessageId=0x0101
 Severity=Warning
@@ -56822,6 +72097,13 @@ Language=Chinese
 Language=Taiwanese
 此視窗已註冊為置放目標
 .
+Language=Portuguese
+This window has already been registered as a drop target
+.
+Language=Spanish
+This window has already been registered as a drop target
+.
+
 
 MessageId=0x0102
 Severity=Warning
@@ -56848,6 +72130,13 @@ Language=Chinese
 Language=Taiwanese
 無效的視窗控制代碼
 .
+Language=Portuguese
+O tempo limite da operação de espera foi atingido.
+.
+Language=Spanish
+Se agotó el tiempo de la operación de espera.
+.
+
 
 MessageId=0x0110
 Severity=Warning
@@ -56874,6 +72163,13 @@ Language=Chinese
 Language=Taiwanese
 類別不支援彙總（或類別物件是遠端的）
 .
+Language=Portuguese
+Class does not support aggregation (or class object is remote)
+.
+Language=Spanish
+Class does not support aggregation (or class object is remote)
+.
+
 
 MessageId=0x0111
 Severity=Warning
@@ -56900,6 +72196,13 @@ ClassFactory 无法提供请求的类
 Language=Taiwanese
 ClassFactory 無法提供要求的類別
 .
+Language=Portuguese
+ClassFactory cannot supply requested class
+.
+Language=Spanish
+ClassFactory cannot supply requested class
+.
+
 
 MessageId=0x0112
 Severity=Warning
@@ -56926,6 +72229,13 @@ Language=Chinese
 Language=Taiwanese
 類別尚未取得使用授權
 .
+Language=Portuguese
+Class is not licensed for use
+.
+Language=Spanish
+Class is not licensed for use
+.
+
 
 MessageId=0x0150
 Severity=Warning
@@ -56952,6 +72262,13 @@ Language=Chinese
 Language=Taiwanese
 無法從登錄讀取機碼
 .
+Language=Portuguese
+Could not read key from registry
+.
+Language=Spanish
+Could not read key from registry
+.
+
 
 MessageId=0x0151
 Severity=Warning
@@ -56978,6 +72295,13 @@ Language=Chinese
 Language=Taiwanese
 無法將機碼寫入登錄
 .
+Language=Portuguese
+Could not write key to registry
+.
+Language=Spanish
+Could not write key to registry
+.
+
 
 MessageId=0x0152
 Severity=Warning
@@ -57004,6 +72328,13 @@ Language=Chinese
 Language=Taiwanese
 在登錄中找不到機碼
 .
+Language=Portuguese
+Could not find the key in the registry
+.
+Language=Spanish
+Could not find the key in the registry
+.
+
 
 MessageId=0x0153
 Severity=Warning
@@ -57030,6 +72361,13 @@ Language=Chinese
 Language=Taiwanese
 登錄的值無效
 .
+Language=Portuguese
+Invalid value for registry
+.
+Language=Spanish
+Invalid value for registry
+.
+
 
 MessageId=0x0154
 Severity=Warning
@@ -57056,6 +72394,13 @@ Language=Chinese
 Language=Taiwanese
 未註冊類別
 .
+Language=Portuguese
+Class not registered
+.
+Language=Spanish
+Class not registered
+.
+
 
 MessageId=0x0155
 Severity=Warning
@@ -57082,6 +72427,13 @@ Language=Chinese
 Language=Taiwanese
 未註冊介面
 .
+Language=Portuguese
+Interface not registered
+.
+Language=Spanish
+Interface not registered
+.
+
 
 MessageId=0x0156
 Severity=Warning
@@ -57108,6 +72460,13 @@ Language=Chinese
 Language=Taiwanese
 執行緒模型項目無效
 .
+Language=Portuguese
+Threading model entry is not valid
+.
+Language=Spanish
+Threading model entry is not valid
+.
+
 
 MessageId=0x0157
 Severity=Warning
@@ -57136,6 +72495,13 @@ Language=Taiwanese
 .
 
 ; TODO: the other FACILITY_ITF messages, VIEW_E_DRAW and CAT_E_ to CO_E_, are missing
+Language=Portuguese
+A registration in a package violates package-specific policies
+.
+Language=Spanish
+A registration in a package violates package-specific policies
+.
+
 
 MessageId=0x0001
 Severity=Warning
@@ -57162,6 +72528,13 @@ Language=Chinese
 Language=Taiwanese
 未知的信任提供者。
 .
+Language=Portuguese
+Função incorreta.
+.
+Language=Spanish
+Función incorrecta.
+.
+
 
 MessageId=0x0002
 Severity=Warning
@@ -57188,6 +72561,13 @@ Language=Chinese
 Language=Taiwanese
 指定的信任提供者不支援指定的信任驗證動作。
 .
+Language=Portuguese
+O sistema não encontrou o arquivo especificado.
+.
+Language=Spanish
+El sistema no encuentra el archivo especificado.
+.
+
 
 MessageId=0x0003
 Severity=Warning
@@ -57214,6 +72594,13 @@ Language=Chinese
 Language=Taiwanese
 為主旨指定的格式不受指定的信任提供者支援或不為其所知。
 .
+Language=Portuguese
+O sistema não encontrou o caminho especificado.
+.
+Language=Spanish
+El sistema no encuentra la ruta especificada.
+.
+
 
 MessageId=0x0004
 Severity=Warning
@@ -57240,6 +72627,13 @@ Language=Chinese
 Language=Taiwanese
 該主旨未受信任以執行指定的動作。
 .
+Language=Portuguese
+O sistema não pode abrir o arquivo.
+.
+Language=Spanish
+El sistema no puede abrir el archivo.
+.
+
 
 MessageId=0x0005
 Severity=Warning
@@ -57266,6 +72660,13 @@ Language=Chinese
 Language=Taiwanese
 由於 ASN.1 編碼程序發生問題而導致的錯誤。
 .
+Language=Portuguese
+Acesso negado.
+.
+Language=Spanish
+Acceso denegado.
+.
+
 
 MessageId=0x0006
 Severity=Warning
@@ -57292,6 +72693,13 @@ Language=Chinese
 Language=Taiwanese
 由於 ASN.1 解碼程序發生問題而導致的錯誤。
 .
+Language=Portuguese
+O identificador é inválido.
+.
+Language=Spanish
+El identificador no es válido.
+.
+
 
 MessageId=0x0007
 Severity=Warning
@@ -57318,6 +72726,13 @@ Language=Chinese
 Language=Taiwanese
 在適合使用屬性的位置讀取/寫入延伸，反之亦然。
 .
+Language=Portuguese
+Reading / writing Extensions where Attributes are appropriate, and vice versa.
+.
+Language=Spanish
+Reading / writing Extensions where Attributes are appropriate, and vice versa.
+.
+
 
 MessageId=0x0008
 Severity=Warning
@@ -57344,6 +72759,13 @@ Language=Chinese
 Language=Taiwanese
 未指定的密碼編譯失敗。
 .
+Language=Portuguese
+Não há memória suficiente para processar este comando.
+.
+Language=Spanish
+No hay memoria suficiente para procesar este comando.
+.
+
 
 MessageId=0x0009
 Severity=Warning
@@ -57370,6 +72792,13 @@ Language=Chinese
 Language=Taiwanese
 無法判斷資料的大小。
 .
+Language=Portuguese
+The size of the data could not be determined.
+.
+Language=Spanish
+The size of the data could not be determined.
+.
+
 
 MessageId=0x000A
 Severity=Warning
@@ -57396,6 +72825,13 @@ Language=Chinese
 Language=Taiwanese
 無法判斷不定大小資料的大小。
 .
+Language=Portuguese
+The size of the indefinite-sized data could not be determined.
+.
+Language=Spanish
+The size of the indefinite-sized data could not be determined.
+.
+
 
 MessageId=0x000B
 Severity=Warning
@@ -57422,6 +72858,13 @@ Language=Chinese
 Language=Taiwanese
 此物件不會讀取與寫入自動調整大小的資料。
 .
+Language=Portuguese
+Foi feita uma tentativa de carregar um programa com um formato incorreto.
+.
+Language=Spanish
+Se intentó cargar un programa con un formato incorrecto.
+.
+
 
 MessageId=0x0100
 Severity=Warning
@@ -57448,6 +72891,13 @@ Language=Chinese
 Language=Taiwanese
 主旨中沒有簽章。
 .
+Language=Portuguese
+No signature was present in the subject.
+.
+Language=Spanish
+No signature was present in the subject.
+.
+
 
 MessageId=0x0101
 Severity=Warning
@@ -57474,6 +72924,13 @@ Language=Chinese
 Language=Taiwanese
 與目前的系統時鐘或已簽署檔案中的時間戳記驗證時，所需的憑證不在其有效期間內。
 .
+Language=Portuguese
+A required certificate is not within its validity period when verifying against the current system clock or the timestamp in the signed file.
+.
+Language=Spanish
+A required certificate is not within its validity period when verifying against the current system clock or the timestamp in the signed file.
+.
+
 
 MessageId=0x0102
 Severity=Warning
@@ -57500,6 +72957,13 @@ Language=Chinese
 Language=Taiwanese
 憑證鏈結的有效期間未正確巢狀。
 .
+Language=Portuguese
+O tempo limite da operação de espera foi atingido.
+.
+Language=Spanish
+Se agotó el tiempo de la operación de espera.
+.
+
 
 MessageId=0x0103
 Severity=Warning
@@ -57526,6 +72990,13 @@ Language=Chinese
 Language=Taiwanese
 只能當成終端實體使用的憑證正在被當成 CA 使用，反之亦然。
 .
+Language=Portuguese
+Não há mais dados disponíveis.
+.
+Language=Spanish
+No hay más datos disponibles.
+.
+
 
 MessageId=0x0104
 Severity=Warning
@@ -57552,6 +73023,13 @@ Language=Chinese
 Language=Taiwanese
 違反憑證鏈結中的路徑長度限制。
 .
+Language=Portuguese
+A path length constraint in the certification chain has been violated.
+.
+Language=Spanish
+A path length constraint in the certification chain has been violated.
+.
+
 
 MessageId=0x0105
 Severity=Warning
@@ -57578,6 +73056,13 @@ Language=Chinese
 Language=Taiwanese
 憑證包含一個標示為「關鍵」的未知擴充功能。
 .
+Language=Portuguese
+A certificate contains an unknown extension that is marked 'critical'.
+.
+Language=Spanish
+A certificate contains an unknown extension that is marked 'critical'.
+.
+
 
 MessageId=0x0106
 Severity=Warning
@@ -57604,6 +73089,13 @@ Language=Chinese
 Language=Taiwanese
 憑證正用於其 CA 指定用途以外的用途。
 .
+Language=Portuguese
+A certificate being used for a purpose other than the ones specified by its CA.
+.
+Language=Spanish
+A certificate being used for a purpose other than the ones specified by its CA.
+.
+
 
 MessageId=0x0107
 Severity=Warning
@@ -57630,6 +73122,13 @@ Language=Chinese
 Language=Taiwanese
 指定憑證的父系憑證事實上並未簽發該子系憑證。
 .
+Language=Portuguese
+A parent of a given certificate in fact did not issue that child certificate.
+.
+Language=Spanish
+A parent of a given certificate in fact did not issue that child certificate.
+.
+
 
 MessageId=0x0108
 Severity=Warning
@@ -57656,6 +73155,13 @@ Language=Chinese
 Language=Taiwanese
 憑證遺漏重要欄位或重要欄位的值為空白，例如主體或簽發者名稱。
 .
+Language=Portuguese
+A certificate is missing or has an empty value for an important field, such as a subject or issuer name.
+.
+Language=Spanish
+A certificate is missing or has an empty value for an important field, such as a subject or issuer name.
+.
+
 
 MessageId=0x0109
 Severity=Warning
@@ -57682,6 +73188,13 @@ Language=Chinese
 Language=Taiwanese
 已處理憑證鏈結，但終止於不被信任提供者信任的根憑證。
 .
+Language=Portuguese
+A certificate chain processed, but terminated in a root certificate which is not trusted by the trust provider.
+.
+Language=Spanish
+A certificate chain processed, but terminated in a root certificate which is not trusted by the trust provider.
+.
+
 
 MessageId=0x010A
 Severity=Warning
@@ -57708,6 +73221,13 @@ Language=Chinese
 Language=Taiwanese
 無法建立通往受信任根授權單位的憑證鏈結。
 .
+Language=Portuguese
+A certificate chain could not be built to a trusted root authority.
+.
+Language=Spanish
+A certificate chain could not be built to a trusted root authority.
+.
+
 
 MessageId=0x010B
 Severity=Warning
@@ -57734,6 +73254,13 @@ Language=Chinese
 Language=Taiwanese
 一般性信任失敗。
 .
+Language=Portuguese
+O nome da pasta é inválido.
+.
+Language=Spanish
+El nombre de la carpeta no es válido.
+.
+
 
 MessageId=0x010C
 Severity=Warning
@@ -57760,6 +73287,13 @@ Language=Chinese
 Language=Taiwanese
 憑證已由其簽發者明確撤銷。
 .
+Language=Portuguese
+A certificate was explicitly revoked by its issuer.
+.
+Language=Spanish
+A certificate was explicitly revoked by its issuer.
+.
+
 
 MessageId=0x010D
 Severity=Warning
@@ -57786,6 +73320,13 @@ Language=Chinese
 Language=Taiwanese
 憑證路徑終止於測試根憑證，在目前的原則設定下不受信任。
 .
+Language=Portuguese
+The certification path terminates with the test root which is not trusted with the current policy settings.
+.
+Language=Spanish
+The certification path terminates with the test root which is not trusted with the current policy settings.
+.
+
 
 MessageId=0x010E
 Severity=Warning
@@ -57812,6 +73353,13 @@ Language=Chinese
 Language=Taiwanese
 無法繼續撤銷程序 - 無法檢查憑證。
 .
+Language=Portuguese
+The revocation process could not continue - the certificate(s) could not be checked.
+.
+Language=Spanish
+The revocation process could not continue - the certificate(s) could not be checked.
+.
+
 
 MessageId=0x010F
 Severity=Warning
@@ -57838,6 +73386,13 @@ Language=Chinese
 Language=Taiwanese
 憑證的 CN 名稱與傳遞的值不符。
 .
+Language=Portuguese
+The certificate's CN name does not match the passed value.
+.
+Language=Spanish
+The certificate's CN name does not match the passed value.
+.
+
 
 MessageId=0x0110
 Severity=Warning
@@ -57864,6 +73419,13 @@ Language=Chinese
 Language=Taiwanese
 此憑證對要求的用法無效。
 .
+Language=Portuguese
+The certificate is not valid for the requested usage.
+.
+Language=Spanish
+The certificate is not valid for the requested usage.
+.
+
 
 MessageId=0x0111
 Severity=Warning
@@ -57890,6 +73452,13 @@ Language=Chinese
 Language=Taiwanese
 使用者已明確將此憑證標示為不受信任。
 .
+Language=Portuguese
+The certificate was explicitly marked as untrusted by the user.
+.
+Language=Spanish
+The certificate was explicitly marked as untrusted by the user.
+.
+
 
 MessageId=0x0112
 Severity=Warning
@@ -57916,6 +73485,13 @@ Language=Chinese
 Language=Taiwanese
 已正確處理憑證鏈結，但原則提供者不信任其中一個 CA 憑證。
 .
+Language=Portuguese
+A certification chain processed correctly, but one of the CA certificates is not trusted by the policy provider.
+.
+Language=Spanish
+A certification chain processed correctly, but one of the CA certificates is not trusted by the policy provider.
+.
+
 
 MessageId=0x0113
 Severity=Warning
@@ -57942,6 +73518,13 @@ Language=Chinese
 Language=Taiwanese
 憑證的原則無效。
 .
+Language=Portuguese
+The certificate has invalid policy.
+.
+Language=Spanish
+The certificate has invalid policy.
+.
+
 
 MessageId=0x0114
 Severity=Warning
@@ -57968,3 +73551,10 @@ Language=Chinese
 Language=Taiwanese
 憑證具有無效的名稱。該名稱未包含在允許清單中，或是已明確排除。
 .
+Language=Portuguese
+The certificate has an invalid name. The name is not included in the permitted list or is explicitly excluded.
+.
+Language=Spanish
+The certificate has an invalid name. The name is not included in the permitted list or is explicitly excluded.
+.
+

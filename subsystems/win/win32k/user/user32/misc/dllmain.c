@@ -152,6 +152,21 @@ UserSetLightColorScheme(BOOL Light)
     return TRUE;
 }
 
+/* A program that keeps the light colours may open a system dialog over its own dark window */
+BOOL
+WINAPI
+UserUseSystemColorScheme(BOOL Use)
+{
+    BOOLEAN Light = DwmSettingsReadColorScheme() == DWM_COLOR_SCHEME_LIGHT;
+    BOOLEAN Default = Use ? Light : (gfOutsideSystemDirectory || Light);
+
+    if (gfServerProcess || Default == gfDefaultSysColors)
+        return FALSE;
+    NtUserCallOneParam(Default, ONEPARAM_ROUTINE_ROS_USEDEFAULTSYSCOLORS);
+    gfDefaultSysColors = Default;
+    return TRUE;
+}
+
 static VOID
 InitDefaultSysColors(VOID)
 {

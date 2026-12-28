@@ -36,6 +36,7 @@
 WINE_DEFAULT_DEBUG_CHANNEL(commdlg);
 
 #include "cdlg.h"
+#include <libernt/undocuser.h>
 
 
 HINSTANCE COMDLG32_hInstance = 0;
@@ -93,6 +94,40 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD Reason, LPVOID Reserved)
 	return TRUE;
 }
 #undef GPA
+
+static BOOL window_is_dark(HWND hwnd)
+{
+    static const int steps = 8;
+    int i, light = 0, dark = 0;
+    COLORREF color;
+    RECT rect;
+    HDC hdc;
+
+    if (GetPropW(hwnd, L"LiberNT.Dwm.ImmersiveDarkMode")) return TRUE;
+    if (!GetClientRect(hwnd, &rect) || rect.right < 32 || rect.bottom < 32 || !(hdc = GetDC(hwnd))) return FALSE;
+
+    /* The edges show the program itself; the middle is often a white page */
+    for (i = 1; i < 2 * steps; i++)
+    {
+        color = GetPixel(hdc, i & 1 ? 4 : rect.right - 5, rect.bottom * i / (2 * steps));
+        if (color == CLR_INVALID) continue;
+        if (GetRValue(color) * 299 + GetGValue(color) * 587 + GetBValue(color) * 114 < 96 * 1000) dark++;
+        else light++;
+    }
+    ReleaseDC(hwnd, hdc);
+    return dark > light;
+}
+
+BOOL COMDLG32_UseOwnerColors(HWND owner)
+{
+    if (owner) owner = GetAncestor(owner, GA_ROOT);
+    return owner && window_is_dark(owner) && UserUseSystemColorScheme(TRUE);
+}
+
+void COMDLG32_RestoreColors(BOOL changed)
+{
+    if (changed) UserUseSystemColorScheme(FALSE);
+}
 
 /***********************************************************************
  *	COMDLG32_SetCommDlgExtendedError	(internal)

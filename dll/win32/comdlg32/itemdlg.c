@@ -2766,6 +2766,7 @@ static HRESULT create_dialog(FileDialogImpl *This, HWND parent)
 {
     ULONG_PTR ctx_cookie = 0;
     INT_PTR res;
+    BOOL colors;
 
     if (This->dlg_hwnd)
         return E_UNEXPECTED;
@@ -2776,10 +2777,12 @@ static HRESULT create_dialog(FileDialogImpl *This, HWND parent)
     if (COMDLG32_hActCtx != INVALID_HANDLE_VALUE)
         ActivateActCtx(COMDLG32_hActCtx, &ctx_cookie);
 
+    colors = COMDLG32_UseOwnerColors(parent);
     SetLastError(0);
     res = DialogBoxParamW(COMDLG32_hInstance,
                           MAKEINTRESOURCEW(NEWFILEOPENV3ORD),
                           parent, itemdlg_dlgproc, (LPARAM)This);
+    COMDLG32_RestoreColors(colors);
     This->dlg_hwnd = NULL;
 
     if (COMDLG32_hActCtx != INVALID_HANDLE_VALUE)
