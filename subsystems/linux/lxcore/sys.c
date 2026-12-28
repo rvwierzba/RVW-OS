@@ -1833,7 +1833,7 @@ LxLimits(
             ExReleaseFastMutex(&Process->Lock);
             return -LX_EINVAL;
         }
-        if ((Resource == LX_RLIMIT_NOFILE) && (New->Max > 1048576) && (New->Max != LX_RLIM_INFINITY))
+        if ((Resource == LX_RLIMIT_NOFILE) && (New->Max > 1048576))
         {
             ExReleaseFastMutex(&Process->Lock);
             return -LX_EPERM;

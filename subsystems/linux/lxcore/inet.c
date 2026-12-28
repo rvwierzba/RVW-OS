@@ -715,6 +715,7 @@ LxInetQueryEvents(
 {
     AFD_POLL_INFO Info;
     ULONG_PTR Information;
+    NTSTATUS Status;
 
     *ReadStatus = STATUS_SUCCESS;
     RtlZeroMemory(&Info, sizeof(Info));
@@ -722,7 +723,9 @@ LxInetQueryEvents(
     Info.HandleCount = 1;
     Info.Handles[0].Handle = (SOCKET)Socket->Handle;
     Info.Handles[0].Events = LX_INET_EVENTS;
-    if (!NT_SUCCESS(LxAfdIoctl(Socket, IOCTL_AFD_SELECT, &Info, sizeof(Info), &Info, sizeof(Info), &Information)))
+    Status = LxAfdIoctl(Socket, IOCTL_AFD_SELECT, &Info, sizeof(Info), &Info, sizeof(Info), &Information);
+    /* A request that timed out leaves the events that were asked for in place */
+    if (!NT_SUCCESS(Status) || (Status == STATUS_TIMEOUT))
         return 0;
     if (Info.Handles[0].Events & AFD_EVENT_RECEIVE)
         *ReadStatus = Info.Handles[0].Status;
@@ -839,7 +842,8 @@ LxInetSelectComplete(
 {
     PLX_INET_SELECT Select = Context;
     PLX_INET_SOCKET Socket = Select->Socket;
-    ULONG Events = NT_SUCCESS(Irp->IoStatus.Status) ? (Select->Info.Handles[0].Events & Select->Mask) : 0;
+    BOOLEAN Signalled = NT_SUCCESS(Irp->IoStatus.Status) && (Irp->IoStatus.Status != STATUS_TIMEOUT);
+    ULONG Events = Signalled ? (Select->Info.Handles[0].Events & Select->Mask) : 0;
 
     UNREFERENCED_PARAMETER(DeviceObject);
     LxInetFreeIrp(Irp);
