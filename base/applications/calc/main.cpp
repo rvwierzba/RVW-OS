@@ -125,7 +125,7 @@ static const SubtleRow *const ModeRows[3][3] =
     {&BitwiseRow, &MemoryRow, NULL}
 };
 
-static const SIZE ViewSize = {320, 500};
+static const SIZE ViewSize = {320, 508};
 
 static HINSTANCE Instance;
 static HistoryEntry History[MAX_HISTORY];
@@ -263,7 +263,7 @@ public:
     }
 
 protected:
-    int CaptionHeight() const override { return m_Theme.Scale(32); }
+    int CaptionHeight() const override { return m_Theme.Scale(40); }
 
     void OnCreate() override
     {
