@@ -25,6 +25,7 @@
 #define AGENT_MUTEX             L"Local\\LiberNTUpdateAgent"
 #define AGENT_CLASS             L"LiberNTUpdateAgent"
 #define AGENT_FIRST_DELAY       (10 * 60)
+#define AGENT_NEW_BUILD_DELAY   60
 #define AGENT_INTERVAL          (12 * 60 * 60)
 #define AGENT_TIMER             1
 #define AGENT_ICON              1
@@ -2096,6 +2097,30 @@ RunHidden(
     return TRUE;
 }
 
+/* An update of the system can bring new programs, and those do not wait for the next day.
+ * On a new system the first check has not run yet: there, Setup is still installing the programs */
+static BOOL
+IsNewBuild(VOID)
+{
+    return ReadSettingTime(L"LastAppCheck") != 0 && ReadSetting(L"AppsBuild", 0) != LocalBuild;
+}
+
+/* What the disk of Google Drive of version 1.0.2 needed */
+static VOID
+RemoveOldDrive(VOID)
+{
+    WCHAR CommandLine[MAX_PATH + 32], Directory[MAX_PATH], Folder[MAX_PATH];
+    DWORD ExitCode;
+
+    if (GetSystemWindowsDirectoryW(Folder, ARRAYSIZE(Folder)) &&
+        SUCCEEDED(StringCchCatW(Folder, ARRAYSIZE(Folder), L"\\CloudDrive")) &&
+        GetFileAttributesW(Folder) != INVALID_FILE_ATTRIBUTES && GetSystemDirectoryW(Directory, ARRAYSIZE(Directory)) &&
+        SUCCEEDED(StringCchPrintfW(CommandLine, ARRAYSIZE(CommandLine), L"\"%s\\rvwaccount.exe\" /drive", Directory)))
+    {
+        RunHidden(CommandLine, Directory, &ExitCode);
+    }
+}
+
 /* Brings the installed programs up to date through the package manager, once a day and out of sight */
 static DWORD
 WINAPI
@@ -2112,6 +2137,8 @@ AppsThread(
 
     if (InterlockedExchange(&Running, 1))
         return 0;
+
+    RemoveOldDrive();
 
     /* What Setup could not install without a connection comes first */
     if (GetSystemDirectoryW(Directory, ARRAYSIZE(Directory)) &&
@@ -2133,6 +2160,7 @@ AppsThread(
         {
             Now = CurrentTime();
             WriteSetting(L"LastAppCheck", REG_QWORD, &Now, sizeof(Now));
+            WriteSetting(L"AppsBuild", REG_DWORD, &LocalBuild, sizeof(LocalBuild));
         }
         DPRINT1("Program update ended with 0x%lx\n", ExitCode);
         UpdateBrowserPreferences();
@@ -2165,7 +2193,7 @@ AgentWindowProc(
             KillTimer(hwnd, AGENT_TIMER);
             SetTimer(hwnd, AGENT_TIMER, AGENT_INTERVAL * 1000, NULL);
             if (ReadSetting(L"Apps", 1) != 0 &&
-                CurrentTime() - ReadSettingTime(L"LastAppCheck") >= APPS_INTERVAL * 10000000ULL)
+                (IsNewBuild() || CurrentTime() - ReadSettingTime(L"LastAppCheck") >= APPS_INTERVAL * 10000000ULL))
             {
                 hThread = CreateThread(NULL, 0, AppsThread, NULL, 0, NULL);
                 if (hThread)
@@ -2262,7 +2290,8 @@ RunAgent(VOID)
     hwnd = CreateWindowExW(0, AGENT_CLASS, L"", 0, 0, 0, 0, 0, NULL, NULL, SetupData.hInstance, NULL);
     if (!hwnd)
         return GetLastError();
-    SetTimer(hwnd, AGENT_TIMER, ReadSetting(L"FirstCheckDelay", AGENT_FIRST_DELAY) * 1000, NULL);
+    SetTimer(hwnd, AGENT_TIMER,
+             ReadSetting(L"FirstCheckDelay", IsNewBuild() ? AGENT_NEW_BUILD_DELAY : AGENT_FIRST_DELAY) * 1000, NULL);
 
     while (GetMessageW(&msg, NULL, 0, 0))
     {

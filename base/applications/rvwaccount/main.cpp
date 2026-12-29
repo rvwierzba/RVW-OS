@@ -293,10 +293,12 @@ IsInstalled(PCWSTR Relative)
 INT WINAPI
 wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PWSTR CommandLine, _In_ INT)
 {
-    /* What 1.0.1 left in the programs that start with the session */
-    ForgetOldDrive();
+    /* The update agent asks for this, and so does what older versions left in the programs that start with the session */
     if (wcsstr(CommandLine, L"/drive"))
+    {
+        ForgetOldDrive();
         return 0;
+    }
 
     INITCOMMONCONTROLSEX Controls = { sizeof(Controls), ICC_STANDARD_CLASSES | ICC_PROGRESS_CLASS };
 
