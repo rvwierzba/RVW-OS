@@ -16,7 +16,11 @@
 #include <shlguid.h>
 #include <thumbcache.h>
 
+#include <propsys.h>
+#include <shlwapi.h>
 #include <initguid.h>
+
+DEFINE_GUID(CLSID_PhotoThumbnailProvider, 0xc7657c4a, 0x9f68, 0x40fa, 0xa4, 0xdf, 0x96, 0xbc, 0x08, 0xeb, 0x35, 0x51);
 
 DEFINE_GUID(CLSID_LocalThumbnailCache, 0x50ef4544, 0xac9f, 0x4a8e, 0xb2, 0x1b, 0x8a, 0x26, 0x18, 0x0d, 0xb1, 0x3f);
 DEFINE_GUID(CLSID_SharedBitmap, 0x4db26476, 0x6787, 0x4046, 0xb8, 0x36, 0xe8, 0x41, 0x2a, 0x9e, 0x8a, 0x27);
@@ -531,6 +535,46 @@ ThumbnailCache_Release(IThumbnailCache *iface)
     return Ref;
 }
 
+/* A program can take over the pictures of a type and then only know its own files, as Google Drive does with .png
+ * and .bmp. The pictures that it refuses still have the provider of the system */
+static HRESULT
+PictureThumbnail(IShellItem *pShellItem, UINT Size, HBITMAP *Bitmap, WTS_ALPHATYPE *Alpha)
+{
+    IInitializeWithStream *Initialize = NULL;
+    IThumbnailProvider *Provider = NULL;
+    IStream *Stream = NULL;
+    PERCEIVED Type = PERCEIVED_TYPE_UNSPECIFIED;
+    PERCEIVEDFLAG Flags;
+    PWSTR Path;
+    HRESULT hr;
+
+    hr = IShellItem_GetDisplayName(pShellItem, SIGDN_FILESYSPATH, &Path);
+    if (FAILED(hr))
+        return hr;
+    hr = AssocGetPerceivedType(PathFindExtensionW(Path), &Type, &Flags, NULL);
+    if (SUCCEEDED(hr) && Type != PERCEIVED_TYPE_IMAGE)
+        hr = WTS_E_FAILEDEXTRACTION;
+    if (SUCCEEDED(hr))
+        hr = SHCreateStreamOnFileEx(Path, STGM_READ | STGM_SHARE_DENY_NONE, 0, FALSE, NULL, &Stream);
+    CoTaskMemFree(Path);
+    if (SUCCEEDED(hr))
+        hr = CoCreateInstance(&CLSID_PhotoThumbnailProvider, NULL, CLSCTX_INPROC_SERVER, &IID_IThumbnailProvider,
+                              (void **)&Provider);
+    if (SUCCEEDED(hr))
+        hr = IThumbnailProvider_QueryInterface(Provider, &IID_IInitializeWithStream, (void **)&Initialize);
+    if (SUCCEEDED(hr))
+        hr = IInitializeWithStream_Initialize(Initialize, Stream, STGM_READ);
+    if (SUCCEEDED(hr))
+        hr = IThumbnailProvider_GetThumbnail(Provider, Size, Bitmap, Alpha);
+    if (Initialize)
+        IInitializeWithStream_Release(Initialize);
+    if (Provider)
+        IThumbnailProvider_Release(Provider);
+    if (Stream)
+        IStream_Release(Stream);
+    return hr;
+}
+
 static HRESULT WINAPI
 ThumbnailCache_GetThumbnail(IThumbnailCache *iface, IShellItem *pShellItem, UINT cxyRequestedThumbSize,
                             WTS_FLAGS flags, ISharedBitmap **ppvThumb, WTS_CACHEFLAGS *pOutFlags,
@@ -574,6 +618,8 @@ ThumbnailCache_GetThumbnail(IThumbnailCache *iface, IShellItem *pShellItem, UINT
         hr = IThumbnailProvider_GetThumbnail(Provider, cxyRequestedThumbSize, &Bitmap, &Alpha);
         IThumbnailProvider_Release(Provider);
     }
+    if (FAILED(hr) || !Bitmap)
+        hr = PictureThumbnail(pShellItem, cxyRequestedThumbSize, &Bitmap, &Alpha);
     if (FAILED(hr) || !Bitmap)
     {
         if (Bitmap)
