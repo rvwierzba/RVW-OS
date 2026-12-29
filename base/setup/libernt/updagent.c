@@ -2270,6 +2270,32 @@ UpdateWallpaperName(VOID)
     SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, Path, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
 }
 
+/* Up to version 1.0.4 the installers left their shortcuts on the desktop. They go away once; the ones that the user
+ * puts there later stay */
+static VOID
+ClearDesktopOnce(VOID)
+{
+    static DESKTOP_LINKS None;
+    DWORD Done, Size = sizeof(Done);
+    HKEY hKey;
+
+    if (RegGetValueW(HKEY_CURRENT_USER, UPDATE_KEY, L"DesktopCleared", RRF_RT_REG_DWORD, NULL, &Done, &Size) == ERROR_SUCCESS ||
+        RegCreateKeyExW(HKEY_CURRENT_USER, UPDATE_KEY, 0, NULL, 0, KEY_SET_VALUE, NULL, &hKey, NULL) != ERROR_SUCCESS)
+    {
+        return;
+    }
+    Done = 1;
+    if (RegSetValueExW(hKey, L"DesktopCleared", 0, REG_DWORD, (const BYTE*)&Done, sizeof(Done)) == ERROR_SUCCESS)
+    {
+        None.Complete = TRUE;
+        None.Folder = CSIDL_COMMON_DESKTOPDIRECTORY;
+        RemoveNewDesktopLinks(&None, TRUE);
+        None.Folder = CSIDL_DESKTOPDIRECTORY;
+        RemoveNewDesktopLinks(&None, TRUE);
+    }
+    RegCloseKey(hKey);
+}
+
 static INT
 RunAgent(VOID)
 {
@@ -2286,6 +2312,7 @@ RunAgent(VOID)
         return 0;
 
     UpdateWallpaperName();
+    ClearDesktopOnce();
     UpdateBrowserPreferences();
 
     ZeroMemory(&Class, sizeof(Class));
