@@ -1,0 +1,17 @@
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Calculadora"
+    IDS_DIVIDE_BY_ZERO "Não é possível dividir por zero"
+    IDS_INVALID_INPUT "Entrada inválida"
+    IDS_OVERFLOW "Número grande demais"
+    IDS_UNDEFINED "Resultado indefinido"
+    IDS_STANDARD "Padrão"
+    IDS_SCIENTIFIC "Científica"
+    IDS_PROGRAMMER "Programador"
+    IDS_ABOUT "Sobre"
+    IDS_COPY "Copiar"
+    IDS_PASTE "Colar"
+    IDS_NO_HISTORY "Ainda não há histórico"
+END

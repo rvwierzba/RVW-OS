@@ -1,0 +1,76 @@
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+IDD_MAIN DIALOGEX 0, 0, 400, 253
+STYLE DS_SHELLFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN
+CAPTION "Otimizar unidades"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Otimize as unidades para o computador funcionar melhor, ou analise-as para saber se precisam disso. Só aparecem as unidades deste computador ou conectadas a ele.\n", IDC_INTRO, 7, 7, 359, 25
+    LTEXT "Estado", IDC_STATIC, 7, 35, 55, 8
+    CONTROL "", IDC_LINE_STATUS, "Static", SS_ETCHEDHORZ, 58, 40, 336, 1
+    CONTROL "", IDC_DRIVES, "SysListView32", LVS_REPORT | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 7, 50, 387, 81
+    AUTOCHECKBOX " &Exibição avançada", IDC_ADVANCED, 7, 136, 79, 10
+    PUSHBUTTON "&Analisar", IDC_ANALYZE, 245, 136, 70, 14
+    PUSHBUTTON "&Otimizar", IDC_OPTIMIZE, 323, 136, 70, 14
+    LTEXT "Otimização agendada", IDC_STATIC, 7, 162, 85, 8
+    CONTROL "", IDC_LINE_SCHEDULE, "Static", SS_ETCHEDHORZ, 92, 166, 302, 1
+    LTEXT "", IDC_SCHEDULE_STATE, 19, 177, 232, 8
+    LTEXT "", IDC_SCHEDULE_TEXT, 19, 188, 285, 8
+    LTEXT "", IDC_FREQUENCY_TEXT, 19, 200, 232, 8
+    PUSHBUTTON "", IDC_CHANGE, 308, 174, 85, 14
+    CONTROL "", IDC_LINE_BOTTOM, "Static", SS_ETCHEDHORZ, 0, 228, 400, 1
+    DEFPUSHBUTTON "&Fechar", IDC_CLOSE, 342, 234, 50, 14
+END
+
+IDD_SCHEDULE DIALOGEX 0, 0, 230, 92
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Agenda de otimização"
+FONT 9, "Segoe UI"
+BEGIN
+    AUTOCHECKBOX "&Executar na agenda (recomendado)", IDC_SCHEDULE_ON, 10, 12, 210, 10
+    LTEXT "&Frequência", IDC_STATIC, 22, 34, 50, 8
+    COMBOBOX IDC_FREQUENCY, 76, 32, 90, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    DEFPUSHBUTTON "OK", IDOK, 116, 70, 50, 14
+    PUSHBUTTON "Cancelar", IDCANCEL, 172, 70, 50, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_COLUMN_DRIVE    "Unidade"
+    IDS_COLUMN_MEDIA    "Tipo de mídia"
+    IDS_COLUMN_LAST     "Última análise ou otimização"
+    IDS_COLUMN_STATUS   "Estado atual"
+    IDS_MEDIA_HDD       "Disco rígido"
+    IDS_MEDIA_SSD       "SSD"
+    IDS_MEDIA_REMOVABLE "Unidade removível"
+    IDS_NEVER           "Nunca"
+    IDS_STATUS_OK       "OK (%u%% fragmentada)"
+    IDS_STATUS_NEEDED   "Precisa de otimização (%u%% fragmentada)"
+    IDS_STATUS_UNKNOWN  "Ainda não analisada"
+    IDS_STATUS_NONE     "Otimização não disponível"
+    IDS_STATUS_WAITING  "Aguardando"
+    IDS_STATUS_ANALYSIS "Analisando"
+    IDS_STATUS_DEFRAG   "%u%% desfragmentada"
+    IDS_STATUS_JOIN     "%u%% consolidada"
+    IDS_STATUS_BUSY     "Em uso por outra otimização"
+    IDS_STATUS_DENIED   "Precisa de direitos de administrador"
+    IDS_STATUS_STOPPED  "Parada"
+    IDS_STATUS_FAILED   "Falhou (erro %u)"
+    IDS_ANALYZE         "&Analisar"
+    IDS_ANALYZE_ALL     "&Analisar tudo"
+    IDS_OPTIMIZE        "&Otimizar"
+    IDS_OPTIMIZE_ALL    "&Otimizar tudo"
+    IDS_STOP            "&Parar"
+    IDS_ON              "Ativada"
+    IDS_OFF             "Desativada"
+    IDS_SCHEDULE_ON     "As unidades são analisadas na agenda e otimizadas quando precisam."
+    IDS_SCHEDULE_OFF    "As unidades não são otimizadas automaticamente."
+    IDS_FREQUENCY       "Frequência: %s"
+    IDS_DAILY           "Diariamente"
+    IDS_WEEKLY          "Semanalmente"
+    IDS_MONTHLY         "Mensalmente"
+    IDS_CHANGE          "Alterar &configurações"
+    IDS_TURN_ON         "&Ativar"
+    IDS_SCHEDULE_FAILED "Não foi possível alterar a agenda (erro 0x%08X)."
+    IDS_TITLE           "Otimizar unidades"
+END

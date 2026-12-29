@@ -1,0 +1,10 @@
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    100 "Cámara"
+    101 "Buscando una cámara..."
+    102 "No se encontró ninguna cámara. Conecte una cámara."
+    103 "La cámara dejó de enviar imagen."
+    104 "&Formato"
+END

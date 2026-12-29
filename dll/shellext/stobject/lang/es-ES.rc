@@ -1,4 +1,3 @@
-/* Spanish translation created by Ismael Ferreras Morezuelas (2014-12-30) */
 LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
 
 IDD_POWER_METER DIALOGEX 0, 0, 252, 218
@@ -7,50 +6,50 @@ EXSTYLE WS_EX_CONTEXTHELP
 CAPTION "Medidor de energía"
 FONT 8, "MS Shell Dlg"
 BEGIN
-    CONTROL "Estado de energía", 1001, "Button", BS_GROUPBOX | WS_CHILD | WS_VISIBLE, 9, 20, 234, 189
-    CONTROL "&Mostrar siempre un icono en la barra de tareas.", 1002, "Button", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_GROUP | WS_TABSTOP, 6, 6, 120, 10
-    CONTROL "Mostrar un estado detallado para cada &batería.", 1003, "Button", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_GROUP | WS_TABSTOP, 135, 6, 120, 8
+    CONTROL "Estado de la energía", 1001, "Button", BS_GROUPBOX | WS_CHILD | WS_VISIBLE, 9, 20, 234, 189
+    CONTROL "Mostrar siempre el i&cono en el Dock.", 1002, "Button", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_GROUP | WS_TABSTOP, 6, 6, 120, 10
+    CONTROL "Mostrar detalles de cada &batería.", 1003, "Button", BS_AUTOCHECKBOX | WS_CHILD | WS_VISIBLE | WS_GROUP | WS_TABSTOP, 135, 6, 120, 8
     CONTROL "", 1000, "Static", SS_LEFT | WS_CHILD | WS_GROUP, 11, 29, 229, 178
 END
 
 STRINGTABLE
 BEGIN
     //Power related strings
-    IDS_PWR_PROPERTIES        "&Ajustar propiedades de energía"
-    IDS_PWR_METER             "Abrir &medidor de energía"
+    IDS_PWR_PROPERTIES        "&Ajustar las opciones de energía"
+    IDS_PWR_METER             "Abrir el &medidor de energía"
     IDS_PWR_RUN               "shell32.dll,Control_RunDLL PowerCfg.cpl"
-    IDS_PWR_PERCENT_REMAINING "Queda un %u%%"
-    IDS_PWR_CHARGING          "%u%% y cargando"
-    IDS_PWR_UNKNOWN_REMAINING "Estado de batería desconocido"
-    IDS_PWR_AC "En corriente alterna"
-    IDS_PWR_HOURS_REMAINING "Quedan %1!u!:%2!02u! horas (%3!u!%%)"
-    IDS_PWR_MINUTES_REMAINING "Quedan %1!u! minutos (%2!u!%%)"
-    IDS_PWR_FULLY_CHARGED "Fully charged"
+    IDS_PWR_PERCENT_REMAINING "%u%% restante"
+    IDS_PWR_CHARGING          "%u%%, cargando"
+    IDS_PWR_UNKNOWN_REMAINING "Carga desconocida"
+    IDS_PWR_AC "Conectado a la corriente"
+    IDS_PWR_HOURS_REMAINING "%1!u!:%2!02u! horas (%3!u!%%) restantes"
+    IDS_PWR_MINUTES_REMAINING "%1!u! min (%2!u!%%) restantes"
+    IDS_PWR_FULLY_CHARGED "Carga completa"
 
     //Hotplug related strings
-    IDS_HOTPLUG_REMOVE_1 "Desconectar de forma segura"
-    IDS_HOTPLUG_REMOVE_2 "&Desconectar de forma segura"
-    IDS_HOTPLUG_REMOVE_3 "Desconectar de forma segura %s"
+    IDS_HOTPLUG_REMOVE_1 "Quitar hardware de forma segura"
+    IDS_HOTPLUG_REMOVE_2 "Quitar hardware de forma &segura"
+    IDS_HOTPLUG_REMOVE_3 "Quitar %s de forma segura"
     IDS_HOTPLUG_RUN "shell32.dll,Control_RunDLL hotplug.dll"
     IDS_HOTPLUG_COMMA ", "
     IDS_HOTPLUG_DRIVE " - Unidad(%s)"
     IDS_HOTPLUG_DRIVES " - Unidades(%s)"
     IDS_HOTPLUG_A "A:"
-    IDS_HOTPLUG_REQUIRES "Este dispositivo necesita una ""desconexión segura"""
-    IDS_HOTPLUG_CLICK "Antes de desconectar el dispositivo, haga clic en este icono y eliga el dispositivo a desconectar."
+    IDS_HOTPLUG_REQUIRES "Este hardware necesita la ""Extracción segura"""
+    IDS_HOTPLUG_CLICK "Antes de quitar este hardware, haga clic en este icono y elija lo que desea quitar."
 
     //Volume related strings
     IDS_VOL_VOLUME "Volumen"
-    IDS_VOL_ADJUST "&Ajustar propiedades de audio"
-    IDS_VOL_OPEN "Abrir &control de volumen"
-    IDS_VOL_MUTED "Volumen (silenciado)"
-    IDS_VOL_NODEVICE "No Audio Output Device is installed."
+    IDS_VOL_ADJUST "&Ajustar las propiedades de audio"
+    IDS_VOL_OPEN "A&brir el control de volumen"
+    IDS_VOL_MUTED "Volumen (sin sonido)"
+    IDS_VOL_NODEVICE "No hay ninguna salida de audio instalada."
 
     //Keyboard-Mouse related strings
-    IDS_KEYS_STICKY "StickyKeys"
-    IDS_KEYS_MOUSE "MouseKeys"
-    IDS_KEYS_FILTER "FilterKeys"
-    IDS_BT_DEVICES "Bluetooth Devices"
-    IDS_BT_SHOW "Show Bluetooth &Devices"
-    IDS_BT_SETTINGS "Open &Settings"
+    IDS_KEYS_STICKY "Teclas especiales"
+    IDS_KEYS_MOUSE "Teclas del ratón"
+    IDS_KEYS_FILTER "Teclas filtro"
+    IDS_BT_DEVICES "Dispositivos Bluetooth"
+    IDS_BT_SHOW "Mostrar los &dispositivos Bluetooth"
+    IDS_BT_SETTINGS "Abrir la &configuración"
 END

@@ -1,0 +1,6 @@
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+{
+    IDS_NOSRCFILEFOUND "No se encontró el archivo o la carpeta de origen '%ls'."
+}

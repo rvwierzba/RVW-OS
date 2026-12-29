@@ -1,0 +1,42 @@
+// Don't translate this file at current time
+
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+IDD_INSTALL DIALOG 0, 0, 205, 60
+CAPTION "Instalando fuentes..."
+STYLE DS_CENTER | DS_MODALFRAME | WS_POPUPWINDOW | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Instalando fuentes...", IDC_INSTALL_TEXT, 5, 10, 195, 10
+    CONTROL "", IDC_INSTALL_PROGRESS, "msctls_progress32", 0, 5, 25, 195, 10
+    PUSHBUTTON "Cancelar", IDCANCEL, 65, 40, 70, 15
+END
+
+STRINGTABLE
+BEGIN
+    IDS_REACTOS_FONTS_FOLDER "Carpeta de fuentes de RVW OS"
+    IDS_INSTALL_OK "Las fuentes se han instalado."
+    IDS_INSTALL_FAILED "No se pudieron instalar las fuentes."
+    IDS_CONFIRM_DELETE_FONT "¿Desea eliminar las fuentes?"
+    IDS_PROPERTIES "P&ropiedades"
+    IDS_CANTDELETEFONT "No se pudieron eliminar las fuentes."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_COL_NAME "Nombre"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_COL_FILENAME "Archivo"
+    IDS_COL_SIZE "Tamaño"
+    IDS_COL_MODIFIED "Modificado"
+    IDS_COL_ATTR "Atributos"
+END
+
+
+STRINGTABLE
+BEGIN
+    IDS_FONT_PREVIEW "Vista previa"
+END

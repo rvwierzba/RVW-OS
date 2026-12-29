@@ -24,6 +24,12 @@ IDR_RSHX32 REGISTRY "res/rshx32.rgs"
 #pragma code_page(65001)
 
 #include "lang/en-US.rc"
+#ifdef LANGUAGE_PT_BR
+    #include "lang/pt-BR.rc"
+#endif
+#ifdef LANGUAGE_ES_ES
+    #include "lang/es-ES.rc"
+#endif
 #ifdef LANGUAGE_UK_UA
     #include "lang/uk-UA.rc"
 #endif

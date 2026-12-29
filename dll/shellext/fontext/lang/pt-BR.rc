@@ -1,0 +1,42 @@
+// Don't translate this file at current time
+
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+IDD_INSTALL DIALOG 0, 0, 205, 60
+CAPTION "Instalando fontes..."
+STYLE DS_CENTER | DS_MODALFRAME | WS_POPUPWINDOW | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Instalando fontes...", IDC_INSTALL_TEXT, 5, 10, 195, 10
+    CONTROL "", IDC_INSTALL_PROGRESS, "msctls_progress32", 0, 5, 25, 195, 10
+    PUSHBUTTON "Cancelar", IDCANCEL, 65, 40, 70, 15
+END
+
+STRINGTABLE
+BEGIN
+    IDS_REACTOS_FONTS_FOLDER "Pasta de fontes do RVW OS"
+    IDS_INSTALL_OK "As fontes foram instaladas."
+    IDS_INSTALL_FAILED "Não foi possível instalar as fontes."
+    IDS_CONFIRM_DELETE_FONT "Deseja excluir as fontes?"
+    IDS_PROPERTIES "P&ropriedades"
+    IDS_CANTDELETEFONT "Não foi possível excluir as fontes."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_COL_NAME "Nome"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_COL_FILENAME "Arquivo"
+    IDS_COL_SIZE "Tamanho"
+    IDS_COL_MODIFIED "Modificado em"
+    IDS_COL_ATTR "Atributos"
+END
+
+
+STRINGTABLE
+BEGIN
+    IDS_FONT_PREVIEW "Visualizar"
+END

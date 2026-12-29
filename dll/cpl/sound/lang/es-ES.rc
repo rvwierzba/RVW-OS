@@ -1,0 +1,191 @@
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+IDD_DEVICES DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_DEVICE_HINT, 7, 7, 238, 10
+    LISTBOX IDC_DEVICE_LIST, 7, 20, 238, 170, LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    PUSHBUTTON "&Probar", IDC_TEST, 7, 197, 60, 14
+    PUSHBUTTON "&Predeterminar", IDC_SET_DEFAULT, 121, 197, 60, 14
+    PUSHBUTTON "P&ropiedades", IDC_PROPERTIES, 185, 197, 60, 14
+END
+
+IDD_SCHEME DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Una combinación de sonidos es un conjunto de sonidos para los eventos del sistema y de los programas. Elija una o guarde la que haya cambiado.", -1, 7, 7, 238, 18
+    LTEXT "&Combinación de sonidos:", -1, 7, 30, 120, 8
+    COMBOBOX IDC_SCHEMES, 7, 40, 130, 150, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Guardar como...", IDC_SAVE_SCHEME, 141, 39, 50, 14
+    PUSHBUTTON "&Eliminar", IDC_DELETE_SCHEME, 195, 39, 50, 14
+    LTEXT "Para cambiar un sonido, haga clic en un evento de la lista y elija su sonido.", -1, 7, 60, 238, 18
+    LTEXT "E&ventos:", -1, 7, 83, 120, 8
+    CONTROL "", IDC_EVENTS, WC_TREEVIEW, TVS_HASBUTTONS | TVS_LINESATROOT | TVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 93, 238, 88
+    LTEXT "&Sonidos:", -1, 7, 186, 100, 8
+    COMBOBOX IDC_SOUNDS, 7, 197, 130, 150, CBS_DROPDOWNLIST | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Probar", IDC_TEST, 141, 196, 50, 14
+    PUSHBUTTON "E&xaminar...", IDC_BROWSE, 195, 196, 50, 14
+END
+
+IDD_COMMUNICATIONS DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "El volumen de los sonidos se puede ajustar solo cuando usa el equipo para hacer o recibir llamadas.", -1, 7, 7, 238, 18
+    LTEXT "Cuando haya una llamada:", -1, 7, 34, 238, 8
+    AUTORADIOBUTTON "&Silenciar todos los demás sonidos", IDC_MUTE_OTHERS, 14, 47, 220, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "&Reducir el volumen de los demás sonidos un 80%", IDC_REDUCE_80, 14, 60, 220, 10
+    AUTORADIOBUTTON "R&educir el volumen de los demás sonidos un 50%", IDC_REDUCE_50, 14, 73, 220, 10
+    AUTORADIOBUTTON "No hacer &nada", IDC_DO_NOTHING, 14, 86, 220, 10
+END
+
+IDD_SAVE_SCHEME DIALOGEX 0, 0, 200, 62
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Guardar combinación como"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Guardar esta combinación &como:", -1, 7, 7, 186, 8
+    EDITTEXT IDC_SCHEME_NAME, 7, 18, 186, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON "OK", IDOK, 89, 41, 50, 14, WS_DISABLED
+    PUSHBUTTON "Cancelar", IDCANCEL, 143, 41, 50, 14
+END
+
+IDD_DEVICE_GENERAL DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    ICON "", IDC_DEVICE_ICON, 7, 7, 21, 20
+    EDITTEXT IDC_DEVICE_NAME, 40, 10, 205, 13, ES_AUTOHSCROLL | ES_READONLY
+    GROUPBOX "Controlador", -1, 7, 36, 238, 34
+    LTEXT "", IDC_CONTROLLER, 16, 50, 220, 10, SS_ENDELLIPSIS | SS_NOPREFIX
+    GROUPBOX "Conectores", -1, 7, 78, 238, 60
+    LTEXT "", IDC_JACKS, 16, 92, 220, 40, SS_NOPREFIX
+END
+
+IDD_DEVICE_LEVELS DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    GROUPBOX "&Volumen", -1, 7, 7, 238, 52
+    CONTROL "", IDC_LEVEL, TRACKBAR_CLASS, TBS_HORZ | TBS_NOTICKS | TBS_BOTH | WS_TABSTOP, 12, 20, 200, 18
+    RTEXT "", IDC_LEVEL_TEXT, 214, 24, 24, 8
+    AUTOCHECKBOX "S&in sonido", IDC_MUTE, 16, 42, 100, 10, WS_TABSTOP
+    GROUPBOX "&Balance", -1, 7, 66, 238, 40
+    LTEXT "Izquierda", -1, 16, 84, 24, 8
+    CONTROL "", IDC_BALANCE, TRACKBAR_CLASS, TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 42, 80, 168, 20
+    RTEXT "Derecha", -1, 212, 84, 26, 8
+END
+
+IDD_DEVICE_ADVANCED DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    GROUPBOX "Formato predeterminado", -1, 7, 7, 238, 60
+    LTEXT "Elija la frecuencia de muestreo y la profundidad de bits que se usan en el modo compartido.", -1, 16, 20, 220, 18
+    COMBOBOX IDC_FORMATS, 16, 44, 165, 150, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Probar", IDC_TEST, 186, 43, 50, 14
+    PUSHBUTTON "Restaurar &valores", IDC_RESTORE, 165, 196, 80, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_NAME "Sonido"
+    IDS_DESCRIPTION "Configure los dispositivos de audio o cambie la combinación de sonidos del equipo."
+    IDS_PLAYBACK "Reproducción"
+    IDS_RECORDING "Grabación"
+    IDS_SOUNDS "Sonidos"
+    IDS_COMMUNICATIONS "Comunicaciones"
+    IDS_PLAYBACK_HINT "Elija un dispositivo de reproducción para cambiar su configuración:"
+    IDS_RECORDING_HINT "Elija un dispositivo de grabación para cambiar su configuración:"
+    IDS_NO_PLAYBACK "No hay dispositivos de audio instalados."
+    IDS_NO_RECORDING "No hay dispositivos de grabación instalados."
+    IDS_DEFAULT_DEVICE "Dispositivo predeterminado"
+    IDS_DEFAULT_CALLS "Dispositivo predeterminado de comunicaciones"
+    IDS_READY "Listo"
+    IDS_DISABLED "Desactivado"
+    IDS_UNPLUGGED "Desconectado"
+    IDS_MENU_DEFAULT "&Establecer como predeterminado"
+    IDS_MENU_CALLS "Predeterminado de &comunicaciones"
+    IDS_MENU_TEST "&Probar"
+    IDS_MENU_DISCONNECTED "Mostrar los &desconectados"
+    IDS_MENU_PROPERTIES "P&ropiedades"
+    IDS_GENERAL "General"
+    IDS_LEVELS "Niveles"
+    IDS_ADVANCED "Avanzado"
+    IDS_FORMAT "%u canales, %u bits, %u Hz"
+    IDS_NO_JACK "No hay información del conector."
+    IDS_JACK "%s %s"
+    IDS_NO_SOUND "(Ninguno)"
+    IDS_NO_SCHEME "Sin sonidos"
+    IDS_MODIFIED " (modificada)"
+    IDS_WAVE_FILTER "Archivos Wave (*.wav)|*.wav|"
+    IDS_BROWSE_TITLE "Buscar un sonido"
+    IDS_DELETE_SCHEME "¿Desea eliminar esta combinación de sonidos?"
+    IDS_REPLACE_SCHEME "Ya existe una combinación con ese nombre. ¿Desea reemplazarla?"
+    IDS_CANNOT_PLAY "No se puede reproducir el sonido. Puede que otro programa esté usando el dispositivo o el archivo."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_JACK_PLACE + 1 "Trasero"
+    IDS_JACK_PLACE + 2 "Frontal"
+    IDS_JACK_PLACE + 3 "Izquierda"
+    IDS_JACK_PLACE + 4 "Derecha"
+    IDS_JACK_PLACE + 5 "Superior"
+    IDS_JACK_PLACE + 6 "Inferior"
+    IDS_JACK_PLACE + 7 "Panel trasero"
+    IDS_JACK_PLACE + 8 "Tarjeta riser"
+    IDS_JACK_PLACE + 9 "Dentro de la tapa"
+    IDS_JACK_PLACE + 10 "Bahía de unidad"
+    IDS_JACK_PLACE + 11 "HDMI"
+    IDS_JACK_PLACE + 12 "Fuera de la tapa"
+    IDS_JACK_PLACE + 13 "ATAPI"
+    IDS_JACK_KIND + 1 "conector de 3,5 mm"
+    IDS_JACK_KIND + 2 "conector de 6,3 mm"
+    IDS_JACK_KIND + 3 "conector interno"
+    IDS_JACK_KIND + 4 "conector RCA"
+    IDS_JACK_KIND + 5 "conector óptico"
+    IDS_JACK_KIND + 6 "conector digital"
+    IDS_JACK_KIND + 7 "conector analógico"
+    IDS_JACK_KIND + 8 "conector DIN"
+    IDS_JACK_KIND + 9 "conector XLR"
+    IDS_JACK_KIND + 10 "conector de módem"
+    IDS_JACK_KIND + 11 "conector combinado"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_EVENT_FIRST "Sonido predeterminado"
+    IDS_EVENT_FIRST + 1 "Error de programa"
+    IDS_EVENT_FIRST + 2 "Cerrar programa"
+    IDS_EVENT_FIRST + 3 "Alarma de batería crítica"
+    IDS_EVENT_FIRST + 4 "Dispositivo conectado"
+    IDS_EVENT_FIRST + 5 "Dispositivo desconectado"
+    IDS_EVENT_FIRST + 6 "Error al conectar dispositivo"
+    IDS_EVENT_FIRST + 7 "Vaciar la papelera"
+    IDS_EVENT_FIRST + 8 "Alarma de batería baja"
+    IDS_EVENT_FIRST + 9 "Maximizar"
+    IDS_EVENT_FIRST + 10 "Comando de menú"
+    IDS_EVENT_FIRST + 11 "Apertura de menú"
+    IDS_EVENT_FIRST + 12 "Minimizar"
+    IDS_EVENT_FIRST + 13 "Correo nuevo"
+    IDS_EVENT_FIRST + 14 "Iniciar navegación"
+    IDS_EVENT_FIRST + 15 "Abrir programa"
+    IDS_EVENT_FIRST + 16 "Impresión completa"
+    IDS_EVENT_FIRST + 17 "Restaurar abajo"
+    IDS_EVENT_FIRST + 18 "Restaurar arriba"
+    IDS_EVENT_FIRST + 19 "Asterisco"
+    IDS_EVENT_FIRST + 21 "Exclamación"
+    IDS_EVENT_FIRST + 22 "Salir del sistema"
+    IDS_EVENT_FIRST + 23 "Detención crítica"
+    IDS_EVENT_FIRST + 24 "Notificación del sistema"
+    IDS_EVENT_FIRST + 25 "Pregunta"
+    IDS_EVENT_FIRST + 26 "Iniciar el sistema"
+    IDS_EVENT_FIRST + 27 "Menú Inicio"
+    IDS_EVENT_FIRST + 28 "Cerrar sesión"
+    IDS_EVENT_FIRST + 29 "Iniciar sesión"
+    IDS_EVENT_FIRST + 30 "Explorador de archivos"
+    IDS_EVENT_FIRST + 32 "RVW OS"
+END

@@ -1,0 +1,11 @@
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_FULL_CONTROL "Controle total"
+    IDS_MODIFY "Modificar"
+    IDS_READ_EXECUTE "Ler e executar"
+    IDS_LIST_FOLDER "Listar o conteúdo da pasta"
+    IDS_READ "Leitura"
+    IDS_WRITE "Gravação"
+END

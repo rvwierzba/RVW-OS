@@ -61,6 +61,9 @@ IDC_MONITORICO ICON "resources/monitor.ico"
 #ifdef LANGUAGE_PL_PL
     #include "lang/pl-PL.rc"
 #endif
+#ifdef LANGUAGE_PT_BR
+    #include "lang/pt-BR.rc"
+#endif
 #ifdef LANGUAGE_PT_PT
     #include "lang/pt-PT.rc"
 #endif

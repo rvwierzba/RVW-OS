@@ -1068,7 +1068,7 @@ BEGIN
     IDS_DESKMENU_SHOWICONS "Mostrar ícones da área de &trabalho"
     IDS_DESKMENU_SORTBY "&Classificar por"
     IDS_DESKMENU_DISPLAY "Configurações de &tela"
-    IDS_DESKMENU_PERSONALIZE "Pe&rsonalize"
+    IDS_DESKMENU_PERSONALIZE "Pe&rsonalizar"
 END
 
 STRINGTABLE

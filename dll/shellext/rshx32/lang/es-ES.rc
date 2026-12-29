@@ -1,0 +1,11 @@
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_FULL_CONTROL "Control total"
+    IDS_MODIFY "Modificar"
+    IDS_READ_EXECUTE "Lectura y ejecución"
+    IDS_LIST_FOLDER "Mostrar el contenido de la carpeta"
+    IDS_READ "Lectura"
+    IDS_WRITE "Escritura"
+END

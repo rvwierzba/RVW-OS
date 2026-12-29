@@ -1,0 +1,17 @@
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Calculadora"
+    IDS_DIVIDE_BY_ZERO "No se puede dividir entre cero"
+    IDS_INVALID_INPUT "Entrada no válida"
+    IDS_OVERFLOW "Número demasiado grande"
+    IDS_UNDEFINED "Resultado indefinido"
+    IDS_STANDARD "Estándar"
+    IDS_SCIENTIFIC "Científica"
+    IDS_PROGRAMMER "Programador"
+    IDS_ABOUT "Acerca de"
+    IDS_COPY "Copiar"
+    IDS_PASTE "Pegar"
+    IDS_NO_HISTORY "Todavía no hay historial"
+END

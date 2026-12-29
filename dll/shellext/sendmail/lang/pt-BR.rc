@@ -1,0 +1,7 @@
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+{
+    IDS_DESKLINK, "Área de trabalho (Criar atalho)"
+    IDS_SHORTCUT, "Atalho para %s"
+}

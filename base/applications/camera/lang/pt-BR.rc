@@ -1,0 +1,10 @@
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    100 "Câmera"
+    101 "Procurando uma câmera..."
+    102 "Nenhuma câmera encontrada. Conecte uma câmera."
+    103 "A câmera parou de enviar imagem."
+    104 "&Formato"
+END
