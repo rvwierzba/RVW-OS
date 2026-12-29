@@ -49,6 +49,7 @@ list(APPEND OOBE_SOURCE
     account.c
     applang.c
     apps.c
+    browser.c
     frame.c
     langpage.c
     license.c
@@ -67,6 +68,7 @@ add_cd_file(FILE "${CMAKE_CURRENT_SOURCE_DIR}/oobeapps.inf" DESTINATION reactos/
 add_cd_file(FILE "${CMAKE_CURRENT_SOURCE_DIR}/terms/1033/vcredist.rtf" DESTINATION reactos/system32/oobe/terms/1033 FOR all)
 
 list(APPEND UPDATE_SOURCE
+    browser.c
     frame.c
     updagent.c
     updbcd.c

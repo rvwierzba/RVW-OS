@@ -497,7 +497,7 @@ BEGIN
     IDS_UPDATE_SUBTITLE "%s (atualização %lu)"
     IDS_UPDATE_SIZE "Tamanho do download: %s"
     IDS_UPDATE_DOWNLOADBTN "&Download"
-    IDS_UPDATE_LATERBTN "Reiniciar mais &tarde"
+    IDS_UPDATE_LATERBTN "Mais &tarde"
     IDS_UPDATE_DOWNLOADTITLE "Preparando a atualização"
     IDS_UPDATE_DOWNLOADSUBTITLE "Você pode continuar usando o computador enquanto o RVW OS baixa e prepara a atualização."
     IDS_UPDATE_DOWNLOADING "Baixando %s"

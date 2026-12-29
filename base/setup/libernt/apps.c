@@ -6,6 +6,7 @@
  */
 
 #include "libernt.h"
+#include "update.h"
 
 #define COBJMACROS
 #include <initguid.h>
@@ -278,7 +279,10 @@ RegisterAppDefaults(
     if (hInf == INVALID_HANDLE_VALUE)
         return;
     if (GetInfString(hInf, App->Section, L"LanguagePacks", Folder, ARRAYSIZE(Folder)))
+    {
         AddBrowserLanguage(Folder);
+        WriteBrowserPreferences(Folder);
+    }
     /* Tells a component that was never installed from one that the user removed */
     RegSetKeyValueW(HKEY_LOCAL_MACHINE, OOBE_INSTALLED_KEY, App->Section, REG_DWORD, &Done, sizeof(Done));
     if (GetInfString(hInf, App->Section, L"Defaults", Section, ARRAYSIZE(Section)))

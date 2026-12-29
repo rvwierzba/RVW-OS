@@ -107,6 +107,10 @@ ExtractZipImage(
     _In_opt_ PUPDATE_PROGRESS Progress,
     _In_opt_ PVOID Context);
 
+VOID
+WriteBrowserPreferences(
+    _In_ PCWSTR Folder);
+
 BOOL
 IsStageDirectoryTrusted(
     _In_ PCWSTR Path);

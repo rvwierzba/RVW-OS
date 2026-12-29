@@ -8,6 +8,7 @@
 #define COBJMACROS
 #include "libernt.h"
 #include <shellapi.h>
+#include <shlobj.h>
 #include <shlwapi.h>
 #include <objbase.h>
 #include <ndk/setypes.h>
@@ -2069,6 +2070,8 @@ HideNotification(
 
 #define OFFICE_KEY L"Software\\ONLYOFFICE\\DesktopEditors"
 
+static VOID UpdateBrowserPreferences(VOID);
+
 static BOOL
 RunHidden(
     _Inout_ PWSTR CommandLine,
@@ -2132,6 +2135,7 @@ AppsThread(
             WriteSetting(L"LastAppCheck", REG_QWORD, &Now, sizeof(Now));
         }
         DPRINT1("Program update ended with 0x%lx\n", ExitCode);
+        UpdateBrowserPreferences();
     }
 
     if (HasOffice &&
@@ -2197,6 +2201,39 @@ AgentWindowProc(
     return DefWindowProcW(hwnd, uMsg, wParam, lParam);
 }
 
+static VOID
+UpdateBrowserPreferences(VOID)
+{
+    WCHAR Folder[MAX_PATH];
+
+    if (SHGetFolderPathW(NULL, CSIDL_PROGRAM_FILES, NULL, SHGFP_TYPE_CURRENT, Folder) == S_OK &&
+        SUCCEEDED(StringCchCatW(Folder, ARRAYSIZE(Folder), L"\\Mozilla Firefox")))
+    {
+        WriteBrowserPreferences(Folder);
+    }
+}
+
+/* The wallpapers of version 1.0.0 had other names; whoever used one goes on with it */
+static VOID
+UpdateWallpaperName(VOID)
+{
+    WCHAR Wallpaper[MAX_PATH], Path[MAX_PATH], Windows[MAX_PATH];
+    DWORD Size = sizeof(Wallpaper);
+    PWSTR Name;
+
+    if (RegGetValueW(HKEY_CURRENT_USER, L"Control Panel\\Desktop", L"Wallpaper", RRF_RT_REG_SZ, NULL, Wallpaper,
+                     &Size) != ERROR_SUCCESS ||
+        !(Name = wcsrchr(Wallpaper, L'\\')) || _wcsnicmp(Name, L"\\RVW ", 5) != 0 ||
+        GetFileAttributesW(Wallpaper) != INVALID_FILE_ATTRIBUTES ||
+        !GetSystemWindowsDirectoryW(Windows, ARRAYSIZE(Windows)) ||
+        FAILED(StringCchPrintfW(Path, ARRAYSIZE(Path), L"%s\\Web\\Wallpaper\\%s", Windows, Name + 5)) ||
+        GetFileAttributesW(Path) == INVALID_FILE_ATTRIBUTES)
+    {
+        return;
+    }
+    SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, Path, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
+}
+
 static INT
 RunAgent(VOID)
 {
@@ -2211,6 +2248,9 @@ RunAgent(VOID)
     hMutex = CreateMutexW(NULL, FALSE, AGENT_MUTEX);
     if (!hMutex || GetLastError() == ERROR_ALREADY_EXISTS)
         return 0;
+
+    UpdateWallpaperName();
+    UpdateBrowserPreferences();
 
     ZeroMemory(&Class, sizeof(Class));
     Class.lpfnWndProc = AgentWindowProc;
