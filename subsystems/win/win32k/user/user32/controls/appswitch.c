@@ -15,14 +15,15 @@
 //
 
 #include <user32.h>
+#include <libernt/dwmframe.h>
 
 WINE_DEFAULT_DEBUG_CHANNEL(user32);
 
-#define DIALOG_MARGIN   8       // margin of dialog contents
+#define DIALOG_MARGIN   16      // margin of dialog contents
 
-#define CX_ICON         32      // width of icon
-#define CY_ICON         32      // height of icon
-#define ICON_MARGIN     4       // margin width around an icon
+#define CX_ICON         48      // width of icon
+#define CY_ICON         48      // height of icon
+#define ICON_MARGIN     16      // margin width around an icon
 
 #define CX_ITEM         (CX_ICON + 2 * ICON_MARGIN)
 #define CY_ITEM         (CY_ICON + 2 * ICON_MARGIN)
@@ -31,10 +32,9 @@ WINE_DEFAULT_DEBUG_CHANNEL(user32);
 #define CX_ITEM_SPACE   (CX_ITEM + 2 * ITEM_MARGIN)
 #define CY_ITEM_SPACE   (CY_ITEM + 2 * ITEM_MARGIN)
 
-#define CY_TEXT_MARGIN  4       // margin height around text
+#define CY_TEXT_MARGIN  8       // margin height around text
 
 // limit the number of windows shown in the alt-tab window
-// 120 windows results in (12*40) by (10*40) pixels worth of icons.
 #define MAX_WINDOWS 120
 
 // Global variables
@@ -62,15 +62,15 @@ int nShift = 0;
 
 BOOL Esc = FALSE;
 
-enum { DefSwitchRows = 3, DefSwitchColumns = 7 };
+enum { DefSwitchRows = 3, DefSwitchColumns = 9 };
 BOOL CoolSwitch = TRUE;
 int CoolSwitchRows = DefSwitchRows;
 int CoolSwitchColumns = DefSwitchColumns;
 BOOL SettingsLoaded = FALSE;
 
 // window style
-const DWORD Style = WS_POPUP | WS_BORDER | WS_DISABLED;
-const DWORD ExStyle = WS_EX_TOPMOST | WS_EX_DLGMODALFRAME | WS_EX_TOOLWINDOW;
+const DWORD Style = WS_POPUP | WS_DISABLED;
+const DWORD ExStyle = WS_EX_TOPMOST | WS_EX_TOOLWINDOW;
 
 static int GetRegInt(HKEY hKey, PCWSTR Name, int DefVal)
 {
@@ -326,10 +326,11 @@ void ProcessMouseMessage(UINT message, LPARAM lParam)
    int xPos = LOWORD(lParam);
    int yPos = HIWORD(lParam);
 
-   int xIndex = (xPos - DIALOG_MARGIN) / CX_ITEM_SPACE;
+   int xFirst = DIALOG_MARGIN + (nItems < nCols ? (nCols - nItems) * CX_ITEM_SPACE / 2 : 0);
+   int xIndex = (xPos - xFirst) / CX_ITEM_SPACE;
    int yIndex = (yPos - DIALOG_MARGIN) / CY_ITEM_SPACE;
 
-   if (xIndex < 0 || nCols <= xIndex ||
+   if (xPos < xFirst || nCols <= xIndex || yIndex * nCols + xIndex >= nItems ||
        yIndex < 0 || nRows <= yIndex)
    {
         return;
@@ -346,6 +347,13 @@ void ProcessMouseMessage(UINT message, LPARAM lParam)
       selectedWindow = (yIndex*nCols) + xIndex;
       CompleteSwitch(TRUE);
    }
+}
+
+static COLORREF MixColors(COLORREF Back, COLORREF Front, int Part)
+{
+    return RGB(GetRValue(Back) + (GetRValue(Front) - GetRValue(Back)) * Part / 255,
+               GetGValue(Back) + (GetGValue(Front) - GetGValue(Back)) * Part / 255,
+               GetBValue(Back) + (GetBValue(Front) - GetBValue(Back)) * Part / 255);
 }
 
 void OnPaint(HWND hWnd)
@@ -371,6 +379,16 @@ void OnPaint(HWND hWnd)
     // fill the client area
     GetClientRect(hWnd, &cRC);
     FillRect(dialogDC, &cRC, (HBRUSH)(COLOR_3DFACE + 1));
+    hPen = CreatePen(PS_SOLID, 1, MixColors(GetSysColor(COLOR_3DFACE), GetSysColor(COLOR_BTNTEXT), 60));
+    if (hPen)
+    {
+        HGDIOBJ hOldPen = SelectObject(dialogDC, hPen), hOldBrush = SelectObject(dialogDC, GetStockObject(NULL_BRUSH));
+
+        RoundRect(dialogDC, 0, 0, cRC.right, cRC.bottom, 28, 28);
+        SelectObject(dialogDC, hOldBrush);
+        SelectObject(dialogDC, hOldPen);
+        DeleteObject(hPen);
+    }
 
     // if the selection index exceeded the display items, then
     // do display item shifting
@@ -387,26 +405,24 @@ void OnPaint(HWND hWnd)
         // calculate the position where we start drawing
         xPos = DIALOG_MARGIN + CX_ITEM_SPACE * (i % nCols) + ITEM_MARGIN;
         yPos = DIALOG_MARGIN + CY_ITEM_SPACE * (i / nCols) + ITEM_MARGIN;
-
-        // centering
-        if (nItems < CoolSwitchColumns)
-        {
-            xPos += (itemsW - nItems * CX_ITEM_SPACE) / 2;
-        }
+        if (nItems < nCols)
+            xPos += (nCols - nItems) * CX_ITEM_SPACE / 2;
 
         // if this position is selected,
         if (selectedWindow == i + nShift)
         {
-            // create a solid pen
-            Color = GetSysColor(COLOR_HIGHLIGHT);
-            hPen = CreatePen(PS_SOLID, 1, Color);
+            // a rounded tile with the accent color around it
+            HBRUSH hBrush = CreateSolidBrush(MixColors(GetSysColor(COLOR_3DFACE), GetSysColor(COLOR_BTNTEXT), 28));
+            HGDIOBJ hOldPen, hOldBrush;
 
-            // draw a rectangle with using the pen
-            SelectObject(dialogDC, hPen);
-            SelectObject(dialogDC, GetStockObject(NULL_BRUSH));
-            Rectangle(dialogDC, xPos, yPos, xPos + CX_ITEM, yPos + CY_ITEM);
-            Rectangle(dialogDC, xPos + 1, yPos + 1,
-                                xPos + CX_ITEM - 1, yPos + CY_ITEM - 1);
+            Color = GetSysColor(COLOR_HIGHLIGHT);
+            hPen = CreatePen(PS_SOLID, 2, Color);
+            hOldPen = SelectObject(dialogDC, hPen);
+            hOldBrush = SelectObject(dialogDC, hBrush);
+            RoundRect(dialogDC, xPos + 1, yPos + 1, xPos + CX_ITEM, yPos + CY_ITEM, 18, 18);
+            SelectObject(dialogDC, hOldBrush);
+            SelectObject(dialogDC, hOldPen);
+            DeleteObject(hBrush);
 
             // delete the pen
             DeleteObject(hPen);
@@ -420,10 +436,6 @@ void OnPaint(HWND hWnd)
     // set the text rectangle
     SetRect(&textRC, DIALOG_MARGIN, DIALOG_MARGIN + itemsH,
             totalW - DIALOG_MARGIN, totalH - DIALOG_MARGIN);
-
-    // draw the sunken button around text
-    DrawFrameControl(dialogDC, &textRC, DFC_BUTTON,
-                     DFCS_BUTTONPUSH | DFCS_PUSHED);
 
     // get text
     CharCount = InternalGetWindowText(windowList[selectedWindow], windowText,
@@ -463,10 +475,10 @@ DWORD CreateSwitcherWindow(HINSTANCE hInstance)
        return 0;
     }
 
-    switchdialog = CreateWindowExW( WS_EX_TOPMOST|WS_EX_DLGMODALFRAME|WS_EX_TOOLWINDOW,
+    switchdialog = CreateWindowExW( ExStyle,
                                     WC_SWITCH,
                                     L"",
-                                    WS_POPUP|WS_BORDER|WS_DISABLED,
+                                    Style,
                                     CW_USEDEFAULT,
                                     CW_USEDEFAULT,
                                     400, 150,
@@ -478,6 +490,9 @@ DWORD CreateSwitcherWindow(HINSTANCE hInstance)
        return 0;
     }
 
+    // the compositor rounds the corners
+    SetPropW(switchdialog, DWM_PROP_CORNER_RADIUS, (HANDLE)(ULONG_PTR)14);
+
     isOpen = FALSE;
     return 1;
 }
@@ -487,9 +502,16 @@ DWORD GetDialogFont(VOID)
    HDC tDC;
    TEXTMETRIC tm;
 
-   dialogFont = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
+   if (!dialogFont)
+   {
+      dialogFont = CreateFontW(-15, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
+                               CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH, L"Segoe UI");
+      if (!dialogFont)
+         dialogFont = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
+   }
 
    tDC = GetDC(0);
+   SelectObject(tDC, dialogFont);
    GetTextMetrics(tDC, &tm);
    fontHeight = tm.tmHeight;
    ReleaseDC(0, tDC);
@@ -501,8 +523,9 @@ void PrepareWindow(VOID)
 {
    nItems = windowCount;
 
-   nCols = CoolSwitchColumns;
-   nRows = (nItems + CoolSwitchColumns - 1) / CoolSwitchColumns;
+   // a short list still leaves room for the title of the window
+   nCols = min(CoolSwitchColumns, max(nItems, 4));
+   nRows = (nItems + nCols - 1) / nCols;
    if (nRows > CoolSwitchRows)
    {
       nRows = CoolSwitchRows;

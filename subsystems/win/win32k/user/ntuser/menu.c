@@ -1471,6 +1471,16 @@ MENU_DrawPopupGlyph(HDC dc, LPRECT r, INT_PTR popupMagic, BOOL inactive, BOOL hi
   }
   RtlZeroMemory(&lf, sizeof(LOGFONTW));
   RECTL_vInflateRect(r, -2, -2);
+  if (themed)
+  {
+    /* the same size and place as the other pictures of the menu */
+    LONG Size = min(r->bottom - r->top, UserGetSystemMetrics(SM_CYSMICON) - 4);
+
+    r->left += (r->right - r->left - Size) / 2;
+    r->top += (r->bottom - r->top - Size) / 2;
+    r->right = r->left + Size;
+    r->bottom = r->top + Size;
+  }
   lf.lfHeight = r->bottom - r->top;
   lf.lfWidth = 0;
   lf.lfWeight = FW_NORMAL;
