@@ -21,6 +21,7 @@
 #include <strsafe.h>
 #include <wininet.h>
 
+#include <algorithm>
 #include <string>
 
 #include "resource.h"
@@ -39,3 +40,11 @@ bool Fetch(const std::string &Url, const std::string &Post, std::string &Answer)
 
 /* picture.cpp */
 bool SavePicture(const std::string &Image, const std::wstring &Path);
+
+/* drive.cpp */
+bool IsDriveAvailable();
+bool IsDriveConnected();
+bool ConnectDrive(HANDLE Cancel);
+int MountDrive();
+void OpenDrive();
+void DisconnectDrive();

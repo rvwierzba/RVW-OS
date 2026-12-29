@@ -15,6 +15,7 @@ struct WORK
     HANDLE Thread;
     PCWSTR Package;
     PROFILE Profile;
+    std::wstring Output;
     bool Succeeded;
 };
 
@@ -98,6 +99,22 @@ Say(PCWSTR Icon, UINT Heading, UINT Content)
                TDCBF_OK_BUTTON, Icon, NULL);
 }
 
+static void
+SayWhy(UINT Heading, UINT Content, const std::wstring &Details)
+{
+    TASKDIALOGCONFIG Config = { sizeof(Config) };
+
+    Config.hInstance = GetModuleHandleW(NULL);
+    Config.dwFlags = TDF_ALLOW_DIALOG_CANCELLATION;
+    Config.dwCommonButtons = TDCBF_OK_BUTTON;
+    Config.pszWindowTitle = MAKEINTRESOURCEW(IDS_TITLE);
+    Config.pszMainIcon = TD_WARNING_ICON;
+    Config.pszMainInstruction = MAKEINTRESOURCEW(Heading);
+    Config.pszContent = MAKEINTRESOURCEW(Content);
+    Config.pszExpandedInformation = Details.empty() ? NULL : Details.c_str();
+    TaskDialogIndirect(&Config, NULL, NULL, NULL);
+}
+
 /* The full name shows on the sign-in screen, in the menu and in Settings; the account itself stays local */
 static void
 SetFullName(const std::wstring &Name)
@@ -147,29 +164,80 @@ SignInThread(PVOID Parameter)
     return 0;
 }
 
+/* The end of what the installer said, so that a failure can be understood */
+static std::wstring
+LastWords(const std::string &Output)
+{
+    std::wstring Result(Output.size(), UNICODE_NULL);
+    INT Length = Output.empty() ? 0 : MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, Output.data(), (INT)Output.size(),
+                                                          &Result[0], (INT)Result.size());
+    if (!Length && !Output.empty())
+        Length = MultiByteToWideChar(CP_OEMCP, 0, Output.data(), (INT)Output.size(), &Result[0], (INT)Result.size());
+    Result.resize(Length);
+    Result.erase(std::remove(Result.begin(), Result.end(), L'\r'), Result.end());
+    while (!Result.empty() && iswspace(Result.back()))
+        Result.pop_back();
+    if (Result.size() > 600)
+        Result.erase(0, Result.size() - 600);
+    return Result;
+}
+
 static DWORD WINAPI
 InstallThread(PVOID Parameter)
 {
     WORK *Work = (WORK *)Parameter;
     WCHAR System[MAX_PATH];
+    SECURITY_ATTRIBUTES Inherit = { sizeof(Inherit), NULL, TRUE };
     STARTUPINFOW Startup = { sizeof(Startup) };
     PROCESS_INFORMATION Process;
     DWORD ExitCode = 1;
+    HANDLE Reader, Writer;
+    std::string Output;
 
-    if (!GetSystemDirectoryW(System, ARRAYSIZE(System)))
+    if (!GetSystemDirectoryW(System, ARRAYSIZE(System)) || !CreatePipe(&Reader, &Writer, &Inherit, 0))
         return 0;
+    SetHandleInformation(Reader, HANDLE_FLAG_INHERIT, 0);
+    Startup.dwFlags = STARTF_USESTDHANDLES;
+    Startup.hStdOutput = Startup.hStdError = Writer;
     std::wstring Command = L"\"" + std::wstring(System) + L"\\lntget.exe\" install --id " + Work->Package +
                            L" -e --silent --accept-package-agreements";
-    if (!CreateProcessW(NULL, &Command[0], NULL, NULL, FALSE, CREATE_NO_WINDOW, NULL, NULL, &Startup, &Process))
-        return 0;
-    HANDLE Handles[] = { Process.hProcess, Work->Cancel };
-    if (WaitForMultipleObjects(2, Handles, FALSE, INFINITE) == WAIT_OBJECT_0)
-        GetExitCodeProcess(Process.hProcess, &ExitCode);
-    else
-        TerminateProcess(Process.hProcess, ERROR_CANCELLED);
-    CloseHandle(Process.hThread);
-    CloseHandle(Process.hProcess);
+    const BOOL Started = CreateProcessW(NULL, &Command[0], NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, NULL, &Startup, &Process);
+    CloseHandle(Writer);
+    if (Started)
+    {
+        const HANDLE Handles[] = { Process.hProcess, Work->Cancel };
+        DWORD Result, Available;
+
+        do
+        {
+            CHAR Buffer[1024];
+
+            Result = WaitForMultipleObjects(2, Handles, FALSE, 200);
+            while (PeekNamedPipe(Reader, NULL, 0, NULL, &Available, NULL) && Available &&
+                   ReadFile(Reader, Buffer, sizeof(Buffer), &Available, NULL))
+            {
+                Output.append(Buffer, Available);
+            }
+        } while (Result == WAIT_TIMEOUT);
+        if (Result == WAIT_OBJECT_0)
+            GetExitCodeProcess(Process.hProcess, &ExitCode);
+        else
+            TerminateProcess(Process.hProcess, ERROR_CANCELLED);
+        CloseHandle(Process.hThread);
+        CloseHandle(Process.hProcess);
+    }
+    CloseHandle(Reader);
+    Work->Output = LastWords(Output);
     Work->Succeeded = ExitCode == ERROR_SUCCESS || ExitCode == ERROR_SUCCESS_REBOOT_REQUIRED;
+    return 0;
+}
+
+static DWORD WINAPI
+DriveThread(PVOID Parameter)
+{
+    WORK *Work = (WORK *)Parameter;
+
+    Work->Succeeded = ConnectDrive(Work->Cancel);
     return 0;
 }
 
@@ -193,7 +261,18 @@ Install(PCWSTR Package, UINT Heading)
     if (Run(InstallThread, Work, Heading, IDS_INSTALLING_TEXT))
         Say(MAKEINTRESOURCEW(IDI_ACCOUNT), IDS_INSTALLED, IDS_INSTALLED_TEXT);
     else
-        Say(TD_WARNING_ICON, IDS_INSTALL_FAILED, IDS_INSTALL_FAILED_TEXT);
+        SayWhy(IDS_INSTALL_FAILED, IDS_INSTALL_FAILED_TEXT, Work.Output);
+}
+
+static void
+JoinDrive()
+{
+    WORK Work = {};
+
+    if (Run(DriveThread, Work, IDS_WAITING, IDS_DRIVE_WAITING_TEXT))
+        OpenDrive();
+    else
+        Say(TD_WARNING_ICON, IDS_DRIVE_FAILED, IDS_DRIVE_FAILED_TEXT);
 }
 
 static INT
@@ -225,6 +304,9 @@ IsInstalled(PCWSTR Relative)
 INT WINAPI
 wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PWSTR CommandLine, _In_ INT)
 {
+    if (wcsstr(CommandLine, L"/drive"))
+        return MountDrive();
+
     INITCOMMONCONTROLSEX Controls = { sizeof(Controls), ICC_STANDARD_CLASSES | ICC_PROGRESS_CLASS };
 
     InitCommonControlsEx(&Controls);
@@ -233,7 +315,7 @@ wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PWSTR CommandLine, _In_ INT)
         return 1;
     for (;;)
     {
-        TASKDIALOG_BUTTON Buttons[6];
+        TASKDIALOG_BUTTON Buttons[7];
         UINT Count = 0;
 
         if (Read(L"Id").empty())
@@ -244,13 +326,17 @@ wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PWSTR CommandLine, _In_ INT)
             Connect();
             continue;
         }
-        Buttons[Count++] = { ID_DRIVE, MAKEINTRESOURCEW(IDS_DRIVE) };
-        if (!IsInstalled(L"%ProgramFiles%\\Google\\Drive File Stream"))
+        if (IsDriveConnected())
+            Buttons[Count++] = { ID_DRIVE_OPEN, MAKEINTRESOURCEW(IDS_DRIVE_OPEN) };
+        else if (IsDriveAvailable())
             Buttons[Count++] = { ID_DRIVE_APP, MAKEINTRESOURCEW(IDS_DRIVE_APP) };
+        Buttons[Count++] = { ID_DRIVE, MAKEINTRESOURCEW(IDS_DRIVE) };
         if (!IsInstalled(L"%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe"))
             Buttons[Count++] = { ID_ANTIGRAVITY, MAKEINTRESOURCEW(IDS_ANTIGRAVITY) };
         if (!IsInstalled(L"%ProgramFiles%\\KDE Connect"))
             Buttons[Count++] = { ID_PHONE, MAKEINTRESOURCEW(IDS_PHONE) };
+        if (IsDriveConnected())
+            Buttons[Count++] = { ID_DRIVE_REMOVE, MAKEINTRESOURCEW(IDS_DRIVE_REMOVE) };
         Buttons[Count++] = { ID_DISCONNECT, MAKEINTRESOURCEW(IDS_DISCONNECT) };
         switch (Choose(Text(IDS_HELLO) + Read(L"Name"), Read(L"Email") + L"\n\n" + Text(IDS_CONNECTED_TEXT), Buttons, Count))
         {
@@ -258,7 +344,13 @@ wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PWSTR CommandLine, _In_ INT)
                 ShellExecuteW(NULL, L"open", L"https://drive.google.com/", NULL, NULL, SW_SHOWNORMAL);
                 return 0;
             case ID_DRIVE_APP:
-                Install(L"Google.GoogleDrive", IDS_INSTALLING_DRIVE);
+                JoinDrive();
+                continue;
+            case ID_DRIVE_OPEN:
+                OpenDrive();
+                return 0;
+            case ID_DRIVE_REMOVE:
+                DisconnectDrive();
                 continue;
             case ID_ANTIGRAVITY:
                 Install(L"Google.Antigravity", IDS_INSTALLING_ANTIGRAVITY);
@@ -267,6 +359,8 @@ wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PWSTR CommandLine, _In_ INT)
                 Install(L"KDE.KDEConnect", IDS_INSTALLING_PHONE);
                 continue;
             case ID_DISCONNECT:
+                if (IsDriveConnected())
+                    DisconnectDrive();
                 DeleteFileW(PicturePath().c_str());
                 RegDeleteTreeW(HKEY_CURRENT_USER, ACCOUNT_KEY);
                 SetFullName(L"");

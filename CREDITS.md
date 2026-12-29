@@ -19,6 +19,8 @@ LiberNT, the base of RVW OS, is available thanks to the work of:
 
 RVW OS ships [ClamAV](https://github.com/Cisco-Talos/clamav) by Cisco Talos, unmodified, under the GNU GPL 2.0. Its licences are in `%SystemRoot%\ClamAV`.
 
+Google Drive as a disk uses [rclone](https://rclone.org) by Nick Craig-Wood and contributors, unmodified, under the MIT License, over [WinFsp - Windows File System Proxy](https://github.com/winfsp/winfsp), Copyright (C) Bill Zissimopoulos, unmodified, under the GNU GPL 3.0. Both are in `%SystemRoot%\CloudDrive`, and WinFsp is installed only when the user turns Drive on. Their source is at those addresses, for the versions in `submodules/drive-payload.cmake`.
+
 WinRVW runs the engine of [7-Zip](https://www.7-zip.org) by Igor Pavlov, unmodified, under the GNU LGPL and the unRAR restriction. Its licence is in `%SystemRoot%\WinRVW`.
 
 The project page uses the fonts [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), under the SIL Open Font License 1.1.

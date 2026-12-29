@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Google Drive</title>
+<style>
+:root { color-scheme: dark light; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 17px/1.6 "Segoe UI", system-ui, sans-serif; background: #10141e; color: #f2f5fa; }
+main { max-width: 26rem; padding: 2rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 .5rem; }
+p { margin: 0; color: #b6c0d0; }
+code { display: block; margin-top: 1rem; font-size: .8rem; color: #8b97aa; overflow-wrap: anywhere; }
+@media (prefers-color-scheme: light) { body { background: #f4f7fb; color: #141c28; } p { color: #4a5668; } }
+</style>
+</head>
+<body>
+<main>
+{{ if .OK }}
+<h1 id="h" data-pt="Seu Google Drive está ligado" data-es="Su Google Drive está conectado">Your Google Drive is connected</h1>
+<p id="p" data-pt="Pode fechar esta aba. O disco aparece no Explorador de Arquivos em alguns segundos." data-es="Puede cerrar esta pestaña. El disco aparece en el Explorador de archivos en unos segundos.">You can close this tab. The disk shows up in File Explorer in a few seconds.</p>
+{{ else }}
+<h1 id="h" data-pt="O Google Drive não foi ligado" data-es="Google Drive no se ha conectado">Google Drive was not connected</h1>
+<p id="p" data-pt="Volte à janela Conta e tente de novo." data-es="Vuelva a la ventana Cuenta e inténtelo de nuevo.">Go back to the Account window and try again.</p>
+<code>{{ .Name }} {{ .Description }}</code>
+{{ end }}
+</main>
+<script>
+for (const id of ["h", "p"]) {
+    const e = document.getElementById(id), text = e.dataset[navigator.language.slice(0, 2)];
+    if (text) e.textContent = text;
+}
+</script>
+</body>
+</html>
