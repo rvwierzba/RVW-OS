@@ -52,7 +52,11 @@ RunHidden(std::wstring Command, HANDLE Stop, DWORD &ExitCode)
         if (WaitForMultipleObjects(2, Handles, FALSE, INFINITE) == WAIT_OBJECT_0)
             Ended = GetExitCodeProcess(Process.hProcess, &ExitCode);
         else
+        {
+            /* Its files can only be deleted once it is gone */
             TerminateJobObject(Job, ERROR_CANCELLED);
+            WaitForSingleObject(Process.hProcess, 10000);
+        }
         CloseHandle(Process.hThread);
         CloseHandle(Process.hProcess);
     }
@@ -236,6 +240,11 @@ DisconnectDrive()
 
         From.push_back(UNICODE_NULL);
         Operation.pFrom = From.c_str();
-        SHFileOperationW(&Operation);
+        for (UINT Try = 0; Try < 10 && PathFileExistsW(Path.c_str()); Try++)
+        {
+            DeleteFileW((Path + L"\\rclone.conf").c_str());
+            if (SHFileOperationW(&Operation))
+                Sleep(500);
+        }
     }
 }
