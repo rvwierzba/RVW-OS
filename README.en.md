@@ -60,17 +60,26 @@
     <td align="center">WinRVW</td>
     <td align="center">Google sign-in, if you want it</td>
   </tr>
+  <tr>
+    <td><img src="docs/assets/welcome.png" alt="Welcome with the state of the antivirus"></td>
+    <td><img src="docs/assets/drive.png" alt="Google Drive in File Explorer"></td>
+  </tr>
+  <tr>
+    <td align="center">Welcome with the state of the antivirus</td>
+    <td align="center">Google Drive in File Explorer</td>
+  </tr>
 </table>
 
 ## What it has
 
 - A central, translucent **Dock**. Every installed program appears there by itself.
-- **Dark by default**, with a light theme in **Settings → Personalization**.
+- **Two themes, Dark and Light:** dark is the default, and the switch in **Settings → Personalization** changes windows, menus, the Dock and the wallpaper together.
 - **Round window buttons** on the right, a black pointer with a soft glow and a blue waiting ring.
 - **Three languages** on the main screens and in Setup: English, Portuguese and Spanish.
-- **Antivirus already on:** the free ClamAV engine with an interface of our own. It checks what arrives in Downloads and on the desktop by itself and isolates threats.
+- **Antivirus already on:** the free ClamAV engine with an interface of our own. It checks what arrives in Downloads and on the desktop by itself and isolates threats. The shield next to the clock shows the state of the protection.
+- **A welcome on first use:** one screen shows that the antivirus is working and leads to the theme, the programs and the account.
 - **No bloatware:** no ads, telemetry, OneDrive or program you cannot remove.
-- **An account your way:** one on this computer, with no internet, or your Google account if you want.
+- **An account your way:** one on this computer, with no internet, or your Google account, with **Google Drive as a disk** in File Explorer, if you want.
 - **One Terminal for everything:** `cls` and `clear`, `dir` and `ls -la` work in the same window, with tabs and an administrator option.
 - **Linux and Docker when you need them:** `wsl --install` installs Ubuntu and `wsl --install docker` installs Docker.
 - **Compatible** with 64-bit and 32-bit `.exe` and `.msi` installers, through the NT 10.0 architecture.
@@ -90,7 +99,7 @@ The only question is whether you want **Google Antigravity**, the artificial int
 
 ### Google account (optional)
 
-On first use you choose between **an account on this computer** and **signing in with Google**. With Google, your name and picture show in the system, and RVW OS offers Google Drive, Antigravity and KDE Connect, which links the computer to your Android phone. You sign in on the page of Google, in Firefox: RVW OS never sees your password and asks only for name, e-mail and picture.
+On first use you choose between **an account on this computer** and **signing in with Google**. With Google, your name and picture show in the system, and RVW OS offers Google Drive as a disk (`G:`), Antigravity and KDE Connect, which links the computer to your Android phone. You sign in on the page of Google, in Firefox: RVW OS never sees your password and asks only for name, e-mail and picture. Drive has a permission of its own, asked only if you turn it on.
 
 ## Install
 

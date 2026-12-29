@@ -16,7 +16,7 @@
   "shot_alt": "Área de trabalho do RVW OS com a Dock no centro",
   "dock_h": "A Dock se arruma sozinha",
   "dock_p": "Instalou um programa, o ícone aparece nela. Removeu um que não usa, ele não volta.",
-  "dark_h": "Escuro por padrão, claro quando quiser",
+  "dark_h": "Dois temas: Dark e Light",
   "start_h": "Menu Iniciar que só mostra o que é seu",
   "start_p": "Busca, seus programas e seus arquivos recentes. Nenhum anúncio.",
   "term_h": "Um Terminal que fala Windows e Linux",
@@ -66,7 +66,7 @@
   "wr_p": "O WinRVW segue a organização do WinRAR: mesma lista, mesmos botões e os comandos no botão direito. É livre e feito para o RVW OS.",
   "alt_go": "Escolha entre conta local e Google",
   "go_h": "Conta local ou Google, você escolhe",
-  "go_p": "Use uma conta só deste computador, ou entre com o Google para trazer nome e foto e ter à mão o Drive, o Antigravity e a ligação com o celular Android. O login é na página do Google; o RVW OS não vê a sua senha.",
+  "go_p": "Use uma conta só deste computador, ou entre com o Google para trazer nome e foto, ver o Google Drive como um disco no Explorador de Arquivos e ligar o celular Android. O login é na página do Google; o RVW OS não vê a sua senha.",
   "lx_h": "Linux e Docker com um comando",
   "lx_p": "<code>wsl --install</code> traz o Ubuntu e <code>wsl --install docker</code> traz o Docker. Eles rodam ao lado dos seus programas, sem máquina virtual.",
   "alt_lx": "Contêiner do Docker aberto no Terminal",
@@ -76,9 +76,12 @@
   "rel_wait": "Acompanhar a primeira ISO",
   "view_label": "Telas do sistema",
   "view_desktop": "Área de trabalho",
-  "compare_p": "Arraste a barra e compare. A troca vale para janelas, menus, Configurações e barras de título ao mesmo tempo.",
+  "compare_p": "Arraste a barra e compare. O escuro é o padrão. A troca vale para janelas, menus, Dock e papel de parede ao mesmo tempo.",
   "compare_label": "Comparar o tema escuro com o claro",
   "alt_dark": "Tema escuro",
   "alt_dock": "Dock com os programas instalados",
-  "alt_setup": "Instalador do RVW OS em português"
+  "alt_setup": "Instalador do RVW OS em português",
+  "wel_h": "Ele se apresenta no primeiro uso",
+  "wel_p": "Uma tela, uma única vez: o antivírus já trabalhando, o motor e a data das vacinas, e o caminho para o tema, os programas e a sua conta.",
+  "alt_wel": "Tela de boas-vindas com o antivírus ativo"
 }

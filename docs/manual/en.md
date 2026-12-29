@@ -46,6 +46,10 @@
 
 On first boot the [programs](#programs) install by themselves. The assistant asks only two things: whether you want to sign in with Google and whether you want Google Antigravity. To open it later, search for **Optional Components** in the Start menu.
 
+Then the **welcome** screen shows up, only once. It says whether the antivirus is already protecting the computer and leads to the theme, the programs and the account. To see it again, press `Win+R` and type `rvwwelcome`.
+
+![Welcome](../assets/welcome.png)
+
 ### Virtual machines
 
 - **VirtualBox:** type *Windows 11 (64-bit)*, EFI on, 4 GB of memory, 32 GB SATA disk.
@@ -56,7 +60,7 @@ On first boot the [programs](#programs) install by themselves. The assistant ask
 ## Use
 
 - **Dock:** click an icon to open it; the dot below shows that it is running. Every installed program is pinned once. Right-click to unpin.
-- **Light or dark:** **Settings → Personalization → Theme mode**. The switch reaches windows, menus and title bars.
+- **Theme:** **Settings → Personalization → Theme**. There are two, **Dark** and **Light**. The switch reaches windows, menus, title bars, the Dock and the RVW OS wallpaper; a picture of your own stays.
 - **Wallpaper:** **Settings → Personalization → Background**. Six images are included.
 - **Pointer:** **Settings → Accessibility → Mouse pointer style**. Black is the default; white and inverted are there too.
 - **Language:** **Settings → Time & language → Language & region**. Sign out and back in to finish.
@@ -131,11 +135,21 @@ What does not work yet:
 It is optional. Choose **Sign in with Google** on first use, or open **Settings → Accounts → Google account** whenever you like. The page of Google opens in Firefox; choose the account and come back to RVW OS.
 
 - Your name and picture show in the Start menu and in Settings.
-- The account window offers Google Drive, Antigravity and KDE Connect, which shares notifications, files and copied text with an Android phone.
+- The account window offers Google Drive (see below), Antigravity and KDE Connect, which shares notifications, files and copied text with an Android phone.
 - The account of the computer stays local: you sign in even without the internet.
 - RVW OS asks only for name, e-mail and picture, does not see the password and keeps no access key. **Disconnect** erases what was left on the computer.
 
 ![Local account or Google](../assets/google.png)
+
+### Google Drive in File Explorer
+
+In the account window choose **Google Drive in File Explorer**. Firefox opens the page of Google for you to authorise it, and in a few seconds Drive shows up as disk `G:`, or the next free letter. It comes back by itself every time you sign in.
+
+- The files stay in the cloud and download when you open them; the local copies take 5 GB at most.
+- It needs the internet. Google documents (Docs, Sheets) show up converted to `.docx`, `.xlsx` and `.pptx`.
+- On the permission page Google shows the name **rclone**, the free program that makes the connection. The access key stays only on your computer and is deleted when you choose **Remove Google Drive from this computer**.
+
+![Google Drive](../assets/drive.png)
 
 ## Antivirus
 
@@ -146,6 +160,8 @@ The antivirus comes installed and on; there is nothing to set up. On the first i
 - checks new files in **Downloads** and on the **desktop**;
 - scans your user folder once a week in the background;
 - isolates threats in the quarantine and tells you on screen.
+
+The **shield next to the clock** shows the state: with a check mark, protected; empty, downloading the signatures; with a warning, turned off. Click it to open the antivirus.
 
 To check something right away, right-click the file, folder or drive and choose **Scan for viruses**. The options are in **Antivirus**, in the Start menu.
 
@@ -225,7 +241,9 @@ ninja -C output-Clang-amd64-debug liberntimg   # preinstalled disk, to test
 | Linux and Docker | `subsystems/linux/lxcore`; the `wsl` command in `subsystems/linux/wsl` | targets `lxcore` and `wsl` |
 | Antivirus | `base/applications/rvwguard`; engine version in `submodules/clamav-payload.cmake` | target `rvwguard` |
 | WinRVW | `base/applications/winrvw`; engine version in `submodules/7zip-payload.cmake` | target `winrvw` |
-| Google account | `base/applications/rvwaccount` | target `rvwaccount` |
+| Google account and Drive | `base/applications/rvwaccount`; rclone and WinFsp in `submodules/drive-payload.cmake` | target `rvwaccount` |
+| Welcome | `base/applications/rvwwelcome` | target `rvwwelcome` |
+| Tray icons | `media/graphics/tray-icons/render-tray-icons.py` | Run the script |
 | Update server | `base/setup/libernt/lntupdate.inf` | text file |
 | Translations | `lang/<language>.rc` of each module | `python3 scripts/rvw/i18n_check.py` |
 | The project page | `docs/template.html` and `docs/texts` | `python3 docs/build.py` |

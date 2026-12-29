@@ -13,9 +13,11 @@ Inside the tree the inherited names (`libernt.exe`, `LiberNT.iso`, `__LIBERNT__`
 - **Only authorised kernel changes.** The kernel (`ntos`, `hal`), the drivers, the NT 10.0 architecture and the reported version numbers do not change without the owner's explicit authorisation and a rollback plan. Authorised so far: the boot logo in `ntos/inbv` and the product name in the desktop text of win32k.
 - **Users see RVW OS, never LiberNT**, except in copyright and credits. `python3 scripts/rvw/rebrand.py --check` must report nothing.
 - **English, Portuguese and Spanish are complete** in every core module. A new string goes into `en-US.rc`, `pt-BR.rc` and `es-ES.rc` in the same change, and `python3 scripts/rvw/i18n_check.py` must pass.
-- **Dark is the default and light must work as well.** Take colours from the theme; never hard-code them.
+- **Two themes, Dark and Light, and no more.** Dark is the default and light must work as well. Take colours from the theme; never hard-code them. Focus shows as a solid ring, and only to people who use the keyboard.
 - **No bloatware:** no ads, telemetry or promotional app, and every downloaded program can be cleared before it installs.
 - **Protected without setup:** the antivirus (`base/applications/rvwguard`, engine from `submodules/clamav-payload.cmake`) works from the first boot. A change must not make the user configure it.
+- **First use** ends in `base/applications/rvwwelcome`, shown once to each user through `RunOnce`. It reads the state of the antivirus from what `rvwguard` writes and must never claim a protection that is not there.
+- **Google Drive** is a disk mounted by rclone over WinFsp (`base/applications/rvwaccount/drive.cpp`, `submodules/drive-payload.cmake`). The key stays on the computer.
 - **Default programs** are Firefox, OnlyOffice, MPC-HC and WinRVW (`base/applications/winrvw`, over the 7-Zip engine). `scripts/rvw/bundle.py` puts them in the ISO and first-boot setup installs them without asking; Google Antigravity is the only optional one. Their list is `base/setup/libernt/oobeapps.inf`.
 - **One Terminal** (`base/applications/terminal`) takes Windows and Linux commands: PowerShell 7 with `profile.ps1`, over BusyBox from `submodules/busybox-payload.cmake`.
 - **Linux runs in the kernel, not in a virtual machine** (`subsystems/linux/lxcore`). `subsystems/linux/wsl` is the `wsl` command and `docker.sh` sets Docker up for this kernel.

@@ -46,6 +46,10 @@
 
 Na primeira vez que o sistema inicia, os [programas](#programas) são instalados sozinhos. O assistente pergunta só duas coisas: se você quer entrar com o Google e se quer o Google Antigravity. Para abri-lo depois, procure por **Componentes opcionais** no menu Iniciar.
 
+Depois aparece, uma única vez, a tela de **boas-vindas**. Ela mostra se o antivírus já está protegendo o computador e leva ao tema, aos programas e à conta. Para vê-la de novo, use `Win+R` e digite `rvwwelcome`.
+
+![Boas-vindas](../assets/welcome.png)
+
 ### Máquina virtual
 
 - **VirtualBox:** tipo *Windows 11 (64-bit)*, EFI ligado, 4 GB de memória, 32 GB de disco SATA.
@@ -56,7 +60,7 @@ Na primeira vez que o sistema inicia, os [programas](#programas) são instalados
 ## Usar
 
 - **Dock:** clique no ícone para abrir; o ponto embaixo indica que o programa está aberto. Todo programa instalado é fixado uma vez. Clique com o botão direito para desafixar.
-- **Tema claro ou escuro:** **Configurações → Personalização → Modo do tema**. A troca atinge janelas, menus e barras de título.
+- **Tema:** **Configurações → Personalização → Tema**. São dois, **Dark** e **Light**. A troca atinge janelas, menus, barras de título, Dock e o papel de parede do RVW OS; se você usa uma imagem sua, ela fica.
 - **Papel de parede:** **Configurações → Personalização → Tela de fundo**. Há seis imagens incluídas.
 - **Ponteiro:** **Configurações → Acessibilidade → Estilo do ponteiro do mouse**. O padrão é o preto; há também branco e invertido.
 - **Idioma:** **Configurações → Hora e idioma → Idioma e região**. Saia da conta e entre de novo para concluir.
@@ -131,11 +135,21 @@ O que ainda não funciona:
 É opcional. No primeiro uso escolha **Entrar com o Google**, ou abra **Configurações → Contas → Conta do Google** quando quiser. A página do Google abre no Firefox; depois de escolher a conta, volte ao RVW OS.
 
 - O seu nome e a sua foto aparecem no menu Iniciar e em Configurações.
-- A janela da conta oferece o Google Drive, o Antigravity e o KDE Connect, que troca notificações, arquivos e texto copiado com o celular Android.
+- A janela da conta oferece o Google Drive (veja abaixo), o Antigravity e o KDE Connect, que troca notificações, arquivos e texto copiado com o celular Android.
 - A conta do computador continua sendo local: você entra mesmo sem internet.
 - O RVW OS pede só nome, e-mail e foto, não vê a senha e não guarda chave de acesso. **Desconectar** apaga o que ficou no computador.
 
 ![Conta local ou Google](../assets/google.png)
+
+### Google Drive no Explorador de Arquivos
+
+Na janela da conta, escolha **Google Drive no Explorador de Arquivos**. O Firefox abre a página do Google para você autorizar, e em alguns segundos o Drive aparece como o disco `G:`, ou a próxima letra livre. Ele volta sozinho cada vez que você entra no computador.
+
+- Os arquivos ficam na nuvem e são baixados quando você os abre; as cópias locais ocupam no máximo 5 GB.
+- É preciso internet. Documentos do Google (Docs, Planilhas) aparecem convertidos para `.docx`, `.xlsx` e `.pptx`.
+- Na página de autorização o Google mostra o nome **rclone**, o programa livre que faz a ligação. A chave de acesso fica só no seu computador e é apagada quando você escolhe **Tirar o Google Drive deste computador**.
+
+![Google Drive](../assets/drive.png)
 
 ## Antivírus
 
@@ -146,6 +160,8 @@ O antivírus já vem instalado e ligado; não há nada para configurar. Na prime
 - verifica os arquivos novos em **Downloads** e na **Área de Trabalho**;
 - verifica a sua pasta de usuário uma vez por semana, em segundo plano;
 - isola as ameaças na quarentena e avisa na tela.
+
+O **escudo ao lado do relógio** mostra o estado: com um visto, protegido; vazio, baixando as vacinas; com um aviso, desligado. Clique nele para abrir o antivírus.
 
 Para verificar algo na hora, clique com o botão direito no arquivo, pasta ou disco e escolha **Verificar se há vírus**. As opções ficam em **Antivírus**, no menu Iniciar.
 
@@ -225,7 +241,9 @@ ninja -C output-Clang-amd64-debug liberntimg   # disco já instalado, para testa
 | Linux e Docker | `subsystems/linux/lxcore`; comando `wsl` em `subsystems/linux/wsl` | alvos `lxcore` e `wsl` |
 | Antivírus | `base/applications/rvwguard`; versão do motor em `submodules/clamav-payload.cmake` | alvo `rvwguard` |
 | WinRVW | `base/applications/winrvw`; versão do motor em `submodules/7zip-payload.cmake` | alvo `winrvw` |
-| Conta do Google | `base/applications/rvwaccount` | alvo `rvwaccount` |
+| Conta do Google e Drive | `base/applications/rvwaccount`; rclone e WinFsp em `submodules/drive-payload.cmake` | alvo `rvwaccount` |
+| Boas-vindas | `base/applications/rvwwelcome` | alvo `rvwwelcome` |
+| Ícones da bandeja | `media/graphics/tray-icons/render-tray-icons.py` | Rode o script |
 | Servidor de atualização | `base/setup/libernt/lntupdate.inf` | arquivo de texto |
 | Traduções | `lang/<idioma>.rc` de cada módulo | `python3 scripts/rvw/i18n_check.py` |
 | Esta página do projeto | `docs/template.html` e `docs/texts` | `python3 docs/build.py` |

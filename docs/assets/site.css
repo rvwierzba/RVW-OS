@@ -89,6 +89,7 @@ section { padding: clamp(76px, 11vw, 144px) 0; }
 .split.flip { grid-template-columns: 1.5fr 1fr; }
 .split h3 { font-size: clamp(1.6rem, 2.7vw, 2.15rem); }
 .apps { border-top: 1px solid var(--line); }
+.split + .apps { margin-top: 64px; }
 .apps div { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .apps dt { font: 660 1.6rem/1.2 Bricolage, sans-serif; letter-spacing: -.015em; }
 .apps dd { color: var(--soft); }
