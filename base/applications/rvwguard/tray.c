@@ -7,6 +7,7 @@
 
 #include "rvwguard.h"
 #include <libernt/trayicons.h>
+#include <dbt.h>
 
 #define TRAY_ID         1
 #define TRAY_MESSAGE    (WM_APP + 1)
@@ -94,6 +95,19 @@ TrayProc(HWND Window, UINT Message, WPARAM wParam, LPARAM lParam)
             ShowIcon(Window, Icon, !Shown);
         }
         return 0;
+    }
+    /* A pen drive or a card came in */
+    if (Message == WM_DEVICECHANGE && wParam == DBT_DEVICEARRIVAL && lParam &&
+        ((PDEV_BROADCAST_HDR)lParam)->dbch_devicetype == DBT_DEVTYP_VOLUME)
+    {
+        const DWORD Mask = ((PDEV_BROADCAST_VOLUME)lParam)->dbcv_unitmask;
+
+        for (ULONG i = 0; i < 26; i++)
+        {
+            if (Mask & (1UL << i))
+                GuardQueueDrive((WCHAR)(L'A' + i));
+        }
+        return TRUE;
     }
     if (Message == TRAY_MESSAGE)
     {

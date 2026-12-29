@@ -1,7 +1,7 @@
 /*
  * PROJECT:     RVW OS Antivirus
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
- * PURPOSE:     Background guard: signature updates, new files in Downloads and Desktop, weekly scan
+ * PURPOSE:     Background guard: signature updates, new files in Downloads and Desktop, removable drives, scheduled scans
  * COPYRIGHT:   Copyright 2026 RVW OS
  */
 
@@ -13,6 +13,7 @@
 typedef struct _WATCH
 {
     WCHAR Folder[MAX_PATH];
+    PCWSTR Option;
 } WATCH, *PWATCH;
 
 static CRITICAL_SECTION Lock;
@@ -20,6 +21,7 @@ static WCHAR Pending[MAX_PENDING][MAX_PATH];
 static ULONG PendingCount;
 static ULONGLONG LastChange;
 static WATCH Watches[2];
+static volatile LONG Drives;
 
 /* Browsers rename these to the final name when the download ends, and that change is seen too */
 static BOOL
@@ -69,7 +71,7 @@ WatchThread(_In_ PVOID Parameter)
 
         while (Size)
         {
-            if (Change->Action != FILE_ACTION_REMOVED && Change->Action != FILE_ACTION_RENAMED_OLD_NAME)
+            if (GuardOption(Watch->Option) && Change->Action != FILE_ACTION_REMOVED && Change->Action != FILE_ACTION_RENAMED_OLD_NAME)
             {
                 WCHAR Path[MAX_PATH];
 
@@ -94,15 +96,37 @@ FoundThread(_In_ PVOID Parameter)
     return 0;
 }
 
+static VOID
+AddDisguised(_In_reads_(Count) PCWSTR const *Paths, _In_ ULONG Count, _Inout_ PSCAN_RESULT Result)
+{
+    for (ULONG i = 0; i < Count; i++)
+    {
+        PFOUND_ITEM Item = &Result->Items[Result->Found];
+
+        if (Result->Found >= MAX_FOUND || !GuardIsDisguised(Paths[i]) || GuardIsExcluded(Paths[i]) || !PathFileExistsW(Paths[i]))
+            continue;
+        StringCchCopyW(Item->Path, ARRAYSIZE(Item->Path), Paths[i]);
+        StringCchCopyW(Item->Threat, ARRAYSIZE(Item->Threat), THREAT_DISGUISED);
+        Item->Moved = FALSE;
+        Result->Found++;
+    }
+}
+
 static BOOL
-ScanAndTell(_In_reads_(Count) PCWSTR const *Paths, _In_ ULONG Count)
+ScanAndTell(_In_reads_(Count) PCWSTR const *Paths, _In_ ULONG Count, _In_ BOOL NewFiles)
 {
     PSCAN_RESULT Copy;
-    SCAN_RESULT Result;
+    static SCAN_RESULT Result;
     HANDLE Thread;
 
-    if (!GuardScan(Paths, Count, TRUE, NULL, &Result))
+    if (!GuardScan(Paths, Count, TRUE, NULL, NULL, &Result))
         return FALSE;
+    if (NewFiles)
+    {
+        for (ULONG i = 0; !Result.Found && i < Count; i++)
+            GuardMarkClean(Paths[i]);
+        AddDisguised(Paths, Count, &Result);
+    }
     if (!Result.Found)
         return TRUE;
     Copy = HeapAlloc(GetProcessHeap(), 0, sizeof(*Copy));
@@ -127,16 +151,67 @@ ScanPending(VOID)
     EnterCriticalSection(&Lock);
     if (PendingCount && GetTickCount64() - LastChange >= 3000)
     {
-        for (; Count < PendingCount; Count++)
+        for (ULONG i = 0; i < PendingCount; i++)
         {
-            StringCchCopyW(Files[Count], MAX_PATH, Pending[Count]);
+            /* Writing the mark is a change of the file too */
+            if (GuardIsMarkedClean(Pending[i]))
+                continue;
+            StringCchCopyW(Files[Count], MAX_PATH, Pending[i]);
             Paths[Count] = Files[Count];
+            Count++;
         }
         PendingCount = 0;
     }
     LeaveCriticalSection(&Lock);
     if (Count)
-        ScanAndTell(Paths, Count);
+        ScanAndTell(Paths, Count, TRUE);
+}
+
+VOID
+GuardQueueDrive(_In_ WCHAR Drive)
+{
+    if (Drive >= L'A' && Drive <= L'Z')
+        InterlockedOr(&Drives, 1L << (Drive - L'A'));
+}
+
+static VOID
+ScanDrives(VOID)
+{
+    const LONG New = InterlockedExchange(&Drives, 0);
+
+    for (WCHAR Drive = L'A'; New && Drive <= L'Z'; Drive++)
+    {
+        const WCHAR Root[] = { Drive, L':', L'\\', UNICODE_NULL };
+        PCWSTR Path = Root;
+
+        if ((New & (1L << (Drive - L'A'))) && GuardOption(OPTION_REMOVABLE) && GetDriveTypeW(Root) == DRIVE_REMOVABLE)
+            ScanAndTell(&Path, 1, FALSE);
+    }
+}
+
+static VOID
+ScanOnSchedule(_In_ ULONGLONG Now)
+{
+    static const ULONGLONG Periods[] = { 0, DAYS(1), DAYS(7), DAYS(30) };
+    static WCHAR Areas[MAX_AREA_PATHS][MAX_PATH];
+    const DWORD Schedule = min(GuardOption(OPTION_SCHEDULE), ScheduleMonthly);
+    const ULONGLONG Start = max(GuardReadTime(VALUE_WEEK_START), GuardReadTime(VALUE_LAST_SCAN));
+    PCWSTR Paths[MAX_AREA_PATHS];
+    ULONG Count;
+
+    if (!Start)
+    {
+        GuardWriteTime(VALUE_WEEK_START, Now);
+        return;
+    }
+    if (Schedule == ScheduleNever || Now - Start <= Periods[Schedule])
+        return;
+    GuardWriteTime(VALUE_WEEK_START, Now);
+    Count = GuardArea(GuardOption(OPTION_SCHEDULED), Areas);
+    for (ULONG i = 0; i < Count; i++)
+        Paths[i] = Areas[i];
+    if (Count && ScanAndTell(Paths, Count, FALSE))
+        GuardWriteTime(VALUE_LAST_SCAN, GuardNow());
 }
 
 /* The CD runs from memory: nothing to keep there, and the signatures take 300 MB */
@@ -152,6 +227,7 @@ INT
 RunGuard(VOID)
 {
     static const GUID *const Folders[] = { &FOLDERID_Downloads, &FOLDERID_Desktop };
+    static const PCWSTR Options[] = { OPTION_DOWNLOADS, OPTION_DESKTOP };
     HANDLE Mutex = CreateMutexW(NULL, TRUE, GUARD_MUTEX);
     ULONGLONG NextTry = 0, NextEngine = GuardNow() + SECONDS(300);
 
@@ -166,6 +242,7 @@ RunGuard(VOID)
         if (FAILED(SHGetKnownFolderPath(Folders[i], KF_FLAG_CREATE, NULL, &Path)))
             continue;
         StringCchCopyW(Watches[i].Folder, ARRAYSIZE(Watches[i].Folder), Path);
+        Watches[i].Option = Options[i];
         CoTaskMemFree(Path);
         Thread = CreateThread(NULL, 0, WatchThread, &Watches[i], 0, NULL);
         if (Thread)
@@ -175,7 +252,7 @@ RunGuard(VOID)
     StartTray();
     for (;; Sleep(1000))
     {
-        ULONGLONG Now = GuardNow(), WeekStart;
+        ULONGLONG Now = GuardNow();
         DWORD Flags;
 
         if (!GuardEnabled())
@@ -193,6 +270,7 @@ RunGuard(VOID)
         if (!GuardHasSignatures())
             continue;
         ScanPending();
+        ScanDrives();
         if (Now >= NextEngine && Now - GuardReadTime(VALUE_LAST_ENGINE) > DAYS(3))
         {
             NextEngine = Now + HOURS(1);
@@ -200,21 +278,6 @@ RunGuard(VOID)
                 GuardUpdateEngine();
             continue;
         }
-
-        WeekStart = max(GuardReadTime(VALUE_WEEK_START), GuardReadTime(VALUE_LAST_SCAN));
-        if (!WeekStart)
-        {
-            GuardWriteTime(VALUE_WEEK_START, Now);
-        }
-        else if (Now - WeekStart > DAYS(7))
-        {
-            WCHAR Profile[MAX_PATH];
-            PCWSTR Path = Profile;
-
-            GuardWriteTime(VALUE_WEEK_START, Now);
-            if (SUCCEEDED(SHGetFolderPathW(NULL, CSIDL_PROFILE, NULL, SHGFP_TYPE_CURRENT, Profile)) &&
-                ScanAndTell(&Path, 1))
-                GuardWriteTime(VALUE_LAST_SCAN, GuardNow());
-        }
+        ScanOnSchedule(Now);
     }
 }

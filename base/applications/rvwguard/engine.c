@@ -245,6 +245,7 @@ typedef struct _HELP
     BOOL FileSize;
     BOOL ScanSize;
     BOOL ExcludeDir;
+    BOOL Unwanted;
 } HELP;
 
 static VOID
@@ -256,6 +257,7 @@ ReadHelp(PSTR Line, PVOID Context)
     Help->FileSize = Help->FileSize || strstr(Line, "--max-filesize");
     Help->ScanSize = Help->ScanSize || strstr(Line, "--max-scansize");
     Help->ExcludeDir = Help->ExcludeDir || strstr(Line, "--exclude-dir");
+    Help->Unwanted = Help->Unwanted || strstr(Line, "--detect-pua");
 }
 
 /* A new engine may gain or lose options, so each one says which it knows before they are used */
@@ -299,15 +301,11 @@ GuardUpdate(_In_opt_ HANDLE Cancel)
 }
 
 /* The new name keeps the file from being opened by mistake; the log says where it came from */
-static BOOL
-Isolate(_In_ PCWSTR Path, _In_ PCWSTR Threat)
+BOOL
+GuardIsolate(_In_ PCWSTR Path, _In_ PCWSTR Threat)
 {
-    WCHAR Target[MAX_PATH], Entry[2 * MAX_PATH + 160];
-    SYSTEMTIME Time;
-    HANDLE Log;
-    DWORD Written;
+    WCHAR Target[MAX_PATH];
 
-    GetLocalTime(&Time);
     for (ULONG Number = 0;; Number++)
     {
         if (FAILED(StringCchPrintfW(Target, ARRAYSIZE(Target), L"%s\\%s.%lu.quarantine", Quarantine,
@@ -319,35 +317,33 @@ Isolate(_In_ PCWSTR Path, _In_ PCWSTR Threat)
         if (GetLastError() != ERROR_ALREADY_EXISTS && GetLastError() != ERROR_FILE_EXISTS)
             return FALSE;
     }
-    if (FAILED(StringCchPrintfW(Entry, ARRAYSIZE(Entry), L"%04u-%02u-%02u %02u:%02u\t%s\t%s\t%s\r\n", Time.wYear,
-                                Time.wMonth, Time.wDay, Time.wHour, Time.wMinute, Threat, Path, Target)) ||
-        !PathCombineW(Target, Quarantine, L"log.txt"))
-        return TRUE;
-    Log = CreateFileW(Target, FILE_APPEND_DATA, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (Log != INVALID_HANDLE_VALUE)
-    {
-        if (GetLastError() != ERROR_ALREADY_EXISTS)
-            WriteFile(Log, L"\xFEFF", sizeof(WCHAR), &Written, NULL);
-        WriteFile(Log, Entry, (DWORD)(wcslen(Entry) * sizeof(WCHAR)), &Written, NULL);
-        CloseHandle(Log);
-    }
+    GuardRecord(Threat, Path, Target);
     return TRUE;
 }
 
-/* clamscan writes "path: threat FOUND" */
+typedef struct _READER
+{
+    PSCAN_RESULT Result;
+    PSCAN_PROGRESS Progress;
+    BOOL Isolate;
+} READER, *PREADER;
+
+/* clamscan writes "path: threat FOUND" for a threat, and "path: OK" or the like for each other file */
 static VOID
 ReadFinding(PSTR Line, PVOID Context)
 {
-    PSCAN_RESULT Result = Context;
+    PREADER Reader = Context;
+    PSCAN_RESULT Result = Reader->Result;
     WCHAR Path[MAX_PATH], Threat[128];
     PSTR Separator = NULL;
     SIZE_T Length = strlen(Line);
+    const BOOL Found = Length >= 7 && !strcmp(Line + Length - 6, " FOUND");
+    PFOUND_ITEM Item;
 
     if (!strncmp(Line, "Scanned files: ", 15))
         Result->Scanned = strtoul(Line + 15, NULL, 10);
-    if (Length < 7 || strcmp(Line + Length - 6, " FOUND"))
-        return;
-    Line[Length - 6] = 0;
+    if (Found)
+        Line[Length - 6] = 0;
     for (PSTR Next = strstr(Line, ": "); Next; Next = strstr(Next + 2, ": "))
         Separator = Next;
     if (!Separator)
@@ -355,24 +351,77 @@ ReadFinding(PSTR Line, PVOID Context)
     *Separator = 0;
     if (!strncmp(Line, "\\\\?\\", 4))
         Line += 4;
+    /* The lines of the summary and of the messages have no path */
+    if (Line[0] && Line[1] != ':' && strncmp(Line, "\\\\", 2))
+        return;
     if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, Line, -1, Path, ARRAYSIZE(Path)) &&
         !MultiByteToWideChar(CP_ACP, 0, Line, -1, Path, ARRAYSIZE(Path)))
         return;
-    MultiByteToWideChar(CP_UTF8, 0, Separator + 2, -1, Threat, ARRAYSIZE(Threat));
-    if (!Result->Found++)
+    /* A whole drive goes to the engine as D:\. because the quotes cannot follow a backslash */
+    if (!wcsncmp(Path + 1, L":\\.\\", 4))
+        memmove(Path + 3, Path + 5, (wcslen(Path + 5) + 1) * sizeof(WCHAR));
+    if (Reader->Progress)
     {
-        StringCchCopyW(Result->First, ARRAYSIZE(Result->First), Path);
-        StringCchCopyW(Result->Threat, ARRAYSIZE(Result->Threat), Threat);
+        AcquireSRWLockExclusive(&Reader->Progress->Lock);
+        Reader->Progress->Files++;
+        StringCchCopyW(Reader->Progress->Current, ARRAYSIZE(Reader->Progress->Current), Path);
+        ReleaseSRWLockExclusive(&Reader->Progress->Lock);
     }
-    if (Isolate(Path, Threat))
+    if (!Found || GuardIsExcluded(Path))
+        return;
+    MultiByteToWideChar(CP_UTF8, 0, Separator + 2, -1, Threat, ARRAYSIZE(Threat));
+    if (Result->Found < MAX_FOUND)
+    {
+        Item = &Result->Items[Result->Found];
+        StringCchCopyW(Item->Path, ARRAYSIZE(Item->Path), Path);
+        StringCchCopyW(Item->Threat, ARRAYSIZE(Item->Threat), Threat);
+        Item->Moved = Reader->Isolate && !GuardIsDoubtful(Threat) && GuardIsolate(Path, Threat);
+        Result->Moved += Item->Moved;
+    }
+    else if (Reader->Isolate && !GuardIsDoubtful(Threat) && GuardIsolate(Path, Threat))
+    {
         Result->Moved++;
+    }
+    Result->Found++;
+    if (Reader->Progress)
+    {
+        AcquireSRWLockExclusive(&Reader->Progress->Lock);
+        Reader->Progress->Found = Result->Found;
+        ReleaseSRWLockExclusive(&Reader->Progress->Lock);
+    }
+}
+
+/* clamscan takes regular expressions: whatever is not a plain letter or digit matches as any character */
+static VOID
+AddExcludedFolders(_Inout_ PWSTR *End, _Inout_ SIZE_T *Left)
+{
+    PWSTR List = GuardExclusions();
+
+    for (PCWSTR Path = List; Path && *Path; Path += wcslen(Path) + 1)
+    {
+        if (!PathIsDirectoryW(Path) || FAILED(StringCchCatExW(*End, *Left, L" --exclude-dir=\"", End, Left, 0)))
+            continue;
+        for (PCWSTR Letter = Path; *Letter; Letter++)
+        {
+            const BOOL Plain = *Letter < 128 && (iswalnum(*Letter) || *Letter == L' ' || *Letter == L'-' || *Letter == L'_');
+            WCHAR Text[8];
+
+            StringCchPrintfW(Text, ARRAYSIZE(Text), Plain ? L"%c" : *Letter < 128 ? L"." : L".{1,4}", *Letter);
+            if (Letter[1] || Plain)
+                StringCchCatExW(*End, *Left, Text, End, Left, 0);
+        }
+        StringCchCatExW(*End, *Left, L"\"", End, Left, 0);
+    }
+    if (List)
+        HeapFree(GetProcessHeap(), 0, List);
 }
 
 static BOOL
 ScanWith(_In_ PCWSTR Database, _In_reads_(Count) PCWSTR const *Paths, _In_ ULONG Count, _In_ BOOL Background,
-         _In_opt_ HANDLE Cancel, _Out_ PSCAN_RESULT Result)
+         _In_ BOOL AlwaysIsolate, _In_opt_ HANDLE Cancel, _Inout_opt_ PSCAN_PROGRESS Progress, _Out_ PSCAN_RESULT Result)
 {
     static WCHAR Command[32000];
+    READER Reader = { Result, Progress, AlwaysIsolate || !GuardOption(OPTION_ASK) };
     WCHAR Option[MAX_PATH + 32];
     HELP Help = AskHelp(L"clamscan.exe");
     PWSTR End;
@@ -382,11 +431,14 @@ ScanWith(_In_ PCWSTR Database, _In_reads_(Count) PCWSTR const *Paths, _In_ ULONG
     ZeroMemory(Result, sizeof(*Result));
     StringCchPrintfW(Option, ARRAYSIZE(Option), Help.Certificates ? L"--cvdcertsdir=\"%s\\certs\"" : L"", Engine);
     if (FAILED(StringCchPrintfExW(Command, ARRAYSIZE(Command), &End, &Left, 0,
-                                  L"\"%s\\clamscan.exe\" --stdout --infected --recursive%s%s %s%s --database=\"%s\"", Engine,
-                                  Help.FileSize ? L" --max-filesize=200M" : L"",
+                                  L"\"%s\\clamscan.exe\" --stdout%s --recursive%s%s %s%s%s --database=\"%s\"", Engine,
+                                  Progress ? L"" : L" --infected", Help.FileSize ? L" --max-filesize=200M" : L"",
                                   Help.ScanSize ? L" --max-scansize=500M" : L"", Option,
-                                  Help.ExcludeDir ? L" --exclude-dir=\"Antivirus.Quarantine\"" : L"", Database)))
+                                  Help.ExcludeDir ? L" --exclude-dir=\"Antivirus.Quarantine\"" : L"",
+                                  Help.Unwanted && GuardOption(OPTION_UNWANTED) ? L" --detect-pua=yes" : L"", Database)))
         return FALSE;
+    if (Help.ExcludeDir && !AlwaysIsolate)
+        AddExcludedFolders(&End, &Left);
     for (ULONG i = 0; i < Count; i++)
     {
         WCHAR Path[MAX_PATH];
@@ -400,7 +452,7 @@ ScanWith(_In_ PCWSTR Database, _In_reads_(Count) PCWSTR const *Paths, _In_ ULONG
         if (FAILED(StringCchPrintfExW(End, Left, &End, &Left, 0, L" \"%s\"", Path)))
             break;
     }
-    if (!RunTool(Command, Background ? IDLE_PRIORITY_CLASS : NORMAL_PRIORITY_CLASS, Cancel, ReadFinding, Result, &ExitCode))
+    if (!RunTool(Command, Background ? IDLE_PRIORITY_CLASS : NORMAL_PRIORITY_CLASS, Cancel, ReadFinding, &Reader, &ExitCode))
         return FALSE;
     /* 0: nothing found, 1: something found, 2: an error, which one file in use is enough to cause */
     return ExitCode <= 1 || (ExitCode == 2 && Result->Scanned);
@@ -408,7 +460,7 @@ ScanWith(_In_ PCWSTR Database, _In_reads_(Count) PCWSTR const *Paths, _In_ ULONG
 
 BOOL
 GuardScan(_In_reads_(Count) PCWSTR const *Paths, _In_ ULONG Count, _In_ BOOL Background, _In_opt_ HANDLE Cancel,
-          _Out_ PSCAN_RESULT Result)
+          _Inout_opt_ PSCAN_PROGRESS Progress, _Out_ PSCAN_RESULT Result)
 {
     static CRITICAL_SECTION Turn;
     static LONG Ready;
@@ -420,7 +472,7 @@ GuardScan(_In_reads_(Count) PCWSTR const *Paths, _In_ ULONG Count, _In_ BOOL Bac
     if (!GuardHasSignatures())
         return FALSE;
     EnterCriticalSection(&Turn);
-    Done = ScanWith(Signatures, Paths, Count, Background, Cancel, Result);
+    Done = ScanWith(Signatures, Paths, Count, Background, FALSE, Cancel, Progress, Result);
     LeaveCriticalSection(&Turn);
     return Done;
 }
@@ -459,7 +511,7 @@ TestEngine(VOID)
     StringCchCopyW(Quarantine, ARRAYSIZE(Quarantine), Folder);
     Passed = WriteText(Database, "RVW.Test:0:*:525657204f5320616e7469766972757320746573742066696c65\n") &&
              WriteText(Marker, "RVW OS antivirus test file\r\n") && WriteText(Clean, "Nothing to see here\r\n") &&
-             ScanWith(Database, Paths, ARRAYSIZE(Paths), FALSE, NULL, &Result) && Result.Found == 1 && Result.Moved == 1 &&
+             ScanWith(Database, Paths, ARRAYSIZE(Paths), FALSE, TRUE, NULL, NULL, &Result) && Result.Found == 1 && Result.Moved == 1 &&
              PathFileExistsW(Clean);
     StringCchCopyW(Quarantine, ARRAYSIZE(Quarantine), Kept);
     DeleteFileW(Database);
