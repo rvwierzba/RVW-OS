@@ -277,7 +277,7 @@ BOOL Dlg_Confirm(HWND owner, const ConfirmOpts& o)
     HDC dc = GetDC(NULL);
     HGDIOBJ old = SelectObject(dc, g_t.fBody);
     RECT mr = { 0, 0, w - S(36), 0 };
-    DrawTextW(dc, o.body, -1, &mr, DT_CALCRECT | DT_WORDBREAK | DT_NOPREFIX);
+    TmDrawText(dc, o.body, -1, &mr, DT_CALCRECT | DT_WORDBREAK | DT_NOPREFIX);
     SelectObject(dc, old);
     ReleaseDC(NULL, dc);
 
@@ -543,7 +543,7 @@ BOOL Dlg_Affinity(HWND owner, ULONG pid)
 
     WCHAR t[96];
     ProcRow* p = Data::FindProc(pid);
-    StringCchPrintfW(t, _countof(t), L"Processor affinity: %s",
+    StringCchPrintfW(t, _countof(t), TmText(L"Processor affinity: %s"),
                      p ? p->image : L"process");
     StringCchCopyW(d.title, _countof(d.title), t);
 

@@ -49,7 +49,7 @@ int BtnMeasure(const UiBtn& btn)
     HGDIOBJ old = SelectObject(dc, g_t.fBody);
     SIZE sz = { 0, 0 };
     if (btn.text[0])
-        GetTextExtentPoint32W(dc, btn.text, lstrlenW(btn.text), &sz);
+        TmMeasureText(dc, btn.text, &sz);
     SelectObject(dc, old);
     ReleaseDC(NULL, dc);
     int w = sz.cx + S(24);
@@ -306,7 +306,7 @@ static LRESULT CALLBACK SearchEditProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
             SetBkMode(dc, TRANSPARENT);
             SetTextColor(dc, g_t.textSec);
             HGDIOBJ old = SelectObject(dc, g_t.fBody);
-            DrawTextW(dc, sb->placeholder, -1, &rc,
+            TmDrawText(dc, sb->placeholder, -1, &rc,
                       DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
             SelectObject(dc, old);
             ReleaseDC(h, dc);
@@ -444,7 +444,7 @@ static LRESULT CALLBACK SearchProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             SetBkMode(dc, TRANSPARENT);
             SetTextColor(dc, g_t.textSec);
             HGDIOBJ old = SelectObject(dc, g_t.fBody);
-            DrawTextW(dc, sb->placeholder, -1, &er,
+            TmDrawText(dc, sb->placeholder, -1, &er,
                       DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
             SelectObject(dc, old);
         }

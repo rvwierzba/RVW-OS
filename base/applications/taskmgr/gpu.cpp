@@ -125,7 +125,7 @@ static void EngineName(const DXGK_NODEMETADATA& meta, int ordinal,
     if (friendly[0])
         StringCchCopyW(buf, cch, friendly);
     else
-        StringCchPrintfW(buf, cch, L"Engine %d", ordinal);
+        StringCchPrintfW(buf, cch, TmText(L"Engine %d"), ordinal);
 }
 
 /* ------------------------------------------------------------------ */
@@ -689,7 +689,7 @@ static void CollectEngines(GpuSnapshot* gpu, D3DKMT_HANDLE hAdapter,
             engine->engineType = (ULONG)metadata.NodeData.EngineType;
         }
         else if (!engine->name[0])
-            StringCchPrintfW(engine->name, _countof(engine->name), L"Engine %u", node);
+            StringCchPrintfW(engine->name, _countof(engine->name), TmText(L"Engine %u"), node);
 
         ZeroMemory(&stats, sizeof(stats));
         stats.Type = D3DKMT_QUERYSTATISTICS_NODE;

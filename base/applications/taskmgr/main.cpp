@@ -83,7 +83,7 @@ static int TextWidth(HWND hwnd, HFONT font, const WCHAR* text)
     SIZE size = { 0, 0 };
     HDC dc = GetDC(hwnd);
     HGDIOBJ old = SelectObject(dc, font);
-    GetTextExtentPoint32W(dc, text, lstrlenW(text), &size);
+    TmMeasureText(dc, text, &size);
     SelectObject(dc, old);
     ReleaseDC(hwnd, dc);
     return size.cx;
@@ -374,7 +374,7 @@ static void UpdateTray(HWND hwnd)
     }
     if (updateTip)
         StringCchPrintfW(nid.szTip, _countof(nid.szTip),
-                         L"CPU Usage: %d%%", cpuPct);
+                         TmText(L"CPU Usage: %d%%"), cpuPct);
 
     BOOL updated = Shell_NotifyIconW(s_trayAdded ? NIM_MODIFY : NIM_ADD, &nid);
     if (!updated)
@@ -1135,7 +1135,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrev, LPWSTR lpCmdLine, int 
 
     g_app.hFrame = CreateWindowExW(
         g_app.st.onTop ? WS_EX_TOPMOST : 0,
-        FRAME_CLASS, L"Task Manager",
+        FRAME_CLASS, TmText(L"Task Manager"),
         WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
         x, y, w, h, NULL, NULL, hInstance, NULL);
     if (!g_app.hFrame)

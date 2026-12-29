@@ -135,7 +135,7 @@ void DrawTextClip(HDC dc, const WCHAR* txt, const RECT& r, HFONT f, COLORREF c, 
     SetTextColor(dc, c);
     SetBkMode(dc, TRANSPARENT);
     RECT rc = r;
-    DrawTextW(dc, txt, -1, &rc, dtFlags | DT_NOPREFIX);
+    TmDrawText(dc, txt, -1, &rc, dtFlags | DT_NOPREFIX);
     SelectObject(dc, old);
 }
 

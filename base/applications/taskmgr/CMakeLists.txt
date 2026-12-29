@@ -11,6 +11,7 @@ list(APPEND SOURCE
     menu.cpp
     controls.cpp
     dialogs.cpp
+    language.cpp
     page_processes.cpp
     page_performance.cpp
     page_apphistory.cpp

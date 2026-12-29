@@ -372,10 +372,10 @@ struct PerformancePage : Page
                 break;
             }
             if (disk->volumes[0])
-                StringCchPrintfW(buf, cch, L"Disk %lu (%s)",
+                StringCchPrintfW(buf, cch, TmText(L"Disk %lu (%s)"),
                                  disk->number, disk->volumes);
             else
-                StringCchPrintfW(buf, cch, L"Disk %lu", disk->number);
+                StringCchPrintfW(buf, cch, TmText(L"Disk %lu"), disk->number);
             break;
         }
         case RES_NET:
@@ -992,9 +992,9 @@ struct PerformancePage : Page
     {
         SIZE labelSize = { 0, 0 }, valueSize = { 0, 0 };
         HGDIOBJ old = SelectObject(dc, g_t.fSmall);
-        GetTextExtentPoint32W(dc, stat.label, lstrlenW(stat.label), &labelSize);
+        TmMeasureText(dc, stat.label, &labelSize);
         SelectObject(dc, g_t.fPerfValue);
-        GetTextExtentPoint32W(dc, stat.value, lstrlenW(stat.value), &valueSize);
+        TmMeasureText(dc, stat.value, &valueSize);
         SelectObject(dc, old);
         return labelSize.cx > valueSize.cx ? labelSize.cx : valueSize.cx;
     }
@@ -1319,7 +1319,7 @@ struct PerformancePage : Page
         RECT hardwareHeader = header;
         SIZE titleSize = { 0, 0 };
         HGDIOBJ oldFont = SelectObject(dc, g_t.fPerfTitle);
-        GetTextExtentPoint32W(dc, resource, lstrlenW(resource), &titleSize);
+        TmMeasureText(dc, resource, &titleSize);
         SelectObject(dc, oldFont);
         hardwareHeader.left += max((int)S(110), (int)titleSize.cx + S(12));
         DrawTextClip(dc, hardware, hardwareHeader, g_t.fPerfHardware, g_t.textMain,

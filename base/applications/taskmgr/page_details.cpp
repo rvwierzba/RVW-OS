@@ -229,8 +229,8 @@ struct DetailsPage : Page, ITreeListOwner
         {
             WCHAR body[512];
             StringCchPrintfW(body, _countof(body),
-                L"Do you want to end the process tree of %s?\n\nEnding a process "
-                L"tree causes all processes created by the process to close.",
+                TmText(L"Do you want to end the process tree of %s?\n\nEnding a process "
+                L"tree causes all processes created by the process to close."),
                 p->image);
             ConfirmOpts o = { L"End process tree",
                               body, L"End process tree", L"Cancel", NULL, NULL, TRUE };
@@ -254,8 +254,8 @@ struct DetailsPage : Page, ITreeListOwner
             DWORD want = clsMap[cmd - 20];
             WCHAR body[256];
             StringCchPrintfW(body, _countof(body),
-                L"Do you want to change the priority of %s?\n\nChanging the "
-                L"priority of certain processes could cause system instability.",
+                TmText(L"Do you want to change the priority of %s?\n\nChanging the "
+                L"priority of certain processes could cause system instability."),
                 p->image);
             ConfirmOpts o = { L"Change priority",
                               body, L"Change priority", L"Cancel", NULL, NULL, FALSE };

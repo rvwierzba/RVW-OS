@@ -32,9 +32,9 @@ void Action_EndTask(HWND owner, ProcRow* p, BOOL confirm)
     {
         WCHAR body[512];
         StringCchPrintfW(body, _countof(body),
-            L"Ending %s might cause Windows to become unstable or shut down, "
+            TmText(L"Ending %s might cause Windows to become unstable or shut down, "
             L"causing you to lose any unsaved data. Are you sure you want to "
-            L"end this process?", p->image);
+            L"end this process?"), p->image);
         ConfirmOpts o = { L"Do you want to end the system process?",
                           body, L"Shut down", L"Cancel", NULL, NULL, TRUE };
         if (!Dlg_Confirm(owner, o))
@@ -44,8 +44,8 @@ void Action_EndTask(HWND owner, ProcRow* p, BOOL confirm)
     {
         WCHAR body[512];
         StringCchPrintfW(body, _countof(body),
-            L"If an open program is associated with this process, it will close "
-            L"and you will lose any unsaved data.\n\nEnd %s?", p->image);
+            TmText(L"If an open program is associated with this process, it will close "
+            L"and you will lose any unsaved data.\n\nEnd %s?"), p->image);
         ConfirmOpts o = { L"Do you want to end this process?",
                           body, L"End process", L"Cancel", NULL, NULL, TRUE };
         if (!Dlg_Confirm(owner, o))
@@ -71,9 +71,9 @@ void Action_ToggleEfficiency(HWND owner, ProcRow* p)
         BOOL dontAsk = FALSE;
         WCHAR body[512];
         StringCchPrintfW(body, _countof(body),
-            L"Efficiency mode reduces process priority and improves power "
+            TmText(L"Efficiency mode reduces process priority and improves power "
             L"efficiency, but may cause instability for certain processes.\n\n"
-            L"Turn on efficiency mode for %s?", p->image);
+            L"Turn on efficiency mode for %s?"), p->image);
         ConfirmOpts o = { L"Turn on efficiency mode",
                           body, L"Turn on efficiency mode", L"Cancel",
                           L"Don't ask me again", &dontAsk, FALSE };
@@ -160,7 +160,7 @@ struct ProcessesPage : Page, ITreeListOwner
         {
             const WCHAR* grp = Data::SvchostGroup(p.pid);
             if (grp)
-                StringCchPrintfW(buf, cch, L"Service Host: %s", grp);
+                StringCchPrintfW(buf, cch, TmText(L"Service Host: %s"), grp);
             else
                 StringCchCopyW(buf, cch, L"Service Host");
         }
@@ -474,7 +474,7 @@ struct ProcessesPage : Page, ITreeListOwner
             {
                 static const WCHAR* catNames[3] = { L"Apps", L"Background processes",
                                                     L"Windows processes" };
-                StringCchPrintfW(buf, cch, L"%s (%d)", catNames[cat], catCount[cat]);
+                StringCchPrintfW(buf, cch, L"%s (%d)", TmText(catNames[cat]), catCount[cat]);
             }
             return;
         }

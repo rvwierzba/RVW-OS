@@ -837,7 +837,7 @@ FillStorageTelemetryDeviceIdentity(StorageTelemetryDevice* device)
         }
         StringCchCopyW(device->interfaceName, _countof(device->interfaceName), StorageBusName(descriptor->BusType));
     }
-    if (!device->model[0]) StringCchPrintfW(device->model, _countof(device->model), L"Disk %lu", device->number);
+    if (!device->model[0]) StringCchPrintfW(device->model, _countof(device->model), TmText(L"Disk %lu"), device->number);
     if (!device->interfaceName[0]) StringCchCopyW(device->interfaceName, _countof(device->interfaceName), L"Unknown");
 }
 
@@ -1819,7 +1819,7 @@ CollectStorageTelemetry(Vec<TelemetryRow>& rows)
             if (count > 1) StringCchPrintfW(row->name, _countof(row->name), L"%s sensor %u", device->model, info->Index);
             else StringCchPrintfW(row->name, _countof(row->name), L"%s temperature", device->model);
             StringCchCopyW(row->type, _countof(row->type), L"Storage temperature");
-            StringCchPrintfW(row->source, _countof(row->source), L"Disk %lu (%s)", device->number, device->interfaceName);
+            StringCchPrintfW(row->source, _countof(row->source), TmText(L"Disk %lu (%s)"), device->number, device->interfaceName);
             StringCchCopyW(row->unit, _countof(row->unit), L"°C");
             row->value = info->Temperature;
             row->numeric = TRUE;

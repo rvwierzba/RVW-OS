@@ -32,6 +32,19 @@
 #include <strsafe.h>
 #include <dwmapi.h>
 
+LPCWSTR TmText(LPCWSTR text);
+
+static inline int TmDrawText(HDC dc, LPCWSTR text, int length, RECT* rc, UINT flags)
+{
+    return DrawTextW(dc, length < 0 ? TmText(text) : text, length, rc, flags);
+}
+
+static inline BOOL TmMeasureText(HDC dc, LPCWSTR text, SIZE* size)
+{
+    text = TmText(text);
+    return GetTextExtentPoint32W(dc, text, lstrlenW(text), size);
+}
+
 extern "C" {
 #define NTOS_MODE_USER
 #include <ndk/exfuncs.h>

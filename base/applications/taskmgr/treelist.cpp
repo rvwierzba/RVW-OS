@@ -366,16 +366,16 @@ static void PaintRow(TreeList* t, HDC dc, int idx, int* xs, int* ws, const RECT&
             if (sub[0])
             {
                 calc = tr;
-                DrawTextW(dc, txt, -1, &calc,
+                TmDrawText(dc, txt, -1, &calc,
                           DT_LEFT | DT_SINGLELINE | DT_CALCRECT | DT_NOPREFIX);
             }
-            DrawTextW(dc, txt, -1, &tr, DT_LEFT | DT_SINGLELINE | DT_VCENTER |
+            TmDrawText(dc, txt, -1, &tr, DT_LEFT | DT_SINGLELINE | DT_VCENTER |
                       DT_END_ELLIPSIS | DT_NOPREFIX);
             if (sub[0] && calc.right + S(8) < tr.right)
             {
                 RECT sr = { calc.right + S(8), tr.top, tr.right, tr.bottom };
                 SetTextColor(dc, g_t.textSec);
-                DrawTextW(dc, sub, -1, &sr, DT_LEFT | DT_SINGLELINE | DT_VCENTER |
+                TmDrawText(dc, sub, -1, &sr, DT_LEFT | DT_SINGLELINE | DT_VCENTER |
                           DT_END_ELLIPSIS | DT_NOPREFIX);
             }
             SelectObject(dc, oldF);
@@ -966,7 +966,7 @@ void TL_SetColumns(HWND h, const TLColumn* cols, int n)
     {
         TLColumn column = cols[i];
         SIZE title;
-        if (GetTextExtentPoint32W(dc, column.title, lstrlenW(column.title), &title))
+        if (TmMeasureText(dc, column.title, &title))
             column.minWidth = min(column.width, max(column.minWidth, (int)title.cx + S(22)));
         t->cols.Push(column);
     }

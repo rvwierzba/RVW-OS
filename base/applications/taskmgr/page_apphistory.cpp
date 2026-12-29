@@ -332,7 +332,7 @@ struct AppHistoryPage : Page, ITreeListOwner
 
         WCHAR text[256];
         StringCchPrintfW(text, _countof(text),
-                         L"Resource usage since %s for current user account.",
+                         TmText(L"Resource usage since %s for current user account."),
                          date);
         RECT description = { rc.left + S(18), rc.top + S(7),
                              rc.right - S(18), rc.top + S(28) };
@@ -342,7 +342,7 @@ struct AppHistoryPage : Page, ITreeListOwner
         const WCHAR* linkText = L"Delete usage history";
         SIZE extent = { S(120), S(18) };
         HGDIOBJ oldFont = SelectObject(dc, g_t.fBody);
-        GetTextExtentPoint32W(dc, linkText, lstrlenW(linkText), &extent);
+        TmMeasureText(dc, linkText, &extent);
         SelectObject(dc, oldFont);
         deleteLink.left = description.left;
         deleteLink.top = rc.top + S(30);

@@ -201,8 +201,8 @@ struct UsersPage : Page, ITreeListOwner
         const UserRow target = *u;
         WCHAR body[256];
         StringCchPrintfW(body, _countof(body),
-            L"%s's session will be disconnected and any unsaved work may be "
-            L"lost. Do you want to continue?", target.user);
+            TmText(L"%s's session will be disconnected and any unsaved work may be "
+            L"lost. Do you want to continue?"), target.user);
         ConfirmOpts o = { L"Disconnect user", body, L"Disconnect user",
                           L"Cancel", NULL, NULL, TRUE };
         if (Dlg_Confirm(hwnd, o) && SessionPresent(target) && !Data::UserDisconnect(target.sessionId))
@@ -220,8 +220,8 @@ struct UsersPage : Page, ITreeListOwner
         const UserRow target = *u;
         WCHAR body[256];
         StringCchPrintfW(body, _countof(body),
-            L"%s's unsaved data might be lost if you sign them out. "
-            L"Do you want to continue?", target.user);
+            TmText(L"%s's unsaved data might be lost if you sign them out. "
+            L"Do you want to continue?"), target.user);
         ConfirmOpts o = { L"Sign out user", body, L"Sign out user",
                           L"Cancel", NULL, NULL, TRUE };
         if (Dlg_Confirm(hwnd, o) && SessionPresent(target) && !Data::UserLogoff(target.sessionId))

@@ -173,7 +173,7 @@ struct SettingsPage : Page
                 BOOL on = RowValue(row);
                 DrawToggle(dc, row.rCtl, on, hotRow == i, TRUE);
                 /* On/Off caption to the left of the switch */
-                RECT sr = { row.rCtl.left - S(38), row.r.top, row.rCtl.left - S(6),
+                RECT sr = { row.rCtl.left - S(110), row.r.top, row.rCtl.left - S(6),
                             row.r.bottom };
                 DrawTextClip(dc, on ? L"On" : L"Off", sr, g_t.fBody, g_t.textSec,
                              DT_RIGHT | DT_SINGLELINE | DT_VCENTER);

@@ -45,7 +45,7 @@ static int MenuWidth(const MItem* items, int n)
     {
         if (items[i].flags & MIF_SEP) continue;
         SIZE sz;
-        GetTextExtentPoint32W(dc, items[i].text, lstrlenW(items[i].text), &sz);
+        TmMeasureText(dc, items[i].text, &sz);
         int need = sz.cx + S(36) + S(40);
         if (need > w) w = need;
     }
