@@ -36,9 +36,13 @@ endif()
 
 foreach(_clamav_file
         clamscan.exe freshclam.exe json-c.dll libbz2.dll libclamav.dll libclammspack.dll libclamunrar.dll
-        libclamunrar_iface.dll libcrypto-3-x64.dll libcurl.dll libfreshclam.dll libssh2.dll libssl-3-x64.dll libxml2.dll
+        libclamunrar_iface.dll libcrypto-3-x64.dll libcurl.dll libfreshclam.dll libssl-3-x64.dll libxml2.dll
         msvcp140.dll msvcp140_1.dll msvcp140_2.dll nghttp2.dll pcre2-8.dll pthreadVC3.dll vcruntime140.dll
         vcruntime140_1.dll COPYING.txt)
+    # An update is refused when a file of its list is not in the image
+    if(NOT EXISTS "${_clamav_root}/ClamAV/${_clamav_file}")
+        message(FATAL_ERROR "ClamAV: the package has no ${_clamav_file}")
+    endif()
     add_cd_file(FILE "${_clamav_root}/ClamAV/${_clamav_file}" DESTINATION reactos/ClamAV FOR all)
 endforeach()
 add_cd_file(FILE "${_clamav_root}/ClamAV/certs/clamav.crt" DESTINATION reactos/ClamAV/certs FOR all)
