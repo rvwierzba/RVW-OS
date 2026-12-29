@@ -34,7 +34,7 @@ int main(void)
 {
     CreateFrameFont(8, FW_NORMAL);
     CHECK(!wcscmp(Created.lfFaceName, L"Segoe UI"), "English body text uses the system message font");
-    CHECK(Created.lfQuality == ANTIALIASED_QUALITY, "English body text keeps grayscale quality");
+    CHECK(Created.lfQuality == CLEARTYPE_QUALITY, "English body text is as dark as the rest of the system");
     CHECK(Created.lfHeight == -11, "body text stays at 8 points");
     CreateFrameFont(12, FW_BOLD);
     CHECK(!wcscmp(Created.lfFaceName, L"Segoe UI"), "the title keeps the system message font");

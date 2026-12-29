@@ -127,7 +127,7 @@ CreateFrameFont(
 
     Font = Metrics.lfMessageFont;
     Font.lfWeight = Weight;
-    Font.lfQuality = ANTIALIASED_QUALITY;
+    Font.lfQuality = Weight == FW_NORMAL ? CLEARTYPE_QUALITY : ANTIALIASED_QUALITY;
     FaceName = SetupUiFaceName();
     if (FaceName)
     {

@@ -2190,12 +2190,15 @@ public:
 
             if (GetTextMetricsW(hdc, &tm))
                 editH = tm.tmHeight;
-            GetTextExtentPoint32W(hdc, m_szUser, lstrlenW(m_szUser), &user);
+            WCHAR szName[256];
+            LPCWSTR pszName = ShellFrame::GetAccountName(szName, _countof(szName)) ? szName : m_szUser;
+
+            GetTextExtentPoint32W(hdc, pszName, lstrlenW(pszName), &user);
             SelectObject(hdc, hFontOld);
             ReleaseDC(hdc);
         }
         SetRect(&m_rcUser, Sc(40), footTop + Sc(13),
-                min(Sc(40) + Sc(6) + Sc(32) + Sc(12) + user.cx + Sc(16), m_rcShutArrow.left - Sc(8)), footTop + Sc(57));
+                min(Sc(40) + Sc(6) + Sc(32) + Sc(12) + user.cx + Sc(20), m_rcShutArrow.left - Sc(8)), footTop + Sc(57));
         if (m_hwndEdit)
         {
             ::SendMessageW(m_hwndEdit, EM_SETMARGINS, EC_LEFTMARGIN | EC_RIGHTMARGIN, 0);
@@ -2216,50 +2219,13 @@ public:
         return rc;
     }
 
-    VOID EzColumns(HDC hdc, int n, int width, double *colW)
+    /* Columns of the same width keep the icons on a grid; a long name takes a second line */
+    VOID EzColumns(int width, double *colW)
     {
         const int columns = GridColumns();
-        double minc[SM2_MAX_COLUMNS], share = 0.0, avail = width - (columns - 1) * Sc(2);
-        BOOL frozen[SM2_MAX_COLUMNS];
-        BOOL changed;
 
         for (int c = 0; c < columns; c++)
-        {
-            minc[c] = Sc(40) + Sc(8);
-            frozen[c] = FALSE;
-        }
-        for (int i = 0; i < n; i++)
-        {
-            SIZE size = { 0, 0 };
-
-            GetTextExtentPoint32W(hdc, m_Recent[i]->szName, m_Recent[i]->szName.GetLength(), &size);
-            minc[i % columns] = max(minc[i % columns], (double)(size.cx + Sc(8)));
-        }
-        do
-        {
-            double fixed = 0.0;
-            int flex = 0;
-
-            changed = FALSE;
-            for (int c = 0; c < columns; c++)
-            {
-                if (frozen[c])
-                    fixed += minc[c];
-                else
-                    flex++;
-            }
-            share = flex ? (avail - fixed) / flex : 0.0;
-            for (int c = 0; c < columns; c++)
-            {
-                if (!frozen[c] && minc[c] > share)
-                {
-                    frozen[c] = TRUE;
-                    changed = TRUE;
-                }
-            }
-        } while (changed);
-        for (int c = 0; c < columns; c++)
-            colW[c] = frozen[c] ? minc[c] : share;
+            colW[c] = (double)(width - (columns - 1) * Sc(2)) / columns;
     }
 
     VOID EzListRows(CAtlArray<SM2ITEM*> &Items, int nType, const RECT &rcArea)
@@ -2302,7 +2268,7 @@ public:
 
                 SetRect(&m_rcCapApps, headL, headTop, headR, headTop + Sc(24));
                 AddRow(EzButton(hdc, IDS_SM2_ALLPROGRAMS, headR, headTop), SM2R_ALLPROGRAMS, NULL, 0);
-                EzColumns(hdc, n, x1 - x0, colW);
+                EzColumns(x1 - x0, colW);
                 colX[0] = x0;
                 for (int c = 1; c < columns; c++)
                     colX[c] = colX[c - 1] + colW[c - 1] + gap;
@@ -2836,13 +2802,17 @@ public:
                 case SM2R_RECENT:
                 {
                     HICON hIcon = row.pItem->hTileIcon ? row.pItem->hTileIcon : row.pItem->hLargeIcon;
-                    RECT rcText = { rc.left + Sc(4), rc.top + Sc(60), rc.right - Sc(4), rc.top + Sc(76) };
+                    RECT rcText = { rc.left + Sc(4), rc.top + Sc(52), rc.right - Sc(4), rc.top + Sc(86) };
 
                     EzHover(hdc, rc, Sc(8), m_Ez.Back, alpha, bPressed);
                     if (hIcon)
-                        DrawIconEx(hdc, (rc.left + rc.right - Sc(40)) / 2, rc.top + Sc(12), hIcon, Sc(40), Sc(40), 0,
+                        DrawIconEx(hdc, (rc.left + rc.right - Sc(40)) / 2, rc.top + Sc(8), hIcon, Sc(40), Sc(40), 0,
                                    NULL, DI_NORMAL);
-                    EzText(hdc, row.pItem->szName, rcText, m_hFont, m_Ez.Text1, DT_CENTER);
+                    HGDIOBJ hFontOld = SelectObject(hdc, m_hFont);
+                    SetTextColor(hdc, m_Ez.Text1);
+                    DrawTextW(hdc, row.pItem->szName, -1, &rcText,
+                              DT_WORDBREAK | DT_EDITCONTROL | DT_CENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
+                    SelectObject(hdc, hFontOld);
                     break;
                 }
                 case SM2R_ALLPROGRAMS:
