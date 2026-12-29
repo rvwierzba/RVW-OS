@@ -27,4 +27,5 @@ BEGIN
     IDS_CHOOSE_FOLDER "Elija la carpeta que desea analizar"
     IDS_CONTEXT "Buscar virus"
     IDS_KEPT "%lu amenaza(s) encontrada(s), pero no se pudieron aislar todos los archivos"
+    IDS_ACTIVE_TEXT "El antivirus está activado y vigila los archivos nuevos en Descargas y en el Escritorio."
 END

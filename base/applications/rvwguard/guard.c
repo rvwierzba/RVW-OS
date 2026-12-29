@@ -172,6 +172,7 @@ RunGuard(VOID)
             CloseHandle(Thread);
     }
 
+    StartTray();
     for (;; Sleep(1000))
     {
         ULONGLONG Now = GuardNow(), WeekStart;

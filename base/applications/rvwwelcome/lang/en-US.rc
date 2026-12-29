@@ -1,0 +1,30 @@
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Welcome"
+    IDS_WELCOME "Welcome to RVW OS"
+    IDS_WELCOME_NAME "Hello, %s"
+    IDS_READY "Your computer is ready to use."
+    IDS_PROTECTED "Your computer is protected"
+    IDS_PROTECTED_TEXT "The antivirus is on and working right now."
+    IDS_PREPARING "The antivirus is downloading its signatures"
+    IDS_PREPARING_TEXT "It takes a few minutes and you can already use the computer. It needs the internet."
+    IDS_DISABLED "Protection is off"
+    IDS_DISABLED_TEXT "Open the antivirus to turn protection on."
+    IDS_ENGINE "%s engine running"
+    IDS_UPDATED "Signatures updated on %s"
+    IDS_WATCHING "Watching Downloads and the Desktop"
+    IDS_OPEN_GUARD "Open the antivirus"
+    IDS_LOOK "Dark or Light"
+    IDS_LOOK_TEXT "Choose the theme and the background"
+    IDS_APPS "More programs"
+    IDS_APPS_TEXT "Find and install with one click"
+    IDS_ACCOUNT "Google account"
+    IDS_ACCOUNT_TEXT "Your picture and your Google Drive here"
+    IDS_UPDATES "Always up to date"
+    IDS_UPDATES_TEXT "The system updates itself"
+    IDS_START "Start using it"
+    IDS_STARTING "The antivirus is starting"
+    IDS_STARTING_TEXT "Just a moment."
+END

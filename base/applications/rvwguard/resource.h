@@ -1,6 +1,10 @@
 #pragma once
 
 #define IDI_GUARD               100
+/* With the light version at +1000, see libernt/trayicons.h */
+#define IDI_TRAY_PROTECTED      110
+#define IDI_TRAY_PREPARING      111
+#define IDI_TRAY_OFF            112
 
 #define IDS_TITLE               100
 #define IDS_PROTECTED           101
@@ -27,3 +31,4 @@
 #define IDS_CHOOSE_FOLDER       122
 #define IDS_CONTEXT             123
 #define IDS_KEPT                124
+#define IDS_ACTIVE_TEXT         125

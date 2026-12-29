@@ -11,6 +11,12 @@
 #include <libernt/manifest_exe.rc>
 
 IDI_GUARD ICON "rvwguard.ico"
+110 ICON "tray/protected.ico"
+111 ICON "tray/preparing.ico"
+112 ICON "tray/off.ico"
+1110 ICON "tray/protected_light.ico"
+1111 ICON "tray/preparing_light.ico"
+1112 ICON "tray/off_light.ico"
 
 /* UTF-8 */
 #pragma code_page(65001)

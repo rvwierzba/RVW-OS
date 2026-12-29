@@ -27,4 +27,5 @@ BEGIN
     IDS_CHOOSE_FOLDER "Escolha a pasta a verificar"
     IDS_CONTEXT "Verificar se há vírus"
     IDS_KEPT "%lu ameaça(s) encontrada(s), mas nem todos os arquivos puderam ser isolados"
+    IDS_ACTIVE_TEXT "O antivírus está ligado e vigia os arquivos novos em Downloads e na Área de Trabalho."
 END

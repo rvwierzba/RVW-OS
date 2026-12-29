@@ -27,4 +27,5 @@ BEGIN
     IDS_CHOOSE_FOLDER "Choose the folder to scan"
     IDS_CONTEXT "Scan for viruses"
     IDS_KEPT "%lu threat(s) found, but not every file could be isolated"
+    IDS_ACTIVE_TEXT "The antivirus is on and watches the new files in Downloads and on the Desktop."
 END

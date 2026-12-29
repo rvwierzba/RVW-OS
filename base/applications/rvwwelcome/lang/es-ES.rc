@@ -1,0 +1,30 @@
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Bienvenida"
+    IDS_WELCOME "Bienvenido a RVW OS"
+    IDS_WELCOME_NAME "Hola, %s"
+    IDS_READY "Su equipo está listo para usarse."
+    IDS_PROTECTED "Su equipo está protegido"
+    IDS_PROTECTED_TEXT "El antivirus está activado y trabajando ahora."
+    IDS_PREPARING "El antivirus está descargando las firmas"
+    IDS_PREPARING_TEXT "Tarda unos minutos y ya puede usar el equipo. Necesita internet."
+    IDS_DISABLED "La protección está desactivada"
+    IDS_DISABLED_TEXT "Abra el antivirus para activar la protección."
+    IDS_ENGINE "Motor %s en ejecución"
+    IDS_UPDATED "Firmas actualizadas el %s"
+    IDS_WATCHING "Vigilando Descargas y el Escritorio"
+    IDS_OPEN_GUARD "Abrir el antivirus"
+    IDS_LOOK "Dark o Light"
+    IDS_LOOK_TEXT "Elija el tema y el fondo de pantalla"
+    IDS_APPS "Más programas"
+    IDS_APPS_TEXT "Encuentre e instale con un clic"
+    IDS_ACCOUNT "Cuenta de Google"
+    IDS_ACCOUNT_TEXT "Su foto y su Google Drive aquí"
+    IDS_UPDATES "Siempre al día"
+    IDS_UPDATES_TEXT "El sistema se actualiza solo"
+    IDS_START "Empezar a usarlo"
+    IDS_STARTING "El antivirus se está iniciando"
+    IDS_STARTING_TEXT "Un momento."
+END

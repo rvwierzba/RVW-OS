@@ -25,6 +25,10 @@
 #define VALUE_WEEK_START    L"WeekStart"
 #define VALUE_ENGINE        L"Engine"
 #define VALUE_LAST_ENGINE   L"LastEngineCheck"
+/* For the welcome window: there are signatures, and the engine that uses them */
+#define VALUE_READY         L"Ready"
+#define VALUE_RUNNING       L"Running"
+#define VALUE_TOLD          L"Told"
 
 #define SECONDS(n)          ((ULONGLONG)(n) * 10000000)
 #define HOURS(n)            SECONDS((n) * 3600ULL)
@@ -60,6 +64,9 @@ VOID GuardEnable(_In_ BOOL Enable);
 
 /* guard.c */
 INT RunGuard(VOID);
+
+/* tray.c */
+VOID StartTray(VOID);
 
 /* panel.c */
 VOID GuardText(_Out_writes_(Size) PWSTR Text, _In_ SIZE_T Size, _In_ UINT Id, ...);

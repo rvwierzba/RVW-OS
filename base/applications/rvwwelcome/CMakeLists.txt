@@ -1,0 +1,8 @@
+add_rc_deps(rvwwelcome.rc ${CMAKE_CURRENT_SOURCE_DIR}/res/mark.png)
+add_executable(rvwwelcome main.cpp rvwwelcome.rc)
+set_property(TARGET rvwwelcome PROPERTY CXX_STANDARD 17)
+set_property(TARGET rvwwelcome PROPERTY CXX_STANDARD_REQUIRED ON)
+set_module_type(rvwwelcome win32gui UNICODE)
+target_link_libraries(rvwwelcome shellframe cppstl cpprt uuid)
+add_importlibs(rvwwelcome user32 gdi32 gdiplus shell32 shlwapi comctl32 dwmapi uxtheme advapi32 ole32 msvcrt kernel32 ntdll)
+add_cd_file(TARGET rvwwelcome DESTINATION reactos/system32 FOR all)

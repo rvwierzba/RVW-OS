@@ -191,8 +191,9 @@ TrayLoadPromoted(_In_ const InternalIconData *pItem)
     {
         DWORD dwUID = pItem->uID;
         WCHAR szClass[16];
+        /* The language and the shield of the antivirus start next to the clock */
         dwValue = GetClassNameW(pItem->hWnd, szClass, _countof(szClass)) &&
-                  !wcscmp(szClass, INDICATOR_CLASSW);
+                  (!wcscmp(szClass, INDICATOR_CLASSW) || !wcscmp(szClass, L"RVWGuardTray"));
         RegSetValueExW(hKey, L"ExecutablePath", 0, REG_SZ, (const BYTE *)szPath,
                        (DWORD)((wcslen(szPath) + 1) * sizeof(WCHAR)));
         RegSetValueExW(hKey, L"UID", 0, REG_DWORD, (const BYTE *)&dwUID, sizeof(dwUID));

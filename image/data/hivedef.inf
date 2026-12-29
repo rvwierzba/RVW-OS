@@ -1973,6 +1973,7 @@ HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\ThemeManager","ColorName",2,"Nor
 HKCU,"SOFTWARE\Microsoft\Windows\CurrentVersion\ThemeManager","SizeName",2,"Normal Size"
 HKCU,"SOFTWARE\LiberNT\Theme","DefaultThemeEngine",0x00010001,1
 ; Global theme that Explorer applies once, at the first logon of each user
+HKCU,"Software\Microsoft\Windows\CurrentVersion\RunOnce","RVW OS Welcome",0x00020000,"%SystemRoot%\system32\rvwwelcome.exe /first"
 HKCU,"SOFTWARE\LiberNT\Theme","FirstGlobalTheme",0x00000000,"org.rvwos.dark"
 
 ; ComDlg32

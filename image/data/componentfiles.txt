@@ -841,6 +841,7 @@ windows/system32/runas.exe
 windows/system32/rundll32.exe
 windows/system32/runonce.exe
 windows/system32/rvwguard.exe
+windows/system32/rvwwelcome.exe
 windows/system32/samcli.dll
 windows/system32/samlib.dll
 windows/system32/samsrv.dll
