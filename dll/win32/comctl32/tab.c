@@ -1760,7 +1760,7 @@ HTHEME    theme = GetWindowTheme (infoPtr->hwnd);
 
     /* focus should stay on selected item for TCS_BUTTONS style */
     if (!((infoPtr->dwStyle & TCS_BUTTONS) && (infoPtr->iSelected != iItem)))
-      DrawFocusRect(hdc, &rFocus);
+      COMCTL32_DrawFocusRing(infoPtr->hwnd, hdc, &rFocus);
   }
 
   /*

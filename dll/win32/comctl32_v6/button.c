@@ -2345,7 +2345,7 @@ static void PB_Paint( const BUTTON_INFO *infoPtr, HDC hDC, UINT action )
     if (action == ODA_FOCUS || (state & BST_FOCUS))
     {
         InflateRect( &rc, -2 * borderX, -2 * borderY );
-        DrawFocusRect( hDC, &rc );
+        COMCTL32_DrawFocusRing(infoPtr->hwnd, hDC, &rc );
     }
 
  cleanup:
@@ -2537,10 +2537,14 @@ static void CB_Paint( const BUTTON_INFO *infoPtr, HDC hDC, UINT action )
     /* ... and focus */
     if (action == ODA_FOCUS || (state & BST_FOCUS))
     {
+#ifdef __LIBERNT__
+        InflateRect(&labelRect, 3, 2);
+#else
         labelRect.left--;
         labelRect.right++;
         IntersectRect(&labelRect, &labelRect, &oldLabelRect);
-        DrawFocusRect(hDC, &labelRect);
+#endif
+        COMCTL32_DrawFocusRing(infoPtr->hwnd, hDC, &labelRect);
     }
 
 cleanup:
@@ -2677,7 +2681,7 @@ static void UB_Paint( const BUTTON_INFO *infoPtr, HDC hDC, UINT action )
         }
 
         if (!(cdrf & CDRF_SKIPPOSTPAINT))
-            DrawFocusRect( hDC, &rc );
+            COMCTL32_DrawFocusRing(infoPtr->hwnd, hDC, &rc);
     }
 
 notify:
@@ -2869,7 +2873,7 @@ static void SB_Paint( const BUTTON_INFO *infoPtr, HDC hDC, UINT action )
     if ((cdrf & CDRF_SKIPPOSTPAINT) || dtFlags == (UINT)-1L) goto cleanup;
 
     if (action == ODA_FOCUS || (state & BST_FOCUS))
-        DrawFocusRect(hDC, &push_rect);
+        COMCTL32_DrawFocusRing(infoPtr->hwnd, hDC, &push_rect);
 
 cleanup:
     SelectObject(hDC, old_pen);
@@ -3168,7 +3172,7 @@ static void CL_Paint( const BUTTON_INFO *infoPtr, HDC hDC, UINT action )
     if (action == ODA_FOCUS || (state & BST_FOCUS))
     {
         InflateRect(&rc, -2, -2);
-        DrawFocusRect(hDC, &rc);
+        COMCTL32_DrawFocusRing(infoPtr->hwnd, hDC, &rc);
     }
 
 cleanup:
@@ -3256,7 +3260,7 @@ static void PB_ThemedPaint(HTHEME theme, const BUTTON_INFO *infoPtr, HDC hDC, in
     }
     if (cdrf & CDRF_SKIPPOSTPAINT) return;
 
-    if (focused) DrawFocusRect(hDC, &focusRect);
+    if (focused) COMCTL32_DrawFocusRing(infoPtr->hwnd, hDC, &focusRect);
 }
 
 static void CB_ThemedPaint(HTHEME theme, const BUTTON_INFO *infoPtr, HDC hDC, int state, UINT dtFlags, BOOL focused)
@@ -3365,10 +3369,14 @@ static void CB_ThemedPaint(HTHEME theme, const BUTTON_INFO *infoPtr, HDC hDC, in
 
     if (focused)
     {
+#ifdef __LIBERNT__
+        InflateRect(&label_rect, 3, 2);
+#else
         label_rect.left--;
         label_rect.right++;
         IntersectRect(&label_rect, &label_rect, &old_label_rect);
-        DrawFocusRect(hDC, &label_rect);
+#endif
+        COMCTL32_DrawFocusRing(infoPtr->hwnd, hDC, &label_rect);
     }
 
 cleanup:
@@ -3554,7 +3562,7 @@ static void SB_ThemedPaint(HTHEME theme, const BUTTON_INFO *infoPtr, HDC hDC, in
     }
     if (cdrf & CDRF_SKIPPOSTPAINT) return;
 
-    if (focused) DrawFocusRect(hDC, &focus_rect);
+    if (focused) COMCTL32_DrawFocusRing(infoPtr->hwnd, hDC, &focus_rect);
 }
 
 static void CL_ThemedPaint(HTHEME theme, const BUTTON_INFO *infoPtr, HDC hDC, int state, UINT dtFlags, BOOL focused)
@@ -3665,6 +3673,7 @@ static void CL_ThemedPaint(HTHEME theme, const BUTTON_INFO *infoPtr, HDC hDC, in
 
     if (focused)
     {
+#ifndef __LIBERNT__
         MARGINS margins;
 
         /* The focus rect has margins of a push button rather than command link... */
@@ -3674,7 +3683,8 @@ static void CL_ThemedPaint(HTHEME theme, const BUTTON_INFO *infoPtr, HDC hDC, in
         rc.top += margins.cyTopHeight;
         rc.right -= margins.cxRightWidth;
         rc.bottom -= margins.cyBottomHeight;
-        DrawFocusRect(hDC, &rc);
+#endif
+        COMCTL32_DrawFocusRing(infoPtr->hwnd, hDC, &rc);
     }
 }
 

@@ -6,6 +6,7 @@
  */
 
 #include "terminal.h"
+#include <uxtheme.h>
 
 #define VIEW_CLASS L"LiberNT.TerminalView"
 #define TIMER_CURSOR 1
@@ -103,6 +104,9 @@ TermView::Create(HWND parent)
     }
     CreateWindowExW(0, VIEW_CLASS, L"", WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_CLIPSIBLINGS, 0, 0, 0, 0, parent,
                     NULL, g_Instance, this);
+    /* The text area is dark in both themes, and its scroll bar goes with it */
+    if (m_hwnd)
+        SetWindowTheme(m_hwnd, L"DarkMode_Explorer", NULL);
     return m_hwnd;
 }
 

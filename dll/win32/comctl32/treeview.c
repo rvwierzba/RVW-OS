@@ -2904,7 +2904,7 @@ TREEVIEW_DrawItem(const TREEVIEW_INFO *infoPtr, HDC hdc, TREEVIEW_ITEM *item)
 	    if ((item == infoPtr->selectedItem) && inFocus)
 #endif
 	    {
-		DrawFocusRect(hdc,&rcText);
+		COMCTL32_DrawFocusRing(infoPtr->hwnd, hdc, &rcText);
 	    }
 	}
     }

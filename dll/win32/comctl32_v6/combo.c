@@ -799,7 +799,7 @@ static void CBPaintText(HEADCOMBO *lphc, HDC hdc_paint)
 #endif
 
        if(lphc->wState & CBF_FOCUSED && !(lphc->wState & CBF_DROPPED))
-	 DrawFocusRect( hdc, &rectEdit );
+	 COMCTL32_DrawFocusRing(lphc->self, hdc, &rectEdit);
      }
 
      if( hPrevFont )

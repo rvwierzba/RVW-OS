@@ -465,6 +465,7 @@ protected:
 
     void OnCreate() override
     {
+        SendMessageW(m_hwnd, WM_CHANGEUISTATE, MAKEWPARAM(UIS_INITIALIZE, 0), 0);
         WCHAR cue[64];
 
         SetPropW(m_hwnd, UXTHEME_PROP_STABLE_DARK_FRAME, (HANDLE)1);
@@ -2567,7 +2568,7 @@ private:
             canvas.Text(row.Actions[0].c_str(), text, label, hot ? ShiftLightness(c.Accent, m_Theme.IsDark() ? 0.08 : -0.08) : c.Accent,
                         DT_SINGLELINE | DT_TOP | DT_RIGHT);
             if ((item->itemState & ODS_FOCUS) && !(item->itemState & ODS_NOFOCUSRECT))
-                DrawFocusRect(canvas.Dc(), &rc);
+                DrawFocusRing(canvas.Dc(), rc);
         }
     }
 
@@ -3128,7 +3129,7 @@ private:
             RECT focus = rc;
 
             InflateRect(&focus, -m_Theme.Scale(2), -m_Theme.Scale(2));
-            DrawFocusRect(canvas.Dc(), &focus);
+            DrawFocusRing(canvas.Dc(), focus);
         }
     }
 
@@ -3391,7 +3392,7 @@ private:
             RECT focus = rc;
 
             InflateRect(&focus, -m_Theme.Scale(2), -m_Theme.Scale(2));
-            DrawFocusRect(canvas.Dc(), &focus);
+            DrawFocusRing(canvas.Dc(), focus);
         }
     }
 
@@ -4405,7 +4406,7 @@ private:
             {
                 canvas.Graphics().Flush(Gdiplus::FlushIntentionSync);
                 InflateRect(&rc, -m_Theme.Scale(2), -m_Theme.Scale(2));
-                DrawFocusRect(hdc, &rc);
+                DrawFocusRing(hdc, rc);
             }
             return;
         }
@@ -4438,8 +4439,13 @@ private:
         {
             RECT focus = rc;
             InflateRect(&focus, -m_Theme.Scale(2), -m_Theme.Scale(2));
-            DrawFocusRect(hdc, &focus);
+            DrawFocusRing(hdc, focus);
         }
+    }
+
+    void DrawFocusRing(HDC hdc, const RECT &rc) const
+    {
+        FillRoundBlend(hdc, rc, m_Theme.ScaleF(5.0f), 0, 0, m_Theme.Colors().Accent, 0xFF);
     }
 
     LRESULT DrawNavItem(NMTVCUSTOMDRAW *draw)
@@ -4501,7 +4507,7 @@ private:
                              DT_SINGLELINE | DT_VCENTER | DT_LEFT | DT_END_ELLIPSIS);
             if ((draw->nmcd.uItemState & CDIS_FOCUS) && GetFocus() == m_NavTree &&
                 !(SendMessageW(m_hwnd, WM_QUERYUISTATE, 0, 0) & UISF_HIDEFOCUS))
-                DrawFocusRect(hdc, &pill);
+                DrawFocusRing(hdc, pill);
             return CDRF_SKIPDEFAULT;
         }
         return CDRF_DODEFAULT;
@@ -5631,6 +5637,8 @@ wWinMain(HINSTANCE instance, HINSTANCE previous, LPWSTR commandLine, int showCmd
     {
         if (msg.message == WM_KEYDOWN && msg.wParam == VK_TAB && IsDialogMessageW(window.Window(), &msg))
             continue;
+        if (msg.message == WM_KEYDOWN && msg.wParam >= VK_PRIOR && msg.wParam <= VK_DOWN)
+            SendMessageW(window.Window(), WM_CHANGEUISTATE, MAKEWPARAM(UIS_CLEAR, UISF_HIDEFOCUS), 0);
         TranslateMessage(&msg);
         DispatchMessageW(&msg);
     }

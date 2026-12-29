@@ -102,6 +102,9 @@
 #include "winnls.h"
 #include "commctrl.h"
 #include "comctl32.h"
+#ifdef __LIBERNT__
+#include <libernt/dwmframe.h>
+#endif
 #include "wine/debug.h"
 
 WINE_DEFAULT_DEBUG_CHANNEL(tooltips);
@@ -2075,6 +2078,8 @@ TOOLTIPS_Create (HWND hwnd)
     infoPtr->hwndSelf = hwnd;
 #ifdef __LIBERNT__
     infoPtr->hTheme = OpenThemeData (hwnd, L"Tooltip");
+    if (!(GetWindowLongW (hwnd, GWL_STYLE) & TTS_BALLOON))
+        SetPropW (hwnd, DWM_PROP_WINDOW_CORNER_PREFERENCE, (HANDLE)DWM_CORNER_ROUNDSMALL);
 #endif
 
     /* initialize colours and fonts */

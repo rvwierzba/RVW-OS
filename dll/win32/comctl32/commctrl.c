@@ -3656,3 +3656,56 @@ HRGN set_control_clipping( HDC hdc, const RECT *rect )
     IntersectClipRect( hdc, rc.left, rc.top, rc.right, rc.bottom );
     return hrgn;
 }
+
+#ifdef __LIBERNT__
+static void COMCTL32_BlendRect(HDC hdc, HDC hdcColor, int left, int top, int right, int bottom, BYTE alpha)
+{
+    BLENDFUNCTION blend = { AC_SRC_OVER, 0, alpha, 0 };
+
+    if (left < right && top < bottom)
+        GdiAlphaBlend(hdc, left, top, right - left, bottom - top, hdcColor, 0, 0, 1, 1, blend);
+}
+
+/* A translucent rectangle in the highlight color with a stronger edge */
+void COMCTL32_DrawMarquee(HDC hdc, const RECT *rect)
+{
+    HDC hdcColor;
+    HBITMAP bitmap;
+    HGDIOBJ old;
+
+    if (IsRectEmpty(rect)) return;
+    hdcColor = CreateCompatibleDC(hdc);
+    bitmap = CreateCompatibleBitmap(hdc, 1, 1);
+    if (hdcColor && bitmap)
+    {
+        old = SelectObject(hdcColor, bitmap);
+        SetPixel(hdcColor, 0, 0, GetSysColor(COLOR_HIGHLIGHT));
+        COMCTL32_BlendRect(hdc, hdcColor, rect->left + 1, rect->top + 1, rect->right - 1, rect->bottom - 1, 0x48);
+        COMCTL32_BlendRect(hdc, hdcColor, rect->left, rect->top, rect->right, rect->top + 1, 0xE0);
+        if (rect->bottom - rect->top > 1)
+            COMCTL32_BlendRect(hdc, hdcColor, rect->left, rect->bottom - 1, rect->right, rect->bottom, 0xE0);
+        COMCTL32_BlendRect(hdc, hdcColor, rect->left, rect->top + 1, rect->left + 1, rect->bottom - 1, 0xE0);
+        if (rect->right - rect->left > 1)
+            COMCTL32_BlendRect(hdc, hdcColor, rect->right - 1, rect->top + 1, rect->right, rect->bottom - 1, 0xE0);
+        SelectObject(hdcColor, old);
+    }
+    if (bitmap) DeleteObject(bitmap);
+    if (hdcColor) DeleteDC(hdcColor);
+}
+
+/* A solid rounded ring, only for people who move with the keyboard */
+void COMCTL32_DrawFocusRing(HWND hwnd, HDC hdc, const RECT *rect)
+{
+    HGDIOBJ pen, brush;
+    HPEN ring;
+
+    if (DefWindowProcW(hwnd, WM_QUERYUISTATE, 0, 0) & UISF_HIDEFOCUS) return;
+    ring = CreatePen(PS_SOLID, 1, GetSysColor(COLOR_HIGHLIGHT));
+    pen = SelectObject(hdc, ring);
+    brush = SelectObject(hdc, GetStockObject(NULL_BRUSH));
+    RoundRect(hdc, rect->left, rect->top, rect->right, rect->bottom, 6, 6);
+    SelectObject(hdc, brush);
+    SelectObject(hdc, pen);
+    DeleteObject(ring);
+}
+#endif

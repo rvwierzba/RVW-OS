@@ -202,6 +202,7 @@ COLORREF AccentFromPalette(BOOL dark);
 COLORREF SystemAccent(BOOL dark);
 COLORREF AccentSubtle(COLORREF surface, BOOL dark, BOOL hot);
 void FillRoundSmooth(HDC hdc, const RECT &rc, float radius, COLORREF color);
+void FillRoundBlend(HDC hdc, const RECT &rc, float radius, COLORREF fill, BYTE fillAlpha, COLORREF edge, BYTE edgeAlpha);
 void MarkGlassContent(HDC hdc, const RECT &rc);
 bool DrawAccountPicture(HDC hdc, const RECT &rc);
 bool GetAccountName(LPWSTR name, DWORD length);

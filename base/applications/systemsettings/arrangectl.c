@@ -155,8 +155,14 @@ ArrangeControlDrawTile(const ARRANGE_CONTROL *Control, HDC Dc, ULONG Index, BOOL
         !(SendMessageW(Control->Window, WM_QUERYUISTATE, 0, 0) & UISF_HIDEFOCUS))
     {
         InflateRect(&Tile, -ArrangeControlScale(Control, 4), -ArrangeControlScale(Control, 4));
-        SetTextColor(Dc, Control->Style.SelectedText);
-        DrawFocusRect(Dc, &Tile);
+        HGDIOBJ OldBrush = SelectObject(Dc, GetStockObject(NULL_BRUSH));
+        HPEN Ring = CreatePen(PS_SOLID, 1, Control->Style.SelectedText);
+        HGDIOBJ OldPen = SelectObject(Dc, Ring);
+
+        RoundRect(Dc, Tile.left, Tile.top, Tile.right, Tile.bottom, 6, 6);
+        SelectObject(Dc, OldPen);
+        SelectObject(Dc, OldBrush);
+        DeleteObject(Ring);
     }
 }
 

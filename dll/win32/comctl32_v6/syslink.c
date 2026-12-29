@@ -1443,7 +1443,7 @@ static LRESULT SYSLINK_Draw (const SYSLINK_INFO *infoPtr, HDC hdc)
                 {
                     COLORREF PrevTextColor;
                     PrevTextColor = SetTextColor(hdc, infoPtr->TextColor);
-                    DrawFocusRect(hdc, &bl->rc);
+                    COMCTL32_DrawFocusRing(infoPtr->Self, hdc, &bl->rc);
                     SetTextColor(hdc, PrevTextColor);
                 }
                 tx += bl->nChars;

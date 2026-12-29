@@ -362,6 +362,7 @@ private:
     BOOL                      m_HeaderStyled;
     BOOL                      m_HostRowImages;
     BOOL                      m_HostGrid;
+    BOOL                      m_DesktopSized;
     BOOL                      m_HostGridTracking;
     LPARAM                    m_HostGridHot;
     BOOL                      m_FillComplete;
@@ -539,6 +540,8 @@ public:
     BOOL DrawHostThemedItem(HDC hdc, const RECT &Cell, UINT ItemState, BOOL Hot, COLORREF *Text);
     void DrawHostRowSelection(NMLVCUSTOMDRAW *pDraw);
     void DrawHostGridItem(NMLVCUSTOMDRAW *pDraw);
+    void UpdateDesktopGrid();
+    void DrawDesktopItem(NMLVCUSTOMDRAW *pDraw);
     INT HostGridItemFromPoint(POINT pt);
     void SetHostGridHot(INT item);
     static LRESULT CALLBACK HostGridProc(HWND List, UINT Msg, WPARAM wParam, LPARAM lParam, UINT_PTR Id,
@@ -918,6 +921,7 @@ CDefView::CDefView() :
     m_HeaderStyled(FALSE),
     m_HostRowImages(FALSE),
     m_HostGrid(FALSE),
+    m_DesktopSized(FALSE),
     m_HostGridTracking(FALSE),
     m_HostGridHot(0),
     m_FillComplete(FALSE),
@@ -1627,7 +1631,7 @@ void CDefView::DrawHostComputerCard(NMLVCUSTOMDRAW *pDraw, PCUITEMID_CHILD pidl)
     {
         RECT ring = card;
         InflateRect(&ring, 1, 1);
-        DrawFocusRect(hdc, &ring);
+        ShellFrame::FillRoundBlend(hdc, ring, (float)MulDiv(8, dpi, 96), 0, 0, ShellFrame::SystemAccent(dark), 0xFF);
     }
 }
 
@@ -1743,7 +1747,8 @@ void CDefView::DrawComputerItem(NMLVCUSTOMDRAW *pDraw)
     }
 
     if ((pDraw->nmcd.uItemState & CDIS_FOCUS) && (pDraw->nmcd.uItemState & CDIS_SELECTED))
-        DrawFocusRect(pDraw->nmcd.hdc, &itemRect);
+        ShellFrame::FillRoundBlend(pDraw->nmcd.hdc, itemRect, (float)max(4, MulDiv(6, dpi, 96)), 0, 0,
+                                   GetSysColor(COLOR_HIGHLIGHT), 0xFF);
 }
 
 // ##### helperfunctions for communication with ICommDlgBrowser #####
@@ -3594,6 +3599,10 @@ LRESULT CDefView::OnCreate(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL &bHandl
 
     if (m_FolderSettings.fFlags & FWF_DESKTOP)
     {
+        /* A focus ring is only for people who move with the keyboard */
+        m_ListView.SendMessage(WM_CHANGEUISTATE, MAKEWPARAM(UIS_SET, UISF_HIDEFOCUS));
+        UpdateHostGrid();
+
         HWND hwndSB;
         m_pShellBrowser->GetWindow(&hwndSB);
         SetShellWindowEx(hwndSB, m_ListView);
@@ -4646,6 +4655,18 @@ LRESULT CDefView::OnNotify(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL &bHandl
                 if (pDraw->nmcd.dwDrawStage == CDDS_ITEMPREPAINT)
                 {
                     DrawComputerItem(pDraw);
+                    return CDRF_SKIPDEFAULT;
+                }
+            }
+            else if (lpnmh->hwndFrom == m_ListView && (m_FolderSettings.fFlags & FWF_DESKTOP) &&
+                     m_FolderSettings.ViewMode == FVM_ICON)
+            {
+                NMLVCUSTOMDRAW *pDraw = (NMLVCUSTOMDRAW *)lpnmh;
+                if (pDraw->nmcd.dwDrawStage == CDDS_PREPAINT)
+                    return CDRF_NOTIFYITEMDRAW;
+                if (pDraw->nmcd.dwDrawStage == CDDS_ITEMPREPAINT)
+                {
+                    DrawDesktopItem(pDraw);
                     return CDRF_SKIPDEFAULT;
                 }
             }
@@ -6253,6 +6274,11 @@ void CDefView::UpdateHostGrid()
 
     if (!m_ListView.IsWindow())
         return;
+    if ((m_FolderSettings.fFlags & FWF_DESKTOP) && m_FolderSettings.ViewMode == FVM_ICON)
+    {
+        UpdateDesktopGrid();
+        return;
+    }
     if (!host)
     {
         if (m_HostGridTracking)
@@ -6303,6 +6329,121 @@ void CDefView::UpdateHostGrid()
     m_ListView.Arrange(LVA_DEFAULT);
 }
 
+/* Icons of the size people expect today, with room around them and away from the edges of the screen */
+void CDefView::UpdateDesktopGrid()
+{
+    const UINT dpi = GetDpiForWindow(m_ListView) ? GetDpiForWindow(m_ListView) : 96;
+    INT width = 0, height = 0;
+    RECT client, area;
+
+    if (!m_DesktopSized)
+    {
+        const INT size = MulDiv(48, dpi, 96);
+        HIMAGELIST icons = m_ViewImageList ? NULL : SIC_AcquireViewImageList(size);
+
+        m_DesktopSized = TRUE;
+        /* The desktop lives as long as its process, so does what draws it */
+        ShellFrame::Startup();
+        if (icons)
+            SetViewImageList(LVSIL_NORMAL, icons, TRUE);
+    }
+    if (!m_HostGridTracking)
+        m_HostGridTracking = SetWindowSubclass(m_ListView, HostGridProc, 0, (DWORD_PTR)this);
+    ImageList_GetIconSize(ListView_GetImageList(m_ListView, LVSIL_NORMAL), &width, &height);
+    ListView_SetIconSpacing(m_ListView, max((INT)MulDiv(100, dpi, 96), width + (INT)MulDiv(24, dpi, 96)),
+                            height + MulDiv(48, dpi, 96));
+    ::GetClientRect(m_ListView, &client);
+    SetRect(&area, MulDiv(8, dpi, 96), MulDiv(10, dpi, 96), client.right, client.bottom);
+    if (area.right > area.left && area.bottom > area.top)
+        ListView_SetWorkAreas(m_ListView, 1, &area);
+}
+
+/* Tells from a few points of the wallpaper whether dark letters read better on it */
+static BOOL IsLightUnder(HDC hdc, const RECT &rc)
+{
+    UINT sum = 0, count = 0;
+
+    for (INT row = 0; row < 3; row++)
+    {
+        for (INT column = 0; column < 5; column++)
+        {
+            const COLORREF color = GetPixel(hdc, rc.left + (rc.right - rc.left) * (2 * column + 1) / 10,
+                                            rc.top + (rc.bottom - rc.top) * (2 * row + 1) / 6);
+
+            if (color == CLR_INVALID)
+                continue;
+            sum += GetRValue(color) * 299 + GetGValue(color) * 587 + GetBValue(color) * 114;
+            count++;
+        }
+    }
+    return count && sum / count > 160000;
+}
+
+void CDefView::DrawDesktopItem(NMLVCUSTOMDRAW *pDraw)
+{
+    const UINT dpi = GetDpiForWindow(m_ListView) ? GetDpiForWindow(m_ListView) : 96;
+    const BOOL focused = (pDraw->nmcd.uItemState & CDIS_FOCUS) && ::GetFocus() == m_ListView;
+    const BOOL ring = focused && !(m_ListView.SendMessage(WM_QUERYUISTATE) & UISF_HIDEFOCUS);
+    const BOOL selected = !!(pDraw->nmcd.uItemState & CDIS_SELECTED);
+    const BOOL hot = m_HostGridHot && pDraw->nmcd.lItemlParam == m_HostGridHot;
+    HIMAGELIST icons = ListView_GetImageList(m_ListView, LVSIL_NORMAL);
+    HDC hdc = pDraw->nmcd.hdc;
+    WCHAR label[MAX_PATH] = L"";
+    LVITEMW item = {LVIF_IMAGE | LVIF_STATE, (INT)pDraw->nmcd.dwItemSpec};
+    INT iconWidth = 0, iconHeight = 0;
+    RECT icon, text, cell;
+    HFONT font = (HFONT)m_ListView.SendMessage(WM_GETFONT);
+    HGDIOBJ oldFont;
+
+    item.stateMask = LVIS_OVERLAYMASK | LVIS_CUT;
+    m_ListView.SendMessageW(LVM_GETITEMW, 0, (LPARAM)&item);
+    if (icons)
+        ImageList_GetIconSize(icons, &iconWidth, &iconHeight);
+    if (!ListView_GetItemRect(m_ListView, item.iItem, &icon, LVIR_ICON) ||
+        !ListView_GetItemRect(m_ListView, item.iItem, &text, LVIR_LABEL))
+    {
+        return;
+    }
+    cell = pDraw->nmcd.rc;
+    cell.left += MulDiv(3, dpi, 96);
+    cell.right -= MulDiv(3, dpi, 96);
+    cell.bottom = min(cell.bottom, text.bottom + (LONG)MulDiv(4, dpi, 96));
+    const BOOL light = IsLightUnder(hdc, text);
+    if (selected || hot || ring)
+    {
+        const COLORREF plate = light ? RGB(0, 40, 90) : RGB(255, 255, 255);
+
+        ShellFrame::FillRoundBlend(hdc, cell, (float)MulDiv(6, dpi, 96), plate,
+                                   selected ? (hot ? 0x40 : 0x30) : hot ? 0x1C : 0, plate,
+                                   ring ? 0xE0 : selected ? 0x48 : 0x20);
+    }
+    if (icons)
+        ImageList_Draw(icons, item.iImage, hdc, icon.left + ((icon.right - icon.left) - iconWidth) / 2,
+                       icon.bottom - iconHeight,
+                       ILD_TRANSPARENT | (item.state & LVIS_OVERLAYMASK) | ((item.state & LVIS_CUT) ? ILD_BLEND50 : 0));
+    if (ListView_GetEditControl(m_ListView) && focused)
+        return;
+    ListView_GetItemTextW(m_ListView, item.iItem, 0, label, _countof(label));
+    oldFont = font ? SelectObject(hdc, font) : NULL;
+    text.left = cell.left + MulDiv(4, dpi, 96);
+    text.right = cell.right - MulDiv(4, dpi, 96);
+    SetBkMode(hdc, TRANSPARENT);
+    const UINT format = DT_CENTER | DT_WORDBREAK | DT_EDITCONTROL | DT_NOPREFIX |
+                        ((pDraw->nmcd.uItemState & CDIS_FOCUS) ? DT_NOCLIP : DT_END_ELLIPSIS);
+    if (light)
+    {
+        SetTextColor(hdc, RGB(16, 22, 32));
+        DrawTextW(hdc, label, -1, &text, format);
+    }
+    else
+    {
+        DrawShadowText(hdc, label, lstrlenW(label), &text, format, RGB(255, 255, 255), RGB(0, 0, 0), MulDiv(1, dpi, 96),
+                       MulDiv(1, dpi, 96));
+    }
+    if (oldFont)
+        SelectObject(hdc, oldFont);
+}
+
 INT CDefView::HostGridItemFromPoint(POINT pt)
 {
     const UINT dpi = GetDpiForWindow(m_ListView) ? GetDpiForWindow(m_ListView) : 96;
@@ -6333,6 +6474,7 @@ INT CDefView::HostGridItemFromPoint(POINT pt)
 void CDefView::SetHostGridHot(INT item)
 {
     const LPARAM hot = item >= 0 ? (LPARAM)m_ListView.GetItemData(item) : 0;
+    const INT margin = (m_FolderSettings.fFlags & FWF_DESKTOP) ? 48 : 0;
     LVFINDINFOW find = {LVFI_PARAM};
     RECT bounds;
     INT old;
@@ -6342,13 +6484,17 @@ void CDefView::SetHostGridHot(INT item)
     find.lParam = m_HostGridHot;
     old = m_HostGridHot ? ListView_FindItem(m_ListView, -1, &find) : -1;
     if (old >= 0 && ListView_GetItemRect(m_ListView, old, &bounds, LVIR_BOUNDS))
+    {
+        InflateRect(&bounds, margin, margin / 4);
         m_ListView.InvalidateRect(&bounds, TRUE);
+    }
     m_HostGridHot = hot;
     if (hot && ListView_GetItemRect(m_ListView, item, &bounds, LVIR_BOUNDS))
     {
         TRACKMOUSEEVENT track = {sizeof(track), TME_LEAVE, m_ListView};
 
         TrackMouseEvent(&track);
+        InflateRect(&bounds, margin, margin / 4);
         m_ListView.InvalidateRect(&bounds, TRUE);
     }
 }
@@ -6366,6 +6512,13 @@ LRESULT CALLBACK CDefView::HostGridProc(HWND List, UINT Msg, WPARAM wParam, LPAR
             POINT pt = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
 
             Result = DefSubclassProc(List, Msg, wParam, lParam);
+            if (View->m_FolderSettings.fFlags & FWF_DESKTOP)
+            {
+                LVHITTESTINFO hit = {pt};
+
+                View->SetHostGridHot(::GetCapture() == List ? -1 : (INT)::SendMessageW(List, LVM_HITTEST, 0, (LPARAM)&hit));
+                return Result;
+            }
             View->SetHostGridHot(View->m_HostGrid && View->m_FolderSettings.ViewMode == FVM_ICON
                                      ? View->HostGridItemFromPoint(pt)
                                      : -1);
@@ -6373,6 +6526,15 @@ LRESULT CALLBACK CDefView::HostGridProc(HWND List, UINT Msg, WPARAM wParam, LPAR
         }
         case WM_MOUSELEAVE:
             View->SetHostGridHot(-1);
+            break;
+        case WM_KEYDOWN:
+            if (wParam == VK_TAB || (wParam >= VK_PRIOR && wParam <= VK_DOWN))
+                ::SendMessageW(List, WM_CHANGEUISTATE, MAKEWPARAM(UIS_CLEAR, UISF_HIDEFOCUS), 0);
+            break;
+        case WM_LBUTTONDOWN:
+        case WM_RBUTTONDOWN:
+            if (View->m_FolderSettings.fFlags & FWF_DESKTOP)
+                ::SendMessageW(List, WM_CHANGEUISTATE, MAKEWPARAM(UIS_SET, UISF_HIDEFOCUS), 0);
             break;
         case WM_NCDESTROY:
             RemoveWindowSubclass(List, HostGridProc, Id);

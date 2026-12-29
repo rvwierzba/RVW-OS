@@ -1038,7 +1038,7 @@ TRACKBAR_Refresh (TRACKBAR_INFO *infoPtr, HDC hdcDst)
 
     /* draw focus rectangle */
     if (infoPtr->flags & TB_IS_FOCUSED) {
-	DrawFocusRect(hdc, &rcClient);
+	COMCTL32_DrawFocusRing(infoPtr->hwndSelf, hdc, &rcClient);
     }
 
     /* finish up the painting */

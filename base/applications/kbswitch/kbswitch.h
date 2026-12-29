@@ -8,6 +8,7 @@
 #include <winreg.h>
 #include <wingdi.h>
 #include <shellapi.h>
+#include <libernt/trayicons.h>
 #include <tchar.h>
 #include <strsafe.h>
 #include <ime/indicml.h> /* INDICATOR_CLASS, INDICM_... */

@@ -1292,7 +1292,7 @@ static void taskdialog_draw_expando_control(struct taskdialog_info *dialog_info,
     DrawTextW(hdc, text, -1, &rect, DT_WORDBREAK | DT_END_ELLIPSIS | DT_EXPANDTABS);
 
     draw_focus = (dis->itemState & ODS_FOCUS) && !(dis->itemState & ODS_NOFOCUSRECT);
-    if(draw_focus) DrawFocusRect(hdc, &rect);
+    if(draw_focus) COMCTL32_DrawFocusRing(dialog_info->hwnd, hdc, &rect);
 }
 
 static void taskdialog_init(struct taskdialog_info *dialog_info, HWND hwnd)

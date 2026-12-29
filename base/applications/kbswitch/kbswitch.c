@@ -682,15 +682,17 @@ CreateTrayIcon(LPTSTR szKLID, LPCTSTR szImeFile OPTIONAL)
 {
     LANGID LangID;
     TCHAR szBuf[4];
-    HDC hdcScreen, hdc;
-    HBITMAP hbmColor, hbmMono, hBmpOld;
-    HFONT hFont, hFontOld;
+    HDC hdc;
+    HBITMAP hbmColor, hbmMono;
+    HGDIOBJ hBmpOld, hFontOld;
+    HFONT hFont;
     LOGFONT lf;
     RECT rect;
     ICONINFO IconInfo;
     HICON hIcon;
-    INT cxIcon = GetSystemMetrics(SM_CXSMICON);
-    INT cyIcon = GetSystemMetrics(SM_CYSMICON);
+    BITMAPINFO bmi = { { sizeof(bmi.bmiHeader) } };
+    DWORD *pixels, ink;
+    INT size = ShellTrayIconRenderSize(), i;
     TCHAR szPath[MAX_PATH];
 
     if (szImeFile && szImeFile[0])
@@ -710,14 +712,14 @@ CreateTrayIcon(LPTSTR szKLID, LPCTSTR szImeFile OPTIONAL)
     }
     szBuf[2] = 0; /* Truncate the identifier to two characters: "ENG" --> "EN" etc. */
 
-    /* Create hdc, hbmColor and hbmMono */
-    hdcScreen = GetDC(NULL);
-    hdc = CreateCompatibleDC(hdcScreen);
-    hbmColor = CreateCompatibleBitmap(hdcScreen, cxIcon, cyIcon);
-    ReleaseDC(NULL, hdcScreen);
-    hbmMono = CreateBitmap(cxIcon, cyIcon, 1, 1, NULL);
-
-    /* Checking NULL */
+    /* The letters alone, in the color the other icons of the taskbar have */
+    bmi.bmiHeader.biWidth = size;
+    bmi.bmiHeader.biHeight = -size;
+    bmi.bmiHeader.biPlanes = 1;
+    bmi.bmiHeader.biBitCount = 32;
+    hdc = CreateCompatibleDC(NULL);
+    hbmColor = CreateDIBSection(NULL, &bmi, DIB_RGB_COLORS, (void **)&pixels, NULL, 0);
+    hbmMono = CreateBitmap(size, size, 1, 1, NULL);
     if (!hdc || !hbmColor || !hbmMono)
     {
         if (hbmMono)
@@ -729,43 +731,40 @@ CreateTrayIcon(LPTSTR szKLID, LPCTSTR szImeFile OPTIONAL)
         return NULL;
     }
 
-    /* Create a font */
     hFont = NULL;
     if (SystemParametersInfo(SPI_GETICONTITLELOGFONT, sizeof(lf), &lf, 0))
     {
-        /* Override the current size with something manageable */
-        lf.lfHeight = -11;
+        lf.lfHeight = -MulDiv(size, 12, 18);
         lf.lfWidth = 0;
+        lf.lfWeight = FW_SEMIBOLD;
+        lf.lfQuality = ANTIALIASED_QUALITY;
         hFont = CreateFontIndirect(&lf);
     }
     if (!hFont)
         hFont = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
 
-    SetRect(&rect, 0, 0, cxIcon, cyIcon);
-
-    /* Draw hbmColor */
-    hBmpOld = SelectObject(hdc, hbmColor);
-    SetDCBrushColor(hdc, GetSysColor(COLOR_HIGHLIGHT));
-    FillRect(hdc, &rect, (HBRUSH)GetStockObject(DC_BRUSH));
+    SetRect(&rect, -size, 0, 2 * size, size);
+    hBmpOld = SelectObject(hdc, hbmMono);
+    PatBlt(hdc, 0, 0, size, size, BLACKNESS);
+    SelectObject(hdc, hbmColor);
+    PatBlt(hdc, 0, 0, size, size, BLACKNESS);
     hFontOld = SelectObject(hdc, hFont);
-    SetTextColor(hdc, GetSysColor(COLOR_HIGHLIGHTTEXT));
+    SetTextColor(hdc, RGB(255, 255, 255));
     SetBkMode(hdc, TRANSPARENT);
     DrawText(hdc, szBuf, 2, &rect, DT_SINGLELINE | DT_CENTER | DT_VCENTER);
     SelectObject(hdc, hFontOld);
-
-    /* Fill hbmMono with black */
-    SelectObject(hdc, hbmMono);
-    PatBlt(hdc, 0, 0, cxIcon, cyIcon, BLACKNESS);
     SelectObject(hdc, hBmpOld);
+    GdiFlush();
+    ink = ShellTrayBackgroundIsLight() ? 0x191919 : 0xFFFFFF;
+    for (i = 0; i < size * size; i++)
+        pixels[i] = ((pixels[i] & 0xFF00) << 16) | ink;
 
-    /* Create an icon from hbmColor and hbmMono */
     IconInfo.fIcon = TRUE;
     IconInfo.xHotspot = IconInfo.yHotspot = 0;
     IconInfo.hbmColor = hbmColor;
     IconInfo.hbmMask = hbmMono;
     hIcon = CreateIconIndirect(&IconInfo);
 
-    /* Clean up */
     DeleteObject(hFont);
     DeleteObject(hbmMono);
     DeleteObject(hbmColor);

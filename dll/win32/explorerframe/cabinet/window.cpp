@@ -3844,7 +3844,7 @@ CCabinetWindow::DrawNavigationItem(HDC dc, const RECT &rc, const NSTCCUSTOMDRAW 
                    DT_SINGLELINE | DT_VCENTER | DT_LEFT | DT_END_ELLIPSIS);
     if ((item->uItemState & CDIS_FOCUS) && tree && GetFocus() == tree &&
         !(SendMessageW(m_hwnd, WM_QUERYUISTATE, 0, 0) & UISF_HIDEFOCUS))
-        DrawFocusRect(dc, &plate);
+        ShellFrame::FillRoundBlend(dc, plate, (float)Scale(5), 0, 0, palette.GlyphAccent, 0xFF);
     return TRUE;
 }
 
@@ -3945,7 +3945,7 @@ CCabinetWindow::DrawPlainNavigationItem(HDC dc, const RECT &rc, const NSTCCUSTOM
                    DT_SINGLELINE | DT_VCENTER | DT_LEFT | DT_END_ELLIPSIS);
     if ((item->uItemState & CDIS_FOCUS) && GetFocus() == tree &&
         !(SendMessageW(m_hwnd, WM_QUERYUISTATE, 0, 0) & UISF_HIDEFOCUS))
-        DrawFocusRect(dc, &row);
+        ShellFrame::FillRoundBlend(dc, row, (float)Scale(5), 0, 0, palette.GlyphAccent, 0xFF);
     return TRUE;
 }
 

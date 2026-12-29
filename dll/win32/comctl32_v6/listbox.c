@@ -737,7 +737,7 @@ static void LISTBOX_PaintItem( LB_DESCR *descr, HDC hdc, const RECT *rect,
             SetBkColor( hdc, oldBk );
             SetTextColor( hdc, oldText );
         }
-        if (focused)
+        if (focused && !(DefWindowProcW(descr->self, WM_QUERYUISTATE, 0, 0) & UISF_HIDEFOCUS))
             DrawFocusRect( hdc, rect );
     }
 }

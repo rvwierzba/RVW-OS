@@ -320,6 +320,41 @@ FillRoundSmooth(HDC hdc, const RECT &rc, float radius, COLORREF color)
     SettleAlpha(hdc, rc);
 }
 
+/* A translucent round plate with a translucent line around it; an alpha of 0 leaves that part out */
+void
+FillRoundBlend(HDC hdc, const RECT &rc, float radius, COLORREF fill, BYTE fillAlpha, COLORREF edge, BYTE edgeAlpha)
+{
+    if (!Startup())
+        return;
+    {
+        const Gdiplus::RectF outer((float)rc.left, (float)rc.top, (float)(rc.right - rc.left),
+                                   (float)(rc.bottom - rc.top));
+        Gdiplus::Graphics graphics(hdc);
+
+        graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+        graphics.SetPixelOffsetMode(Gdiplus::PixelOffsetModeHalf);
+        if (fillAlpha)
+        {
+            Gdiplus::GraphicsPath path(Gdiplus::FillModeAlternate);
+            Gdiplus::SolidBrush brush(Gdiplus::Color(fillAlpha, GetRValue(fill), GetGValue(fill), GetBValue(fill)));
+
+            AddRoundRect(path, outer, radius);
+            graphics.FillPath(&brush, &path);
+        }
+        if (edgeAlpha)
+        {
+            Gdiplus::GraphicsPath path(Gdiplus::FillModeAlternate);
+            Gdiplus::Pen pen(Gdiplus::Color(edgeAlpha, GetRValue(edge), GetGValue(edge), GetBValue(edge)), 1.0f);
+
+            AddRoundRect(path, Gdiplus::RectF(outer.X + 0.5f, outer.Y + 0.5f, outer.Width - 1.0f, outer.Height - 1.0f),
+                         radius - 0.5f);
+            graphics.DrawPath(&pen, &path);
+        }
+    }
+    SettleAlpha(hdc, rc);
+    Shutdown();
+}
+
 bool
 GetAccountName(LPWSTR name, DWORD length)
 {

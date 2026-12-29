@@ -1982,11 +1982,13 @@ static inline BOOL LISTVIEW_GetItemW(const LISTVIEW_INFO *infoPtr, LPLVITEMW lpL
 static inline BOOL LISTVIEW_DrawFocusRect(const LISTVIEW_INFO *infoPtr, HDC hdc)
 {
 #ifdef __LIBERNT__
-    if (DefWindowProcW(infoPtr->hwndSelf, WM_QUERYUISTATE, 0, 0) & UISF_HIDEFOCUS)
-        return FALSE;
-#endif
+    if (infoPtr->rcFocus.left < infoPtr->rcFocus.right)
+        COMCTL32_DrawFocusRing(infoPtr->hwndSelf, hdc, &infoPtr->rcFocus);
+    return TRUE;
+#else
     return (infoPtr->rcFocus.left < infoPtr->rcFocus.right) ?
             DrawFocusRect(hdc, &infoPtr->rcFocus) : FALSE;
+#endif
 }
 
 /* Listview invalidation functions: use _only_ these functions to invalidate */
@@ -2491,6 +2493,15 @@ static void LISTVIEW_ShowFocusRect(const LISTVIEW_INFO *infoPtr, BOOL fShow)
 	    return;
 	}
     }
+
+#ifdef __LIBERNT__
+    /* The ring is not an inverted one that a second drawing takes away */
+    if (!(infoPtr->dwStyle & LVS_OWNERDRAWFIXED) || (infoPtr->uView != LV_VIEW_DETAILS))
+    {
+        LISTVIEW_InvalidateItem(infoPtr, infoPtr->nFocusedItem);
+        return;
+    }
+#endif
 
     if (!(hdc = GetDC(infoPtr->hwndSelf))) return;
 
@@ -4497,23 +4508,29 @@ static LRESULT LISTVIEW_MouseHover(LISTVIEW_INFO *infoPtr, INT x, INT y)
 #define SCROLL_DOWN   0x8
 
 #ifdef __LIBERNT__
-/* Only the frame of the marquee is drawn, what it surrounds stays as it is */
-static void LISTVIEW_InvalidateMarquee(const LISTVIEW_INFO *infoPtr)
+/* The marquee is translucent, so only what it gains or loses and both frames are painted again */
+static void LISTVIEW_InvalidateMarquee(const LISTVIEW_INFO *infoPtr, const RECT *before)
 {
-    const RECT *frame = &infoPtr->marqueeDrawRect;
-    UINT width = 1, height = 1;
-    RECT edge;
+    const RECT *after = &infoPtr->marqueeDrawRect;
+    HRGN changed, area;
+    RECT kept;
 
-    SystemParametersInfoW(SPI_GETFOCUSBORDERWIDTH, 0, &width, 0);
-    SystemParametersInfoW(SPI_GETFOCUSBORDERHEIGHT, 0, &height, 0);
-    SetRect(&edge, frame->left, frame->top, frame->right, frame->top + height);
-    LISTVIEW_InvalidateRect(infoPtr, &edge);
-    SetRect(&edge, frame->left, frame->bottom - height, frame->right, frame->bottom);
-    LISTVIEW_InvalidateRect(infoPtr, &edge);
-    SetRect(&edge, frame->left, frame->top, frame->left + width, frame->bottom);
-    LISTVIEW_InvalidateRect(infoPtr, &edge);
-    SetRect(&edge, frame->right - width, frame->top, frame->right, frame->bottom);
-    LISTVIEW_InvalidateRect(infoPtr, &edge);
+    if (!is_redrawing(infoPtr)) return;
+    changed = CreateRectRgnIndirect(before);
+    area = CreateRectRgnIndirect(after);
+    CombineRgn(changed, changed, area, RGN_OR);
+    if (IntersectRect(&kept, before, after))
+    {
+        InflateRect(&kept, -1, -1);
+        if (!IsRectEmpty(&kept))
+        {
+            SetRectRgn(area, kept.left, kept.top, kept.right, kept.bottom);
+            CombineRgn(changed, changed, area, RGN_DIFF);
+        }
+    }
+    InvalidateRgn(infoPtr->hwndSelf, changed, TRUE);
+    DeleteObject(area);
+    DeleteObject(changed);
 }
 #endif
 
@@ -4539,6 +4556,9 @@ static void LISTVIEW_MarqueeHighlight(LISTVIEW_INFO *infoPtr, const POINT *coord
     ITERATOR old_elems, new_elems;
     RECT rect;
     POINT coords_offs, offset;
+#ifdef __LIBERNT__
+    RECT before;
+#endif
 
     /* Ensure coordinates are within client bounds */
     coords_offs.x = max(min(coords_orig->x, infoPtr->rcList.right), 0);
@@ -4575,7 +4595,9 @@ static void LISTVIEW_MarqueeHighlight(LISTVIEW_INFO *infoPtr, const POINT *coord
 
     /* Cancel out the old marquee rectangle and draw the new one */
 #ifdef __LIBERNT__
-    LISTVIEW_InvalidateMarquee(infoPtr);
+    before = infoPtr->marqueeDrawRect;
+    if (scroll)
+        LISTVIEW_InvalidateRect(infoPtr, &before);
 #else
     LISTVIEW_InvalidateRect(infoPtr, &infoPtr->marqueeDrawRect);
 #endif
@@ -4644,7 +4666,10 @@ static void LISTVIEW_MarqueeHighlight(LISTVIEW_INFO *infoPtr, const POINT *coord
     iterator_destroy(&new_elems);
 
 #ifdef __LIBERNT__
-    LISTVIEW_InvalidateMarquee(infoPtr);
+    if (scroll)
+        LISTVIEW_InvalidateRect(infoPtr, &infoPtr->marqueeDrawRect);
+    else
+        LISTVIEW_InvalidateMarquee(infoPtr, &before);
 #else
     LISTVIEW_InvalidateRect(infoPtr, &infoPtr->marqueeDrawRect);
 #endif
@@ -6362,7 +6387,11 @@ enddraw:
 
     /* Draw marquee rectangle if appropriate */
     if (infoPtr->bMarqueeSelect)
+#ifdef __LIBERNT__
+        COMCTL32_DrawMarquee(hdc, &infoPtr->marqueeDrawRect);
+#else
         DrawFocusRect(hdc, &infoPtr->marqueeDrawRect);
+#endif
 
     if (cdmode & CDRF_NOTIFYPOSTPAINT)
 	notify_postpaint(infoPtr, &nmlvcd);
@@ -11978,7 +12007,7 @@ static LRESULT LISTVIEW_KillFocus(LISTVIEW_INFO *infoPtr)
     {
         /* Remove the marquee rectangle and release our mouse capture */
 #ifdef __LIBERNT__
-        LISTVIEW_InvalidateMarquee(infoPtr);
+        LISTVIEW_InvalidateRect(infoPtr, &infoPtr->marqueeDrawRect);
         ReleaseCapture();
 
         SetRectEmpty(&infoPtr->marqueeRect);
@@ -12246,11 +12275,7 @@ static LRESULT LISTVIEW_LButtonUp(LISTVIEW_INFO *infoPtr, WORD wKey, INT x, INT 
         /* Remove the marquee rectangle and release our mouse capture */
         if (infoPtr->bMarqueeSelect)
         {
-#ifdef __LIBERNT__
-            LISTVIEW_InvalidateMarquee(infoPtr);
-#else
             LISTVIEW_InvalidateRect(infoPtr, &infoPtr->marqueeDrawRect);
-#endif
             ReleaseCapture();
         }
 

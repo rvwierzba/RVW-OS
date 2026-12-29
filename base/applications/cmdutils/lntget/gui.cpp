@@ -1196,6 +1196,17 @@ unsigned CircleCoverage(int x, int y, int center, int radius)
     return covered;
 }
 
+void DrawRing(HDC dc, const RECT &rect, int radius, COLORREF color)
+{
+    HPEN pen = CreatePen(PS_SOLID, 1, color);
+    HGDIOBJ oldPen = SelectObject(dc, pen);
+    HGDIOBJ oldBrush = SelectObject(dc, GetStockObject(NULL_BRUSH));
+    RoundRect(dc, rect.left, rect.top, rect.right, rect.bottom, radius, radius);
+    SelectObject(dc, oldBrush);
+    SelectObject(dc, oldPen);
+    DeleteObject(pen);
+}
+
 void FillRound(HDC dc, const RECT &rect, int radius, COLORREF fill, COLORREF border)
 {
     const int width = rect.right - rect.left;
@@ -2376,11 +2387,11 @@ void DrawRailItem(CatalogWindow &state, const DRAWITEMSTRUCT &draw)
             DrawLine(dc, theme.tileSmall, theme.onAccent, number, badge, DT_CENTER);
         }
     }
-    if (draw.itemState & ODS_FOCUS)
+    if ((draw.itemState & ODS_FOCUS) && !(draw.itemState & ODS_NOFOCUSRECT))
     {
         RECT focus = rect;
         InflateRect(&focus, -theme.Px(2), -theme.Px(2));
-        DrawFocusRect(dc, &focus);
+        DrawRing(dc, focus, theme.Px(8), theme.accent);
     }
 }
 
@@ -2440,10 +2451,10 @@ void DrawPushButton(CatalogWindow &state, const DRAWITEMSTRUCT &draw)
             break;
         }
     }
-    if (draw.itemState & ODS_FOCUS)
+    if ((draw.itemState & ODS_FOCUS) && !(draw.itemState & ODS_NOFOCUSRECT))
     {
         InflateRect(&rect, -theme.Px(3), -theme.Px(3));
-        DrawFocusRect(dc, &rect);
+        DrawRing(dc, rect, theme.Px(6), theme.accent);
     }
 }
 
@@ -4082,6 +4093,7 @@ LRESULT CALLBACK CatalogProc(HWND window, UINT message, WPARAM wParam, LPARAM lP
     {
         case WM_CREATE:
             state->window = window;
+            SendMessageW(window, WM_CHANGEUISTATE, MAKEWPARAM(UIS_INITIALIZE, 0), 0);
             CreateChildren(*state);
             SetPage(*state, Page::Browse);
             SetWindowPos(window, nullptr, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED);
