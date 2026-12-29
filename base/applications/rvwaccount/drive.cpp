@@ -6,6 +6,7 @@
  */
 
 #include "account.h"
+#include "client.h"
 
 #define RUN_KEY     L"Software\\Microsoft\\Windows\\CurrentVersion\\Run"
 #define RUN_NAME    L"RVW OS Drive"
@@ -188,8 +189,10 @@ ConnectDrive(HANDLE Cancel)
         if (!HasFileSystem())
             return false;
     }
-    /* The browser opens on the page of Google, where the user lets rclone see the files */
-    if (!RunHidden(Rclone((L"config create GoogleDrive drive scope=drive config_is_local=true \"config_template_file=" +
+    /* The browser opens on the page of Google, where the user lets RVW OS see the files. The client that rclone brings is
+     * shared by everyone who uses it, and Google blocks new sign-ins when there are too many */
+    if (!RunHidden(Rclone((L"config create GoogleDrive drive scope=drive client_id=" GOOGLE_CLIENT_ID " client_secret="
+                           GOOGLE_CLIENT_SECRET " config_is_local=true \"config_template_file=" +
                            Expand(L"%SystemRoot%\\CloudDrive\\drive.html") + L"\"").c_str()), Cancel, ExitCode) || ExitCode)
         return false;
     ShellExecuteW(NULL, NULL, Program().c_str(), L"/drive", NULL, SW_HIDE);

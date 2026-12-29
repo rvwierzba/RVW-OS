@@ -147,7 +147,7 @@ Na janela da conta, escolha **Google Drive no Explorador de Arquivos**. O Firefo
 
 - Os arquivos ficam na nuvem e são baixados quando você os abre; as cópias locais ocupam no máximo 5 GB.
 - É preciso internet. Documentos do Google (Docs, Planilhas) aparecem convertidos para `.docx`, `.xlsx` e `.pptx`.
-- Na página de autorização o Google mostra o nome **rclone**, o programa livre que faz a ligação. A chave de acesso fica só no seu computador e é apagada quando você escolhe **Tirar o Google Drive deste computador**.
+- A ligação é feita pelo [rclone](https://rclone.org), um programa livre que já vem no sistema. Se o Google avisar que o app não foi verificado, abra **Avançado** e escolha continuar. A chave de acesso fica só no seu computador e é apagada quando você escolhe **Tirar o Google Drive deste computador**.
 
 ![Google Drive](../assets/drive.png)
 
@@ -258,7 +258,7 @@ Inglês (`en-US`) é a referência; português (`pt-BR`) e espanhol (`es-ES`) ac
 2. O workflow **Release** compila a ISO, soma 1 ao número (1.0.0 → 1.0.1) e publica a versão. Mudanças só em documentação não geram versão.
 3. O botão de download e os computadores instalados passam a usar a versão nova.
 
-**Login do Google na versão publicada:** em **Settings → Secrets and variables → Actions**, crie o segredo `RVW_GOOGLE_CLIENT` com o conteúdo do arquivo JSON do cliente OAuth. Sem ele a versão sai sem esse login.
+**Login do Google na versão publicada:** em **Settings → Secrets and variables → Actions**, crie o segredo `RVW_GOOGLE_CLIENT` com o conteúdo do arquivo JSON do cliente OAuth. Sem ele a versão sai sem esse login. O mesmo cliente liga o Google Drive: no projeto do Google Cloud, ative a **Google Drive API** e adicione o escopo `https://www.googleapis.com/auth/drive`.
 
 Para escolher o número: **Actions → Release → Run workflow**. Se a compilação falhar, nada é publicado.
 

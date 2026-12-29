@@ -147,7 +147,7 @@ In the account window choose **Google Drive in File Explorer**. Firefox opens th
 
 - The files stay in the cloud and download when you open them; the local copies take 5 GB at most.
 - It needs the internet. Google documents (Docs, Sheets) show up converted to `.docx`, `.xlsx` and `.pptx`.
-- On the permission page Google shows the name **rclone**, the free program that makes the connection. The access key stays only on your computer and is deleted when you choose **Remove Google Drive from this computer**.
+- [rclone](https://rclone.org), a free program that comes with the system, makes the connection. If Google says that the app is not verified, open **Advanced** and choose to continue. The access key stays only on your computer and is deleted when you choose **Remove Google Drive from this computer**.
 
 ![Google Drive](../assets/drive.png)
 
@@ -258,7 +258,7 @@ English (`en-US`) is the reference; Portuguese (`pt-BR`) and Spanish (`es-ES`) a
 2. The **Release** workflow builds the ISO, adds 1 to the number (1.0.0 → 1.0.1) and publishes it. Documentation-only changes do not create a version.
 3. The download button and installed computers move to the new version.
 
-**Google sign-in in the published version:** in **Settings → Secrets and variables → Actions**, create the secret `RVW_GOOGLE_CLIENT` with the contents of the JSON file of the OAuth client. Without it the version comes without that sign-in.
+**Google sign-in in the published version:** in **Settings → Secrets and variables → Actions**, create the secret `RVW_GOOGLE_CLIENT` with the contents of the JSON file of the OAuth client. Without it the version comes without that sign-in. The same client connects Google Drive: in the Google Cloud project, turn on the **Google Drive API** and add the scope `https://www.googleapis.com/auth/drive`.
 
 To choose the number: **Actions → Release → Run workflow**. If the build fails, nothing is published.
 

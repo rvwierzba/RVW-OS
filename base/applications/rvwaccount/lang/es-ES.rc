@@ -17,7 +17,7 @@ BEGIN
     IDS_WAITING_TEXT "Elija su cuenta en la página de Google. Esta ventana se cierra sola."
     IDS_FAILED "La cuenta no se conectó"
     IDS_FAILED_TEXT "Compruebe la conexión a internet y vuelva a intentarlo cuando quiera, en Configuración, Cuentas."
-    IDS_DRIVE_WAITING_TEXT "Entre con su cuenta en la página de Google y permita el acceso a rclone, el programa libre que hace la conexión."
+    IDS_DRIVE_WAITING_TEXT "Entre con su cuenta en la página de Google y permita el acceso a los archivos. Si dice que la aplicación no está verificada, abra Configuración avanzada y elija continuar."
     IDS_INSTALLING_ANTIGRAVITY "Instalando Google Antigravity"
     IDS_INSTALLING_PHONE "Instalando KDE Connect"
     IDS_INSTALLING_TEXT "Se descarga de su editor. Tarda unos minutos."
