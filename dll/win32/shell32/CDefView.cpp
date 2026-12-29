@@ -479,6 +479,7 @@ private:
     POINT GetItemPositionOrigin();
     void CaptureItemPositions();
     void ApplySavedItemPositions();
+    BOOL ItemsOverlap();
     void UpdateSavedItemPosition(INT nItem);
     void SaveItemPosition(PCUITEMID_CHILD pidl, const POINT &point);
     int AddChangedItem(PCUITEMID_CHILD pidl);
@@ -3000,6 +3001,30 @@ int CDefView::AddChangedItem(PCUITEMID_CHILD pidl)
     return nItem;
 }
 
+/* Places saved with smaller icons put the labels of one under the picture of the next */
+BOOL CDefView::ItemsOverlap()
+{
+    const DWORD spacing = ListView_GetItemSpacing(m_ListView, FALSE);
+    const int width = LOWORD(spacing) / 2, height = HIWORD(spacing) * 7 / 8;
+    const INT count = m_ListView.GetItemCount();
+    CSimpleArray<POINT> points;
+
+    for (INT i = 0; i < count; ++i)
+    {
+        POINT point;
+
+        if (!m_ListView.GetItemPosition(i, &point))
+            continue;
+        for (int j = 0; j < points.GetSize(); ++j)
+        {
+            if (abs(points[j].x - point.x) < width && abs(points[j].y - point.y) < height)
+                return TRUE;
+        }
+        points.Add(point);
+    }
+    return FALSE;
+}
+
 void CDefView::ApplySavedItemPositions()
 {
     if (m_ListView && GetAutoArrange() == S_FALSE && !IsComputerTileView())
@@ -3032,6 +3057,8 @@ void CDefView::ApplySavedItemPositions()
                     MoveItemToFreeSlot(i);
             }
         }
+        if (IsDesktop() && ItemsOverlap())
+            m_ListView.SendMessageW(LVM_ARRANGE, LVA_DEFAULT, 0);
         PlaceItemsInWorkAreas();
     }
     ClearSavedItemPositions();
