@@ -663,6 +663,73 @@ static BOOL SHELL_IsTokenElevated(void)
     return bElevated;
 }
 
+/* A program that came from the internet, or that is on a pen drive */
+static BOOL SHELL_IsForeignProgram(LPCWSTR pszPath)
+{
+    static const LPCWSTR s_Extensions[] = { L".exe", L".msi", L".msp", L".scr", L".com", L".pif", L".bat", L".cmd", L".ps1",
+                                            L".vbs", L".vbe", L".js", L".jse", L".wsf", L".hta", L".cpl", L".jar", L".reg" };
+    LPCWSTR pszExtension = PathFindExtensionW(pszPath);
+    WCHAR szStream[MAX_PATH + 32], szRoot[4] = { pszPath[0], L':', L'\\', UNICODE_NULL };
+    CHAR szZone[256] = "";
+    DWORD cbRead = 0;
+    UINT i;
+
+    for (i = 0; i < _countof(s_Extensions) && _wcsicmp(pszExtension, s_Extensions[i]); ++i);
+    if (i == _countof(s_Extensions) || PathIsRelativeW(pszPath) || !PathFileExistsW(pszPath) || PathIsDirectoryW(pszPath))
+        return FALSE;
+    if (pszPath[1] == L':' && GetDriveTypeW(szRoot) == DRIVE_REMOVABLE)
+        return TRUE;
+    if (FAILED(StringCchPrintfW(szStream, _countof(szStream), L"%s:Zone.Identifier", pszPath)))
+        return FALSE;
+    HANDLE hStream = CreateFileW(szStream, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+    if (hStream == INVALID_HANDLE_VALUE)
+        return FALSE;
+    ReadFile(hStream, szZone, sizeof(szZone) - 1, &cbRead, NULL);
+    CloseHandle(hStream);
+    return strstr(szZone, "ZoneId=3") || strstr(szZone, "ZoneId=4");
+}
+
+/* The antivirus looks at such a program first, and says no when the user does not want it to open */
+static BOOL SHELL_MayOpen(LPCWSTR pszCommand)
+{
+    WCHAR szGuard[MAX_PATH], szSelf[MAX_PATH], szCommand[2 * MAX_PATH + 16];
+    STARTUPINFOW si = { sizeof(si) };
+    PROCESS_INFORMATION pi;
+    DWORD dwExitCode = 0;
+    int cArgs = 0;
+    LPWSTR *ppszArgs = CommandLineToArgvW(pszCommand, &cArgs);
+    BOOL bAllowed = TRUE;
+
+    /* The antivirus can be missing, and it opens things itself */
+    if (!ppszArgs || !GetSystemDirectoryW(szGuard, _countof(szGuard)) || !PathAppendW(szGuard, L"rvwguard.exe") ||
+        !PathFileExistsW(szGuard) || !GetModuleFileNameW(NULL, szSelf, _countof(szSelf)) || !_wcsicmp(szGuard, szSelf))
+    {
+        cArgs = 0;
+    }
+    /* The program itself, or what an interpreter such as msiexec is about to run */
+    for (int i = 0; i < min(cArgs, 4) && bAllowed; ++i)
+    {
+        if (!SHELL_IsForeignProgram(ppszArgs[i]) ||
+            FAILED(StringCchPrintfW(szCommand, _countof(szCommand), L"\"%s\" /open \"%s\"", szGuard, ppszArgs[i])) ||
+            !CreateProcessW(szGuard, szCommand, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi))
+        {
+            continue;
+        }
+        CloseHandle(pi.hThread);
+        /* The window that asked goes on answering the messages that others send to it */
+        while (MsgWaitForMultipleObjects(1, &pi.hProcess, FALSE, INFINITE, QS_SENDMESSAGE) == WAIT_OBJECT_0 + 1)
+        {
+            MSG msg;
+            PeekMessageW(&msg, NULL, 0, 0, PM_NOREMOVE | PM_QS_SENDMESSAGE);
+        }
+        bAllowed = !GetExitCodeProcess(pi.hProcess, &dwExitCode) || dwExitCode != 1;
+        CloseHandle(pi.hProcess);
+    }
+    if (ppszArgs)
+        LocalFree(ppszArgs);
+    return bAllowed;
+}
+
 static UINT_PTR SHELL_ExecuteW(const WCHAR *lpCmd, WCHAR *env, BOOL shWait,
                                const SHELLEXECUTEINFOW *psei, LPSHELLEXECUTEINFOW psei_out)
 {
@@ -727,6 +794,11 @@ static UINT_PTR SHELL_ExecuteW(const WCHAR *lpCmd, WCHAR *env, BOOL shWait,
     }
 
     BOOL createdProcess;
+    if (!SHELL_MayOpen(lpCmd))
+    {
+        retval = 33; // Pretend cancel is success.
+        goto done;
+    }
     if (psei->lpVerb && !StrCmpIW(L"runas", psei->lpVerb) && !SHELL_IsTokenElevated())
     {
         HRESULT hr = PromptAndRunProcessAs(psei->hwnd, (LPWSTR)lpCmd, dwCreationFlags,
