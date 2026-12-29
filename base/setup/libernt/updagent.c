@@ -18,6 +18,7 @@
 
 #include "resource.h"
 #include "update.h"
+#include "desklinks.h"
 
 #define NDEBUG
 #include <debug.h>
@@ -2128,6 +2129,7 @@ AppsThread(
     _In_ PVOID Context)
 {
     static LONG Running;
+    static DESKTOP_LINKS PublicLinks, UserLinks;
     WCHAR CommandLine[MAX_PATH + 80], Directory[MAX_PATH], Office[32], Current[32];
     DWORD Size = sizeof(Office), CurrentSize = sizeof(Current), ExitCode = 0;
     ULONGLONG Now;
@@ -2147,6 +2149,10 @@ AppsThread(
         RunHidden(CommandLine, Directory, &ExitCode);
     }
 
+    /* An installer can put its shortcut back on the desktop with every new version */
+    RememberDesktopLinks(&PublicLinks, CSIDL_COMMON_DESKTOPDIRECTORY);
+    RememberDesktopLinks(&UserLinks, CSIDL_DESKTOPDIRECTORY);
+
     /* A new version of ONLYOFFICE starts over in English */
     HasOffice = RegGetValueW(HKEY_CURRENT_USER, OFFICE_KEY, L"locale", RRF_RT_REG_SZ, NULL, Office, &Size) == ERROR_SUCCESS;
 
@@ -2163,6 +2169,8 @@ AppsThread(
             WriteSetting(L"AppsBuild", REG_DWORD, &LocalBuild, sizeof(LocalBuild));
         }
         DPRINT1("Program update ended with 0x%lx\n", ExitCode);
+        RemoveNewDesktopLinks(&PublicLinks, TRUE);
+        RemoveNewDesktopLinks(&UserLinks, TRUE);
         UpdateBrowserPreferences();
     }
 

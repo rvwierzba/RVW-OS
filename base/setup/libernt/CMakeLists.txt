@@ -54,6 +54,7 @@ list(APPEND OOBE_SOURCE
     langpage.c
     license.c
     oobe.c
+    desklinks.c
     libernt.h)
 
 add_rc_deps(oobe.rc ${libernt_rc_deps})
@@ -71,6 +72,7 @@ list(APPEND UPDATE_SOURCE
     browser.c
     frame.c
     updagent.c
+    desklinks.c
     updbcd.c
     updstage.c
     updzip.c

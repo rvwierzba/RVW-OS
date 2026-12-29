@@ -10,16 +10,6 @@
 #include <shlobj.h>
 #include <shlwapi.h>
 
-static BOOL
-IsHidden(HKEY Root, PCWSTR Menu)
-{
-    WCHAR Key[MAX_PATH] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\";
-    DWORD Hidden = 0, Size = sizeof(Hidden);
-
-    StrCatBuffW(Key, Menu, ARRAYSIZE(Key));
-    return SHGetValueW(Root, Key, L"{871C5380-42A0-1069-A2EA-08002B30309D}", NULL, &Hidden, &Size) == ERROR_SUCCESS && Hidden;
-}
-
 START_TEST(DesktopIcon)
 {
     static const WCHAR Internet[] = L"::{871C5380-42A0-1069-A2EA-08002B30309D}";
@@ -51,10 +41,6 @@ START_TEST(DesktopIcon)
         CoTaskMemFree(Item);
     }
 
-    ok(!IsHidden(HKEY_LOCAL_MACHINE, L"NewStartPanel"), "The icon is hidden for every user\n");
-    ok(!IsHidden(HKEY_LOCAL_MACHINE, L"ClassicStartMenu"), "The icon is hidden for every user of the classic Start menu\n");
-    ok(!IsHidden(HKEY_CURRENT_USER, L"NewStartPanel"), "The icon is hidden for this user\n");
-    ok(!IsHidden(HKEY_CURRENT_USER, L"ClassicStartMenu"), "The icon is hidden for this user of the classic Start menu\n");
 
     IShellFolder_Release(Desktop);
     if (SUCCEEDED(Initialized))

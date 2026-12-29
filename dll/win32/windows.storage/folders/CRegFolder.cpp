@@ -267,6 +267,9 @@ HRESULT CRegFolderEnum::Initialize(const REGFOLDERINFO *pInfo, IShellFolder *pSF
     SFGAOF query = SHELL_CreateFolderEnumItemAttributeQuery(m_SHCTF, TRUE);
     for (size_t i = 0; i < GetRequiredItemsCount(); ++i)
     {
+        /* Addresses still parse through this item, but there is no such browser for the user to open */
+        if (IsEqualCLSID(GetAt(i).clsid, CLSID_Internet))
+            continue;
         LPITEMIDLIST pidl = CreateItem(i);
         if (pidl && SHELL_IncludeItemInFolderEnum(pSF, pidl, query, m_SHCTF))
             AddToEnumList(pidl);

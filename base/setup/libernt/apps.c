@@ -7,6 +7,7 @@
 
 #include "libernt.h"
 #include "update.h"
+#include "desklinks.h"
 
 #define COBJMACROS
 #include <initguid.h>
@@ -1550,6 +1551,7 @@ InstallOobeApps(
     POOBE_APP Required;
     BOOLEAN Added;
     DWORD Error;
+    static DESKTOP_LINKS PublicLinks, UserLinks;
 
     PkgqCacheCleanup(PKGQ_CACHE_KEEP_DAYS);
     Context.Apps = Apps;
@@ -1587,7 +1589,11 @@ InstallOobeApps(
             break;
         }
     }
+    RememberDesktopLinks(&PublicLinks, CSIDL_COMMON_DESKTOPDIRECTORY);
+    RememberDesktopLinks(&UserLinks, CSIDL_DESKTOPDIRECTORY);
     Error = PkgqRun(Queue);
+    RemoveNewDesktopLinks(&PublicLinks, UnattendedOnly);
+    RemoveNewDesktopLinks(&UserLinks, UnattendedOnly);
     for (Index = 0; Index < Chosen; Index++)
     {
         if (PkgqGetState(Queue, Index) == PkgqCancelled)

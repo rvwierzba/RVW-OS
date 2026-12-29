@@ -1094,7 +1094,8 @@ bool CDesktopFolderViewCB::IsProgmanHostedBrowser()
 HRESULT WINAPI CDesktopFolderViewCB::ShouldShow(IShellFolder *psf, PCIDLIST_ABSOLUTE pidlFolder, PCUITEMID_CHILD pidlItem)
 {
     const CLSID* pClsid;
-    if (IsProgmanHostedBrowser() && (pClsid = IsRegItem(pidlItem)) != NULL)
+    /* What the user took off the desktop does not come back when a window shows the same folder */
+    if ((pClsid = IsRegItem(pidlItem)) != NULL)
     {
         const BOOL NewStart = SHELL_GetSetting(SSF_STARTPANELON, fStartPanelOn);
         LPCWSTR SubKey = NewStart ? L"HideDesktopIcons\\NewStartPanel" : L"HideDesktopIcons\\ClassicStartMenu";

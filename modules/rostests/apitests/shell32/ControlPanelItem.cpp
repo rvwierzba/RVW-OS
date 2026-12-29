@@ -68,12 +68,12 @@ START_TEST(ControlPanelItem)
     if (error == ERROR_SUCCESS)
         RegCloseKey(hKey);
 
-    dwHidden = 0;
+    dwHidden = 1;
     cbData = sizeof(dwHidden);
     error = RegGetValueW(HKEY_LOCAL_MACHINE, EXPLORER_KEY L"HideDesktopIcons\\NewStartPanel", CONTROLPANEL_ITEM,
                          RRF_RT_REG_DWORD, NULL, &dwHidden, &cbData);
     ok_long(error, ERROR_SUCCESS);
-    ok_long(dwHidden, 1);
+    ok_long(dwHidden, 0);
 
     Attributes = SFGAO_FOLDER | SFGAO_FILESYSTEM | SFGAO_CANDELETE;
     hr = SHParseDisplayName(L"::" CONTROLPANEL_ITEM, NULL, &pidlItem, Attributes, &Attributes);
