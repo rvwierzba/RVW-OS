@@ -100,6 +100,8 @@ Funcionan como en Windows.
 
 Las capturas se copian y también se guardan en **Imágenes → Screenshots**. El historial de `Win+V` guarda hasta 25 elementos, solo en la memoria: desaparece al cerrar la sesión, y las contraseñas copiadas de un gestor de contraseñas quedan fuera.
 
+![Todas las ventanas abiertas](../assets/windows.png)
+
 El **Editor del Registro** se abre con `Win+R` y `regedit`.
 
 En una **máquina virtual**, el equipo anfitrión puede quedarse con algunas teclas. En VMware, use `Ctrl+Alt+Insert` en lugar de `Ctrl+Alt+Supr`; `Win+L` bloquea el anfitrión.

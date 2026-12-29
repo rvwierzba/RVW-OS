@@ -100,6 +100,8 @@ They work as in Windows.
 
 Captures are copied and also saved in **Pictures → Screenshots**. The `Win+V` history keeps up to 25 items, in memory only: it is gone when you sign out, and passwords copied from a password manager are left out.
 
+![All open windows](../assets/windows.png)
+
 The **Registry Editor** opens with `Win+R` and `regedit`.
 
 In a **virtual machine** the host may keep some of the keys. In VMware, use `Ctrl+Alt+Insert` instead of `Ctrl+Alt+Del`; `Win+L` locks the host.
