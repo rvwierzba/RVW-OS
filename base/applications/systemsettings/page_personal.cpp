@@ -54,24 +54,12 @@ SetEffect(DWORD effect, bool on)
     NotifyCompositor();
 }
 
-typedef HRESULT(WINAPI *PFN_LNT_ENUM_THEMES)(LNT_ENUM_THEME_PROC, PVOID);
 typedef HRESULT(WINAPI *PFN_LNT_APPLY_GLOBAL)(PCWSTR);
-typedef HRESULT(WINAPI *PFN_LNT_CLEAR)(VOID);
-typedef HRESULT(WINAPI *PFN_LNT_SET_PART)(LNT_THEME_KIND, PCWSTR);
 typedef HRESULT(WINAPI *PFN_LNT_GET_OPTION)(LNT_THEME_OPTION, PULONG);
 typedef HRESULT(WINAPI *PFN_LNT_SET_OPTION)(LNT_THEME_OPTION, ULONG);
-typedef HRESULT(WINAPI *PFN_LNT_CLEAR_OPTION)(LNT_THEME_OPTION);
-typedef HRESULT(WINAPI *PFN_LNT_RESET_OPTIONS)(VOID);
-typedef HRESULT(WINAPI *PFN_LNT_MODE_THEME)(BOOL, PWSTR, UINT);
 
-typedef std::vector<std::pair<std::wstring, std::wstring>> ThemeList;
-
-struct PartOption
-{
-    LNT_THEME_KIND Kind;
-    std::wstring Id;
-    std::wstring Name;
-};
+static const WCHAR THEME_DARK[] = L"org.rvwos.dark";
+static const WCHAR THEME_LIGHT[] = L"org.rvwos.light";
 
 static std::wstring CurrentWallpaper();
 
@@ -81,16 +69,6 @@ ThemeEngine()
     static HMODULE Engine = LoadLibraryW(L"lnttheme.dll");
 
     return Engine;
-}
-
-static BOOL CALLBACK
-CollectTheme(LNT_THEME_KIND Kind, PCWSTR Id, PCWSTR Name, PVOID Context)
-{
-    ThemeList *Themes = (ThemeList *)Context;
-
-    if (Kind >= LntThemeKindGlobal && Kind <= LntThemeKindLayout)
-        Themes[Kind].push_back(std::make_pair(std::wstring(Id), std::wstring(Name)));
-    return TRUE;
 }
 
 static std::wstring
@@ -104,166 +82,26 @@ ThemeSelection(LPCWSTR Value)
     return Text;
 }
 
-static std::wstring
-FormatOption(UINT Format, ULONG Value)
-{
-    WCHAR Text[64];
-
-    StringCchPrintfW(Text, _countof(Text), Str(Format).c_str(), Value);
-    return Text;
-}
-
 static void
-AddThemeOption(PageBuilder &page, UINT Title, UINT Detail, LPCWSTR Icon, LNT_THEME_OPTION Option,
-               std::vector<std::pair<ULONG, std::wstring>> Choices)
+AddDockSize(PageBuilder &page)
 {
+    static const ULONG Heights[] = { 60, 72, 88 };
     PFN_LNT_GET_OPTION pGet =
         ThemeEngine() ? (PFN_LNT_GET_OPTION)GetProcAddress(ThemeEngine(), "LntThemeGetOption") : NULL;
-    std::vector<std::wstring> Options(1, Str(IDS_FOLLOW_THEME));
-    std::vector<ULONG> Values;
-    ULONG Current = 0;
-    int Selected = 0;
-    bool Set = !page.Indexing && pGet && pGet(Option, &Current) == S_OK;
+    ULONG Height = 72;
 
-    for (const auto &Choice : Choices)
-    {
-        if (Set && Choice.first == Current)
-            Selected = (int)Options.size();
-        Values.push_back(Choice.first);
-        Options.push_back(Choice.second);
-    }
-    if (Set && !Selected)
-    {
-        Selected = (int)Options.size();
-        Values.push_back(Current);
-        Options.push_back(Printf(L"%lu", Current));
-    }
-    SettingRow &Row = page.Choice(Str(Title), Detail ? Str(Detail) : std::wstring(), Icon, Options, Selected,
-                                  [Option, Values](int index)
-                                  {
-                                      PFN_LNT_SET_OPTION pSet =
-                                          (PFN_LNT_SET_OPTION)GetProcAddress(ThemeEngine(), "LntThemeSetOption");
-                                      PFN_LNT_CLEAR_OPTION pClear =
-                                          (PFN_LNT_CLEAR_OPTION)GetProcAddress(ThemeEngine(), "LntThemeClearOption");
-
-                                      if (index == 0 && pClear)
-                                          pClear(Option);
-                                      else if (index > 0 && index <= (int)Values.size() && pSet)
-                                          pSet(Option, Values[index - 1]);
-                                  });
-    Row.Enabled = page.Indexing || pGet != NULL;
-    Row.Keywords = Str(IDS_OPT_OPTION_KEYWORDS);
-}
-
-typedef struct _THEME_CHOICE
-{
-    ULONG Value;
-    UINT Text;
-} THEME_CHOICE;
-
-static std::vector<std::pair<ULONG, std::wstring>>
-NamedChoices(const THEME_CHOICE *Choices, size_t Count)
-{
-    std::vector<std::pair<ULONG, std::wstring>> Named;
-
-    for (size_t Index = 0; Index < Count; Index++)
-        Named.push_back(std::make_pair(Choices[Index].Value, Str(Choices[Index].Text)));
-    return Named;
-}
-
-static void
-AddThemeLookOptions(PageBuilder &page)
-{
-    static const THEME_CHOICE Tints[] = {
-        { LntSurfaceTintOff, IDS_OPT_OFF },
-        { LntSurfaceTintAzure, IDS_OPT_TINT_AZURE },
-        { LntSurfaceTintIndigo, IDS_OPT_TINT_INDIGO },
-        { LntSurfaceTintViolet, IDS_OPT_TINT_VIOLET },
-        { LntSurfaceTintPink, IDS_OPT_TINT_PINK },
-        { LntSurfaceTintRed, IDS_OPT_TINT_RED },
-        { LntSurfaceTintOrange, IDS_OPT_TINT_ORANGE },
-        { LntSurfaceTintAmber, IDS_OPT_TINT_AMBER },
-        { LntSurfaceTintGreen, IDS_OPT_TINT_GREEN },
-        { LntSurfaceTintTeal, IDS_OPT_TINT_TEAL },
-    };
-    static const THEME_CHOICE Blurs[] = {
-        { 0, IDS_OPT_OFF },
-        { 50, IDS_OPT_SOFT },
-        { LNT_BLUR_STRENGTH_MAX, IDS_OPT_STRONG },
-    };
-    static const THEME_CHOICE Speeds[] = {
-        { 50, IDS_OPT_ANIMATION_FAST },
-        { 100, IDS_OPT_ANIMATION_NORMAL },
-        { 200, IDS_OPT_ANIMATION_SLOW },
-    };
-    static_assert(_countof(Tints) == LntSurfaceTintCount, "Every surface tint needs a name");
-
-    AddThemeOption(page, IDS_OPT_SURFACE_TINT, IDS_OPT_SURFACE_TINT_DESC, L"color_20_regular", LntOptionSurfaceTint,
-                   NamedChoices(Tints, _countof(Tints)));
-    AddThemeOption(page, IDS_OPT_BLUR_STRENGTH, IDS_OPT_BLUR_STRENGTH_DESC, L"window_apps_20_regular",
-                   LntOptionBlurStrength, NamedChoices(Blurs, _countof(Blurs)));
-    AddThemeOption(page, IDS_OPT_ANIMATION, IDS_OPT_ANIMATION_DESC, L"top_speed_20_regular", LntOptionAnimationDuration,
-                   NamedChoices(Speeds, _countof(Speeds)));
-}
-
-static void
-AddThemeReset(PageBuilder &page)
-{
-    page.Button(Str(IDS_OPT_RESET_THEME), Str(IDS_OPT_RESET_THEME_DESC), L"arrow_reset_20_regular",
-                Str(IDS_OPT_RESET_ACTION),
-                [](int)
+    if (!page.Indexing && pGet && pGet(LntOptionPanelHeight, &Height) != S_OK)
+        Height = 72;
+    page.Choice(Str(IDS_DOCK_SIZE), std::wstring(), L"resize_20_regular",
+                { Str(IDS_DOCK_SMALL), Str(IDS_DOCK_MEDIUM), Str(IDS_DOCK_LARGE) }, Height < 66 ? 0 : Height < 80 ? 1 : 2,
+                [](int index)
                 {
-                    PFN_LNT_RESET_OPTIONS pReset =
-                        ThemeEngine() ? (PFN_LNT_RESET_OPTIONS)GetProcAddress(ThemeEngine(), "LntThemeResetOptions")
-                                      : NULL;
+                    PFN_LNT_SET_OPTION pSet =
+                        (PFN_LNT_SET_OPTION)GetProcAddress(ThemeEngine(), "LntThemeSetOption");
 
-                    if (pReset)
-                        pReset();
-                }).Keywords = Str(IDS_OPT_OPTION_KEYWORDS);
-}
-
-static void
-AddTaskbarLayout(PageBuilder &page)
-{
-    static const THEME_CHOICE Sides[] = {
-        { LntPanelAlignLeft, IDS_OPT_SIDE_LEFT },
-        { LntPanelAlignCenter, IDS_OPT_SIDE_CENTER },
-        { LntPanelAlignRight, IDS_OPT_SIDE_RIGHT },
-    };
-    static const THEME_CHOICE Shapes[] = {
-        { LntPanelLengthFill, IDS_OPT_SHAPE_FULL },
-        { LntPanelLengthFit, IDS_OPT_SHAPE_FLOATING },
-    };
-    static const THEME_CHOICE Places[] = {
-        { LntTrayJoined, IDS_OPT_TRAY_JOINED },
-        { LntTrayRightCorner, IDS_OPT_TRAY_RIGHT },
-        { LntTrayLeftCorner, IDS_OPT_TRAY_LEFT },
-    };
-    static const ULONG Heights[] = { 48, 52, 56, 60, 66, 72, 80, 88, 96 };
-    std::vector<std::pair<ULONG, std::wstring>> Sizes, Columns, Rows;
-
-    page.Group(Str(IDS_OPT_LAYOUT_GROUP));
-    AddThemeOption(page, IDS_OPT_PANEL_ALIGN, IDS_OPT_PANEL_ALIGN_DESC, L"arrow_move_20_regular",
-                   LntOptionPanelAlignment,
-                   NamedChoices(Sides, _countof(Sides)));
-    AddThemeOption(page, IDS_OPT_PANEL_SHAPE, IDS_OPT_PANEL_SHAPE_DESC, L"arrow_autofit_width_20_regular",
-                   LntOptionPanelLength,
-                   NamedChoices(Shapes, _countof(Shapes)));
-    for (ULONG Height : Heights)
-        Sizes.push_back({ Height, FormatOption(IDS_OPT_PIXELS, Height) });
-    AddThemeOption(page, IDS_OPT_PANEL_HEIGHT, 0, L"resize_20_regular", LntOptionPanelHeight, Sizes);
-    AddThemeOption(page, IDS_OPT_TRAY_PLACE, IDS_OPT_TRAY_PLACE_DESC, L"panel_bottom_20_regular",
-                   LntOptionTrayPlacement,
-                   NamedChoices(Places, _countof(Places)));
-    AddThemeReset(page);
-
-    page.Group(Str(IDS_OPT_START_GROUP));
-    for (ULONG Count = LNT_START_COLUMNS_MIN; Count <= LNT_START_COLUMNS_MAX; Count++)
-        Columns.push_back({ Count, Printf(L"%lu", Count) });
-    for (ULONG Count = LNT_START_ROWS_MIN; Count <= LNT_START_ROWS_MAX; Count++)
-        Rows.push_back({ Count, Printf(L"%lu", Count) });
-    AddThemeOption(page, IDS_OPT_START_COLUMNS, 0, L"column_triple_20_regular", LntOptionStartColumns, Columns);
-    AddThemeOption(page, IDS_OPT_START_ROWS, 0, L"grid_20_regular", LntOptionStartRows, Rows);
+                    if (pSet && index >= 0 && index < (int)_countof(Heights))
+                        pSet(LntOptionPanelHeight, Heights[index]);
+                }).Enabled = page.Indexing || pGet != NULL;
 }
 
 static void
@@ -277,178 +115,50 @@ RestoreDefaultVisualStyle()
                          L"Normal Color", L"Normal Size", 0);
 }
 
+static void SetWallpaper(HWND owner, const std::wstring &path);
+
+/* Our own wallpaper has a dark and a light version, a picture of the user's stays */
 static void
-ApplyThemeChoice(int Index, const std::vector<std::wstring> &Ids)
+MatchWallpaper(bool Dark)
 {
-    PFN_LNT_APPLY_GLOBAL pApplySystem =
+    std::wstring Current = CurrentWallpaper(), Folder;
+    LPCWSTR Name = PathFindFileNameW(Current.c_str());
+
+    if (lstrcmpiW(Name, Dark ? L"Light.png" : L"Dark.png"))
+        return;
+    Folder = Current.substr(0, Name - Current.c_str());
+    SetWallpaper(NULL, Folder + (Dark ? L"Dark.png" : L"Light.png"));
+}
+
+static void
+ApplyTheme(bool Dark)
+{
+    PFN_LNT_APPLY_GLOBAL pApply =
         ThemeEngine() ? (PFN_LNT_APPLY_GLOBAL)GetProcAddress(ThemeEngine(), "LntThemeApplySystemTheme") : NULL;
 
-    if (pApplySystem)
-    {
-        if (Index == 1)
-            pApplySystem(NULL);
-        else if (Index == 0 || Index - 2 >= (int)Ids.size())
-            pApplySystem(L"");
-        else
-            pApplySystem(Ids[Index - 2].c_str());
-        return;
-    }
-
-    PFN_LNT_APPLY_GLOBAL pApply =
-        ThemeEngine() ? (PFN_LNT_APPLY_GLOBAL)GetProcAddress(ThemeEngine(), "LntThemeApplyGlobalTheme") : NULL;
-    PFN_LNT_CLEAR pClear = ThemeEngine() ? (PFN_LNT_CLEAR)GetProcAddress(ThemeEngine(), "LntThemeClearSelection") : NULL;
-
-    if (Index == 1)
-    {
-        if (pClear)
-            pClear();
-        if (IsThemeActive())
-            SetSystemVisualStyle(NULL, NULL, NULL, 0);
-        return;
-    }
     RestoreDefaultVisualStyle();
-    if (Index == 0 || Index - 2 >= (int)Ids.size())
-    {
-        if (pClear)
-            pClear();
-        return;
-    }
-    if (pApply)
-        pApply(Ids[Index - 2].c_str());
-}
-
-static void
-AddThemeChoice(PageBuilder &page, ThemeList Themes)
-{
-    std::vector<std::wstring> Options, Ids;
-    std::wstring Current = ThemeSelection(LNT_THEME_VALUE_GLOBAL);
-    int Selected = IsThemeActive() ? 0 : 1;
-
-    std::stable_partition(Themes.begin(), Themes.end(), [](const std::pair<std::wstring, std::wstring> &Theme) {
-        return lstrcmpiW(Theme.first.c_str(), L"org.libernt.default") != 0;
-    });
-    Options.push_back(Str(IDS_THEME_LIBERNT));
-    Options.push_back(Str(IDS_THEME_CLASSIC));
-    for (size_t i = 0; i < Themes.size(); i++)
-    {
-        Options.push_back(Themes[i].second);
-        Ids.push_back(Themes[i].first);
-        if (Selected == 0 && !lstrcmpiW(Current.c_str(), Themes[i].first.c_str()))
-            Selected = (int)i + 2;
-    }
-    page.Choice(Str(IDS_THEME), Str(IDS_THEME_DESC), L"paint_brush_20_regular", Options, Selected,
-                [Ids](int index) { ApplyThemeChoice(index, Ids); }).Keywords = Str(IDS_THEME_KEYWORDS);
-}
-
-static void
-AddThemeMode(PageBuilder &page, const std::vector<std::wstring> &Names)
-{
-    PFN_LNT_MODE_THEME pMode =
-        ThemeEngine() ? (PFN_LNT_MODE_THEME)GetProcAddress(ThemeEngine(), "LntThemeGetModeTheme") : NULL;
-    WCHAR Light[MAX_PATH], Dark[MAX_PATH];
-
-    if (!pMode || pMode(FALSE, Light, _countof(Light)) != S_OK || pMode(TRUE, Dark, _countof(Dark)) != S_OK)
-        return;
-    std::vector<std::wstring> Ids;
-
-    Ids.push_back(Light);
-    Ids.push_back(Dark);
-
-    page.Choice(Str(IDS_THEME_MODE), std::wstring(), L"dark_theme_20_regular", Names,
-                !lstrcmpiW(ThemeSelection(LNT_THEME_VALUE_GLOBAL).c_str(), Dark) ? 1 : 0,
-                [Ids](int index)
-                {
-                    PFN_LNT_APPLY_GLOBAL pApply =
-                        (PFN_LNT_APPLY_GLOBAL)GetProcAddress(ThemeEngine(), "LntThemeApplyGlobalTheme");
-
-                    if (pApply && index >= 0 && index < (int)Ids.size())
-                        pApply(Ids[index].c_str());
-                }).Keywords = Str(IDS_MODE_KEYWORDS);
-}
-
-static void
-AddPartChoice(PageBuilder &page, UINT Title, UINT Detail, LPCWSTR Icon, std::vector<PartOption> Parts, int Selected,
-              bool Enabled)
-{
-    std::vector<std::wstring> Options;
-
-    for (const PartOption &Part : Parts)
-        Options.push_back(Part.Name);
-    SettingRow &Row = page.Choice(Str(Title), Str(Detail), Icon, Options, Selected,
-                                  [Parts](int index)
-                                  {
-                                      PFN_LNT_SET_PART pSet =
-                                          ThemeEngine() ? (PFN_LNT_SET_PART)GetProcAddress(ThemeEngine(),
-                                                                                           "LntThemeSetPart")
-                                                        : NULL;
-
-                                      if (pSet && index >= 0 && index < (int)Parts.size())
-                                          pSet(Parts[index].Kind,
-                                               Parts[index].Id.empty() ? NULL : Parts[index].Id.c_str());
-                                  });
-    Row.Enabled = Enabled;
-    Row.Keywords = Str(IDS_THEME_KEYWORDS);
-}
-
-static void
-AddThemePart(PageBuilder &page, UINT Title, UINT Detail, LPCWSTR Icon, LNT_THEME_KIND Kind, LPCWSTR Value,
-             const ThemeList &Themes, bool Enabled, UINT Unset = IDS_PART_DEFAULT)
-{
-    std::vector<PartOption> Parts;
-    std::wstring Current = ThemeSelection(Value);
-    int Selected = Current.empty() ? 0 : -1;
-
-    Parts.push_back({ Kind, std::wstring(), Str(Unset) });
-    for (const auto &Theme : Themes)
-    {
-        if (Selected < 0 && !lstrcmpiW(Current.c_str(), Theme.first.c_str()))
-            Selected = (int)Parts.size();
-        Parts.push_back({ Kind, Theme.first, Theme.second });
-    }
-    if (Selected < 0)
-    {
-        Selected = (int)Parts.size();
-        Parts.push_back({ Kind, Current, Current });
-    }
-    AddPartChoice(page, Title, Detail, Icon, Parts, Selected, Enabled);
+    if (!pApply && ThemeEngine())
+        pApply = (PFN_LNT_APPLY_GLOBAL)GetProcAddress(ThemeEngine(), "LntThemeApplyGlobalTheme");
+    if (!pApply || FAILED(pApply(Dark ? THEME_DARK : THEME_LIGHT)))
+        SetDarkMode(Dark);
+    MatchWallpaper(Dark);
 }
 
 void
 BuildPersonalization(PageBuilder &page)
 {
-    std::vector<std::wstring> modes;
-    ThemeList Themes[LntThemeKindLayout + 1];
-    PFN_LNT_ENUM_THEMES pEnum =
-        ThemeEngine() ? (PFN_LNT_ENUM_THEMES)GetProcAddress(ThemeEngine(), "LntThemeEnumThemes") : NULL;
+    const std::vector<std::wstring> Names = { L"Dark", L"Light" };
     DWORD effects = DWM_EFFECT_ALL;
-    bool dark = DwmSettingsReadColorScheme() == DWM_COLOR_SCHEME_DARK;
-    bool themed = page.Indexing || IsThemeActive();
-    bool schemed = !page.Indexing && !ThemeSelection(LNT_THEME_VALUE_COLORS).empty();
+    std::wstring theme = ThemeSelection(LNT_THEME_VALUE_GLOBAL);
+    bool light = theme.empty() ? DwmSettingsReadColorScheme() != DWM_COLOR_SCHEME_DARK
+                               : !lstrcmpiW(theme.c_str(), THEME_LIGHT);
     std::wstring wallpaper = page.Indexing ? std::wstring() : CurrentWallpaper();
 
     if (!page.Indexing)
         DwmSettingsRead(&effects);
-    if (pEnum)
-        pEnum(CollectTheme, Themes);
-    modes.push_back(Str(IDS_LIGHT));
-    modes.push_back(Str(IDS_DARK));
-    page.Group(Str(IDS_THEMES));
-    AddThemeChoice(page, Themes[LntThemeKindGlobal]);
-    if (page.Indexing || (themed && ThemeSelection(LNT_THEME_VALUE_GLOBAL).empty()))
-    {
-        SettingRow &mode = page.Choice(Str(IDS_THEME_MODE), std::wstring(), L"dark_theme_20_regular", modes,
-                                       dark ? 1 : 0, [](int index) { SetDarkMode(index == 1); });
-        mode.Enabled = !schemed;
-        mode.Keywords = Str(IDS_MODE_KEYWORDS);
-    }
-    else if (themed)
-    {
-        AddThemeMode(page, modes);
-    }
-
-    page.Group(Str(IDS_OPT_LOOK_GROUP));
-    AddThemeLookOptions(page);
-    AddThemeReset(page);
+    page.Group(Str(IDS_THEME));
+    page.Choice(Str(IDS_THEME), Str(IDS_MODE_DESC), L"dark_theme_20_regular", Names, light ? 1 : 0,
+                [](int index) { ApplyTheme(index == 0); }).Keywords = Str(IDS_MODE_KEYWORDS);
 
     page.Group(Str(IDS_PAGE_BACKGROUND));
     {
@@ -475,9 +185,6 @@ BuildPersonalization(PageBuilder &page)
                 (effects & DWM_EFFECT_CONTENT_BLUR) != 0, [](int on) { SetEffect(DWM_EFFECT_CONTENT_BLUR, on != 0); });
 
     page.Group(Str(IDS_TASKBAR_DESKTOP));
-    if (pEnum)
-        AddThemePart(page, IDS_TASKBAR_STYLE, IDS_TASKBAR_STYLE_DESC, L"panel_bottom_20_regular", LntThemeKindLayout,
-                     LNT_THEME_VALUE_LAYOUT, Themes[LntThemeKindLayout], true, IDS_FOLLOW_THEME);
     page.Navigate(Str(IDS_PAGE_TASKBAR), Str(IDS_TASKBAR_DESC), L"panel_bottom_20_regular", PageId::Taskbar);
 
     page.Group();
@@ -1010,9 +717,8 @@ BuildTaskbar(PageBuilder &page)
 
     bar.hWnd = FindWindowW(L"Shell_TrayWnd", NULL);
     state = page.Indexing ? 0 : SHAppBarMessage(ABM_GETSTATE, &bar);
-    AddTaskbarLayout(page);
-
     page.Group(Str(IDS_TASKBAR_BEHAVIORS));
+    AddDockSize(page);
     page.Toggle(Str(IDS_AUTOHIDE), Str(IDS_AUTOHIDE_DESC), L"panel_bottom_20_regular", (state & ABS_AUTOHIDE) != 0,
                 [state](int on)
                 {
@@ -1021,14 +727,8 @@ BuildTaskbar(PageBuilder &page)
                     bar.lParam = on ? (state | ABS_AUTOHIDE) : (state & ~ABS_AUTOHIDE);
                     SHAppBarMessage(ABM_SETSTATE, &bar);
                 }).Enabled = page.Indexing || bar.hWnd != NULL;
-    AddTaskbarToggle(page, IDS_SMALL_BUTTONS, 0, L"apps_20_regular", ADVANCED_KEY, L"TaskbarSmallIcons", 1, false);
     AddTaskbarToggle(page, IDS_COMBINE_BUTTONS, IDS_COMBINE_BUTTONS_DESC, L"window_multiple_20_regular", ADVANCED_KEY,
                      L"TaskbarGlomming", 0, false);
-    AddTaskbarToggle(page, IDS_SHOW_DESKTOP_CORNER, IDS_SHOW_DESKTOP_CORNER_DESC, L"desktop_20_regular", ADVANCED_KEY,
-                     L"TaskbarSd", 1, false);
-    /* TODO: centre the taskbar buttons with the same TaskbarAl value */
-    AddTaskbarToggle(page, IDS_START_CENTER, IDS_START_CENTER_DESC, L"panel_bottom_20_regular", ADVANCED_KEY,
-                     L"TaskbarAl", 0, false);
 
     AddTaskbarToggle(page, IDS_TASKBAR_ALL_DISPLAYS, IDS_TASKBAR_ALL_DISPLAYS_DESC, L"desktop_20_regular", ADVANCED_KEY,
                      L"MMTaskbarEnabled", 1, false);

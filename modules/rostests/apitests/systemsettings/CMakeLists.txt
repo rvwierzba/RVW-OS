@@ -29,9 +29,6 @@ list(APPEND SOURCE
     SettingsShadow.cpp
     SystemPage.c
     SystemPagePower.c
-    ThemeChoice.c
-    ThemeParts.c
-    ThemePick.c
     testlist.c
     ${REACTOS_SOURCE_DIR}/base/applications/systemsettings/arrangectl.c
     ${REACTOS_SOURCE_DIR}/base/applications/systemsettings/arrangeacc.c)

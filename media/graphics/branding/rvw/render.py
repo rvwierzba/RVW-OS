@@ -208,10 +208,10 @@ def wallpapers():
             ((24, 190, 200), 0.82, 0.07, 1.6, 0.4))
     forest = (((14, 120, 150), 0.50, 0.09, 1.3, 2.2), ((24, 170, 120), 0.66, 0.12, 0.9, 0.6),
               ((130, 226, 140), 0.84, 0.06, 1.5, 1.9))
-    wallpaper("RVW Dark.png", (13, 14, 20), (18, 20, 32), sea, 0.26)
-    wallpaper("RVW Dusk.png", (12, 10, 26), (16, 20, 44), dusk, 0.30)
-    wallpaper("RVW Forest.png", (8, 16, 18), (10, 28, 28), forest, 0.26)
-    wallpaper("RVW Light.png", (238, 244, 250), (222, 234, 244), sea, 0.42)
+    wallpaper("Dark.png", (13, 14, 20), (18, 20, 32), sea, 0.26)
+    wallpaper("Dusk.png", (12, 10, 26), (16, 20, 44), dusk, 0.30)
+    wallpaper("Forest.png", (8, 16, 18), (10, 28, 28), forest, 0.26)
+    wallpaper("Light.png", (238, 244, 250), (222, 234, 244), sea, 0.42)
 
 
 if __name__ == "__main__":

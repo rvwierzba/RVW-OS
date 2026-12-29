@@ -11,10 +11,10 @@ terms, current clearance status, and required provenance record.
 |-------------------------|--------------|-----------------|-------------------------|
 | Filename                | License      | Author          | Origin                  |
 |-------------------------|--------------|-----------------|-------------------------|
-| RVW Dark.png            | GPL-2.0+     | RVW OS          | Drawn by render.py      |
-| RVW Dusk.png            | GPL-2.0+     | RVW OS          | Drawn by render.py      |
-| RVW Forest.png          | GPL-2.0+     | RVW OS          | Drawn by render.py      |
-| RVW Light.png           | GPL-2.0+     | RVW OS          | Drawn by render.py      |
+| Dark.png                | GPL-2.0+     | RVW OS          | Drawn by render.py      |
+| Dusk.png                | GPL-2.0+     | RVW OS          | Drawn by render.py      |
+| Forest.png              | GPL-2.0+     | RVW OS          | Drawn by render.py      |
+| Light.png               | GPL-2.0+     | RVW OS          | Drawn by render.py      |
 | Calm Lake.jpg           | Restricted*  | Unrecorded      | magnific.com (Freepik)  |
 | Feather Droplets.jpg    | Restricted*  | Unrecorded      | magnific.com (Freepik)  |
 | Forest Canopy.jpg       | Restricted*  | Unrecorded      | magnific.com (Freepik)  |
@@ -56,7 +56,7 @@ resampled from 7000 x 4667 to 1920 x 1280 using the same JPEG settings as the
 other wallpapers. Its size is 324,085 bytes, down from 4,742,546 bytes. Its
 provenance record is in LICENSE.txt.
 
-"RVW Dark.png" is the default wallpaper. Changing it means updating
+"Dark.png" is the default wallpaper. Changing it means updating
 HKCU Control Panel\Desktop\Wallpaper in image/data/hivedef.inf.
 
 Built images only carry the files listed in CMakeLists.txt: the RVW images,

@@ -5,10 +5,10 @@ set(WALLPAPER_FILES
     LICENSE.txt
     "Misty Forest.jpg"
     README.txt
-    "RVW Dark.png"
-    "RVW Dusk.png"
-    "RVW Forest.png"
-    "RVW Light.png")
+    "Dark.png"
+    "Dusk.png"
+    "Forest.png"
+    "Light.png")
 
 foreach(f ${WALLPAPER_FILES})
     add_cd_file(FILE "${CMAKE_CURRENT_SOURCE_DIR}/${f}" DESTINATION reactos/Web/Wallpaper FOR all)

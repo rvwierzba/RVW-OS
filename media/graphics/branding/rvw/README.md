@@ -3,7 +3,7 @@
 `rvw-logo.svg` (wide) and `rvw-mark.svg` (square icon) are the RVW OS logo, original work under GPL-2.0-or-later. To change
 the logo, replace the two files and run the script. `render.py` writes every image that shows it: the
 boot menu logo, the Setup side panel, the About banner, System Properties, the sign-in bitmap, the Start button and the
-default wallpaper `RVW Dark.png`.
+default wallpaper `Dark.png`.
 
 ```sh
 pip install cairosvg numpy pillow

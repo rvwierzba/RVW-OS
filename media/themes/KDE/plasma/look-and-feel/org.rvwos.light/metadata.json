@@ -10,7 +10,7 @@
         "Description": "RVW OS dock, glass and round caption buttons",
         "Id": "org.rvwos.light",
         "License": "GPL-2.0-or-later",
-        "Name": "RVW Light",
+        "Name": "Light",
         "Version": "1.0"
     },
     "X-Plasma-APIVersion": "2"

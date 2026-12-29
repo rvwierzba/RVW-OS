@@ -36,9 +36,6 @@ extern void func_SettingsNavText(void);
 extern void func_SettingsNetwork(void);
 extern void func_SettingsRows(void);
 extern void func_SettingsShadow(void);
-extern void func_ThemeChoice(void);
-extern void func_ThemeParts(void);
-extern void func_ThemePick(void);
 extern void func_ThemeSysColors(void);
 extern void func_ThemeAccent(void);
 extern void func_SystemPage(void);
@@ -80,9 +77,6 @@ const struct test winetest_testlist[] =
     { "SettingsNetwork", func_SettingsNetwork },
     { "SettingsRows", func_SettingsRows },
     { "SettingsShadow", func_SettingsShadow },
-    { "ThemeChoice", func_ThemeChoice },
-    { "ThemeParts", func_ThemeParts },
-    { "ThemePick", func_ThemePick },
     { "ThemeSysColors", func_ThemeSysColors },
     { "ThemeAccent", func_ThemeAccent },
     { "SystemPage", func_SystemPage },

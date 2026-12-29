@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # PROJECT:     RVW OS themes
 # LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
-# PURPOSE:     Generate the RVW Dark and RVW Light global themes and their round caption buttons
+# PURPOSE:     Generate the Dark and Light global themes and their round caption buttons
 # COPYRIGHT:   Copyright 2026 RVW OS
 
 import json
@@ -31,7 +31,7 @@ DISCS = {
 THEMES = {
     "dark": {
         "id": "org.rvwos.dark",
-        "name": "RVW Dark",
+        "name": "Dark",
         "decoration": "rvw-dark",
         "base": "earzu-dark",
         "look": "org.libernt.earzudark",
@@ -42,7 +42,7 @@ THEMES = {
     },
     "light": {
         "id": "org.rvwos.light",
-        "name": "RVW Light",
+        "name": "Light",
         "decoration": "rvw-light",
         "base": "earzu",
         "look": "org.libernt.earzu",
