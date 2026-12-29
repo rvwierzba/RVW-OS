@@ -5925,15 +5925,18 @@ GpStatus WINGDIPAPI GdipCreateBitmapFromHBITMAP(HBITMAP hbm, HPALETTE hpal, GpBi
 
             hdc = CreateCompatibleDC(NULL);
 
+            /* A query with a negative width fails, so the header cannot hold what the stack had */
+            memset(bmibuf, 0, sizeof(bmibuf));
             pbmi->bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-            pbmi->bmiHeader.biBitCount = 0;
 
-            GetDIBits(hdc, hbm, 0, 0, NULL, pbmi, DIB_RGB_COLORS);
+            if (!GetDIBits(hdc, hbm, 0, 0, NULL, pbmi, DIB_RGB_COLORS))
+                retval = GenericError;
 
             src_height = abs(pbmi->bmiHeader.biHeight);
             pbmi->bmiHeader.biHeight = -src_height;
 
-            GetDIBits(hdc, hbm, 0, src_height, lockeddata.Scan0, pbmi, DIB_RGB_COLORS);
+            if (retval == Ok && !GetDIBits(hdc, hbm, 0, src_height, lockeddata.Scan0, pbmi, DIB_RGB_COLORS))
+                retval = GenericError;
 
             DeleteDC(hdc);
 
@@ -5947,7 +5950,7 @@ GpStatus WINGDIPAPI GdipCreateBitmapFromHBITMAP(HBITMAP hbm, HPALETTE hpal, GpBi
             int i, num_palette_entries;
 
             num_palette_entries = pbmi->bmiHeader.biClrUsed;
-            if (!num_palette_entries)
+            if (!num_palette_entries || num_palette_entries > 1 << pbmi->bmiHeader.biBitCount)
                 num_palette_entries = 1 << pbmi->bmiHeader.biBitCount;
 
             palette = calloc(1, sizeof(ColorPalette) + sizeof(ARGB) * (num_palette_entries - 1));
