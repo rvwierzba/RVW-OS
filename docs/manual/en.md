@@ -181,6 +181,8 @@ To check something right away, right-click the file, folder or drive and choose 
 
 ![Antivirus](../assets/antivirus.png)
 
+![Choose what to scan](../assets/antivirus-scan.png)
+
 **If a good file is isolated:** open **Quarantine** and click **Restore**. It goes back to where it was and is no longer checked.
 
 **What it does not do:** the engine is [ClamAV](https://www.clamav.net), free software maintained by Cisco. It recognises known threats. It does not watch what a program does after it opens or filter websites, as some paid antivirus programs do. Keep being careful with attachments and links.

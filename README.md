@@ -62,11 +62,11 @@
   </tr>
   <tr>
     <td><img src="docs/assets/welcome.png" alt="Boas-vindas com o estado do antivírus"></td>
-    <td><img src="docs/assets/drive.png" alt="Google Drive no Explorador de Arquivos"></td>
+    <td><img src="docs/assets/drive.png" alt="Google Drive oficial, já instalado"></td>
   </tr>
   <tr>
     <td align="center">Boas-vindas com o estado do antivírus</td>
-    <td align="center">Google Drive no Explorador de Arquivos</td>
+    <td align="center">Google Drive oficial, já instalado</td>
   </tr>
 </table>
 

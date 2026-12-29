@@ -181,6 +181,8 @@ Para analizar algo al momento, haga clic derecho en el archivo, la carpeta o el 
 
 ![Antivirus](../assets/antivirus.png)
 
+![Elegir qué analizar](../assets/antivirus-scan.png)
+
 **Si se aísla un archivo bueno:** abra **Cuarentena** y haga clic en **Devolver**. Vuelve a su lugar y deja de analizarse.
 
 **Lo que no hace:** el motor es [ClamAV](https://www.clamav.net), libre y mantenido por Cisco. Reconoce amenazas conocidas. No vigila lo que hace un programa después de abrirse ni filtra sitios, como algunos antivirus de pago. Siga desconfiando de adjuntos y enlaces.

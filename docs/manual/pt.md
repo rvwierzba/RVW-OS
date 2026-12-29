@@ -181,6 +181,8 @@ Para verificar algo na hora, clique com o botão direito no arquivo, pasta ou di
 
 ![Antivírus](../assets/antivirus.png)
 
+![Escolher o que verificar](../assets/antivirus-scan.png)
+
 **Se um arquivo bom for isolado:** abra **Quarentena** e clique em **Devolver**. Ele volta para o lugar de antes e deixa de ser verificado.
 
 **O que ele não faz:** o motor é o [ClamAV](https://www.clamav.net), livre e mantido pela Cisco. Ele reconhece ameaças conhecidas. Não vigia o que um programa faz depois de aberto, nem filtra sites, como alguns antivírus pagos. Continue desconfiando de anexos e links.
