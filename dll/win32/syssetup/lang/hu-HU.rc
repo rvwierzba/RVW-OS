@@ -34,13 +34,6 @@ BEGIN
     IDS_STATUS_INSTALL_DEV "Eszközök telepítése"
 END
 
-/* ATTENTION: Synchronize these strings with dll/win32/shell32/lang */
-STRINGTABLE
-BEGIN
-    IDS_PROGRAMFILES "%SystemDrive%\\Programfájlok"
-    IDS_COMMONFILES "Common Files"
-END
-
 STRINGTABLE
 BEGIN
     IDS_DETECTIONDISABLED "Érzékelés letiltása"

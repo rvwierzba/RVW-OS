@@ -43,13 +43,6 @@ BEGIN
     IDS_STATUS_INSTALL_DEV "Aygıtlar kuruluyor"
 END
 
-/* ATTENTION: Synchronize these strings with dll/win32/shell32/lang */
-STRINGTABLE
-BEGIN
-    IDS_PROGRAMFILES "%SystemDrive%\\Program Dosyaları"
-    IDS_COMMONFILES "Ortak Dosyalar"
-END
-
 STRINGTABLE
 BEGIN
     IDS_DETECTIONDISABLED "Algılama devre dışı"

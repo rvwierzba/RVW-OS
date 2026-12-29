@@ -42,13 +42,6 @@ BEGIN
     IDS_STATUS_INSTALL_DEV "Instalimi Pajisjeve"
 END
 
-/* ATTENTION: Synchronize these strings with dll/win32/shell32/lang */
-STRINGTABLE
-BEGIN
-    IDS_PROGRAMFILES "%SystemDrive%\\Dokumente Programi"
-    IDS_COMMONFILES "Dokumente Zakonshëm"
-END
-
 STRINGTABLE
 BEGIN
     IDS_DETECTIONDISABLED "Detection disabled"

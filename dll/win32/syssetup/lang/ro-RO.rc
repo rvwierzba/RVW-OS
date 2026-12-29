@@ -43,13 +43,6 @@ BEGIN
     IDS_STATUS_INSTALL_DEV "Dispozitive în curs de instalare"
 END
 
-/* ATTENTION: Synchronize these strings with dll/win32/shell32/lang */
-STRINGTABLE
-BEGIN
-    IDS_PROGRAMFILES "%SystemDrive%\\Fișiere de program"
-    IDS_COMMONFILES "Fișiere comune"
-END
-
 STRINGTABLE
 BEGIN
     IDS_DETECTIONDISABLED "Detecție dezactivată"

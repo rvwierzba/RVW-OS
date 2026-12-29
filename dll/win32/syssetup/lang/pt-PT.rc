@@ -41,13 +41,6 @@ BEGIN
     IDS_STATUS_INSTALL_DEV "A instalar dispositivos"
 END
 
-/* ATTENTION: Synchronize these strings with dll/win32/shell32/lang */
-STRINGTABLE
-BEGIN
-    IDS_PROGRAMFILES "%SystemDrive%\\Ficheiros de programas"
-    IDS_COMMONFILES "Ficheiros comuns"
-END
-
 STRINGTABLE
 BEGIN
     IDS_DETECTIONDISABLED "Detecção desabilitada"

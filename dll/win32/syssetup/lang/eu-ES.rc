@@ -41,13 +41,6 @@ BEGIN
     IDS_STATUS_INSTALL_DEV "Gailuak instalatzen"
 END
 
-/* ATTENTION: Synchronize these strings with dll/win32/shell32/lang */
-STRINGTABLE
-BEGIN
-    IDS_PROGRAMFILES "%SystemDrive%\\Programaren fitxategiak"
-    IDS_COMMONFILES "Fitxategi arruntak"
-END
-
 STRINGTABLE
 BEGIN
     IDS_DETECTIONDISABLED "Hautematea desgaituta"

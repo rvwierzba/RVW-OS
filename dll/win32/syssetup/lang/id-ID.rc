@@ -34,13 +34,6 @@ BEGIN
     IDS_STATUS_INSTALL_DEV "Memasang perangkat"
 END
 
-/* ATTENTION: Synchronize these strings with dll/win32/shell32/lang */
-STRINGTABLE
-BEGIN
-    IDS_PROGRAMFILES "%SystemDrive%\\Berkas Program"
-    IDS_COMMONFILES "Berkas Umum"
-END
-
 STRINGTABLE
 BEGIN
     IDS_DETECTIONDISABLED "Deteksi dimatikan"

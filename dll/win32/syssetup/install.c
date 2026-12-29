@@ -1612,23 +1612,9 @@ InitializeProgramFilesDir(VOID)
     WCHAR szNativeCommonFilesDirPath[MAX_PATH];
 #endif
 
-    /* Load 'Program Files' location */
-    if (!LoadStringW(hDllInstance,
-                     IDS_PROGRAMFILES,
-                     szBuffer,
-                     ARRAYSIZE(szBuffer)))
-    {
-        DPRINT1("Error: %lu\n", GetLastError());
-        return FALSE;
-    }
-
-    if (!LoadStringW(hDllInstance,
-                     IDS_COMMONFILES,
-                     szCommonFilesDirPath,
-                     ARRAYSIZE(szCommonFilesDirPath)))
-    {
-        DPRINT1("Warning: %lu\n", GetLastError());
-    }
+    /* The same folder in every language: an update runs in the user's language and must find the programs again */
+    wcscpy(szBuffer, L"%SystemDrive%\\Program Files");
+    wcscpy(szCommonFilesDirPath, L"Common Files");
 
     /* Expand it */
     if (!ExpandEnvironmentStringsW(szBuffer,
@@ -1752,21 +1738,11 @@ InitializeProgramFilesDir(VOID)
         DPRINT1("Warning: %lu\n", Error);
     }
 
-    if (!LoadStringW(hDllInstance,
-                     IDS_COMMONFILES,
-                     szBuffer,
-                     ARRAYSIZE(szBuffer)))
-    {
-        DPRINT1("Warning: %lu\n", GetLastError());
-        return TRUE;
-    }
-
     wcscpy(szNativeProgramFilesDirPath, szProgramFilesDirPath);
     wcscpy(szNativeCommonFilesDirPath, szCommonFilesDirPath);
     wcscat(szProgramFilesDirPath, L" (x86)");
     wcscpy(szCommonFilesDirPath, szProgramFilesDirPath);
-    wcscat(szCommonFilesDirPath, L"\\");
-    wcscat(szCommonFilesDirPath, szBuffer);
+    wcscat(szCommonFilesDirPath, L"\\Common Files");
 
     Error = RegCreateKeyExW(HKEY_LOCAL_MACHINE,
                             L"SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion",

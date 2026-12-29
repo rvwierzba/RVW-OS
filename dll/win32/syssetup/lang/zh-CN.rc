@@ -42,15 +42,8 @@ BEGIN
     IDS_STATUS_INSTALL_DEV "正在安装设备驱动程序"
 END
 
-/* ATTENTION: Synchronize these strings with dll/win32/shell32/lang */
 /* If there is no special situation, please DO NOT change English folder names
 into Chinese, or it may cause problems in the system. */
-
-STRINGTABLE
-BEGIN
-    IDS_PROGRAMFILES "%SystemDrive%\\Program Files"
-    IDS_COMMONFILES "Common Files"
-END
 
 STRINGTABLE
 BEGIN
