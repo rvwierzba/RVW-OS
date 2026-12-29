@@ -17,6 +17,7 @@ struct WORK
     PROFILE Profile;
     std::wstring Output;
     bool Succeeded;
+    bool Cancelled;
 };
 
 static std::wstring
@@ -61,6 +62,7 @@ WorkCallback(HWND Window, UINT Message, WPARAM wParam, LPARAM, LONG_PTR Data)
     }
     else if (Message == TDN_BUTTON_CLICKED && wParam != IDOK)
     {
+        Work->Cancelled = true;
         SetEvent(Work->Cancel);
     }
     return S_OK;
@@ -100,7 +102,7 @@ Say(PCWSTR Icon, UINT Heading, UINT Content)
 }
 
 static void
-SayWhy(UINT Heading, UINT Content, const std::wstring &Details)
+SayWhy(UINT Heading, UINT Content, const std::wstring &Details, bool Known)
 {
     TASKDIALOGCONFIG Config = { sizeof(Config) };
 
@@ -110,8 +112,9 @@ SayWhy(UINT Heading, UINT Content, const std::wstring &Details)
     Config.pszWindowTitle = MAKEINTRESOURCEW(IDS_TITLE);
     Config.pszMainIcon = TD_WARNING_ICON;
     Config.pszMainInstruction = MAKEINTRESOURCEW(Heading);
-    Config.pszContent = MAKEINTRESOURCEW(Content);
-    Config.pszExpandedInformation = Details.empty() ? NULL : Details.c_str();
+    /* A known reason is the message; what an installer said on its own goes under the details */
+    Config.pszContent = Known && !Details.empty() ? Details.c_str() : MAKEINTRESOURCEW(Content);
+    Config.pszExpandedInformation = Known || Details.empty() ? NULL : Details.c_str();
     TaskDialogIndirect(&Config, NULL, NULL, NULL);
 }
 
@@ -193,10 +196,12 @@ InstallThread(PVOID Parameter)
     DWORD ExitCode = 1;
     HANDLE Reader, Writer;
     std::string Output;
+    FILETIME Start;
 
     if (!GetSystemDirectoryW(System, ARRAYSIZE(System)) || !CreatePipe(&Reader, &Writer, &Inherit, 0))
         return 0;
     SetHandleInformation(Reader, HANDLE_FLAG_INHERIT, 0);
+    GetSystemTimeAsFileTime(&Start);
     Startup.dwFlags = STARTF_USESTDHANDLES;
     Startup.hStdOutput = Startup.hStdError = Writer;
     std::wstring Command = L"\"" + std::wstring(System);
@@ -206,9 +211,8 @@ InstallThread(PVOID Parameter)
     }
     else
     {
-        /* Google Drive is one of the programs that Setup installs. This forgets that it already did it once */
-        RegDeleteKeyValueW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\LiberNT\\Components", L"GoogleDrive.x64");
-        Command += L"\\oobe\\oobe.exe\" /unattended";
+        /* Google Drive is one of the programs that Setup installs */
+        Command += L"\\oobe\\oobe.exe\" /unattended /only:GoogleDrive.x64";
     }
     const BOOL Started = CreateProcessW(NULL, &Command[0], NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, NULL, &Startup, &Process);
     CloseHandle(Writer);
@@ -236,8 +240,17 @@ InstallThread(PVOID Parameter)
         CloseHandle(Process.hProcess);
     }
     CloseHandle(Reader);
-    Work->Output = LastWords(Output);
-    Work->Succeeded = Work->Package ? ExitCode == ERROR_SUCCESS || ExitCode == ERROR_SUCCESS_REBOOT_REQUIRED : IsDriveInstalled();
+    if (Work->Package)
+    {
+        Work->Output = LastWords(Output);
+        Work->Succeeded = ExitCode == ERROR_SUCCESS || ExitCode == ERROR_SUCCESS_REBOOT_REQUIRED;
+    }
+    else
+    {
+        Work->Succeeded = IsDriveInstalled();
+        if (!Work->Succeeded)
+            Work->Output = DriveFailure(Start, ExitCode);
+    }
     return 0;
 }
 
@@ -260,7 +273,8 @@ Install(PCWSTR Package, UINT Heading)
     Work.Package = Package;
     if (Run(InstallThread, Work, Heading, IDS_INSTALLING_TEXT))
         return true;
-    SayWhy(IDS_INSTALL_FAILED, IDS_INSTALL_FAILED_TEXT, Work.Output);
+    if (!Work.Cancelled)
+        SayWhy(IDS_INSTALL_FAILED, IDS_INSTALL_FAILED_TEXT, Work.Output, !Package);
     return false;
 }
 

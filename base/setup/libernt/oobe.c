@@ -1217,19 +1217,32 @@ UpgradeInstalledCopy(VOID)
     return FALSE;
 }
 
-static VOID
-InstallUnattendedComponents(VOID)
+/* With the name of a component only that one is installed, even when it was installed once and removed */
+static DWORD
+InstallUnattendedComponents(
+    _In_opt_ PCWSTR Only)
 {
     POOBE_APP Apps;
     ULONG Count, Index;
     DWORD Error;
     HRESULT hrCom;
+    HANDLE hMutex;
 
+    /* The update agent and the user can ask for the same package at the same time. The second one finds it installed */
+    hMutex = CreateMutexW(NULL, FALSE, L"Local\\RVWUnattendedComponents");
+    if (hMutex)
+        WaitForSingleObject(hMutex, INFINITE);
     Count = LoadOobeApps(&Apps, FALSE);
     for (Index = 0; Index < Count; Index++)
     {
         DWORD Done = 0, Size = sizeof(Done);
 
+        if (Only)
+        {
+            Apps[Index].Unattended = _wcsicmp(Apps[Index].Section, Only) == 0;
+            Apps[Index].Selected = FALSE;
+            continue;
+        }
         if (RegGetValueW(HKEY_LOCAL_MACHINE, OOBE_INSTALLED_KEY, Apps[Index].Section, RRF_RT_REG_DWORD, NULL, &Done,
                          &Size) == ERROR_SUCCESS && Done)
         {
@@ -1240,10 +1253,21 @@ InstallUnattendedComponents(VOID)
     Error = InstallOobeApps(Apps, Count, TRUE, NULL);
     if (Error != ERROR_SUCCESS)
         DPRINT1("The unattended components could not be queued, error %lu\n", Error);
+    for (Index = 0; Only && Error == ERROR_SUCCESS && Index < Count; Index++)
+    {
+        if (Apps[Index].Unattended)
+            Error = Apps[Index].Result;
+    }
     if (SUCCEEDED(hrCom))
         CoUninitialize();
     if (Apps)
         HeapFree(ProcessHeap, 0, Apps);
+    if (hMutex)
+    {
+        ReleaseMutex(hMutex);
+        CloseHandle(hMutex);
+    }
+    return Error;
 }
 
 int WINAPI
@@ -1267,8 +1291,13 @@ wWinMain(
      * The Run entry goes only once they are done, so a restart in the middle tries again at the next logon. */
     if (UnattendedComponents)
     {
+        PCWSTR Only = wcsstr(lpszCmdLine, L"/only:");
+
+        /* The account window asks for a single component and tells the user what this returns */
+        if (Only)
+            return (int)InstallUnattendedComponents(Only + 6);
         if (!HasAutomationPayload())
-            InstallUnattendedComponents();
+            InstallUnattendedComponents(NULL);
         EndFirstBootSetup();
         return OOBE_SKIPPED;
     }
@@ -1281,7 +1310,7 @@ wWinMain(
         return OOBE_SKIPPED;
     if (!ComponentsOnly && IsUnattendedFirstBoot())
     {
-        InstallUnattendedComponents();
+        InstallUnattendedComponents(NULL);
         return OOBE_SKIPPED;
     }
 

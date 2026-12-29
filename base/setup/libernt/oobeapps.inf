@@ -287,6 +287,7 @@ Defaults = MPCHC.Defaults
 
 ; The program of Google. It brings what its windows need, installs its driver and updates itself.
 ; Its address is always the one of the newest version, so the signature is what says that it is the real one.
+; An installation that failed leaves files behind, so only the registry says that the program is there.
 [GoogleDrive.x64]
 Automatic = "yes"
 Unattended = "yes"
@@ -297,7 +298,7 @@ Type = "exe"
 Space = 1300
 Arguments = "--silent --desktop_shortcut=false --gsuite_shortcuts=false --skip_launch_new"
 Signer = "Google LLC"
-Detect = "%16422%\Google\Drive File Stream\launch.bat"
+DetectRegistry = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{6BBAE539-2232-434A-A4E5-9A33560C6283}", "VersionMajor"
 
 [Antigravity.x64]
 Preselected = "no"

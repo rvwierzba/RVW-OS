@@ -43,5 +43,6 @@ bool SavePicture(const std::string &Image, const std::wstring &Path);
 
 /* drive.cpp */
 bool IsDriveInstalled();
+std::wstring DriveFailure(const FILETIME &Start, DWORD ExitCode);
 void OpenDrive();
 void ForgetOldDrive();
