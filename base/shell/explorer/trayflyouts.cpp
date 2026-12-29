@@ -560,92 +560,135 @@ TfyPrintOne(HWND hwnd, HDC hdc, const RECT *prcRoot, int nDepth)
         TfyPrintOne(ahChildren[i - 1], hdc, prcRoot, nDepth + 1);
 }
 
+/* Makes the picture smaller. The glass parts of a window come as transparent pixels and get the color of the panel;
+ * GDI leaves the alpha at zero too, so only whole areas without any color count as glass */
+static VOID
+TfyShrink(const DWORD *pSrc, int cxLine, int w, int h, COLORREF crGlass, DWORD *pDst, int tw, int th)
+{
+    const DWORD GlassR = GetRValue(crGlass), GlassG = GetGValue(crGlass), GlassB = GetBValue(crGlass);
+    SIZE_T cPartial = 0;
+
+    for (int y = 0; y < h; y++)
+    {
+        for (int x = 0; x < w; x++)
+            cPartial += (DWORD)((pSrc[(SIZE_T)y * cxLine + x] >> 24) - 1) < 254;
+    }
+    const BOOL bGlass = cPartial > (SIZE_T)w * h / 1000;
+
+    for (int y = 0; y < th; y++)
+    {
+        const int y0 = MulDiv(y, h, th), y1 = max(y0 + 1, MulDiv(y + 1, h, th));
+
+        for (int x = 0; x < tw; x++)
+        {
+            const int x0 = MulDiv(x, w, tw), x1 = max(x0 + 1, MulDiv(x + 1, w, tw));
+            DWORD r = 0, g = 0, b = 0, cEmpty = 0, cAll = 0;
+            BOOL bPartial = FALSE;
+
+            for (int sy = y0; sy < y1 && sy < h; sy++)
+            {
+                for (int sx = x0; sx < x1 && sx < w; sx++)
+                {
+                    const DWORD Pixel = pSrc[(SIZE_T)sy * cxLine + sx], a = Pixel >> 24;
+                    const DWORD Rest = a ? 255 - a : 0;
+
+                    cAll++;
+                    if (!Pixel)
+                    {
+                        cEmpty++;
+                        continue;
+                    }
+                    if (Rest)
+                        bPartial = TRUE;
+                    r += min(255, ((Pixel >> 16) & 0xFF) + GlassR * Rest / 255);
+                    g += min(255, ((Pixel >> 8) & 0xFF) + GlassG * Rest / 255);
+                    b += min(255, (Pixel & 0xFF) + GlassB * Rest / 255);
+                }
+            }
+            if (bGlass && cEmpty && (cEmpty == cAll || bPartial))
+            {
+                r += GlassR * cEmpty;
+                g += GlassG * cEmpty;
+                b += GlassB * cEmpty;
+            }
+            cAll = max(cAll, 1);
+            pDst[(SIZE_T)y * tw + x] = 0xFF000000 | ((r / cAll) << 16) | ((g / cAll) << 8) | (b / cAll);
+        }
+    }
+}
+
 static HBITMAP
 TfyCaptureThumb(HWND hwnd, int maxW, int maxH, SIZE *pSize)
 {
-    RECT rcWnd;
-    HDC hdcScreen, hdcSrc, hdcDst;
+    SM2_FLYOUT_PALETTE Palette;
+    RECT rcWnd, rcClient;
+    PVOID pSrc, pDst;
     HBITMAP hbmSrc, hbmDst = NULL;
-    HGDIOBJ hOldSrc, hOldDst;
+    HDC hdc;
     int w, h, tw, th;
 
     pSize->cx = pSize->cy = 0;
-
-    if (!::IsWindow(hwnd) || ::IsIconic(hwnd))
+    if (!::IsWindow(hwnd) || ::IsIconic(hwnd) || !::GetWindowRect(hwnd, &rcWnd) || !::GetClientRect(hwnd, &rcClient))
         return NULL;
+    ::MapWindowPoints(hwnd, NULL, (POINT *)&rcClient, 2);
+    OffsetRect(&rcClient, -rcWnd.left, -rcWnd.top);
 
-    if (!::GetWindowRect(hwnd, &rcWnd))
-        return NULL;
-
+    /* The compositor draws the frame, so the picture has the inside only */
     w = rcWnd.right - rcWnd.left;
     h = rcWnd.bottom - rcWnd.top;
-    if (w <= 0 || h <= 0 || w > 4096 || h > 4096)
+    if (w <= 0 || h <= 0 || w > 8192 || h > 8192 || maxW <= 0 || maxH <= 0)
         return NULL;
 
-    hdcScreen = ::GetDC(NULL);
-    if (!hdcScreen)
-        return NULL;
-
-    hdcSrc = CreateCompatibleDC(hdcScreen);
-    hdcDst = CreateCompatibleDC(hdcScreen);
-    hbmSrc = CreateCompatibleBitmap(hdcScreen, w, h);
-
-    if (hdcSrc && hdcDst && hbmSrc)
+    hdc = CreateCompatibleDC(NULL);
+    hbmSrc = TrayScreenshot_CreateBitmap(w, h, &pSrc);
+    if (hdc && hbmSrc)
     {
-        BOOL bCaptured;
-        hOldSrc = SelectObject(hdcSrc, hbmSrc);
+        HGDIOBJ hOld = SelectObject(hdc, hbmSrc);
 
-        bCaptured = ::PrintWindow(hwnd, hdcSrc, PW_RENDERFULLCONTENT);
-        if (!bCaptured && hwnd == ::GetForegroundWindow())
-        {
-            bCaptured = BitBlt(hdcSrc, 0, 0, w, h, hdcScreen,
-                               rcWnd.left, rcWnd.top, SRCCOPY);
-        }
-
-        if (!bCaptured)
+        ZeroMemory(pSrc, (SIZE_T)w * h * sizeof(DWORD));
+        if (!::PrintWindow(hwnd, hdc, PW_RENDERFULLCONTENT))
         {
             RECT rcFill = { 0, 0, w, h };
             HBRUSH hbrFill = CreateSolidBrush(RGB(48, 48, 48));
-            FillRect(hdcSrc, &rcFill, hbrFill);
+
+            FillRect(hdc, &rcFill, hbrFill);
             DeleteObject(hbrFill);
-            TfyPrintOne(hwnd, hdcSrc, &rcWnd, 0);
-            bCaptured = TRUE;
+            TfyPrintOne(hwnd, hdc, &rcWnd, 0);
         }
+        GdiFlush();
 
-        if (bCaptured)
+        const RECT rcWhole = { 0, 0, w, h };
+        const int cxLine = w;
+
+        if (!IntersectRect(&rcClient, &rcClient, &rcWhole))
+            rcClient = rcWhole;
+        w = rcClient.right - rcClient.left;
+        h = rcClient.bottom - rcClient.top;
+        if ((LONGLONG)w * maxH > (LONGLONG)h * maxW)
         {
-            if (w * maxH > h * maxW)
-            {
-                tw = maxW;
-                th = max(1, h * maxW / w);
-            }
-            else
-            {
-                th = maxH;
-                tw = max(1, w * maxH / h);
-            }
-
-            hbmDst = CreateCompatibleBitmap(hdcScreen, tw, th);
-            if (hbmDst)
-            {
-                hOldDst = SelectObject(hdcDst, hbmDst);
-                SetStretchBltMode(hdcDst, HALFTONE);
-                SetBrushOrgEx(hdcDst, 0, 0, NULL);
-                StretchBlt(hdcDst, 0, 0, tw, th, hdcSrc, 0, 0, w, h, SRCCOPY);
-                SelectObject(hdcDst, hOldDst);
-                pSize->cx = tw;
-                pSize->cy = th;
-            }
+            tw = maxW;
+            th = max(1, MulDiv(h, maxW, w));
         }
-
-        SelectObject(hdcSrc, hOldSrc);
+        else
+        {
+            th = maxH;
+            tw = max(1, MulDiv(w, maxH, h));
+        }
+        hbmDst = TrayScreenshot_CreateBitmap(tw, th, &pDst);
+        if (hbmDst)
+        {
+            StartMenu2_GetFlyoutPalette(&Palette);
+            TfyShrink((const DWORD *)pSrc + (SIZE_T)rcClient.top * cxLine + rcClient.left, cxLine, w, h, Palette.PanelBg,
+                      (DWORD *)pDst, tw, th);
+            pSize->cx = tw;
+            pSize->cy = th;
+        }
+        SelectObject(hdc, hOld);
     }
-
-    if (hbmSrc) DeleteObject(hbmSrc);
-    if (hdcSrc) DeleteDC(hdcSrc);
-    if (hdcDst) DeleteDC(hdcDst);
-    ::ReleaseDC(NULL, hdcScreen);
-
+    if (hbmSrc)
+        DeleteObject(hbmSrc);
+    if (hdc)
+        DeleteDC(hdc);
     return hbmDst;
 }
 

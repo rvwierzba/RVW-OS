@@ -405,11 +405,15 @@ VOID WinKeys_Snip(VOID)
 
 /* The open windows with their pictures */
 
+#define TASKS_TIMER_PICTURE 1
+
 struct TASK_CARD
 {
     HWND hWnd;
     HBITMAP Picture;
     SIZE Size;
+    SIZE Room;
+    BOOL Asked;
     HICON Icon;
     WCHAR Title[128];
     RECT Rect;
@@ -478,8 +482,8 @@ public:
 
             SetRect(&Card.Rect, x, y + Row * (cyRow + Gap), x + cxCard, y + Row * (cyRow + Gap) + cyRow);
             SetRect(&Card.Close, Card.Rect.right - Sc(32), Card.Rect.top + Sc(4), Card.Rect.right - Sc(4), Card.Rect.top + Sc(32));
-            if (!Card.Picture)
-                Card.Picture = TrayWindow_Capture(Card.hWnd, cxCard - Sc(16), cyCard - Sc(8), &Card.Size);
+            Card.Room.cx = cxCard - Sc(16);
+            Card.Room.cy = cyCard - Sc(8);
             if (!Card.Icon)
                 Card.Icon = TrayWindow_GetIcon(Card.hWnd);
         }
@@ -527,6 +531,8 @@ public:
         ::SetWindowPos(m_hWnd, HWND_TOPMOST, m_Screen.left, m_Screen.top, m_Screen.right - m_Screen.left, m_Screen.bottom - m_Screen.top, SWP_SHOWWINDOW);
         SetForegroundWindow(m_hWnd);
         SetFocus();
+        UpdateWindow();
+        SetTimer(TASKS_TIMER_PICTURE, 10, NULL);
         return TRUE;
     }
 
@@ -630,6 +636,24 @@ public:
     LRESULT OnEraseBkgnd(UINT, WPARAM, LPARAM, BOOL &)
     {
         return 1;
+    }
+
+    /* A picture can take a while, so the list opens with the icons and gets them one by one */
+    LRESULT OnTimer(UINT, WPARAM, LPARAM, BOOL &)
+    {
+        for (int i = 0; i < m_Cards.GetSize(); i++)
+        {
+            TASK_CARD &Card = m_Cards[i];
+
+            if (Card.Asked)
+                continue;
+            Card.Asked = TRUE;
+            Card.Picture = TrayWindow_Capture(Card.hWnd, Card.Room.cx, Card.Room.cy, &Card.Size);
+            InvalidateRect(&Card.Rect, FALSE);
+            return 0;
+        }
+        KillTimer(TASKS_TIMER_PICTURE);
+        return 0;
     }
 
     LRESULT OnMouseMove(UINT, WPARAM, LPARAM lParam, BOOL &)
@@ -736,6 +760,7 @@ public:
     }
 
     BEGIN_MSG_MAP(CTasksWnd)
+        MESSAGE_HANDLER(WM_TIMER, OnTimer)
         MESSAGE_HANDLER(WM_PAINT, OnPaint)
         MESSAGE_HANDLER(WM_ERASEBKGND, OnEraseBkgnd)
         MESSAGE_HANDLER(WM_MOUSEMOVE, OnMouseMove)
