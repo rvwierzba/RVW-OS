@@ -78,6 +78,7 @@
 - **Three languages** on the main screens and in Setup: English, Portuguese and Spanish.
 - **Antivirus already on:** our own interface over the free ClamAV engine. It checks downloads, the desktop and USB drives by itself, looks at programs from the internet before they open and isolates threats. You can also choose what to scan: folders, drives or programs.
 - **A welcome on first use:** one screen shows that the antivirus is working and leads to the theme, the programs and the account.
+- **The shortcuts you already know:** `Win+Shift+S` captures the screen, `Win+V` opens the clipboard history, `Win+Tab` shows the windows and `Win+L` locks. The full list is in the [manual](docs/manual/en.md#keyboard-shortcuts).
 - **No bloatware:** no ads, telemetry, OneDrive or program you cannot remove.
 - **An account your way:** one on this computer, with no internet, or your Google account, if you want. The **official Google Drive program** comes installed and shows your files as a disk.
 - **One Terminal for everything:** `cls` and `clear`, `dir` and `ls -la` work in the same window, with tabs and an administrator option.

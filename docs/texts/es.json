@@ -18,7 +18,7 @@
   "dock_p": "Instale un programa y su icono aparece en ella. Quite uno que no usa y no vuelve.",
   "dark_h": "Dos temas: Dark y Light",
   "start_h": "Un menú Inicio que solo muestra lo suyo",
-  "start_p": "Búsqueda, sus programas y sus archivos recientes. Ningún anuncio.",
+  "start_p": "Búsqueda, sus programas y sus archivos recientes. Ningún anuncio. Los atajos de Windows también funcionan: <code>Win+Shift+S</code> captura la pantalla, <code>Win+V</code> guarda lo que copió, <code>Win+L</code> bloquea.",
   "term_h": "Un Terminal que habla Windows y Linux",
   "term_p": "<code>cls</code> o <code>clear</code>, <code>dir</code> o <code>ls -la</code>: escriba como prefiera. Tiene pestañas, colores, atajos configurables y modo administrador.",
   "alt_start": "Menú Inicio",

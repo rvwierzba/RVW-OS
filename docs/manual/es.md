@@ -6,6 +6,7 @@
 
 - [Instalar](#instalar)
 - [Usar](#usar)
+- [Atajos de teclado](#atajos-de-teclado)
 - [Programas](#programas)
 - [Terminal](#terminal)
 - [Linux y Docker](#linux-y-docker)
@@ -64,9 +65,44 @@ Después aparece, una sola vez, la pantalla de **bienvenida**. Dice si el antivi
 - **Fondo de pantalla:** **Configuración → Personalización → Fondo**. Incluye seis imágenes.
 - **Puntero:** **Configuración → Accesibilidad → Estilo del puntero del ratón**. El predeterminado es el negro; también hay blanco e invertido.
 - **Idioma:** **Configuración → Hora e idioma → Idioma y región**. Cierre la sesión y vuelva a entrar para terminar.
-- **Atajos:** `Win` abre Inicio, `Win+R` ejecuta, `Win+E` abre el Explorador, `Win+I` abre Configuración.
+- **Atajos:** están todos en [Atajos de teclado](#atajos-de-teclado).
+- **Escritorio:** empieza solo con la Papelera, Este equipo y el Panel de control. Los programas están en el Dock y en el menú Inicio.
 
 ![Configuración](../assets/settings.png)
+
+## Atajos de teclado
+
+Funcionan como en Windows.
+
+| Teclas | Qué hacen |
+| --- | --- |
+| `Win` o `Ctrl+Esc` | Menú Inicio |
+| `Win+S`, `Win+Q` | Buscar programas y archivos |
+| `Win+Shift+S`, `Print Screen` | Capturar una parte de la pantalla: arrastre para elegir el área, haga clic en una ventana o pulse `Enter` para la pantalla completa |
+| `Win+Print Screen` | Capturar la pantalla completa de una vez |
+| `Win+V` | Historial del portapapeles |
+| `Win+Tab` | Ver todas las ventanas abiertas |
+| `Alt+Tab` | Cambiar de ventana |
+| `Alt+F4` | Cerrar la ventana; en el Escritorio, apagar |
+| `Alt+Espacio` | Menú de la ventana |
+| `Win+L` | Bloquear el equipo |
+| `Ctrl+Alt+Supr` | Bloquear, cerrar sesión, cambiar la contraseña o abrir el Administrador de tareas |
+| `Ctrl+Shift+Esc` | Administrador de tareas |
+| `Win+D`, `Win+M` | Mostrar el Escritorio, minimizar todo |
+| `Win+Inicio` | Minimizar todas menos la ventana actual |
+| `Win+flechas` | Acoplar, maximizar y minimizar la ventana |
+| `Win+1` a `Win+9` | Abrir el programa de esa posición del Dock |
+| `Win+E`, `Win+R`, `Win+I` | Explorador de archivos, Ejecutar, Configuración |
+| `Win+A`, `Win+N` | Ajustes rápidos, notificaciones y calendario |
+| `Win+X` | Herramientas del sistema |
+| `Win+P`, `Win+U`, `Win++` | Pantalla, Accesibilidad, Lupa |
+| `Win+Espacio` | Cambiar el idioma del teclado |
+
+Las capturas se copian y también se guardan en **Imágenes → Screenshots**. El historial de `Win+V` guarda hasta 25 elementos, solo en la memoria: desaparece al cerrar la sesión, y las contraseñas copiadas de un gestor de contraseñas quedan fuera.
+
+El **Editor del Registro** se abre con `Win+R` y `regedit`.
+
+En una **máquina virtual**, el equipo anfitrión puede quedarse con algunas teclas. En VMware, use `Ctrl+Alt+Insert` en lugar de `Ctrl+Alt+Supr`; `Win+L` bloquea el anfitrión.
 
 ## Programas
 

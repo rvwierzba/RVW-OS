@@ -6,6 +6,7 @@
 
 - [Instalar](#instalar)
 - [Usar](#usar)
+- [Atalhos do teclado](#atalhos-do-teclado)
 - [Programas](#programas)
 - [Terminal](#terminal)
 - [Linux e Docker](#linux-e-docker)
@@ -64,9 +65,44 @@ Depois aparece, uma única vez, a tela de **boas-vindas**. Ela mostra se o antiv
 - **Papel de parede:** **Configurações → Personalização → Tela de fundo**. Há seis imagens incluídas.
 - **Ponteiro:** **Configurações → Acessibilidade → Estilo do ponteiro do mouse**. O padrão é o preto; há também branco e invertido.
 - **Idioma:** **Configurações → Hora e idioma → Idioma e região**. Saia da conta e entre de novo para concluir.
-- **Atalhos:** `Win` abre o menu Iniciar, `Win+R` executa, `Win+E` abre o Explorador, `Win+I` abre as Configurações.
+- **Atalhos:** estão todos em [Atalhos do teclado](#atalhos-do-teclado).
+- **Área de Trabalho:** começa só com a Lixeira, Este Computador e o Painel de Controle. Os programas ficam na Dock e no menu Iniciar.
 
 ![Configurações](../assets/settings.png)
+
+## Atalhos do teclado
+
+Funcionam como no Windows.
+
+| Teclas | O que fazem |
+| --- | --- |
+| `Win` ou `Ctrl+Esc` | Menu Iniciar |
+| `Win+S`, `Win+Q` | Pesquisar programas e arquivos |
+| `Win+Shift+S`, `Print Screen` | Capturar uma parte da tela: arraste para escolher a área, clique em uma janela ou aperte `Enter` para a tela inteira |
+| `Win+Print Screen` | Capturar a tela inteira de uma vez |
+| `Win+V` | Histórico da área de transferência |
+| `Win+Tab` | Ver todas as janelas abertas |
+| `Alt+Tab` | Trocar de janela |
+| `Alt+F4` | Fechar a janela; na Área de Trabalho, desligar |
+| `Alt+Espaço` | Menu da janela |
+| `Win+L` | Bloquear o computador |
+| `Ctrl+Alt+Del` | Bloquear, sair, alterar a senha ou abrir o Gerenciador de Tarefas |
+| `Ctrl+Shift+Esc` | Gerenciador de Tarefas |
+| `Win+D`, `Win+M` | Mostrar a Área de Trabalho, minimizar tudo |
+| `Win+Home` | Minimizar todas, menos a janela atual |
+| `Win+setas` | Encaixar, maximizar e minimizar a janela |
+| `Win+1` a `Win+9` | Abrir o programa daquela posição na Dock |
+| `Win+E`, `Win+R`, `Win+I` | Explorador de Arquivos, Executar, Configurações |
+| `Win+A`, `Win+N` | Ajustes rápidos, notificações e calendário |
+| `Win+X` | Ferramentas do sistema |
+| `Win+P`, `Win+U`, `Win++` | Tela, Acessibilidade, Lupa |
+| `Win+Espaço` | Trocar o idioma do teclado |
+
+As capturas são copiadas e também salvas em **Imagens → Screenshots**. O histórico do `Win+V` guarda até 25 itens, só na memória: some ao sair da conta, e senhas copiadas de um gerenciador de senhas ficam de fora.
+
+O **Editor do Registro** abre com `Win+R` e `regedit`.
+
+Em uma **máquina virtual**, o computador de fora pode ficar com algumas teclas. No VMware, use `Ctrl+Alt+Insert` no lugar de `Ctrl+Alt+Del`; `Win+L` bloqueia o computador de fora.
 
 ## Programas
 

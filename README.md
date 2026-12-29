@@ -78,6 +78,7 @@
 - **Três idiomas** nas telas principais e no instalador: português, inglês e espanhol.
 - **Antivírus já ligado:** interface própria sobre o motor livre ClamAV. Verifica sozinho downloads, Área de Trabalho e pen drives, confere os programas da internet antes de abrir e isola ameaças. Você também escolhe o que verificar: pastas, discos ou programas.
 - **Boas-vindas no primeiro uso:** uma tela mostra que o antivírus está trabalhando e leva ao tema, aos programas e à conta.
+- **Os atalhos que você já conhece:** `Win+Shift+S` captura a tela, `Win+V` abre o histórico da área de transferência, `Win+Tab` mostra as janelas e `Win+L` bloqueia. A lista completa está no [manual](docs/manual/pt.md#atalhos-do-teclado).
 - **Sem bloatware:** nada de propaganda, telemetria, OneDrive ou programa que você não possa remover.
 - **Conta do seu jeito:** uma conta neste computador, sem internet, ou a sua conta do Google, se quiser. O **programa oficial do Google Drive** já vem instalado e mostra os seus arquivos como um disco.
 - **Um Terminal só para tudo:** `cls` e `clear`, `dir` e `ls -la` funcionam na mesma janela, com abas e opção de administrador.

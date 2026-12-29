@@ -18,7 +18,7 @@
   "dock_p": "Install a program and its icon appears there. Remove one you do not use and it stays gone.",
   "dark_h": "Two themes: Dark and Light",
   "start_h": "A Start menu that only shows what is yours",
-  "start_p": "Search, your programs and your recent files. No ads.",
+  "start_p": "Search, your programs and your recent files. No ads. The Windows shortcuts work too: <code>Win+Shift+S</code> captures the screen, <code>Win+V</code> keeps what you copied, <code>Win+L</code> locks.",
   "term_h": "A Terminal that speaks Windows and Linux",
   "term_p": "<code>cls</code> or <code>clear</code>, <code>dir</code> or <code>ls -la</code>: type it the way you like. It has tabs, colours, configurable shortcuts and an administrator mode.",
   "alt_start": "Start menu",

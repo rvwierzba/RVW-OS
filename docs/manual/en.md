@@ -6,6 +6,7 @@
 
 - [Install](#install)
 - [Use](#use)
+- [Keyboard shortcuts](#keyboard-shortcuts)
 - [Programs](#programs)
 - [Terminal](#terminal)
 - [Linux and Docker](#linux-and-docker)
@@ -64,9 +65,44 @@ Then the **welcome** screen shows up, only once. It says whether the antivirus i
 - **Wallpaper:** **Settings → Personalization → Background**. Six images are included.
 - **Pointer:** **Settings → Accessibility → Mouse pointer style**. Black is the default; white and inverted are there too.
 - **Language:** **Settings → Time & language → Language & region**. Sign out and back in to finish.
-- **Shortcuts:** `Win` opens Start, `Win+R` runs a command, `Win+E` opens File Explorer, `Win+I` opens Settings.
+- **Shortcuts:** they are all in [Keyboard shortcuts](#keyboard-shortcuts).
+- **Desktop:** starts with the Recycle Bin, This PC and Control Panel only. Programs are in the Dock and in the Start menu.
 
 ![Settings](../assets/settings.png)
+
+## Keyboard shortcuts
+
+They work as in Windows.
+
+| Keys | What they do |
+| --- | --- |
+| `Win` or `Ctrl+Esc` | Start menu |
+| `Win+S`, `Win+Q` | Search programs and files |
+| `Win+Shift+S`, `Print Screen` | Capture part of the screen: drag to choose the area, click a window or press `Enter` for the whole screen |
+| `Win+Print Screen` | Capture the whole screen at once |
+| `Win+V` | Clipboard history |
+| `Win+Tab` | See all open windows |
+| `Alt+Tab` | Switch windows |
+| `Alt+F4` | Close the window; on the desktop, shut down |
+| `Alt+Space` | Window menu |
+| `Win+L` | Lock the computer |
+| `Ctrl+Alt+Del` | Lock, sign out, change the password or open Task Manager |
+| `Ctrl+Shift+Esc` | Task Manager |
+| `Win+D`, `Win+M` | Show the desktop, minimize everything |
+| `Win+Home` | Minimize every window but the current one |
+| `Win+arrows` | Snap, maximize and minimize the window |
+| `Win+1` to `Win+9` | Open the program in that position of the Dock |
+| `Win+E`, `Win+R`, `Win+I` | File Explorer, Run, Settings |
+| `Win+A`, `Win+N` | Quick settings, notifications and calendar |
+| `Win+X` | System tools |
+| `Win+P`, `Win+U`, `Win++` | Display, Accessibility, Magnifier |
+| `Win+Space` | Change the keyboard language |
+
+Captures are copied and also saved in **Pictures → Screenshots**. The `Win+V` history keeps up to 25 items, in memory only: it is gone when you sign out, and passwords copied from a password manager are left out.
+
+The **Registry Editor** opens with `Win+R` and `regedit`.
+
+In a **virtual machine** the host may keep some of the keys. In VMware, use `Ctrl+Alt+Insert` instead of `Ctrl+Alt+Del`; `Win+L` locks the host.
 
 ## Programs
 
