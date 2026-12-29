@@ -2645,10 +2645,14 @@ RCreateServiceW(
     if (dwError != ERROR_SUCCESS)
         goto done;
 
-    dwError = ScmCheckAccess(hServiceHandle,
-                             dwDesiredAccess);
-    if (dwError != ERROR_SUCCESS)
-        goto done;
+    /* Whoever may create a service may ask for a handle without rights; an access check always refuses that */
+    if (dwDesiredAccess != 0)
+    {
+        dwError = ScmCheckAccess(hServiceHandle,
+                                 dwDesiredAccess);
+        if (dwError != ERROR_SUCCESS)
+            goto done;
+    }
 
     ScmReferenceService(lpService);
 
