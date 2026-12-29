@@ -161,6 +161,11 @@ LRESULT PlasmaToast_CopyData(IN HWND hwndTray, IN HWND hwndSender, IN const COPY
 BOOL TrayQuickSettings_IsOpen(VOID);
 
 VOID TrayScreenshot_Capture(VOID);
+HBITMAP TrayScreenshot_CaptureScreen(OUT int *pcx, OUT int *pcy, OUT PVOID *ppvBits);
+HBITMAP TrayScreenshot_CreateBitmap(IN int cx, IN int cy, OUT PVOID *ppvBits);
+VOID TrayScreenshot_ShowBitmap(IN HBITMAP hbm, IN PVOID pvBits, IN int cx, IN int cy);
+HBITMAP TrayWindow_Capture(IN HWND hwnd, IN int cxMax, IN int cyMax, OUT SIZE *pSize);
+HICON TrayWindow_GetIcon(IN HWND hwnd);
 
 VOID TrayFlyouts_Destroy(VOID);
 VOID TrayFlyoutsAux_Destroy(VOID);

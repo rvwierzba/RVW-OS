@@ -1,0 +1,42 @@
+/*
+ * PROJECT:     RVW OS Explorer
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Texts of the windows that open with the Windows key
+ * COPYRIGHT:   Copyright 2026 RVW OS
+ */
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+STRINGTABLE
+BEGIN
+    IDS_WK_SNIP_HINT "Drag to choose an area, click a window, or press Enter for the whole screen. Esc cancels"
+    IDS_WK_CLIP_TITLE "Clipboard history"
+    IDS_WK_CLIP_EMPTY "What you copy shows up here. Click an item to paste it."
+    IDS_WK_CLIP_OFF "The clipboard history is turned off."
+    IDS_WK_CLIP_CLEAR "Clear all"
+    IDS_WK_CLIP_PICTURE "Picture, %d × %d"
+END
+
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_WK_SNIP_HINT "Arraste para escolher uma área, clique em uma janela ou aperte Enter para a tela inteira. Esc cancela"
+    IDS_WK_CLIP_TITLE "Histórico da área de transferência"
+    IDS_WK_CLIP_EMPTY "O que você copiar aparece aqui. Clique em um item para colar."
+    IDS_WK_CLIP_OFF "O histórico da área de transferência está desligado."
+    IDS_WK_CLIP_CLEAR "Limpar tudo"
+    IDS_WK_CLIP_PICTURE "Imagem, %d × %d"
+END
+
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_WK_SNIP_HINT "Arrastre para elegir un área, haga clic en una ventana o pulse Intro para toda la pantalla. Esc cancela"
+    IDS_WK_CLIP_TITLE "Historial del portapapeles"
+    IDS_WK_CLIP_EMPTY "Lo que copie aparecerá aquí. Haga clic en un elemento para pegarlo."
+    IDS_WK_CLIP_OFF "El historial del portapapeles está desactivado."
+    IDS_WK_CLIP_CLEAR "Borrar todo"
+    IDS_WK_CLIP_PICTURE "Imagen, %d × %d"
+END

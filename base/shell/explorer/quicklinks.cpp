@@ -128,6 +128,7 @@ QuickLinks_Track(IN HWND hwndOwner, IN const RECT *prcStart, IN const POINT *ppt
     TPMPARAMS Params = { sizeof(Params) };
     UINT uFlags = TPM_RETURNCMD | TPM_RIGHTBUTTON;
     HMENU hMenu;
+    HWND hwndBefore;
     POINT pt;
     UINT Id;
 
@@ -171,12 +172,15 @@ QuickLinks_Track(IN HWND hwndOwner, IN const RECT *prcStart, IN const POINT *ppt
         }
     }
 
+    hwndBefore = GetForegroundWindow();
     SetForegroundWindow(hwndOwner);
     if (!ppt)
         PostMessageW(hwndOwner, WM_KEYDOWN, VK_DOWN, 0);
     Id = (UINT)TrackPopupMenuEx(hMenu, uFlags, pt.x, pt.y, hwndOwner, ppt ? NULL : &Params);
     PostMessageW(hwndOwner, WM_NULL, 0, 0);
     DestroyMenu(hMenu);
+    if (!Id && GetForegroundWindow() == hwndOwner && IsWindow(hwndBefore))
+        SetForegroundWindow(hwndBefore);
 
     ASSERT(Id <= QuickLinkDesktop);
     return (QUICK_LINK)Id;

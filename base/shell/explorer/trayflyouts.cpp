@@ -105,11 +105,12 @@ public:
     HTHEME m_hFlyoutButtonTheme;
     HLNTSTYLE m_PlasmaStyle;
     HWND m_hwndPlasma;
+    HWND m_hwndBefore;
 
     CTrayFlyoutAnimation() : m_AnimPhase(TFY_NONE), m_AnimT0(0),
                              m_AnimAlpha(255), m_AnimStartAlpha(255), m_bSlideFromRight(FALSE), m_bEarzuMotion(FALSE),
                              m_hFlyoutTheme(NULL), m_hFlyoutButtonTheme(NULL), m_PlasmaStyle(NULL),
-                             m_hwndPlasma(NULL)
+                             m_hwndPlasma(NULL), m_hwndBefore(NULL)
     {
         ZeroMemory(&m_ptFinal, sizeof(m_ptFinal));
     }
@@ -195,7 +196,10 @@ public:
         SetWindowPos(hWnd, HWND_TOPMOST, x, y, cx, cy,
                      SWP_NOACTIVATE | SWP_SHOWWINDOW);
         if (bActivate)
+        {
+            m_hwndBefore = GetForegroundWindow();
             SetForegroundWindow(hWnd);
+        }
         InvalidateRect(hWnd, NULL, FALSE);
         UpdateWindow(hWnd);
     }
@@ -217,6 +221,9 @@ public:
             return FALSE;
         m_AnimPhase = TFY_CLOSE;
         m_AnimT0 = GetTickCount64();
+        /* Closed with the keyboard: the window that was in use gets it back */
+        if (GetForegroundWindow() == hWnd && ::IsWindow(m_hwndBefore) && ::IsWindowVisible(m_hwndBefore))
+            SetForegroundWindow(m_hwndBefore);
         m_AnimStartAlpha = m_AnimAlpha;
         m_AnimAlpha = 0;
         TfyRequestTransition(hWnd, NULL, 255, 0, TFY_ANIM_CLOSE_MS);
@@ -585,17 +592,15 @@ TfyCaptureThumb(HWND hwnd, int maxW, int maxH, SIZE *pSize)
 
     if (hdcSrc && hdcDst && hbmSrc)
     {
-        BOOL bCaptured = FALSE;
+        BOOL bCaptured;
         hOldSrc = SelectObject(hdcSrc, hbmSrc);
 
-        if (hwnd == ::GetForegroundWindow())
+        bCaptured = ::PrintWindow(hwnd, hdcSrc, PW_RENDERFULLCONTENT);
+        if (!bCaptured && hwnd == ::GetForegroundWindow())
         {
             bCaptured = BitBlt(hdcSrc, 0, 0, w, h, hdcScreen,
                                rcWnd.left, rcWnd.top, SRCCOPY);
         }
-
-        if (!bCaptured)
-            bCaptured = ::PrintWindow(hwnd, hdcSrc, PW_RENDERFULLCONTENT);
 
         if (!bCaptured)
         {
@@ -5024,8 +5029,12 @@ TfyShotMakePath(LPWSTR pszPath)
     WCHAR szDir[MAX_PATH], szName[64];
     SYSTEMTIME st;
 
-    if (FAILED(SHGetFolderPathW(NULL, CSIDL_DESKTOPDIRECTORY | CSIDL_FLAG_CREATE, NULL, SHGFP_TYPE_CURRENT, szDir)))
+    if (FAILED(SHGetFolderPathW(NULL, CSIDL_MYPICTURES | CSIDL_FLAG_CREATE, NULL, SHGFP_TYPE_CURRENT, szDir)) ||
+        !PathAppendW(szDir, L"Screenshots"))
+    {
         return FALSE;
+    }
+    CreateDirectoryW(szDir, NULL);
     GetLocalTime(&st);
     for (UINT n = 1; n < 100; n++)
     {
@@ -5553,20 +5562,14 @@ void CTrayShotWnd::OnFinalMessage(HWND hWnd)
     delete this;
 }
 
-VOID TrayScreenshot_Capture(VOID)
+VOID TrayScreenshot_ShowBitmap(IN HBITMAP hbm, IN PVOID pvBits, IN int cx, IN int cy)
 {
     CTrayShotWnd *pShot;
-    PVOID pvBits = NULL;
-    HBITMAP hbm;
-    int cx = 0, cy = 0;
 
     if (g_pTrayShot && g_pTrayShot->IsWindow())
         ::DestroyWindow(g_pTrayShot->m_hWnd);
     g_pTrayShot = NULL;
 
-    hbm = TfyShotCaptureScreen(&cx, &cy, &pvBits);
-    if (!hbm)
-        return;
     pShot = new CTrayShotWnd();
     if (!pShot)
     {
@@ -5581,6 +5584,46 @@ VOID TrayScreenshot_Capture(VOID)
     }
     g_pTrayShot = pShot;
     pShot->Show(hbm, pvBits, cx, cy);
+}
+
+VOID TrayScreenshot_Capture(VOID)
+{
+    PVOID pvBits = NULL;
+    HBITMAP hbm;
+    int cx = 0, cy = 0;
+
+    if (g_pTrayShot && g_pTrayShot->IsWindow())
+        ::DestroyWindow(g_pTrayShot->m_hWnd);
+    g_pTrayShot = NULL;
+
+    hbm = TfyShotCaptureScreen(&cx, &cy, &pvBits);
+    if (hbm)
+        TrayScreenshot_ShowBitmap(hbm, pvBits, cx, cy);
+}
+
+HBITMAP TrayScreenshot_CaptureScreen(OUT int *pcx, OUT int *pcy, OUT PVOID *ppvBits)
+{
+    return TfyShotCaptureScreen(pcx, pcy, ppvBits);
+}
+
+HBITMAP TrayScreenshot_CreateBitmap(IN int cx, IN int cy, OUT PVOID *ppvBits)
+{
+    return TfyShotCreateDibSection(cx, cy, ppvBits);
+}
+
+HBITMAP TrayWindow_Capture(IN HWND hwnd, IN int cxMax, IN int cyMax, OUT SIZE *pSize)
+{
+    return TfyCaptureThumb(hwnd, cxMax, cyMax, pSize);
+}
+
+HICON TrayWindow_GetIcon(IN HWND hwnd)
+{
+    HICON hIcon = NULL;
+
+    SendMessageTimeoutW(hwnd, WM_GETICON, ICON_BIG, 0, SMTO_NOTIMEOUTIFNOTHUNG, 100, (PDWORD_PTR)&hIcon);
+    if (!hIcon)
+        hIcon = (HICON)GetClassLongPtr(hwnd, GCLP_HICON);
+    return hIcon ? hIcon : TfyGetWindowIcon(hwnd);
 }
 
 #define TFY_WM_BRIGHTNESSCHANGED (WM_APP + 44)

@@ -530,5 +530,12 @@
 #define IDS_TF_STACKED             3120
 #define IDS_TF_SIDE_BY_SIDE        3121
 #define IDS_TF_MINIMIZE_ALL        3122
+/* A block of 16 of its own, so that a language without these texts gets the English ones */
+#define IDS_WK_SNIP_HINT           3216
+#define IDS_WK_CLIP_TITLE          3217
+#define IDS_WK_CLIP_EMPTY          3218
+#define IDS_WK_CLIP_OFF            3219
+#define IDS_WK_CLIP_CLEAR          3220
+#define IDS_WK_CLIP_PICTURE        3221
 #define IDS_TF_FIRST               IDS_TF_NO_UPCOMING
 #define IDS_TF_LAST                IDS_TF_MINIMIZE_ALL

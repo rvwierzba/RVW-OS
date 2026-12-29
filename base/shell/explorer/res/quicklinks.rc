@@ -32,3 +32,59 @@ BEGIN
     IDS_QL_RESTART "&Restart"
     IDS_QL_DESKTOP "&Desktop"
 END
+
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_QL_INSTALLED_APPS "A&plicativos instalados"
+    IDS_QL_POWER_OPTIONS "Opções de &energia"
+    IDS_QL_EVENT_VIEWER "&Visualizador de Eventos"
+    IDS_QL_SYSTEM "&Sistema"
+    IDS_QL_DEVICE_MANAGER "Gerenciador de &Dispositivos"
+    IDS_QL_NETWORK_CONNECTIONS "Cone&xões de rede"
+    IDS_QL_DISK_MANAGEMENT "Gerenciamento de disc&o"
+    IDS_QL_COMPUTER_MANAGEMENT "Gerenciamento do com&putador"
+    IDS_QL_TERMINAL "Term&inal"
+    IDS_QL_TERMINAL_ADMIN "Terminal (&administrador)"
+    IDS_QL_TASK_MANAGER "Gerenciador de &Tarefas"
+    IDS_QL_SETTINGS "Co&nfigurações"
+    IDS_QL_FILE_EXPLORER "&Explorador de Arquivos"
+    IDS_QL_SEARCH "Pes&quisar"
+    IDS_QL_RUN "Executa&r"
+    IDS_QL_POWER "Desligar ou s&air"
+    IDS_QL_SIGN_OUT "&Sair"
+    IDS_QL_SLEEP "S&uspender"
+    IDS_QL_HIBERNATE "&Hibernar"
+    IDS_QL_SHUT_DOWN "&Desligar"
+    IDS_QL_RESTART "&Reiniciar"
+    IDS_QL_DESKTOP "Área de tra&balho"
+END
+
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_QL_INSTALLED_APPS "A&plicaciones instaladas"
+    IDS_QL_POWER_OPTIONS "Opciones de &energía"
+    IDS_QL_EVENT_VIEWER "&Visor de eventos"
+    IDS_QL_SYSTEM "&Sistema"
+    IDS_QL_DEVICE_MANAGER "Administrador de &dispositivos"
+    IDS_QL_NETWORK_CONNECTIONS "Cone&xiones de red"
+    IDS_QL_DISK_MANAGEMENT "Administración de disc&os"
+    IDS_QL_COMPUTER_MANAGEMENT "Administración de e&quipos"
+    IDS_QL_TERMINAL "Term&inal"
+    IDS_QL_TERMINAL_ADMIN "Terminal (&administrador)"
+    IDS_QL_TASK_MANAGER "Administrador de &tareas"
+    IDS_QL_SETTINGS "Co&nfiguración"
+    IDS_QL_FILE_EXPLORER "&Explorador de archivos"
+    IDS_QL_SEARCH "&Buscar"
+    IDS_QL_RUN "Ejecuta&r"
+    IDS_QL_POWER "Apagar o cerrar ses&ión"
+    IDS_QL_SIGN_OUT "C&errar sesión"
+    IDS_QL_SLEEP "S&uspender"
+    IDS_QL_HIBERNATE "&Hibernar"
+    IDS_QL_SHUT_DOWN "&Apagar"
+    IDS_QL_RESTART "&Reiniciar"
+    IDS_QL_DESKTOP "Esc&ritorio"
+END

@@ -8,6 +8,7 @@
  */
 
 #include "precomp.h"
+#include "winkeys.h"
 #include <math.h>
 #include <menuglyphs.h>
 #include <commoncontrols.h>
@@ -66,12 +67,22 @@ HRESULT TrayWindowCtxMenuCreator(ITrayWindow * TrayWnd, IContextMenu ** ppCtxMen
 #define IDHK_SYS_PROPERTIES 0x1fd
 #define IDHK_DESKTOP 0x1fe
 #define IDHK_PAGER 0x1ff
-#define IDHK_ACTIVATE_TASK 0x209
 #define IDHK_QUICK_SETTINGS 0x20a
 #define IDHK_SETTINGS 0x20b
 #define IDHK_ACCESSIBILITY 0x20c
 #define IDHK_SCREENSHOT 0x20d
 #define IDHK_QUICK_LINKS 0x20e
+#define IDHK_SNIP 0x20f
+#define IDHK_CLIPBOARD 0x210
+#define IDHK_SEARCH 0x211
+#define IDHK_ONLY_THIS 0x212
+#define IDHK_NOTIFICATIONS 0x213
+#define IDHK_DISPLAY 0x214
+#define IDHK_MAGNIFIER 0x215
+#define IDHK_ACTIVATE_FIRST 0x300
+#define IDHK_ACTIVATE_LAST 0x3FF
+/* An id can have one key only, so the position in the list goes above it */
+#define IDHK_SHIFT 10
 
 enum { NONE, TILED, CASCADED } g_Arrangement = NONE;
 
@@ -2699,8 +2710,36 @@ public:
             break;
         }
         case IDHK_NEXT_TASK:
-            break;
         case IDHK_PREV_TASK:
+            HideStartMenu();
+            WinKeys_Tasks(id == IDHK_PREV_TASK);
+            break;
+        case IDHK_SNIP:
+            WinKeys_Snip();
+            break;
+        case IDHK_CLIPBOARD:
+            HideStartMenu();
+            WinKeys_Clipboard();
+            break;
+        case IDHK_SEARCH:
+            PopupStartMenu(NULL, FALSE);
+            break;
+        case IDHK_ONLY_THIS:
+            WinKeys_OnlyThis();
+            break;
+        case IDHK_NOTIFICATIONS:
+        {
+            HWND hwndClock = m_TrayNotify ? FindWindowExW(m_TrayNotify, NULL, L"TrayClockWClass", NULL) : NULL;
+
+            if (hwndClock)
+                ::SendMessageW(hwndClock, WM_LBUTTONUP, 0, 0);
+            break;
+        }
+        case IDHK_DISPLAY:
+            ShellExecuteW(m_hWnd, NULL, L"ms-settings:display", NULL, NULL, SW_NORMAL);
+            break;
+        case IDHK_MAGNIFIER:
+            ShellExecuteW(m_hWnd, NULL, L"magnify.exe", NULL, NULL, SW_NORMAL);
             break;
         case IDHK_MINIMIZE_ALL:
             MinimizeAll();
@@ -5308,23 +5347,34 @@ ChangePos:
             MAKELONG(IDHK_ACCESSIBILITY,  MAKEWORD('U', MOD_WIN)),
             MAKELONG(IDHK_SCREENSHOT,     MAKEWORD(VK_SNAPSHOT, MOD_WIN)),
             MAKELONG(IDHK_QUICK_LINKS,    MAKEWORD('X', MOD_WIN)),
+            MAKELONG(IDHK_SNIP,           MAKEWORD('S', MOD_WIN|MOD_SHIFT)),
+            MAKELONG(IDHK_SNIP,           MAKEWORD(VK_SNAPSHOT, 0)),
+            MAKELONG(IDHK_CLIPBOARD,      MAKEWORD('V', MOD_WIN)),
+            MAKELONG(IDHK_SEARCH,         MAKEWORD('S', MOD_WIN)),
+            MAKELONG(IDHK_SEARCH,         MAKEWORD('Q', MOD_WIN)),
+            MAKELONG(IDHK_ONLY_THIS,      MAKEWORD(VK_HOME, MOD_WIN)),
+            MAKELONG(IDHK_NOTIFICATIONS,  MAKEWORD('N', MOD_WIN)),
+            MAKELONG(IDHK_DISPLAY,        MAKEWORD('P', MOD_WIN)),
+            MAKELONG(IDHK_MAGNIFIER,      MAKEWORD(VK_OEM_PLUS, MOD_WIN)),
+            MAKELONG(IDHK_MAGNIFIER,      MAKEWORD(VK_ADD, MOD_WIN)),
         };
         static const UINT taskmods[] =
         {
             MOD_WIN, MOD_WIN | MOD_SHIFT, MOD_WIN | MOD_CONTROL, MOD_WIN | MOD_ALT,
             MOD_WIN | MOD_CONTROL | MOD_SHIFT,
         };
+        WinKeys_Start();
         if (!SHRestricted(REST_NOWINKEYS))
         {
             for (UINT i = 0; i < _countof(winkeys); ++i)
             {
                 UINT mod = HIBYTE(HIWORD(winkeys[i])), key = LOBYTE(HIWORD(winkeys[i]));
-                RegisterHotKey(m_hWnd, LOWORD(winkeys[i]), mod, key);
+                RegisterHotKey(m_hWnd, LOWORD(winkeys[i]) | (i << IDHK_SHIFT), mod, key);
             }
             for (UINT i = 0; i < _countof(taskmods); ++i)
             {
                 for (UINT key = '0'; key <= '9'; ++key)
-                    RegisterHotKey(m_hWnd, IDHK_ACTIVATE_TASK, taskmods[i], key);
+                    RegisterHotKey(m_hWnd, IDHK_ACTIVATE_FIRST + i * 10 + key - '0', taskmods[i], key);
             }
         }
 
@@ -6255,7 +6305,7 @@ HandleTrayContextMenu:
 
     LRESULT OnHotkey(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
     {
-        if (wParam == IDHK_ACTIVATE_TASK)
+        if (wParam >= IDHK_ACTIVATE_FIRST && wParam <= IDHK_ACTIVATE_LAST)
         {
             UINT key = HIWORD(lParam);
             UINT index = (key == '0') ? 9 : key - '1';
@@ -6266,7 +6316,7 @@ HandleTrayContextMenu:
                            MAKEWPARAM(index, LOWORD(lParam) & ~MOD_WIN), 0);
             return 0;
         }
-        return HandleHotKey(wParam);
+        return HandleHotKey(wParam & ((1 << IDHK_SHIFT) - 1));
     }
 
     struct MINIMIZE_INFO

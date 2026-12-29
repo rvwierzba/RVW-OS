@@ -38,6 +38,7 @@ list(APPEND SOURCE
     trayntfy.cpp
     traywnd.cpp
     util.cpp
+    winkeys.cpp
     precomp.h)
 
 file(GLOB explorer_rc_deps res/*.*)
