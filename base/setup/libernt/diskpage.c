@@ -1512,7 +1512,7 @@ DiskPageProc(
         case WM_INITDIALOG:
         {
             static const UINT Columns[] = { IDS_DISK_COL_NAME, IDS_DISK_COL_TOTAL, IDS_DISK_COL_FREE, IDS_DISK_COL_TYPE };
-            static const INT Widths[] = { 44, 17, 18, 21 };
+            static const INT Widths[] = { 38, 20, 20, 22 };
             static const INT Formats[] = { LVCFMT_LEFT, LVCFMT_RIGHT, LVCFMT_RIGHT, LVCFMT_LEFT };
             HWND hList = GetDlgItem(hwndDlg, IDC_DISKLIST);
             LVCOLUMNW Column = {0};

@@ -598,8 +598,8 @@ ResolveCaptionFrameColor(const DWM_WIN *Window)
     BOOL Active = (Window->LayerFlags & DWM_WINDOW_ACTIVE) != 0;
     BOOL Dark = (Window->LayerFlags & DWM_WINDOW_DARK) != 0;
     if (Dark)
-        return Active ? RGB(32, 32, 32) : RGB(43, 43, 43);
-    return Active ? RGB(243, 243, 243) : RGB(249, 249, 249);
+        return Active ? DWM_CAPTION_DARK : DWM_CAPTION_DARK_IDLE;
+    return Active ? DWM_CAPTION_LIGHT : DWM_CAPTION_LIGHT_IDLE;
 }
 
 static BOOL

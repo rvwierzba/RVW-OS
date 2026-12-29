@@ -5789,17 +5789,17 @@ IntCompositionDwmGetFrame(_In_ PVOID pUser)
                 else if (EffectiveType == DWM_BACKDROP_TABBED)
                 {
                     g_DwmFrameWindows[count].BackdropColor =
-                        Dark ? RGB(32, 32, 32) : RGB(218, 224, 232);
+                        Dark ? RGB(17, 22, 30) : RGB(238, 244, 252);
                 }
                 else if (EffectiveType == DWM_BACKDROP_MAIN)
                 {
                     g_DwmFrameWindows[count].BackdropColor =
-                        Dark ? RGB(32, 32, 32) : RGB(243, 243, 243);
+                        Dark ? RGB(17, 22, 30) : RGB(238, 244, 252);
                 }
                 else
                 {
                     g_DwmFrameWindows[count].BackdropColor =
-                        Dark ? RGB(44, 44, 44) : RGB(249, 249, 249);
+                        Dark ? RGB(24, 30, 41) : RGB(244, 247, 252);
                 }
 
                 Encoded = IntCompositionFrameProperty(w, AtomDwmBackdropColorization);

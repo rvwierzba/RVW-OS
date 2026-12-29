@@ -130,20 +130,20 @@ ResolveSolidFallbackColor(const DWM_WIN *Window)
     if (Window->BackdropType == DWM_BACKDROP_TABBED)
     {
         if (Dark)
-            return Active ? RGB(28, 28, 28) : RGB(38, 38, 38);
-        return Active ? RGB(224, 229, 236) : RGB(238, 240, 244);
+            return Active ? DWM_CAPTION_DARK : DWM_CAPTION_DARK_IDLE;
+        return Active ? DWM_CAPTION_LIGHT : DWM_CAPTION_LIGHT_IDLE;
     }
     if (Window->BackdropType == DWM_BACKDROP_MAIN)
     {
         if (Dark)
-            return Active ? RGB(32, 32, 32) : RGB(42, 42, 42);
-        return Active ? RGB(243, 243, 243) : RGB(249, 249, 249);
+            return Active ? DWM_CAPTION_DARK : DWM_CAPTION_DARK_IDLE;
+        return Active ? DWM_CAPTION_LIGHT : DWM_CAPTION_LIGHT_IDLE;
     }
     if (!Active && Window->BackdropColorization != 0)
         return (COLORREF)Window->BackdropColorization;
     if (Window->BackdropColor != 0)
         return (COLORREF)Window->BackdropColor;
-    return Dark ? RGB(40, 40, 40) : RGB(243, 243, 243);
+    return Dark ? DWM_CAPTION_DARK : RGB(243, 243, 243);
 }
 
 static BOOL

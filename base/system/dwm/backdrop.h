@@ -7,6 +7,13 @@
 
 #pragma once
 
+/* The caption of a window that says nothing about it goes with the colors of the Dark and Light themes */
+#define DWM_CAPTION_DARK        RGB(17, 22, 30)
+#define DWM_CAPTION_DARK_IDLE   RGB(22, 28, 38)
+#define DWM_CAPTION_LIGHT       RGB(238, 244, 252)
+#define DWM_CAPTION_LIGHT_IDLE  RGB(244, 247, 252)
+
+
 #include <windows.h>
 #include <libernt/dwmframe.h>
 #include "material.h"

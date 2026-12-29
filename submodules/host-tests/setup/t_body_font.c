@@ -1,7 +1,7 @@
 /*
  * PROJECT:     LiberNT host-native tests
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
- * PURPOSE:     Setup draws its body text in Tahoma and keeps the system message font for titles and other languages
+ * PURPOSE:     Setup draws its text in the system message font, which is smooth at small sizes, and keeps the face of other languages
  * COPYRIGHT:   Copyright 2026 LiberNT
  */
 
@@ -33,7 +33,7 @@ HFONT WINAPI CreateFontIndirectW(CONST LOGFONTW *Font) { Created = *Font; return
 int main(void)
 {
     CreateFrameFont(8, FW_NORMAL);
-    CHECK(!wcscmp(Created.lfFaceName, L"Tahoma"), "English body text uses the hinted Tahoma");
+    CHECK(!wcscmp(Created.lfFaceName, L"Segoe UI"), "English body text uses the system message font");
     CHECK(Created.lfQuality == ANTIALIASED_QUALITY, "English body text keeps grayscale quality");
     CHECK(Created.lfHeight == -11, "body text stays at 8 points");
     CreateFrameFont(12, FW_BOLD);
