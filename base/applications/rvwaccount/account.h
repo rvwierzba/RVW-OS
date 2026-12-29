@@ -42,9 +42,6 @@ bool Fetch(const std::string &Url, const std::string &Post, std::string &Answer)
 bool SavePicture(const std::string &Image, const std::wstring &Path);
 
 /* drive.cpp */
-bool IsDriveAvailable();
-bool IsDriveConnected();
-bool ConnectDrive(HANDLE Cancel);
-int MountDrive();
+bool IsDriveInstalled();
 void OpenDrive();
-void DisconnectDrive();
+void ForgetOldDrive();

@@ -12,6 +12,7 @@ WineMono.x86
 Firefox.x64
 OnlyOffice.x64
 MPCHC.x64
+GoogleDrive.x64
 Antigravity.x64
 GJI.x64
 
@@ -283,6 +284,20 @@ Arguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
 Sha256 = "bc970d2029d83e63c7e8ac1b7db216a73f39320efb186bd1ad6eae2d9917f929"
 Detect = "%16422%\MPC-HC\mpc-hc64.exe"
 Defaults = MPCHC.Defaults
+
+; The program of Google. It brings the WebView2 Runtime for its own windows, installs its driver and updates itself.
+; Its address is always the one of the newest version, so the signature is what says that it is the real one.
+[GoogleDrive.x64]
+Automatic = "yes"
+Unattended = "yes"
+Name = "Google Drive"
+Url = "https://dl.google.com/drive-file-stream/GoogleDriveSetup.exe"
+File = "GoogleDriveSetup.exe"
+Type = "exe"
+Space = 1300
+Arguments = "--silent --desktop_shortcut=false --gsuite_shortcuts=false --skip_launch_new"
+Signer = "Google LLC"
+Detect = "%16422%\Google\Drive File Stream\launch.bat"
 
 [Antigravity.x64]
 Preselected = "no"

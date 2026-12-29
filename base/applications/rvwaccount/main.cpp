@@ -199,8 +199,17 @@ InstallThread(PVOID Parameter)
     SetHandleInformation(Reader, HANDLE_FLAG_INHERIT, 0);
     Startup.dwFlags = STARTF_USESTDHANDLES;
     Startup.hStdOutput = Startup.hStdError = Writer;
-    std::wstring Command = L"\"" + std::wstring(System) + L"\\lntget.exe\" install --id " + Work->Package +
-                           L" -e --silent --accept-package-agreements";
+    std::wstring Command = L"\"" + std::wstring(System);
+    if (Work->Package)
+    {
+        Command += L"\\lntget.exe\" install --id " + std::wstring(Work->Package) + L" -e --silent --accept-package-agreements";
+    }
+    else
+    {
+        /* Google Drive is one of the programs that Setup installs. This forgets that it already did it once */
+        RegDeleteKeyValueW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\LiberNT\\Components", L"GoogleDrive.x64");
+        Command += L"\\oobe\\oobe.exe\" /unattended";
+    }
     const BOOL Started = CreateProcessW(NULL, &Command[0], NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, NULL, &Startup, &Process);
     CloseHandle(Writer);
     if (Started)
@@ -228,16 +237,7 @@ InstallThread(PVOID Parameter)
     }
     CloseHandle(Reader);
     Work->Output = LastWords(Output);
-    Work->Succeeded = ExitCode == ERROR_SUCCESS || ExitCode == ERROR_SUCCESS_REBOOT_REQUIRED;
-    return 0;
-}
-
-static DWORD WINAPI
-DriveThread(PVOID Parameter)
-{
-    WORK *Work = (WORK *)Parameter;
-
-    Work->Succeeded = ConnectDrive(Work->Cancel);
+    Work->Succeeded = Work->Package ? ExitCode == ERROR_SUCCESS || ExitCode == ERROR_SUCCESS_REBOOT_REQUIRED : IsDriveInstalled();
     return 0;
 }
 
@@ -252,27 +252,16 @@ Connect()
     return false;
 }
 
-static void
+static bool
 Install(PCWSTR Package, UINT Heading)
 {
     WORK Work = {};
 
     Work.Package = Package;
     if (Run(InstallThread, Work, Heading, IDS_INSTALLING_TEXT))
-        Say(MAKEINTRESOURCEW(IDI_ACCOUNT), IDS_INSTALLED, IDS_INSTALLED_TEXT);
-    else
-        SayWhy(IDS_INSTALL_FAILED, IDS_INSTALL_FAILED_TEXT, Work.Output);
-}
-
-static void
-JoinDrive()
-{
-    WORK Work = {};
-
-    if (Run(DriveThread, Work, IDS_WAITING, IDS_DRIVE_WAITING_TEXT))
-        OpenDrive();
-    else
-        Say(TD_WARNING_ICON, IDS_DRIVE_FAILED, IDS_DRIVE_FAILED_TEXT);
+        return true;
+    SayWhy(IDS_INSTALL_FAILED, IDS_INSTALL_FAILED_TEXT, Work.Output);
+    return false;
 }
 
 static INT
@@ -304,8 +293,10 @@ IsInstalled(PCWSTR Relative)
 INT WINAPI
 wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PWSTR CommandLine, _In_ INT)
 {
+    /* What 1.0.1 left in the programs that start with the session */
+    ForgetOldDrive();
     if (wcsstr(CommandLine, L"/drive"))
-        return MountDrive();
+        return 0;
 
     INITCOMMONCONTROLSEX Controls = { sizeof(Controls), ICC_STANDARD_CLASSES | ICC_PROGRESS_CLASS };
 
@@ -326,17 +317,12 @@ wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PWSTR CommandLine, _In_ INT)
             Connect();
             continue;
         }
-        if (IsDriveConnected())
-            Buttons[Count++] = { ID_DRIVE_OPEN, MAKEINTRESOURCEW(IDS_DRIVE_OPEN) };
-        else if (IsDriveAvailable())
-            Buttons[Count++] = { ID_DRIVE_APP, MAKEINTRESOURCEW(IDS_DRIVE_APP) };
+        Buttons[Count++] = { ID_DRIVE_APP, MAKEINTRESOURCEW(IDS_DRIVE_APP) };
         Buttons[Count++] = { ID_DRIVE, MAKEINTRESOURCEW(IDS_DRIVE) };
         if (!IsInstalled(L"%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe"))
             Buttons[Count++] = { ID_ANTIGRAVITY, MAKEINTRESOURCEW(IDS_ANTIGRAVITY) };
         if (!IsInstalled(L"%ProgramFiles%\\KDE Connect"))
             Buttons[Count++] = { ID_PHONE, MAKEINTRESOURCEW(IDS_PHONE) };
-        if (IsDriveConnected())
-            Buttons[Count++] = { ID_DRIVE_REMOVE, MAKEINTRESOURCEW(IDS_DRIVE_REMOVE) };
         Buttons[Count++] = { ID_DISCONNECT, MAKEINTRESOURCEW(IDS_DISCONNECT) };
         switch (Choose(Text(IDS_HELLO) + Read(L"Name"), Read(L"Email") + L"\n\n" + Text(IDS_CONNECTED_TEXT), Buttons, Count))
         {
@@ -344,23 +330,19 @@ wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ PWSTR CommandLine, _In_ INT)
                 ShellExecuteW(NULL, L"open", L"https://drive.google.com/", NULL, NULL, SW_SHOWNORMAL);
                 return 0;
             case ID_DRIVE_APP:
-                JoinDrive();
-                continue;
-            case ID_DRIVE_OPEN:
+                if (!IsDriveInstalled() && !Install(NULL, IDS_INSTALLING_DRIVE))
+                    continue;
                 OpenDrive();
                 return 0;
-            case ID_DRIVE_REMOVE:
-                DisconnectDrive();
-                continue;
             case ID_ANTIGRAVITY:
-                Install(L"Google.Antigravity", IDS_INSTALLING_ANTIGRAVITY);
+                if (Install(L"Google.Antigravity", IDS_INSTALLING_ANTIGRAVITY))
+                    Say(MAKEINTRESOURCEW(IDI_ACCOUNT), IDS_INSTALLED, IDS_INSTALLED_TEXT);
                 continue;
             case ID_PHONE:
-                Install(L"KDE.KDEConnect", IDS_INSTALLING_PHONE);
+                if (Install(L"KDE.KDEConnect", IDS_INSTALLING_PHONE))
+                    Say(MAKEINTRESOURCEW(IDI_ACCOUNT), IDS_INSTALLED, IDS_INSTALLED_TEXT);
                 continue;
             case ID_DISCONNECT:
-                if (IsDriveConnected())
-                    DisconnectDrive();
                 DeleteFileW(PicturePath().c_str());
                 RegDeleteTreeW(HKEY_CURRENT_USER, ACCOUNT_KEY);
                 SetFullName(L"");

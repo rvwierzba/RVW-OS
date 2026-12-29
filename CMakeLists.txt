@@ -414,7 +414,6 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
         include(submodules/clamav-payload.cmake)
         include(submodules/7zip-payload.cmake)
         include(submodules/busybox-payload.cmake)
-        include(submodules/drive-payload.cmake)
     endif()
     if(MESA_LLVMPIPE_WOW64_PAYLOAD AND NOT MESA_SWCORE_WOW64)
         message(FATAL_ERROR "MESA_LLVMPIPE_WOW64_PAYLOAD requires WoW64 and a native swcore-v1 payload.")
