@@ -76,17 +76,17 @@
 - **Dois temas, Dark e Light:** o escuro é o padrão, e a troca em **Configurações → Personalização** muda janelas, menus, Dock e papel de parede juntos.
 - **Botões de janela redondos** à direita, ponteiro preto com brilho e anel de espera azul.
 - **Três idiomas** nas telas principais e no instalador: português, inglês e espanhol.
-- **Antivírus já ligado:** o motor livre ClamAV com interface própria. Verifica sozinho o que chega em Downloads e na Área de Trabalho e isola ameaças. O escudo ao lado do relógio mostra o estado da proteção.
+- **Antivírus já ligado:** interface própria sobre o motor livre ClamAV. Verifica sozinho downloads, Área de Trabalho e pen drives, confere os programas da internet antes de abrir e isola ameaças. Você também escolhe o que verificar: pastas, discos ou programas.
 - **Boas-vindas no primeiro uso:** uma tela mostra que o antivírus está trabalhando e leva ao tema, aos programas e à conta.
 - **Sem bloatware:** nada de propaganda, telemetria, OneDrive ou programa que você não possa remover.
-- **Conta do seu jeito:** uma conta neste computador, sem internet, ou a sua conta do Google, com o **Google Drive como um disco** no Explorador de Arquivos, se quiser.
+- **Conta do seu jeito:** uma conta neste computador, sem internet, ou a sua conta do Google, se quiser. O **programa oficial do Google Drive** já vem instalado e mostra os seus arquivos como um disco.
 - **Um Terminal só para tudo:** `cls` e `clear`, `dir` e `ls -la` funcionam na mesma janela, com abas e opção de administrador.
 - **Linux e Docker quando precisar:** `wsl --install` instala o Ubuntu e `wsl --install docker` instala o Docker.
 - **Compatível** com instaladores `.exe` e `.msi` de 64 e 32 bits, pela arquitetura NT 10.0.
 
 ### Programas padrão
 
-Já vêm na ISO e são instalados sozinhos no idioma do sistema, sem perguntas e sem internet.
+Já vêm na ISO e são instalados sozinhos no idioma do sistema, sem perguntas e sem internet. Só o Google Drive é baixado do Google, na primeira conexão.
 
 | Programa | Abre |
 |---|---|
@@ -94,12 +94,13 @@ Já vêm na ISO e são instalados sozinhos no idioma do sistema, sem perguntas e
 | **OnlyOffice** | Documentos, planilhas e apresentações; salva em `.docx`, `.xlsx` e `.pptx` |
 | **Media Player Classic (MPC-HC)** | Áudio e vídeo; é o player do K-Lite Codec Pack |
 | **WinRVW** | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` e outros; programa próprio do RVW OS, com senha, divisão em partes e arquivo que se extrai sozinho |
+| **Google Drive** | Os seus arquivos do Google como um disco no Explorador; programa oficial, que se atualiza sozinho |
 
 A única pergunta é se você quer o **Google Antigravity**, a inteligência artificial do Google para criar e programar.
 
 ### Conta do Google (opcional)
 
-No primeiro uso você escolhe entre **usar uma conta neste computador** ou **entrar com o Google**. Com o Google, o seu nome e a sua foto aparecem no sistema, e o RVW OS oferece o Google Drive como um disco (`G:`), o Antigravity e o KDE Connect, que liga o computador ao seu celular Android. O login acontece na página do Google, no Firefox: o RVW OS não vê a sua senha e pede só nome, e-mail e foto. O Drive tem uma autorização própria, que só acontece se você o ligar.
+No primeiro uso você escolhe entre **usar uma conta neste computador** ou **entrar com o Google**. Com o Google, o seu nome e a sua foto aparecem no sistema, e o RVW OS oferece o Google Drive, o Antigravity e o KDE Connect, que liga o computador ao seu celular Android. O login acontece na página do Google, no Firefox: o RVW OS não vê a sua senha e pede só nome, e-mail e foto. O Google Drive tem login próprio, feito também no Firefox: se a sua conta já estiver aberta, basta escolhê-la.
 
 ## Instalar
 

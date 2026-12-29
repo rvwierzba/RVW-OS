@@ -76,17 +76,17 @@
 - **Two themes, Dark and Light:** dark is the default, and the switch in **Settings → Personalization** changes windows, menus, the Dock and the wallpaper together.
 - **Round window buttons** on the right, a black pointer with a soft glow and a blue waiting ring.
 - **Three languages** on the main screens and in Setup: English, Portuguese and Spanish.
-- **Antivirus already on:** the free ClamAV engine with an interface of our own. It checks what arrives in Downloads and on the desktop by itself and isolates threats. The shield next to the clock shows the state of the protection.
+- **Antivirus already on:** our own interface over the free ClamAV engine. It checks downloads, the desktop and USB drives by itself, looks at programs from the internet before they open and isolates threats. You can also choose what to scan: folders, drives or programs.
 - **A welcome on first use:** one screen shows that the antivirus is working and leads to the theme, the programs and the account.
 - **No bloatware:** no ads, telemetry, OneDrive or program you cannot remove.
-- **An account your way:** one on this computer, with no internet, or your Google account, with **Google Drive as a disk** in File Explorer, if you want.
+- **An account your way:** one on this computer, with no internet, or your Google account, if you want. The **official Google Drive program** comes installed and shows your files as a disk.
 - **One Terminal for everything:** `cls` and `clear`, `dir` and `ls -la` work in the same window, with tabs and an administrator option.
 - **Linux and Docker when you need them:** `wsl --install` installs Ubuntu and `wsl --install docker` installs Docker.
 - **Compatible** with 64-bit and 32-bit `.exe` and `.msi` installers, through the NT 10.0 architecture.
 
 ### Default programs
 
-They come in the ISO and install by themselves in the language of the system, with no questions and no internet.
+They come in the ISO and install by themselves in the language of the system, with no questions and no internet. Only Google Drive is downloaded from Google, on the first connection.
 
 | Program | Opens |
 |---|---|
@@ -94,12 +94,13 @@ They come in the ISO and install by themselves in the language of the system, wi
 | **OnlyOffice** | Documents, spreadsheets and slides; saves as `.docx`, `.xlsx` and `.pptx` |
 | **Media Player Classic (MPC-HC)** | Audio and video; it is the player of the K-Lite Codec Pack |
 | **WinRVW** | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` and others; a program of RVW OS itself, with passwords, split volumes and self-extracting archives |
+| **Google Drive** | Your Google files as a disk in File Explorer; the official program, which updates itself |
 
 The only question is whether you want **Google Antigravity**, the artificial intelligence of Google to create and code.
 
 ### Google account (optional)
 
-On first use you choose between **an account on this computer** and **signing in with Google**. With Google, your name and picture show in the system, and RVW OS offers Google Drive as a disk (`G:`), Antigravity and KDE Connect, which links the computer to your Android phone. You sign in on the page of Google, in Firefox: RVW OS never sees your password and asks only for name, e-mail and picture. Drive has a permission of its own, asked only if you turn it on.
+On first use you choose between **an account on this computer** and **signing in with Google**. With Google, your name and picture show in the system, and RVW OS offers Google Drive, Antigravity and KDE Connect, which links the computer to your Android phone. You sign in on the page of Google, in Firefox: RVW OS never sees your password and asks only for name, e-mail and picture. Google Drive has its own sign-in, also in Firefox: if your account is already open there, just choose it.
 
 ## Install
 

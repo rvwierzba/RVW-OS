@@ -76,9 +76,10 @@ Depois aparece, uma única vez, a tela de **boas-vindas**. Ela mostra se o antiv
 | OnlyOffice | Documentos; salva em `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Áudio e vídeo | github.com/clsid2/mpc-hc |
 | WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Parte do RVW OS |
+| Google Drive | Os seus arquivos do Google como um disco | dl.google.com |
 | Google Antigravity (opcional) | Inteligência artificial; entre com a conta Google | antigravity.google |
 
-As bibliotecas que muitos programas pedem também entram sozinhas: Visual C++, .NET pelo Wine Mono, codecs do FFmpeg e PowerShell 7. O Visual C++ e o Wine Mono são baixados do fabricante na primeira conexão com a internet; o resto já vem na ISO. A digitação em japonês é instalada só quando o idioma do sistema é o japonês. Cada pacote é conferido pela assinatura digital ou pelo SHA-256 antes de instalar.
+As bibliotecas que muitos programas pedem também entram sozinhas: Visual C++, .NET pelo Wine Mono, codecs do FFmpeg e PowerShell 7. O Google Drive, o Visual C++ e o Wine Mono são baixados do fabricante na primeira conexão com a internet; o resto já vem na ISO. A digitação em japonês é instalada só quando o idioma do sistema é o japonês. Cada pacote é conferido pela assinatura digital ou pelo SHA-256 antes de instalar.
 
 **WinRVW.** O compactador do RVW OS segue a organização do WinRAR: lista de arquivos, barra com Adicionar, Extrair, Testar, Ver, Excluir, Localizar e Informações, e os mesmos comandos no botão direito do Explorador.
 
@@ -143,11 +144,16 @@ O que ainda não funciona:
 
 ### Google Drive no Explorador de Arquivos
 
-Na janela da conta, escolha **Google Drive no Explorador de Arquivos**. O Firefox abre a página do Google para você autorizar, e em alguns segundos o Drive aparece como o disco `G:`, ou a próxima letra livre. Ele volta sozinho cada vez que você entra no computador.
+O RVW OS instala o **programa oficial do Google Drive**, baixado do Google na primeira conexão com a internet. Ele fica no menu Iniciar.
 
-- Os arquivos ficam na nuvem e são baixados quando você os abre; as cópias locais ocupam no máximo 5 GB.
-- É preciso internet. Documentos do Google (Docs, Planilhas) aparecem convertidos para `.docx`, `.xlsx` e `.pptx`.
-- A ligação é feita pelo [rclone](https://rclone.org), um programa livre que já vem no sistema. Se o Google avisar que o app não foi verificado, abra **Avançado** e escolha continuar. A chave de acesso fica só no seu computador e é apagada quando você escolhe **Tirar o Google Drive deste computador**.
+1. Abra o **Google Drive** pelo menu, ou pela janela da conta.
+2. Clique em **Iniciar** e em **Fazer login**. O Firefox abre a página do Google; se a sua conta já estiver aberta nele, basta escolhê-la.
+3. O Drive aparece como um disco no Explorador de Arquivos, normalmente `G:`, e volta sozinho cada vez que você entra no computador.
+
+- O programa se atualiza sozinho, pelo próprio Google.
+- A conta do RVW OS e a do Google Drive são logins separados: por segurança, um programa não recebe o login do outro.
+- Ele traz junto o WebView2, uma peça da Microsoft que desenha as janelas dele. Não é um navegador: o Firefox continua sendo o único.
+- Para tirar, use **Configurações → Aplicativos**.
 
 ![Google Drive](../assets/drive.png)
 
@@ -158,18 +164,26 @@ O antivírus já vem instalado e ligado; não há nada para configurar. Na prime
 - atualiza as vacinas a cada 6 horas;
 - troca o próprio motor quando a Cisco publica uma versão nova, depois de conferir a assinatura e testar a detecção;
 - verifica os arquivos novos em **Downloads** e na **Área de Trabalho**;
+- verifica pen drives e cartões quando são conectados;
+- verifica um programa que veio da internet ou de um pen drive **antes de abrir**, e pergunta se você confia nele quando não tem assinatura digital;
+- avisa quando um programa finge ser documento, como `boleto.pdf.exe`;
 - verifica a sua pasta de usuário uma vez por semana, em segundo plano;
 - isola as ameaças na quarentena e avisa na tela.
 
 O **escudo ao lado do relógio** mostra o estado: com um visto, protegido; vazio, baixando as vacinas; com um aviso, desligado. Clique nele para abrir o antivírus.
 
-Para verificar algo na hora, clique com o botão direito no arquivo, pasta ou disco e escolha **Verificar se há vírus**. As opções ficam em **Antivírus**, no menu Iniciar.
+Para verificar algo na hora, clique com o botão direito no arquivo, pasta ou disco e escolha **Verificar se há vírus**. Ou abra **Antivírus** no menu Iniciar:
+
+- **Verificar:** verificação rápida, seus arquivos ou o computador inteiro. Ou marque você mesmo pastas, discos e programas instalados e clique em **Verificar os marcados**.
+- **Quarentena:** o que foi isolado. Dá para apagar ou devolver ao lugar de antes.
+- **Histórico:** o que foi verificado e encontrado.
+- **Configurações:** ligue ou desligue cada proteção, escolha entre isolar sozinho ou perguntar antes, quando fazer a verificação programada e o que ignorar.
 
 ![Antivírus](../assets/antivirus.png)
 
-**Se um arquivo bom for isolado:** abra a quarentena, tire o final `.0.quarantine` do nome e mova o arquivo de volta. `log.txt` diz de onde ele veio.
+**Se um arquivo bom for isolado:** abra **Quarentena** e clique em **Devolver**. Ele volta para o lugar de antes e deixa de ser verificado.
 
-**O que ele não faz:** o motor é o [ClamAV](https://www.clamav.net), livre e mantido pela Cisco. Ele reconhece ameaças conhecidas, mas não bloqueia um programa no instante em que é aberto nem filtra sites, como alguns antivírus pagos. Continue desconfiando de anexos e links.
+**O que ele não faz:** o motor é o [ClamAV](https://www.clamav.net), livre e mantido pela Cisco. Ele reconhece ameaças conhecidas. Não vigia o que um programa faz depois de aberto, nem filtra sites, como alguns antivírus pagos. Continue desconfiando de anexos e links.
 
 ## Atualizar
 
@@ -241,7 +255,7 @@ ninja -C output-Clang-amd64-debug liberntimg   # disco já instalado, para testa
 | Linux e Docker | `subsystems/linux/lxcore`; comando `wsl` em `subsystems/linux/wsl` | alvos `lxcore` e `wsl` |
 | Antivírus | `base/applications/rvwguard`; versão do motor em `submodules/clamav-payload.cmake` | alvo `rvwguard` |
 | WinRVW | `base/applications/winrvw`; versão do motor em `submodules/7zip-payload.cmake` | alvo `winrvw` |
-| Conta do Google e Drive | `base/applications/rvwaccount`; rclone e WinFsp em `submodules/drive-payload.cmake` | alvo `rvwaccount` |
+| Conta do Google e Drive | `base/applications/rvwaccount`; o programa do Drive em `base/setup/libernt/oobeapps.inf` | alvo `rvwaccount` |
 | Boas-vindas | `base/applications/rvwwelcome` | alvo `rvwwelcome` |
 | Ícones da bandeja | `media/graphics/tray-icons/render-tray-icons.py` | Rode o script |
 | Servidor de atualização | `base/setup/libernt/lntupdate.inf` | arquivo de texto |
@@ -258,7 +272,7 @@ Inglês (`en-US`) é a referência; português (`pt-BR`) e espanhol (`es-ES`) ac
 2. O workflow **Release** compila a ISO, soma 1 ao número (1.0.0 → 1.0.1) e publica a versão. Mudanças só em documentação não geram versão.
 3. O botão de download e os computadores instalados passam a usar a versão nova.
 
-**Login do Google na versão publicada:** em **Settings → Secrets and variables → Actions**, crie o segredo `RVW_GOOGLE_CLIENT` com o conteúdo do arquivo JSON do cliente OAuth. Sem ele a versão sai sem esse login. O mesmo cliente liga o Google Drive: no projeto do Google Cloud, ative a **Google Drive API** e adicione o escopo `https://www.googleapis.com/auth/drive`.
+**Login do Google na versão publicada:** em **Settings → Secrets and variables → Actions**, crie o segredo `RVW_GOOGLE_CLIENT` com o conteúdo do arquivo JSON do cliente OAuth. Sem ele a versão sai sem esse login.
 
 Para escolher o número: **Actions → Release → Run workflow**. Se a compilação falhar, nada é publicado.
 

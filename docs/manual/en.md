@@ -76,9 +76,10 @@ Then the **welcome** screen shows up, only once. It says whether the antivirus i
 | OnlyOffice | Documents; saves as `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Audio and video | github.com/clsid2/mpc-hc |
 | WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Part of RVW OS |
+| Google Drive | Your Google files as a disk | dl.google.com |
 | Google Antigravity (optional) | Artificial intelligence; sign in with a Google account | antigravity.google |
 
-The libraries that many programs ask for install by themselves too: Visual C++, .NET through Wine Mono, the FFmpeg codecs and PowerShell 7. Visual C++ and Wine Mono are downloaded from their publishers on the first internet connection; the rest comes in the ISO. Japanese typing installs only when the system language is Japanese. Each package is checked by digital signature or SHA-256 before it installs.
+The libraries that many programs ask for install by themselves too: Visual C++, .NET through Wine Mono, the FFmpeg codecs and PowerShell 7. Google Drive, Visual C++ and Wine Mono are downloaded from their publishers on the first internet connection; the rest comes in the ISO. Japanese typing installs only when the system language is Japanese. Each package is checked by digital signature or SHA-256 before it installs.
 
 **WinRVW.** The archiver of RVW OS follows the layout of WinRAR: a file list, a tool bar with Add, Extract To, Test, View, Delete, Find and Info, and the same commands on the right-click menu of Explorer.
 
@@ -143,11 +144,16 @@ It is optional. Choose **Sign in with Google** on first use, or open **Settings 
 
 ### Google Drive in File Explorer
 
-In the account window choose **Google Drive in File Explorer**. Firefox opens the page of Google for you to authorise it, and in a few seconds Drive shows up as disk `G:`, or the next free letter. It comes back by itself every time you sign in.
+RVW OS installs the **official Google Drive program**, downloaded from Google on the first internet connection. It is in the Start menu.
 
-- The files stay in the cloud and download when you open them; the local copies take 5 GB at most.
-- It needs the internet. Google documents (Docs, Sheets) show up converted to `.docx`, `.xlsx` and `.pptx`.
-- [rclone](https://rclone.org), a free program that comes with the system, makes the connection. If Google says that the app is not verified, open **Advanced** and choose to continue. The access key stays only on your computer and is deleted when you choose **Remove Google Drive from this computer**.
+1. Open **Google Drive** from the menu, or from the account window.
+2. Click **Get started** and **Sign in**. Firefox opens the page of Google; if your account is already open there, just choose it.
+3. Drive shows up as a disk in File Explorer, usually `G:`, and comes back by itself every time you sign in to the computer.
+
+- The program updates itself, through Google.
+- The account of RVW OS and the one of Google Drive are separate sign-ins: for safety, one program does not receive the sign-in of another.
+- It brings WebView2, a component of Microsoft that draws its windows. It is not a browser: Firefox is still the only one.
+- To remove it, use **Settings → Apps**.
 
 ![Google Drive](../assets/drive.png)
 
@@ -158,18 +164,26 @@ The antivirus comes installed and on; there is nothing to set up. On the first i
 - updates its signatures every 6 hours;
 - replaces its own engine when Cisco publishes a new version, after checking the signature and testing detection;
 - checks new files in **Downloads** and on the **desktop**;
+- checks USB drives and cards when they are plugged in;
+- checks a program that came from the internet or from a USB drive **before it opens**, and asks whether you trust it when it has no digital signature;
+- warns when a program pretends to be a document, such as `invoice.pdf.exe`;
 - scans your user folder once a week in the background;
 - isolates threats in the quarantine and tells you on screen.
 
 The **shield next to the clock** shows the state: with a check mark, protected; empty, downloading the signatures; with a warning, turned off. Click it to open the antivirus.
 
-To check something right away, right-click the file, folder or drive and choose **Scan for viruses**. The options are in **Antivirus**, in the Start menu.
+To check something right away, right-click the file, folder or drive and choose **Scan for viruses**. Or open **Antivirus** in the Start menu:
+
+- **Scan:** a quick scan, your files or the whole computer. Or tick folders, drives and installed programs yourself and click **Scan the ticked ones**.
+- **Quarantine:** what was isolated. You can delete it or put it back where it was.
+- **History:** what was scanned and found.
+- **Settings:** turn each protection on or off, choose between isolating by itself and asking first, when the scheduled scan runs and what to skip.
 
 ![Antivirus](../assets/antivirus.png)
 
-**If a good file is isolated:** open the quarantine, remove the `.0.quarantine` ending from its name and move it back. `log.txt` says where it came from.
+**If a good file is isolated:** open **Quarantine** and click **Restore**. It goes back to where it was and is no longer checked.
 
-**What it does not do:** the engine is [ClamAV](https://www.clamav.net), free software maintained by Cisco. It recognises known threats, but it does not block a program at the moment it opens or filter websites, as some paid antivirus programs do. Keep being careful with attachments and links.
+**What it does not do:** the engine is [ClamAV](https://www.clamav.net), free software maintained by Cisco. It recognises known threats. It does not watch what a program does after it opens or filter websites, as some paid antivirus programs do. Keep being careful with attachments and links.
 
 ## Update
 
@@ -241,7 +255,7 @@ ninja -C output-Clang-amd64-debug liberntimg   # preinstalled disk, to test
 | Linux and Docker | `subsystems/linux/lxcore`; the `wsl` command in `subsystems/linux/wsl` | targets `lxcore` and `wsl` |
 | Antivirus | `base/applications/rvwguard`; engine version in `submodules/clamav-payload.cmake` | target `rvwguard` |
 | WinRVW | `base/applications/winrvw`; engine version in `submodules/7zip-payload.cmake` | target `winrvw` |
-| Google account and Drive | `base/applications/rvwaccount`; rclone and WinFsp in `submodules/drive-payload.cmake` | target `rvwaccount` |
+| Google account and Drive | `base/applications/rvwaccount`; the Drive program in `base/setup/libernt/oobeapps.inf` | target `rvwaccount` |
 | Welcome | `base/applications/rvwwelcome` | target `rvwwelcome` |
 | Tray icons | `media/graphics/tray-icons/render-tray-icons.py` | Run the script |
 | Update server | `base/setup/libernt/lntupdate.inf` | text file |
@@ -258,7 +272,7 @@ English (`en-US`) is the reference; Portuguese (`pt-BR`) and Spanish (`es-ES`) a
 2. The **Release** workflow builds the ISO, adds 1 to the number (1.0.0 → 1.0.1) and publishes it. Documentation-only changes do not create a version.
 3. The download button and installed computers move to the new version.
 
-**Google sign-in in the published version:** in **Settings → Secrets and variables → Actions**, create the secret `RVW_GOOGLE_CLIENT` with the contents of the JSON file of the OAuth client. Without it the version comes without that sign-in. The same client connects Google Drive: in the Google Cloud project, turn on the **Google Drive API** and add the scope `https://www.googleapis.com/auth/drive`.
+**Google sign-in in the published version:** in **Settings → Secrets and variables → Actions**, create the secret `RVW_GOOGLE_CLIENT` with the contents of the JSON file of the OAuth client. Without it the version comes without that sign-in.
 
 To choose the number: **Actions → Release → Run workflow**. If the build fails, nothing is published.
 
