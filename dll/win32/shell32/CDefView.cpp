@@ -1763,7 +1763,7 @@ HRESULT CDefView::IncludeObject(PCUITEMID_CHILD pidl)
         ret = m_pCommDlgBrowser->IncludeObject(this, pidl);
         TRACE("-- returns 0x%08x\n", ret);
     }
-    else if (m_pFolderFilter)
+    if (ret == S_OK && m_pFolderFilter)
     {
         ret = m_pFolderFilter->ShouldShow(m_pSFParent, m_pidlParent, pidl);
     }
