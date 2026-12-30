@@ -608,6 +608,7 @@ HRESULT CSysPagerWnd_CreateInstance(HWND hwndParent, REFIID riid, void **ppv);
 #define TSWM_GETIDEALWIDTH      (WM_USER + 9)
 #define TSWM_ICONANSWERED       (WM_USER + 10)
 #define TSWM_REFRESHPLACES      (WM_USER + 11)
+#define TSWM_GETBUTTONCOUNT     (WM_USER + 12)
 
 HRESULT CTaskSwitchWnd_CreateInstance(IN HWND hWndParent, IN OUT ITrayWindow *Tray, REFIID riid, void **ppv);
 

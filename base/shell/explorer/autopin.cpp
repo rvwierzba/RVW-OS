@@ -6,12 +6,14 @@
  */
 
 #include "precomp.h"
+#include <libernt/webapp.h>
 #include "taskbarpin.h"
 
 #define AUTOPIN_KEY         L"Software\\LiberNT\\Explorer"
 #define AUTOPIN_SWITCH      L"AutoPinPrograms"
 #define AUTOPIN_KNOWN       L"AutoPinKnown"
 #define AUTOPIN_MANAGER     L"FileManagerPinned"
+#define AUTOPIN_WHATSAPP    L"WhatsAppPinned"
 #define AUTOPIN_MAX_DEPTH   4
 #define AUTOPIN_SETTLE_MS   4000
 
@@ -234,28 +236,81 @@ NameNotes(VOID)
 }
 
 BOOL
-ShellIsNotes(IN PCWSTR Program)
+ShellIsWhatsApp(IN PCWSTR Program)
 {
-    return !lstrcmpiW(PathFindFileNameW(Program), L"Logseq.exe");
+    return !lstrcmpiW(PathFindFileNameW(Program), L"whatsapp.exe");
 }
 
-/* What its windows show in the Dock, in the list of windows and in their own title bar */
+/* What the windows of two programs show in the Dock, in the list of windows and in their own title bar */
 VOID
-ShellDressNotes(IN HWND hWnd)
+ShellDressWindow(IN HWND hWnd, IN PCWSTR Program)
 {
-    static HICON Large, Small;
+    static HICON Icons[2][2];
+    const BOOL WhatsApp = ShellIsWhatsApp(Program);
+    HICON *Icon = Icons[WhatsApp];
     WCHAR Path[MAX_PATH];
 
-    if (!Large)
+    if (!WhatsApp && lstrcmpiW(PathFindFileNameW(Program), L"Logseq.exe"))
+        return;
+    if (!Icon[ICON_BIG])
     {
-        ExpandEnvironmentStringsW(NOTES_ICON, Path, _countof(Path));
-        PrivateExtractIconsW(Path, 0, 256, 256, &Large, NULL, 1, 0);
-        PrivateExtractIconsW(Path, 0, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), &Small, NULL, 1, 0);
+        ExpandEnvironmentStringsW(WhatsApp ? WHATSAPP_ICON : NOTES_ICON, Path, _countof(Path));
+        PrivateExtractIconsW(Path, 0, 256, 256, &Icon[ICON_BIG], NULL, 1, 0);
+        PrivateExtractIconsW(Path, 0, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), &Icon[ICON_SMALL], NULL, 1, 0);
     }
-    if (Large)
-        PostMessageW(hWnd, WM_SETICON, ICON_BIG, (LPARAM)Large);
-    if (Small)
-        PostMessageW(hWnd, WM_SETICON, ICON_SMALL, (LPARAM)Small);
+    for (UINT i = ICON_SMALL; i <= ICON_BIG; i++)
+    {
+        if (Icon[i])
+            PostMessageW(hWnd, WM_SETICON, i, (LPARAM)Icon[i]);
+    }
+}
+
+/* The shortcut and the button of WhatsApp are made once, and once more when the icon of the site arrives. The user can
+   remove both */
+static BOOL
+PinWhatsApp(VOID)
+{
+    WCHAR Program[MAX_PATH], Icon[MAX_PATH], Path[MAX_PATH];
+    DWORD Stage = 0, Next, Size = sizeof(Stage);
+    CComPtr<IShellLinkW> Link;
+    CComPtr<IPersistFile> File;
+    BOOL Pinned;
+
+    ExpandEnvironmentStringsW(WHATSAPP_PROGRAM, Program, _countof(Program));
+    ExpandEnvironmentStringsW(WHATSAPP_ICON, Icon, _countof(Icon));
+    RegGetValueW(HKEY_CURRENT_USER, AUTOPIN_KEY, AUTOPIN_WHATSAPP, RRF_RT_REG_DWORD, NULL, &Stage, &Size);
+    if (Stage >= 2 || GetFileAttributesW(Program) == INVALID_FILE_ATTRIBUTES)
+        return FALSE;
+    if (GetFileAttributesW(Icon) == INVALID_FILE_ATTRIBUTES)
+    {
+        SHELLEXECUTEINFOW Info = { sizeof(Info), SEE_MASK_NOCLOSEPROCESS | SEE_MASK_FLAG_NO_UI, NULL, NULL, Program, L"/icon" };
+
+        Info.nShow = SW_HIDE;
+        if (ShellExecuteExW(&Info) && Info.hProcess)
+        {
+            WaitForSingleObject(Info.hProcess, 40000);
+            CloseHandle(Info.hProcess);
+        }
+    }
+    Next = GetFileAttributesW(Icon) == INVALID_FILE_ATTRIBUTES ? 1 : 2;
+    if (Next == Stage || !SHGetSpecialFolderPathW(NULL, Path, CSIDL_PROGRAMS, TRUE) || !PathAppendW(Path, L"WhatsApp.lnk"))
+        return FALSE;
+    Pinned = !Stage || TaskbarPin_Find(Program) == S_OK;
+    if ((!Stage || GetFileAttributesW(Path) != INVALID_FILE_ATTRIBUTES) &&
+        SUCCEEDED(CoCreateInstance(CLSID_ShellLink, NULL, CLSCTX_INPROC_SERVER, IID_PPV_ARG(IShellLinkW, &Link))) &&
+        SUCCEEDED(Link->QueryInterface(IID_PPV_ARG(IPersistFile, &File))))
+    {
+        Link->SetPath(Program);
+        Link->SetDescription(L"WhatsApp");
+        Link->SetIconLocation(Next == 2 ? Icon : Program, 0);
+        File->Save(Path, TRUE);
+    }
+    RegSetKeyValueW(HKEY_CURRENT_USER, AUTOPIN_KEY, AUTOPIN_WHATSAPP, REG_DWORD, &Next, sizeof(Next));
+    if (!Pinned)
+        return FALSE;
+    if (Stage)
+        TaskbarPin_Remove(Program);
+    return SUCCEEDED(TaskbarPin_Create(GetFileAttributesW(Path) != INVALID_FILE_ATTRIBUTES ? Path : Program));
 }
 
 static VOID
@@ -274,6 +329,8 @@ PinNewPrograms(VOID)
         Changed = TRUE;
     }
     if (ReplaceExplorerPin())
+        Pinned = TRUE;
+    if (PinWhatsApp())
         Pinned = TRUE;
     for (UINT i = 0; i < _countof(Roots); i++)
     {

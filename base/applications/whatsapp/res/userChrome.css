@@ -1,0 +1,78 @@
+/* One page needs no browser around it. A link that opens another page brings the tabs back */
+#nav-bar {
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#PersonalToolbar,
+#sidebar-main,
+#sidebar-box,
+#sidebar-splitter,
+#sidebar-launcher-splitter,
+#tabs-newtab-button,
+#new-tab-button,
+#alltabs-button,
+#firefox-view-button,
+.private-browsing-indicator-with-label,
+.titlebar-spacer[type="pre-tabs"] {
+  display: none !important;
+}
+
+#navigator-toolbox {
+  border: 0 !important;
+  background: light-dark(#f0f2f5, #161717) !important;
+}
+
+#TabsToolbar {
+  color: light-dark(#111b21, #e9edef) !important;
+}
+
+#TabsToolbar-customization-target::before {
+  content: "WhatsApp";
+  align-self: center;
+  padding: 0 14px;
+  font-weight: 600;
+}
+
+#tabbrowser-tabs:not(:has(.tabbrowser-tab ~ .tabbrowser-tab)) {
+  visibility: hidden !important;
+}
+
+/* The round buttons of the system */
+.titlebar-button {
+  width: 20px !important;
+  height: 20px !important;
+  margin: 10px 4px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 20px !important;
+  font-size: 9px !important;
+  color: rgba(20, 20, 22, 0.85) !important;
+}
+
+.titlebar-buttonbox {
+  padding-inline-end: 10px !important;
+}
+
+.titlebar-min { background-color: #f0b43c !important; }
+.titlebar-max,
+.titlebar-restore { background-color: #3dbf55 !important; }
+.titlebar-close { background-color: #f2605a !important; }
+.titlebar-min:hover { background-color: #ffc95e !important; }
+.titlebar-max:hover,
+.titlebar-restore:hover { background-color: #5fd975 !important; }
+.titlebar-close:hover { background-color: #ff7d77 !important; }
+
+.titlebar-button:-moz-window-inactive:not(:hover) {
+  background-color: light-dark(rgba(0, 0, 0, 0.12), rgba(138, 144, 153, 0.45)) !important;
+  color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.75)) !important;
+}

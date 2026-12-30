@@ -1,0 +1,38 @@
+#include <windef.h>
+#include <winuser.h>
+
+#include "resource.h"
+
+#define REACTOS_STR_FILE_DESCRIPTION  "WhatsApp"
+#define REACTOS_STR_INTERNAL_NAME     "whatsapp"
+#define REACTOS_STR_ORIGINAL_FILENAME "whatsapp.exe"
+#include <libernt/version.rc>
+
+#include <libernt/manifest_exe.rc>
+
+#pragma code_page(65001)
+
+IDI_WHATSAPP ICON "res/whatsapp.ico"
+IDR_PREFS RCDATA "res/user.js"
+IDR_CHROME RCDATA "res/userChrome.css"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+STRINGTABLE
+BEGIN
+    IDS_NO_FIREFOX "Firefox, which shows WhatsApp, is not installed yet. The system installs it by itself: try again in a few minutes."
+    IDS_FAILED "WhatsApp could not be opened."
+END
+
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+STRINGTABLE
+BEGIN
+    IDS_NO_FIREFOX "O Firefox, que mostra o WhatsApp, ainda não está instalado. O sistema o instala sozinho: tente de novo em alguns minutos."
+    IDS_FAILED "Não foi possível abrir o WhatsApp."
+END
+
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+STRINGTABLE
+BEGIN
+    IDS_NO_FIREFOX "Firefox, que muestra WhatsApp, aún no está instalado. El sistema lo instala solo: inténtelo de nuevo en unos minutos."
+    IDS_FAILED "No se pudo abrir WhatsApp."
+END

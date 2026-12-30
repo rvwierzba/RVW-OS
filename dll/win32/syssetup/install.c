@@ -313,9 +313,9 @@ DeleteRetiredShortcuts(
 
     do
     {
-        if (SetupGetIntField(&Context, 0, &csidl) &&
-            SetupGetStringFieldW(&Context, 1, szFolder, ARRAYSIZE(szFolder), NULL) &&
-            SetupGetStringFieldW(&Context, 2, szName, ARRAYSIZE(szName), NULL) &&
+        if (SetupGetIntField(&Context, 1, &csidl) &&
+            SetupGetStringFieldW(&Context, 2, szFolder, ARRAYSIZE(szFolder), NULL) &&
+            SetupGetStringFieldW(&Context, 3, szName, ARRAYSIZE(szName), NULL) &&
             SUCCEEDED(SHGetFolderPathW(NULL, csidl, (HANDLE)-1, SHGFP_TYPE_DEFAULT, szPath)) &&
             PathAppendW(szPath, szFolder) &&
             PathAppendW(szPath, szName) &&

@@ -2184,6 +2184,8 @@ class CTrayWindow :
     BOOL m_DockRelayout;
     BOOL m_TrayPanelDeferred;
     INT m_DockHeight;
+    INT m_DockReserve;
+    INT m_DockFit;
     LNT_PANEL_ALIGNMENT m_DockAlign;
     BOOL m_DockFill;
     BOOL m_DockCustom;
@@ -2276,6 +2278,8 @@ public:
         m_DockRelayout(FALSE),
         m_TrayPanelDeferred(FALSE),
         m_DockHeight(0),
+        m_DockReserve(0),
+        m_DockFit(0),
         m_DockAlign(LntPanelAlignCenter),
         m_DockFill(FALSE),
         m_DockCustom(FALSE),
@@ -3777,6 +3781,7 @@ ChangePos:
     {
         RECT rcScreen, rcOld, rcNew;
 
+        UpdateDockFit();
         if (!m_Dock || m_Position != ABE_BOTTOM || m_DockRelayout)
             return 0;
         m_DockRelayout = TRUE;
@@ -4139,6 +4144,13 @@ ChangePos:
         SetRect(&rcBox, Edge, Top, Edge + Width - Right, Top + Box);
         SetRect(&rcPeek, m_TrayLeft ? 0 : Width - Peek, 0, m_TrayLeft ? Peek : Width, Band);
         m_TrayPanel.SetInteractive(&rcBox, &rcPeek);
+        if (m_DockReserve != Width + DockGap())
+        {
+            /* The dock gives way to the panel */
+            m_DockReserve = Width + DockGap();
+            if (m_TaskSwitch)
+                ::PostMessageW(m_TaskSwitch, TSWM_UPDATETASKBARPOS, 0, 0);
+        }
         hRgn = CreateRectRgnIndirect(&rcBox);
         hPeek = CreateRectRgnIndirect(&rcPeek);
         if (hRgn && hPeek && CombineRgn(hRgn, hRgn, hPeek, RGN_OR) != ERROR)
@@ -4949,13 +4961,44 @@ ChangePos:
         return 0;
     }
 
-    INT DockCellSize()
+    INT DockFullCell()
     {
         return DockScale(m_DockCustom ? MulDiv(m_DockHeight, 48, LNT_PANEL_HEIGHT_DEFAULT) : 48);
     }
 
+    INT DockCellSize()
+    {
+        return m_DockFit > 0 ? min(m_DockFit, DockFullCell()) : DockFullCell();
+    }
+
+    /* Many programs make the buttons smaller, so that the dock always ends before the panel with the clock */
+    VOID UpdateDockFit()
+    {
+        RECT rcScreen = m_TrayRects[m_Position];
+        INT Count, Room;
+
+        m_DockFit = 0;
+        if (!m_Dock || !m_TraySplit || !m_TaskSwitch || m_DockReserve <= 0)
+            return;
+        Count = (INT)::SendMessageW(m_TaskSwitch, TSWM_GETBUTTONCOUNT, 0, 0);
+        if (Count <= 0)
+            return;
+        GetScreenRect(m_Monitor, &rcScreen);
+        /* The cells, the space of 2/48 that follows each one and the round ends */
+        Room = rcScreen.right - rcScreen.left - m_DockReserve - 2 * DockGap() - DockScale(m_DockHeight) - DockScale(4);
+        m_DockFit = max(DockScale(24), min(DockFullCell(), MulDiv(Room, 48, Count * 50)));
+    }
+
     INT DockLeft(INT Available, INT Width, INT Gap)
     {
+        if (m_DockAlign == LntPanelAlignCenter && m_TraySplit && m_DockReserve > 0)
+        {
+            INT Left = (Available - Width) / 2;
+
+            if (m_TrayLeft)
+                return max(Left, m_DockReserve);
+            return max(DockGap(), min(Left, Available - m_DockReserve - Width));
+        }
         if (m_DockAlign == LntPanelAlignLeft)
             return max(0, min(Gap, Available - Width));
         if (m_DockAlign == LntPanelAlignRight)

@@ -20,6 +20,7 @@
  */
 
 #include "precomp.h"
+#include <libernt/webapp.h>
 #include <math.h>
 #include <winver.h>
 #include <menuglyphs.h>
@@ -2563,6 +2564,9 @@ public:
 
         if (!QueryFullProcessImageNameW(hProcess, 0, pszPath, &cch))
             pszPath[0] = 0;
+        /* Firefox draws this program, and the user knows it by its own name */
+        if (!lstrcmpiW(PathFindFileNameW(pszPath), L"firefox.exe") && IsWhatsAppProcess(hProcess))
+            ExpandEnvironmentStringsW(WHATSAPP_PROGRAM, pszPath, cchPath);
 
         CloseHandle(hProcess);
         if (pszPath[0])
@@ -2589,6 +2593,11 @@ public:
         WCHAR szExePath[MAX_PATH];
         BOOL OfWindow = GetWindowAppId(hWnd, pszAppId, cchAppId);
 
+        if (GetTaskExePath(dwProcessId, szExePath, _countof(szExePath)) && ShellIsWhatsApp(szExePath))
+        {
+            pszAppId[0] = 0;
+            return;
+        }
         if ((!OfWindow && !GetProcessAppId(dwProcessId, pszAppId, cchAppId)) || FindTaskGroupByAppId(pszAppId) ||
             !StrCmpNW(pszAppId, L"RVW.", 4))
             return;
@@ -2622,8 +2631,7 @@ public:
         }
 
         GetTaskExePath(dwProcessId, szExePath, _countof(szExePath));
-        if (ShellIsNotes(szExePath))
-            ShellDressNotes(hWnd);
+        ShellDressWindow(hWnd, szExePath);
         GetTaskAppId(hWnd, dwProcessId, szAppId, _countof(szAppId));
 
         TaskGroup = szAppId[0] ? NULL : FindLaunchingTaskGroup(dwProcessId);
@@ -3213,6 +3221,11 @@ public:
         }
 
         return FALSE;
+    }
+
+    LRESULT OnGetButtonCount(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL &bHandled)
+    {
+        return m_ButtonCount;
     }
 
     LRESULT OnGetIdealWidth(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL &bHandled)
@@ -5497,6 +5510,7 @@ public:
         MESSAGE_HANDLER(WM_NOTIFY, OnNotify)
         MESSAGE_HANDLER(TSWM_UPDATETASKBARPOS, OnUpdateTaskbarPos)
         MESSAGE_HANDLER(TSWM_ACTIVATETASKINDEX, OnActivateTaskIndex)
+        MESSAGE_HANDLER(TSWM_GETBUTTONCOUNT, OnGetButtonCount)
         MESSAGE_HANDLER(TWM_SETTINGSCHANGED, OnTaskbarSettingsChanged)
         MESSAGE_HANDLER(WM_CONTEXTMENU, OnContextMenu)
         MESSAGE_HANDLER(WM_TIMER, OnTimer)
