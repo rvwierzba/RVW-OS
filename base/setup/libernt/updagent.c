@@ -2296,52 +2296,6 @@ ClearDesktopOnce(VOID)
     RegCloseKey(hKey);
 }
 
-/* An update brings the program but not its entry in the Start menu, which only the setup makes. Done once, so that the
- * user can remove it */
-static VOID
-LinkPhotosOnce(VOID)
-{
-    WCHAR Program[MAX_PATH], Title[64] = L"", Path[MAX_PATH];
-    DWORD Done, Size = sizeof(Done);
-    IShellLinkW* Link = NULL;
-    IPersistFile* File = NULL;
-    HMODULE Module;
-    HKEY hKey;
-
-    if (RegGetValueW(HKEY_CURRENT_USER, UPDATE_KEY, L"PhotosLinked", RRF_RT_REG_DWORD, NULL, &Done, &Size) == ERROR_SUCCESS ||
-        !GetSystemDirectoryW(Program, ARRAYSIZE(Program)) || !PathAppendW(Program, L"rvwphotos.exe") ||
-        !(Module = LoadLibraryExW(Program, NULL, LOAD_LIBRARY_AS_DATAFILE)))
-    {
-        return;
-    }
-    LoadStringW(Module, 100, Title, ARRAYSIZE(Title));
-    FreeLibrary(Module);
-    if (!Title[0] || FAILED(StringCchCatW(Title, ARRAYSIZE(Title), L".lnk")) ||
-        RegCreateKeyExW(HKEY_CURRENT_USER, UPDATE_KEY, 0, NULL, 0, KEY_SET_VALUE, NULL, &hKey, NULL) != ERROR_SUCCESS)
-    {
-        return;
-    }
-    Done = 1;
-    RegSetValueExW(hKey, L"PhotosLinked", 0, REG_DWORD, (const BYTE*)&Done, sizeof(Done));
-    RegCloseKey(hKey);
-    if (FAILED(SHGetFolderPathW(NULL, CSIDL_COMMON_PROGRAMS, NULL, SHGFP_TYPE_CURRENT, Path)) || !PathAppendW(Path, Title) ||
-        PathFileExistsW(Path) || FAILED(SHGetFolderPathW(NULL, CSIDL_PROGRAMS, NULL, SHGFP_TYPE_CURRENT, Path)) ||
-        !PathAppendW(Path, Title))
-    {
-        return;
-    }
-    if (FAILED(CoCreateInstance(&CLSID_ShellLink, NULL, CLSCTX_INPROC_SERVER, &IID_IShellLinkW, (PVOID*)&Link)))
-        return;
-    IShellLinkW_SetPath(Link, Program);
-    if (SUCCEEDED(IShellLinkW_QueryInterface(Link, &IID_IPersistFile, (PVOID*)&File)))
-    {
-        IPersistFile_Save(File, Path, TRUE);
-        IPersistFile_Release(File);
-        SHChangeNotify(SHCNE_CREATE, SHCNF_PATHW, Path, NULL);
-    }
-    IShellLinkW_Release(Link);
-}
-
 static INT
 RunAgent(VOID)
 {
@@ -2359,7 +2313,6 @@ RunAgent(VOID)
 
     UpdateWallpaperName();
     ClearDesktopOnce();
-    LinkPhotosOnce();
     UpdateBrowserPreferences();
 
     ZeroMemory(&Class, sizeof(Class));
