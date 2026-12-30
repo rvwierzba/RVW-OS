@@ -88,8 +88,7 @@ void PrintHelp()
         "                            Accept package license agreements\n"
         "  --accept-source-agreements\n"
         "                            Accepted; the winget source has no agreements\n\n"
-        "Append the LntGet winget alias for this Command Prompt session.\n"
-        "  set \"PATH=%%PATH%%;%%SystemRoot%%\\LntGetAliases\"\n",
+        "winget is another name of this program.\n",
         static_cast<int>(sizeof(Version) - 1), Version);
 }
 

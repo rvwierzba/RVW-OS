@@ -29,8 +29,7 @@ set(WOW64_I386_MODULES ${COMPAT_RUNTIME_MODULES}
     windows_energy
     windows_system_profile_systemid
     windows_web_http
-    winsqlite3
-)
+    winsqlite3)
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
     list(REMOVE_ITEM WOW64_I386_MODULES winsqlite3)
 endif()
@@ -84,9 +83,6 @@ set(WOW64_I386_EXECUTABLES
     fsutil
     ftp
     getmac
-    glgears
-    glmark2
-    glmark2_runner
     hostname
     icacls
     infdefaultinstall
@@ -140,7 +136,6 @@ set(WOW64_I386_EXECUTABLES
     utilman
     werfault
     wevtutil
-    wglgears_runner
     where
     whoami
     winver
@@ -172,11 +167,7 @@ endif()
 set(WOW64_I386_ARCH_COMMAND_TARGETS)
 foreach(_target IN ITEMS
     emulation_gui
-    emulation_test
-    glgears
-    glmark2
-    glmark2_runner
-    wglgears_runner)
+    emulation_test)
     if(_target IN_LIST WOW64_I386_EXECUTABLES)
         list(APPEND WOW64_I386_ARCH_COMMAND_TARGETS "${_target}")
         list(APPEND WOW64_I386_ALIASES
