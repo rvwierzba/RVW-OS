@@ -1,0 +1,35 @@
+#include <windef.h>
+#include <winuser.h>
+
+#define REACTOS_STR_FILE_DESCRIPTION  "Logseq Note"
+#define REACTOS_STR_INTERNAL_NAME     "notepad"
+#define REACTOS_STR_ORIGINAL_FILENAME "notepad.exe"
+#include <libernt/version.rc>
+
+#include <libernt/manifest_exe.rc>
+
+#pragma code_page(65001)
+
+2 ICON "res/note.ico"
+
+/* 512 is the name of the type of the text files in the registry */
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+STRINGTABLE
+BEGIN
+    512 "Text Document"
+    513 "The text window could not be opened."
+END
+
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+STRINGTABLE
+BEGIN
+    512 "Documento de texto"
+    513 "Não foi possível abrir a janela de texto."
+END
+
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+STRINGTABLE
+BEGIN
+    512 "Documento de texto"
+    513 "No se pudo abrir la ventana de texto."
+END

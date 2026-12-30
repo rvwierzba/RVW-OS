@@ -12,6 +12,7 @@ WineMono.x86
 Firefox.x64
 OnlyOffice.x64
 MPCHC.x64
+Logseq.x64
 GoogleDrive.x64
 AntigravityCLI.x64
 Antigravity.x64
@@ -286,6 +287,19 @@ Arguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
 Sha256 = "bc970d2029d83e63c7e8ac1b7db216a73f39320efb186bd1ad6eae2d9917f929"
 Detect = "%16422%\MPC-HC\mpc-hc64.exe"
 Defaults = MPCHC.Defaults
+
+; Explorer names it Logseq Note and gives it the icon of a notepad. It also updates itself.
+[Logseq.x64]
+Automatic = "yes"
+Unattended = "yes"
+Name = "Logseq Note 2.0.4"
+Url = "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-x64-2.0.4-nsis.exe"
+File = "Logseq-win-x64-2.0.4-nsis.exe"
+Type = "exe"
+Space = 600
+Arguments = "/S /currentuser"
+Sha256 = "06e958c0f3b493dfdbcb58307bc80151bee0f63ddb05415c1968ec7ad69021be"
+Detect = "%16412%\Programs\Logseq\Logseq.exe"
 
 ; The program of Google. It brings what its windows need, installs its driver and updates itself.
 ; Its address is always the one of the newest version, so the signature is what says that it is the real one.

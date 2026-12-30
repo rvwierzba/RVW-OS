@@ -152,8 +152,8 @@ add_livecd_shortcut("Read Me"
     "shell:windows\\readme.txt"
     ICON "${envvar_systemroot}\\system32\\shell32.dll" ICON_INDEX -152
     DESTINATION "${dir_allusers_desktop}")
-add_livecd_shortcut("File Explorer"
-    "shell:windows\\explorer.exe" ICON_INDEX 1
+add_livecd_shortcut("Orbit Explorer"
+    "shell:windows\\Orbit\\Orbit.exe" ICON_INDEX 0
     WORKDIR "${envvar_homedrive}${envvar_homepath}"
     DESTINATION "${dir_startmenu_programs}" "${dir_quicklaunch}")
 add_livecd_shortcut("Terminal"
@@ -218,10 +218,6 @@ add_livecd_shortcut("Calculator"
     DESTINATION "${dir_startmenu_accessories}")
 add_livecd_shortcut("Paint"
     "shell:system\\mspaint.exe" ICON_INDEX 0
-    WORKDIR "${envvar_homedrive}${envvar_homepath}"
-    DESTINATION "${dir_startmenu_accessories}")
-add_livecd_shortcut("Notepad"
-    "shell:system\\notepad.exe" ICON_INDEX 0
     WORKDIR "${envvar_homedrive}${envvar_homepath}"
     DESTINATION "${dir_startmenu_accessories}")
 

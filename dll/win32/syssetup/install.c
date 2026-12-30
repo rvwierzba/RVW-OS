@@ -300,6 +300,32 @@ CreateShortcuts(
     return TRUE;
 }
 
+static VOID
+DeleteRetiredShortcuts(
+    _In_ HINF hinf)
+{
+    WCHAR szPath[MAX_PATH], szFolder[MAX_PATH], szName[MAX_PATH];
+    INFCONTEXT Context;
+    INT csidl;
+
+    if (!SetupFindFirstLineW(hinf, L"RetiredShortcuts", NULL, &Context))
+        return;
+
+    do
+    {
+        if (SetupGetIntField(&Context, 0, &csidl) &&
+            SetupGetStringFieldW(&Context, 1, szFolder, ARRAYSIZE(szFolder), NULL) &&
+            SetupGetStringFieldW(&Context, 2, szName, ARRAYSIZE(szName), NULL) &&
+            SUCCEEDED(SHGetFolderPathW(NULL, csidl, (HANDLE)-1, SHGFP_TYPE_DEFAULT, szPath)) &&
+            PathAppendW(szPath, szFolder) &&
+            PathAppendW(szPath, szName) &&
+            SUCCEEDED(StringCchCatW(szPath, ARRAYSIZE(szPath), L".lnk")))
+        {
+            DeleteFileW(szPath);
+        }
+    } while (SetupFindNextLine(&Context, &Context));
+}
+
 static LONG
 CountShortcuts(
     _In_ HINF hinf,
@@ -353,6 +379,7 @@ InstallStartMenuItems(
 
     if (!CreateShortcuts(pItemsData, &Notify, hShortcutsInf, L"ShortcutFolders"))
         DPRINT1("CreateShortcuts() failed");
+    DeleteRetiredShortcuts(hShortcutsInf);
 
     SetupCloseInfFile(hShortcutsInf);
 
