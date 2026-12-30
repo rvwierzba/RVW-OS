@@ -62,7 +62,7 @@ BEGIN
     IDS_CAB_PREVIEW_NONE "Nenhuma visualização disponível."
     IDS_CAB_PREVIEW_SELECT "Selecione um arquivo para visualizar."
     IDS_CAB_SHOW_QUICK_ACCESS "Mostrar Acesso rápido"
-    IDS_CAB_TITLE "Explorador de Arquivos"
+    IDS_CAB_TITLE "Sistema"
     IDS_CAB_TITLE_FORMAT "%s - Explorador de Arquivos"
     IDS_CAB_HOME "Início"
     IDS_CAB_PINNED "Fixados"

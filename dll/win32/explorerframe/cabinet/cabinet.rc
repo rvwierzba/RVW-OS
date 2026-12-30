@@ -64,7 +64,7 @@ BEGIN
     IDS_CAB_SHOW_PREVIEW "Preview pane"
     IDS_CAB_PREVIEW_NONE "No preview available."
     IDS_CAB_PREVIEW_SELECT "Select a file to preview."
-    IDS_CAB_TITLE "File Explorer"
+    IDS_CAB_TITLE "System"
     IDS_CAB_TITLE_FORMAT "%s - File Explorer"
     IDS_CAB_HOME "Home"
     IDS_CAB_PINNED "Pinned"
