@@ -82,6 +82,19 @@ if(WIM)
         message(FATAL_ERROR "The system image could not be captured:\n${_log}")
     endif()
 
+    # LZX makes the download smaller; the tool that captures the image only writes XPRESS
+    find_program(WIMLIB_IMAGEX NAMES wimlib-imagex)
+    if(WIMLIB_IMAGEX)
+        execute_process(
+            COMMAND "${WIMLIB_IMAGEX}" optimize "${WIM}" --recompress --compress=LZX --threads=${_threads}
+            RESULT_VARIABLE _result
+            OUTPUT_VARIABLE _log
+            ERROR_VARIABLE _log)
+        if(NOT _result EQUAL 0)
+            message(FATAL_ERROR "The system image could not be compressed:\n${_log}")
+        endif()
+    endif()
+
     file(REMOVE_RECURSE "${STAGE}")
     if(INSTALL_LIST)
         file(REMOVE_RECURSE "${INSTALL_STAGE}")
