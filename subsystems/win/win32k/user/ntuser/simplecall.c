@@ -11,8 +11,10 @@
 #include "dcomposition.h"
 #include <libernt/dwmframe.h>
 #include <libernt/monitordpi.h>
+#include <libernt/snapwindow.h>
 #include <libernt/usertouch.h>
 #include <libernt/windowrefit.h>
+#include <libernt/winsnap.h>
 #include <libernt/wtssession.h>
 
 DBG_DEFAULT_CHANNEL(UserMisc);
@@ -1062,6 +1064,20 @@ NtUserCallTwoParam(
 
         case TWOPARAM_ROUTINE_DWMCLOAK:
             Ret = (DWORD_PTR)IntSetWindowCloak(UserGetWindowObject((HWND)Param1), Param2 != 0);
+            break;
+
+        case ROS_SNAP_WINDOW:
+            Window = UserGetWindowObject((HWND)Param1);
+            Ret = Window && Window->head.pti->rpdesk == gptiCurrent->rpdesk && IsSnapEnabled() &&
+                  (Param2 == HTLEFT || Param2 == HTRIGHT || UserSnapIsQuarter((UINT)Param2)) &&
+                  !(Window->style & (WS_MINIMIZE | WS_MAXIMIZE)) && IntIsSnapAllowedForWindow(Window);
+            if (Ret)
+                co_IntSnapWindow(Window, (UINT)Param2);
+            break;
+
+        case ROS_SNAP_QUERY:
+            Window = UserGetWindowObject((HWND)Param1);
+            Ret = Window ? IntGetWindowSnapEdge(Window) : HTNOWHERE;
             break;
 
         default:

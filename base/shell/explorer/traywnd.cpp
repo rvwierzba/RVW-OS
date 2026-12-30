@@ -79,6 +79,10 @@ HRESULT TrayWindowCtxMenuCreator(ITrayWindow * TrayWnd, IContextMenu ** ppCtxMen
 #define IDHK_NOTIFICATIONS 0x213
 #define IDHK_DISPLAY 0x214
 #define IDHK_MAGNIFIER 0x215
+#define IDHK_LAYOUTS 0x216
+#define IDHK_KEEP_ON_TOP 0x217
+#define IDHK_PICK_COLOR 0x218
+#define IDHK_EMOJI 0x219
 #define IDHK_ACTIVATE_FIRST 0x300
 #define IDHK_ACTIVATE_LAST 0x3FF
 /* An id can have one key only, so the position in the list goes above it */
@@ -2724,6 +2728,19 @@ public:
         case IDHK_SEARCH:
             PopupStartMenu(NULL, FALSE);
             break;
+        case IDHK_LAYOUTS:
+            HideStartMenu();
+            SnapAssist_Layouts();
+            break;
+        case IDHK_KEEP_ON_TOP:
+            WinTools_KeepOnTop();
+            break;
+        case IDHK_PICK_COLOR:
+            WinTools_PickColor();
+            break;
+        case IDHK_EMOJI:
+            WinTools_Emoji();
+            break;
         case IDHK_ONLY_THIS:
             WinKeys_OnlyThis();
             break;
@@ -5357,6 +5374,11 @@ ChangePos:
             MAKELONG(IDHK_DISPLAY,        MAKEWORD('P', MOD_WIN)),
             MAKELONG(IDHK_MAGNIFIER,      MAKEWORD(VK_OEM_PLUS, MOD_WIN)),
             MAKELONG(IDHK_MAGNIFIER,      MAKEWORD(VK_ADD, MOD_WIN)),
+            MAKELONG(IDHK_LAYOUTS,        MAKEWORD('Z', MOD_WIN)),
+            MAKELONG(IDHK_KEEP_ON_TOP,    MAKEWORD('T', MOD_WIN|MOD_CONTROL)),
+            MAKELONG(IDHK_PICK_COLOR,     MAKEWORD('C', MOD_WIN|MOD_SHIFT)),
+            MAKELONG(IDHK_EMOJI,          MAKEWORD(VK_OEM_PERIOD, MOD_WIN)),
+            MAKELONG(IDHK_EMOJI,          MAKEWORD(VK_OEM_1, MOD_WIN)),
         };
         static const UINT taskmods[] =
         {

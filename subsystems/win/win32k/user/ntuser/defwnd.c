@@ -6,6 +6,7 @@
  */
 
 #include <win32k.h>
+#include <libernt/winsnap.h>
 #include <windowsx.h>
 
 DBG_DEFAULT_CHANNEL(UserDefwnd);
@@ -1149,6 +1150,10 @@ IntDefWindowProc(
                {
                    if (topWnd->style & WS_MAXIMIZE)
                        co_IntSendMessage(hwndTop, WM_SYSCOMMAND, SC_RESTORE, MAKELONG(0, 1));
+                   else if (snapped == HTLEFT || snapped == HTRIGHT)
+                       co_IntSnapWindow(topWnd, snapped == HTLEFT ? HTBOTTOMLEFT : HTBOTTOMRIGHT);
+                   else if (snapped == HTTOPLEFT || snapped == HTTOPRIGHT)
+                       co_IntSnapWindow(topWnd, snapped == HTTOPLEFT ? HTLEFT : HTRIGHT);
                    else if (snapped)
                        co_IntUnsnapWindow(topWnd);
                    else
@@ -1158,6 +1163,10 @@ IntDefWindowProc(
                {
                    if (topWnd->style & WS_MINIMIZE)
                        co_IntSendMessage(hwndTop, WM_SYSCOMMAND, SC_RESTORE, MAKELONG(0, 1));
+                   else if (snapped == HTLEFT || snapped == HTRIGHT)
+                       co_IntSnapWindow(topWnd, snapped == HTLEFT ? HTTOPLEFT : HTTOPRIGHT);
+                   else if (snapped == HTBOTTOMLEFT || snapped == HTBOTTOMRIGHT)
+                       co_IntSnapWindow(topWnd, snapped == HTBOTTOMLEFT ? HTLEFT : HTRIGHT);
                    else
                        co_IntSendMessage(hwndTop, WM_SYSCOMMAND, SC_MAXIMIZE, MAKELONG(0, 1));
                }
@@ -1183,6 +1192,13 @@ IntDefWindowProc(
                      edge = otherEdge;
                   }
 #endif
+
+                  if (UserSnapIsQuarter(snapped))
+                  {
+                     BOOL bottom = snapped == HTBOTTOMLEFT || snapped == HTBOTTOMRIGHT;
+                     if (UserSnapIsLeft(snapped) != (edge == HTLEFT))
+                        edge = edge == HTLEFT ? (bottom ? HTBOTTOMLEFT : HTTOPLEFT) : (bottom ? HTBOTTOMRIGHT : HTTOPRIGHT);
+                  }
 
                   if (snapped == otherEdge)
                      co_IntUnsnapWindow(topWnd);

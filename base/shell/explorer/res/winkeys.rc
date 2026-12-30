@@ -14,6 +14,12 @@ BEGIN
     IDS_WK_CLIP_EMPTY "What you copy shows up here. Click an item to paste it."
     IDS_WK_CLIP_OFF "The clipboard history is turned off."
     IDS_WK_CLIP_CLEAR "Clear all"
+    IDS_WK_ASSIST "Choose the window for this side"
+    IDS_WK_TOP_ON "Always on top"
+    IDS_WK_TOP_OFF "No longer always on top"
+    IDS_WK_COLOR_COPIED "%s copied"
+    IDS_WK_RUN_AS_ADMIN "Run as administrator"
+    IDS_WK_RUN "Run %s"
     IDS_WK_CLIP_PICTURE "Picture, %d × %d"
 END
 
@@ -26,6 +32,12 @@ BEGIN
     IDS_WK_CLIP_EMPTY "O que você copiar aparece aqui. Clique em um item para colar."
     IDS_WK_CLIP_OFF "O histórico da área de transferência está desligado."
     IDS_WK_CLIP_CLEAR "Limpar tudo"
+    IDS_WK_ASSIST "Escolha a janela para este lado"
+    IDS_WK_TOP_ON "Sempre na frente"
+    IDS_WK_TOP_OFF "Não está mais sempre na frente"
+    IDS_WK_COLOR_COPIED "%s copiado"
+    IDS_WK_RUN_AS_ADMIN "Executar como administrador"
+    IDS_WK_RUN "Executar %s"
     IDS_WK_CLIP_PICTURE "Imagem, %d × %d"
 END
 
@@ -38,5 +50,11 @@ BEGIN
     IDS_WK_CLIP_EMPTY "Lo que copie aparecerá aquí. Haga clic en un elemento para pegarlo."
     IDS_WK_CLIP_OFF "El historial del portapapeles está desactivado."
     IDS_WK_CLIP_CLEAR "Borrar todo"
+    IDS_WK_ASSIST "Elija la ventana para este lado"
+    IDS_WK_TOP_ON "Siempre visible"
+    IDS_WK_TOP_OFF "Ya no está siempre visible"
+    IDS_WK_COLOR_COPIED "%s copiado"
+    IDS_WK_RUN_AS_ADMIN "Ejecutar como administrador"
+    IDS_WK_RUN "Ejecutar %s"
     IDS_WK_CLIP_PICTURE "Imagen, %d × %d"
 END

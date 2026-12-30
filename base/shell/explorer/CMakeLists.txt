@@ -24,6 +24,7 @@ list(APPEND SOURCE
     plasmatoast.cpp
     plasmatray.cpp
     quicklinks.cpp
+    snapassist.cpp
     startbutton.cpp
     taskicon.cpp
     startmnu2.cpp
@@ -39,6 +40,7 @@ list(APPEND SOURCE
     traywnd.cpp
     util.cpp
     winkeys.cpp
+    wintools.cpp
     precomp.h)
 
 file(GLOB explorer_rc_deps res/*.*)

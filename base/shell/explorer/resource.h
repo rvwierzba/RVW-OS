@@ -537,5 +537,12 @@
 #define IDS_WK_CLIP_OFF            3219
 #define IDS_WK_CLIP_CLEAR          3220
 #define IDS_WK_CLIP_PICTURE        3221
+#define IDS_WK_ASSIST              3222
+#define IDS_WK_TOP_ON              3223
+#define IDS_WK_TOP_OFF             3224
+#define IDS_WK_COLOR_COPIED        3225
+#define IDS_WK_RUN_AS_ADMIN        3226
+#define IDS_WK_RUN                 3227
+#define IDR_EMOJI                  3300
 #define IDS_TF_FIRST               IDS_TF_NO_UPCOMING
 #define IDS_TF_LAST                IDS_TF_MINIMIZE_ALL

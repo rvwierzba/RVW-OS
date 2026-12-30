@@ -8,6 +8,7 @@
 
 #include <win32k.h>
 #include <libernt/winsnap.h>
+#include <libernt/snapwindow.h>
 
 DBG_DEFAULT_CHANNEL(UserWinpos);
 
@@ -430,6 +431,8 @@ co_IntSnapWindow(PWND Wnd, UINT Edge)
                           newPos.bottom - newPos.top,
                           0);
     IntCompositionAnimateMove(Wnd, (const RECTL *)&oldPos);
+    if (Edge != HTNOWHERE)
+        IntNotifyWinEvent(EVENT_RVW_SNAPPED, Wnd, OBJID_WINDOW, Edge, 0);
     if (hasRef)
         UserDerefObjectCo(Wnd);
 }
