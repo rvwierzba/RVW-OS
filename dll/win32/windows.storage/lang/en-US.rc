@@ -13,7 +13,7 @@ BEGIN
     IDS_ANY_FILE "%s File"
     IDS_OPEN_VERB "&Open"
     IDS_OPENFILELOCATION "Open f&ile location"
-    IDS_RUNAS_VERB "Run as..."
+    IDS_RUNAS_VERB "Run as &administrator"
     IDS_SYSTEMFOLDER "System Folder"
     IDS_DRIVE_FIXED "Local Disk"
     IDS_DRIVE_REMOVABLE "Removable Disk"
@@ -50,4 +50,9 @@ BEGIN
     IDS_QUICKACCESS_NAME "Home"
     IDS_PINTOHOME "Pin to &Quick access"
     IDS_UNPINFROMHOME "Unpin from &Quick access"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RUN_VERB "&Run"
 END

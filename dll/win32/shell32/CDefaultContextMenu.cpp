@@ -838,7 +838,8 @@ CDefaultContextMenu::AddStaticContextMenusToMenu(
 
         if (info.Verb.CompareNoCase(L"open") == 0)
         {
-            idVerbRes = IDS_OPEN_VERB;
+            /* The class of a program has the runas verb too */
+            idVerbRes = RegKeyExists(info.hkClass, L"shell\\runas\\command") ? IDS_RUN_VERB : IDS_OPEN_VERB;
             fState |= MFS_DEFAULT; /* override default when open verb is found */
             forceFirstPos++;
         }

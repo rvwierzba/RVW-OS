@@ -951,7 +951,7 @@ BEGIN
     IDS_OPEN_NEW_WINDOW_VERB "Open in n&ew window"
     IDS_FOLDER_EMPTY "This folder is empty."
     IDS_EXPLORE_VERB "E&xplore"
-    IDS_RUNAS_VERB "Run as..."
+    IDS_RUNAS_VERB "Run as &administrator"
     IDS_EDIT_VERB "Edit"
     IDS_FIND_VERB "Find"
     IDS_PRINT_VERB "Print"
@@ -1083,4 +1083,5 @@ STRINGTABLE
 BEGIN
     IDS_TASKBAR_PIN "Pin to Taskbar"
     IDS_TASKBAR_UNPIN "Unpin from Taskbar"
+    IDS_RUN_VERB "&Run"
 END

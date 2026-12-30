@@ -952,7 +952,7 @@ BEGIN
     IDS_OPEN_NEW_WINDOW_VERB "Abrir en una ventana nue&va"
     IDS_FOLDER_EMPTY "Esta carpeta está vacía."
     IDS_EXPLORE_VERB "E&xplorar"
-    IDS_RUNAS_VERB "Ejecutar como..."
+    IDS_RUNAS_VERB "Ejecutar como a&dministrador"
     IDS_EDIT_VERB "Editar"
     IDS_FIND_VERB "Buscar"
     IDS_PRINT_VERB "Imprimir"
@@ -1094,4 +1094,5 @@ STRINGTABLE
 BEGIN
     IDS_TASKBAR_PIN "Anclar al Dock"
     IDS_TASKBAR_UNPIN "Desanclar del Dock"
+    IDS_RUN_VERB "E&jecutar"
 END

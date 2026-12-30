@@ -410,6 +410,7 @@
 #define IDS_SHV_COLUMN_ITEMTYPE                     60050
 #define IDS_TASKBAR_PIN              60064
 #define IDS_TASKBAR_UNPIN            60065
+#define IDS_RUN_VERB                 60066
 #define IDS_OVERWRITEFILE_APPLY_ALL                 60032
 #define IDS_SEARCHBAND_COMMAND                      12708
 #define IDS_FOLDERSHORTCUT_TYPE                     10540

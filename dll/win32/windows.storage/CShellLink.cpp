@@ -2658,7 +2658,8 @@ HRESULT STDMETHODCALLTYPE CShellLink::QueryContextMenu(HMENU hMenu, UINT indexMe
     if (uFlags & CMF_NOVERBS)
         return MAKE_HRESULT(SEVERITY_SUCCESS, 0, 0);
 
-    CStringW strOpen(MAKEINTRESOURCEW(IDS_OPEN_VERB));
+    const BOOL bProgram = m_sPath && !lstrcmpiW(PathFindExtensionW(m_sPath), L".exe");
+    CStringW strOpen(MAKEINTRESOURCEW(bProgram ? IDS_RUN_VERB : IDS_OPEN_VERB));
     CStringW strOpenFileLoc(MAKEINTRESOURCEW(IDS_OPENFILELOCATION));
 
     MENUITEMINFOW mii;
@@ -2685,13 +2686,14 @@ HRESULT STDMETHODCALLTYPE CShellLink::QueryContextMenu(HMENU hMenu, UINT indexMe
     if (!InsertMenuItemW(hMenu, indexMenu++, TRUE, &mii))
         return E_FAIL;
 
-    if (idCmdLast - idCmdFirst >= IDCMD_RUNAS && m_sPath && !lstrcmpiW(PathFindExtensionW(m_sPath), L".exe"))
+    if (idCmdLast - idCmdFirst >= IDCMD_RUNAS && bProgram)
     {
         CStringW strRunAs(MAKEINTRESOURCEW(IDS_RUNAS_VERB));
         mii.dwTypeData = strRunAs.GetBuffer();
         mii.cch = strRunAs.GetLength();
         mii.wID = idCmdFirst + id++;
-        if (!InsertMenuItemW(hMenu, indexMenu++, TRUE, &mii))
+        /* Right below Run, with the id that it always had */
+        if (!InsertMenuItemW(hMenu, indexMenu++ - 1, TRUE, &mii))
             return E_FAIL;
     }
 
