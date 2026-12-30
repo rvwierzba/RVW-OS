@@ -916,7 +916,7 @@ BEGIN
     IDS_CANTDISCONNECT "No se pudo desconectar (Código de Error: %lu)."
     IDS_NONE "(Nada)"
 
-    IDS_EXPAND "Exp&and"
+    IDS_EXPAND "Exp&andir"
     IDS_COLLAPSE "Contra&er"
 
     /* Friendly File Type Names */
@@ -968,7 +968,7 @@ BEGIN
 
     IDS_DEFAULT_CLUSTER_SIZE "Tamaño asignado por defecto"
     IDS_COPY_OF "Copia de"
-    IDS_COPY_NAME "%s - Copy"
+    IDS_COPY_NAME "%s - Copia"
 
     IDS_SHLEXEC_NOASSOC "No hay ningún programa configurado en RVW OS para abrir este tipo de archivo."
 
@@ -1077,7 +1077,7 @@ BEGIN
     IDS_DESKMENU_SHOWICONS "Mostrar iconos del &escritorio"
     IDS_DESKMENU_SORTBY "&Ordenar por"
     IDS_DESKMENU_DISPLAY "Configuración de &pantalla"
-    IDS_DESKMENU_PERSONALIZE "Pe&rsonalize"
+    IDS_DESKMENU_PERSONALIZE "Pe&rsonalizar"
 END
 
 STRINGTABLE
@@ -1088,4 +1088,10 @@ BEGIN
     IDS_MOUNT_ERROR_TEXT "Se produjo un problema al montar el archivo."
     IDS_VHDFILE "Archivo de imagen de disco"
     IDS_MOUNT_NO_VOLUME_TEXT "La imagen de disco se montó, pero no tiene ningún volumen con letra de unidad. Use Administración de discos para inicializar el disco o asignar una letra de unidad a sus volúmenes."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_TASKBAR_PIN "Anclar al Dock"
+    IDS_TASKBAR_UNPIN "Desanclar del Dock"
 END

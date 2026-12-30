@@ -44,15 +44,15 @@ END
 /* menubar EDIT menu */
 MENU_003 MENU
 BEGIN
-    MENUITEM "&Undo\tCtrl+Z", FCIDM_SHVIEW_UNDO
+    MENUITEM "&Desfazer\tCtrl+Z", FCIDM_SHVIEW_UNDO
     MENUITEM SEPARATOR
-    MENUITEM "Cu&t\tCtrl+X", FCIDM_SHVIEW_CUT
-    MENUITEM "&Copy\tCtrl+C", FCIDM_SHVIEW_COPY
+    MENUITEM "Recor&tar\tCtrl+X", FCIDM_SHVIEW_CUT
+    MENUITEM "&Copiar\tCtrl+C", FCIDM_SHVIEW_COPY
     MENUITEM "Co&lar\tCtrl+V", FCIDM_SHVIEW_INSERT
     MENUITEM "C&olar atalho", FCIDM_SHVIEW_INSERTLINK // FIXME: accelerator might not match with Windows
     MENUITEM SEPARATOR
     MENUITEM "Copiar para a &pasta...", FCIDM_SHVIEW_COPYTO
-    MENUITEM "Mo&ve to folder...", FCIDM_SHVIEW_MOVETO
+    MENUITEM "Mo&ver para a pasta...", FCIDM_SHVIEW_MOVETO
     MENUITEM SEPARATOR
     MENUITEM "Select &all\tCtrl+A", FCIDM_SHVIEW_SELECTALL
     MENUITEM "&Inverter seleção", FCIDM_SHVIEW_INVERTSELECTION
@@ -92,7 +92,7 @@ IDM_DVSELECT MENU
 BEGIN
     POPUP ""
     BEGIN
-        MENUITEM "Se&lect", 0
+        MENUITEM "Se&lecionar", 0
     END
 END
 
@@ -100,7 +100,7 @@ IDM_POPUPMENU MENUEX
 BEGIN
     POPUP ""
     BEGIN
-        POPUP "&View", IDM_VIEW_MENU
+        POPUP "&Exibir", IDM_VIEW_MENU
         BEGIN
             MENUITEM "Ícones &grandes", IDM_LARGE_ICONS
             MENUITEM "Ícones &pequenos", IDM_SMALL_ICONS
@@ -484,7 +484,7 @@ STYLE DS_SHELLFONT | DS_MODALFRAME | DS_SETFOREGROUND | DS_CENTER | WS_POPUPWIND
 CAPTION "Confirmar substituição de arquivo"
 FONT 8, "MS Shell Dlg"
 BEGIN
-    DEFPUSHBUTTON "&Yes", IDYES, 20, 122, 60, 14
+    DEFPUSHBUTTON "&Sim", IDYES, 20, 122, 60, 14
     PUSHBUTTON "Sim para &todos", 12807, 85, 122, 60, 14
     PUSHBUTTON "&No", IDNO, 150, 122, 60, 14
     PUSHBUTTON "Cancelar", IDCANCEL, 215, 122, 60, 14
@@ -617,7 +617,7 @@ BEGIN
 another application. Modifying this file might damage your\n\
 system or make it less functional.\n\n\
 Are you sure you want to open this file?", IDC_STATIC, 35, 5, 230, 60
-    DEFPUSHBUTTON "Yes", IDYES, 125, 55, 50, 14
+    DEFPUSHBUTTON "Sim", IDYES, 125, 55, 50, 14
     PUSHBUTTON "No", IDNO, 180, 55, 50, 14
 END
 
@@ -628,7 +628,7 @@ FONT 8, "MS Shell Dlg"
 BEGIN
     LTEXT "&Extensão do arquivo:", -1, 10, 10, 85, 14
     EDITTEXT IDC_NEWEXT_EDIT, 105, 8, 60, 14
-    PUSHBUTTON "<< Ad&vanced", IDC_NEWEXT_ADVANCED, 185, 8, 65, 15
+    PUSHBUTTON "<< A&vançado", IDC_NEWEXT_ADVANCED, 185, 8, 65, 15
     LTEXT "&Tipo de arquivo associado:", IDC_NEWEXT_ASSOC, 10, 34, 85, 14
     COMBOBOX IDC_NEWEXT_COMBOBOX, 105, 32, 145, 120, CBS_AUTOHSCROLL | CBS_DROPDOWNLIST | WS_VSCROLL | WS_GROUP | WS_TABSTOP
     DEFPUSHBUTTON "OK", IDOK, 125, 55, 60, 14
@@ -645,9 +645,9 @@ BEGIN
     PUSHBUTTON "Alterar í&cone...", IDC_EDITTYPE_CHANGE_ICON, 150, 10, 70, 14
     LTEXT "&Ações:", -1, 5, 37, 70, 10
     LISTBOX IDC_EDITTYPE_LISTBOX, 5, 50, 140, 60, LBS_NOINTEGRALHEIGHT | LBS_HASSTRINGS | LBS_OWNERDRAWFIXED | LBS_NOTIFY | WS_VSCROLL | WS_TABSTOP
-    PUSHBUTTON "&New...", IDC_EDITTYPE_NEW, 150, 50, 70, 14
-    PUSHBUTTON "&Edit...", IDC_EDITTYPE_EDIT_BUTTON, 150, 65, 70, 14
-    PUSHBUTTON "&Remove", IDC_EDITTYPE_REMOVE, 150, 80, 70, 14
+    PUSHBUTTON "&Novo...", IDC_EDITTYPE_NEW, 150, 50, 70, 14
+    PUSHBUTTON "&Editar...", IDC_EDITTYPE_EDIT_BUTTON, 150, 65, 70, 14
+    PUSHBUTTON "&Remover", IDC_EDITTYPE_REMOVE, 150, 80, 70, 14
     PUSHBUTTON "&Definir padrão", IDC_EDITTYPE_SET_DEFAULT, 150, 95, 70, 14
     AUTOCHECKBOX "Confirmar &abertura após o download", IDC_EDITTYPE_CONFIRM_OPEN, 5, 115, 150, 14
     AUTOCHECKBOX "Sempre mostrar a e&xtensão", IDC_EDITTYPE_SHOW_EXT, 5, 130, 150, 14
@@ -665,7 +665,7 @@ BEGIN
     EDITTEXT IDC_ACTION_ACTION, 5, 20, 150, 14, ES_AUTOHSCROLL
     LTEXT "Aplicativo usado para e&xecutar a ação:", -1, 5, 42, 150, 10
     EDITTEXT IDC_ACTION_APP, 5, 55, 150, 14, ES_AUTOHSCROLL
-    PUSHBUTTON "B&rowse...", IDC_ACTION_BROWSE, 160, 60, 60, 14
+    PUSHBUTTON "P&rocurar...", IDC_ACTION_BROWSE, 160, 60, 60, 14
     AUTOCHECKBOX "&Usar DDE", IDC_ACTION_USE_DDE, 10, 75, 103, 14
     DEFPUSHBUTTON "OK", IDOK, 160, 20, 60, 14
     PUSHBUTTON "Cancelar", IDCANCEL, 160, 40, 60, 14
@@ -772,7 +772,7 @@ BEGIN
     IDS_EJECT "Ejetar"
     IDS_DISCONNECT "Desconectar"
     IDS_OPENFILELOCATION "Abrir &local do arquivo"
-    IDS_SENDTO_MENU "Se&nd To"
+    IDS_SENDTO_MENU "E&nviar para"
     IDS_COPYASPATHMENU "Copiar como caminho"
 
     IDS_MOVEERRORTITLE "Erro ao mover arquivo ou pasta"
@@ -869,9 +869,9 @@ BEGIN
     IDS_NEWITEMFORMAT "Novo(a) %s"
 
     IDS_DRIVE_FIXED "Disco Local"
-    IDS_DRIVE_CDROM "CD Drive"
+    IDS_DRIVE_CDROM "Unidade de CD"
     IDS_DRIVE_NETWORK "Disco de Rede"
-    IDS_DRIVE_FLOPPY "3.5 Floppy"
+    IDS_DRIVE_FLOPPY "Disquete de 3,5"
     IDS_DRIVE_REMOVABLE "Disco Removível"
     IDS_FS_UNKNOWN "Desconhecido"
     IDS_FOLDER_DOWNLOADS "Downloads"
@@ -887,7 +887,7 @@ BEGIN
 
     IDS_SHELL_ABOUT_AUTHORS "&Autores"
     IDS_SHELL_ABOUT_BACK "< &Voltar"
-    FCIDM_SHVIEW_NEW "Ne&w" /* A menu item with an ampersand */
+    FCIDM_SHVIEW_NEW "No&vo" /* A menu item with an ampersand */
     FCIDM_SHVIEW_NEWFOLDER "&Pasta"
     FCIDM_SHVIEW_NEWLINK "&Atalho"
     IDS_FOLDER_OPTIONS "Opções de Pasta"
@@ -905,9 +905,9 @@ BEGIN
     IDS_CANTEJECTMEDIA "Não é possível ejetar a mídia (código de erro: %lu)."
     IDS_CANTSHOWPROPERTIES "Não é possível mostrar as propriedades (código de erro: %lu)."
     IDS_CANTDISCONNECT "Não é possível desconectar (código de erro: %lu)."
-    IDS_NONE "(None)"
+    IDS_NONE "(Nenhum)"
 
-    IDS_EXPAND "Exp&and"
+    IDS_EXPAND "Exp&andir"
     IDS_COLLAPSE "Reco&lher"
 
     /* Friendly File Type Names */
@@ -959,7 +959,7 @@ BEGIN
 
     IDS_DEFAULT_CLUSTER_SIZE "Tamanho padrão de alocação"
     IDS_COPY_OF "Copiar de"
-    IDS_COPY_NAME "%s - Copy"
+    IDS_COPY_NAME "%s - Cópia"
 
     IDS_SHLEXEC_NOASSOC "Não há nenhum programa do RVW OS configurado para abrir este tipo de arquivo."
 
@@ -972,8 +972,8 @@ BEGIN
     IDS_UNKNOWN_APP "Aplicativo desconhecido"
     IDS_EXE_DESCRIPTION "Descrição:"
 
-    IDS_MENU_EMPTY "(Empty)"
-    IDS_OBJECTS "%d Objects"
+    IDS_MENU_EMPTY "(Vazio)"
+    IDS_OBJECTS "%d objetos"
     IDS_OBJECTS_SELECTED "%d objetos selecionados"
 
     IDS_SEARCH_BROWSEITEM "Procurar..."
@@ -1021,9 +1021,9 @@ BEGIN
     IDS_VISEFFECT_FONTSMOOTHING "Suavizar as bordas das fontes de tela"
     IDS_VISEFFECT_LISTVIEWSHADOW "Usar sombras nos rótulos dos ícones da área de trabalho"
 
-    IDS_NEWEXT_ADVANCED_LEFT "<< Ad&vanced"
+    IDS_NEWEXT_ADVANCED_LEFT "<< A&vançado"
     IDS_NEWEXT_ADVANCED_RIGHT "A&vançado >>"
-    IDS_NEWEXT_NEW "<New>"
+    IDS_NEWEXT_NEW "<Novo>"
     IDS_NEWEXT_SPECIFY_EXT "Você deve especificar uma extensão."
     IDS_NEWEXT_ALREADY_ASSOC "A extensão %s já está associada ao tipo de arquivo %s. Deseja desassociar %s de %s e criar um novo tipo de arquivo para ela?"
     IDS_NEWEXT_EXT_IN_USE "A extensão está em uso"
@@ -1042,7 +1042,7 @@ BEGIN
     IDS_COPYTOTITLE "Selecione o local para onde deseja copiar '%s'. Em seguida, clique no botão Copiar."
     IDS_COPYITEMS "Copiar Itens"
     IDS_COPYBUTTON "Copiar"
-    IDS_MOVETOMENU "Mo&ve to folder..."
+    IDS_MOVETOMENU "Mo&ver para a pasta..."
     IDS_MOVETOTITLE "Selecione o local para onde deseja mover '%s'. Em seguida, clique no botão Mover."
     IDS_MOVEITEMS "Mover Itens"
     IDS_MOVEBUTTON "Mover"
@@ -1079,4 +1079,10 @@ BEGIN
     IDS_MOUNT_ERROR_TEXT "Ocorreu um problema ao montar o arquivo."
     IDS_VHDFILE "Arquivo de imagem de disco"
     IDS_MOUNT_NO_VOLUME_TEXT "A imagem de disco foi montada, mas não tem nenhum volume com letra de unidade. Use o Gerenciamento de Disco para inicializar o disco ou atribuir uma letra de unidade aos volumes."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_TASKBAR_PIN "Fixar no Dock"
+    IDS_TASKBAR_UNPIN "Desafixar do Dock"
 END

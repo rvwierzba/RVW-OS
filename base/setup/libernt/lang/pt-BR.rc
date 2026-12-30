@@ -501,7 +501,7 @@ BEGIN
     IDS_UPDATE_DOWNLOADTITLE "Preparando a atualização"
     IDS_UPDATE_DOWNLOADSUBTITLE "Você pode continuar usando o computador enquanto o RVW OS baixa e prepara a atualização."
     IDS_UPDATE_DOWNLOADING "Baixando %s"
-    IDS_UPDATE_DOWNLOADED "%s of %s"
+    IDS_UPDATE_DOWNLOADED "%s de %s"
     IDS_UPDATE_VERIFYING "Verificando o download de %s"
     IDS_UPDATE_EXTRACTING "Descompactando %s"
     IDS_UPDATE_PREPARING "Preparando a reinicialização na Instalação de %s"

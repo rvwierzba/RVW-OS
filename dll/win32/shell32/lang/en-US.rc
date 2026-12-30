@@ -1078,3 +1078,9 @@ BEGIN
     IDS_DESKMENU_DISPLAY "&Display settings"
     IDS_DESKMENU_PERSONALIZE "Pe&rsonalize"
 END
+
+STRINGTABLE
+BEGIN
+    IDS_TASKBAR_PIN "Pin to Taskbar"
+    IDS_TASKBAR_UNPIN "Unpin from Taskbar"
+END

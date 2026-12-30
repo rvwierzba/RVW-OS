@@ -460,8 +460,8 @@ CStartMenuPin::QueryContextMenu(HMENU hMenu, UINT indexMenu, UINT idCmdFirst, UI
     BOOL bPinned = hr == S_OK;
     if (!bPinned && !IsTaskbarPinnable(m_Path, NULL))
         return MAKE_HRESULT(SEVERITY_SUCCESS, 0, 0);
-    PCWSTR pszText = bPinned ? L"Unpin from Taskbar" : L"Pin to Taskbar";
-    if (!InsertMenuW(hMenu, indexMenu, MF_BYPOSITION | MF_STRING, idCmdFirst + IDC_TASKBAR_PIN, pszText))
+    CStringW Text(MAKEINTRESOURCEW(bPinned ? IDS_TASKBAR_UNPIN : IDS_TASKBAR_PIN));
+    if (!InsertMenuW(hMenu, indexMenu, MF_BYPOSITION | MF_STRING, idCmdFirst + IDC_TASKBAR_PIN, Text))
     {
         return HRESULT_FROM_WIN32(GetLastError());
     }
@@ -525,7 +525,7 @@ CStartMenuPin::GetCommandString(UINT_PTR idCommand, UINT uFlags, UINT *pReserved
 
     PCSTR pszVerbA = m_Unpin ? "taskbarunpin" : "taskbarpin";
     PCWSTR pszVerbW = m_Unpin ? L"taskbarunpin" : L"taskbarpin";
-    PCWSTR pszHelpW = m_Unpin ? L"Unpin from Taskbar" : L"Pin to Taskbar";
+    CStringW Help(MAKEINTRESOURCEW(m_Unpin ? IDS_TASKBAR_UNPIN : IDS_TASKBAR_PIN));
 
     switch (uFlags)
     {
@@ -534,10 +534,10 @@ CStartMenuPin::GetCommandString(UINT_PTR idCommand, UINT uFlags, UINT *pReserved
         case GCS_VERBW:
             return StringCchCopyW((LPWSTR)pszName, cchMax, pszVerbW);
         case GCS_HELPTEXTA:
-            return WideCharToMultiByte(CP_ACP, 0, pszHelpW, -1, pszName, cchMax, NULL, NULL) ? S_OK :
+            return WideCharToMultiByte(CP_ACP, 0, Help, -1, pszName, cchMax, NULL, NULL) ? S_OK :
                    HRESULT_FROM_WIN32(GetLastError());
         case GCS_HELPTEXTW:
-            return StringCchCopyW((LPWSTR)pszName, cchMax, pszHelpW);
+            return StringCchCopyW((LPWSTR)pszName, cchMax, Help);
     }
     return E_NOTIMPL;
 }
