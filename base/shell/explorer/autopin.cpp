@@ -11,8 +11,12 @@
 #define AUTOPIN_KEY         L"Software\\LiberNT\\Explorer"
 #define AUTOPIN_SWITCH      L"AutoPinPrograms"
 #define AUTOPIN_KNOWN       L"AutoPinKnown"
+#define AUTOPIN_MANAGER     L"FileManagerPinned"
 #define AUTOPIN_MAX_DEPTH   4
 #define AUTOPIN_SETTLE_MS   4000
+
+#define FILE_MANAGER        L"%SystemRoot%\\Orbit\\Orbit.exe"
+#define FILE_EXPLORER       L"%SystemRoot%\\explorer.exe"
 
 struct AUTOPIN_LINK
 {
@@ -156,7 +160,7 @@ SaveKnown(const CSimpleArray<CStringW> &Known)
 static BOOL
 PinSystemPrograms(VOID)
 {
-    static const PCWSTR Programs[] = { L"%SystemRoot%\\explorer.exe", L"%SystemRoot%\\system32\\terminal.exe",
+    static const PCWSTR Programs[] = { FILE_MANAGER, L"%SystemRoot%\\system32\\terminal.exe",
                                        L"%SystemRoot%\\ImmersiveControlPanel\\SystemSettings.exe" };
     WCHAR Path[MAX_PATH];
     BOOL Pinned = FALSE;
@@ -164,10 +168,42 @@ PinSystemPrograms(VOID)
     for (UINT i = 0; i < _countof(Programs); i++)
     {
         ExpandEnvironmentStringsW(Programs[i], Path, _countof(Path));
+        if (!i && GetFileAttributesW(Path) == INVALID_FILE_ATTRIBUTES)
+            ExpandEnvironmentStringsW(FILE_EXPLORER, Path, _countof(Path));
         if (SUCCEEDED(TaskbarPin_Create(Path)))
             Pinned = TRUE;
     }
     return Pinned;
+}
+
+/* Once, the file manager takes the place that the file explorer had in the Dock */
+static BOOL
+ReplaceExplorerPin(VOID)
+{
+    WCHAR Manager[MAX_PATH], Explorer[MAX_PATH];
+    CAtlArray<TASKBAR_PIN_ORDER> Order;
+    DWORD Done = TRUE, Size = sizeof(Done);
+
+    ExpandEnvironmentStringsW(FILE_MANAGER, Manager, _countof(Manager));
+    ExpandEnvironmentStringsW(FILE_EXPLORER, Explorer, _countof(Explorer));
+    if (GetFileAttributesW(Manager) == INVALID_FILE_ATTRIBUTES ||
+        RegGetValueW(HKEY_CURRENT_USER, AUTOPIN_KEY, AUTOPIN_MANAGER, RRF_RT_REG_DWORD, NULL, &Done, &Size) == ERROR_SUCCESS ||
+        RegSetKeyValueW(HKEY_CURRENT_USER, AUTOPIN_KEY, AUTOPIN_MANAGER, REG_DWORD, &Done, sizeof(Done)) != ERROR_SUCCESS ||
+        TaskbarPin_Find(Explorer) != S_OK || FAILED(TaskbarPin_Create(Manager)))
+    {
+        return FALSE;
+    }
+    if (SUCCEEDED(TaskbarPin_LoadOrder(Order)))
+    {
+        for (SIZE_T i = 0; i < Order.GetCount(); i++)
+        {
+            if (!lstrcmpiW(Order[i].szTarget, Explorer))
+                StringCchCopyW(Order[i].szTarget, _countof(Order[i].szTarget), Manager);
+        }
+        TaskbarPin_SaveOrder(Order);
+    }
+    TaskbarPin_Remove(Explorer);
+    return TRUE;
 }
 
 static VOID
@@ -184,6 +220,8 @@ PinNewPrograms(VOID)
         Pinned = PinSystemPrograms();
         Changed = TRUE;
     }
+    if (ReplaceExplorerPin())
+        Pinned = TRUE;
     for (UINT i = 0; i < _countof(Roots); i++)
     {
         if (SHGetSpecialFolderPathW(NULL, Folder, Roots[i], FALSE))

@@ -2,6 +2,7 @@
 #include <shlwapi.h>
 #include <shlwapi_undoc.h>
 #include <sddl.h>
+#include "filemanager.h"
 
 #define PROXY_DESKTOP_CLASS L"Proxy Desktop"
 
@@ -569,6 +570,13 @@ static HRESULT StartBrowserThread(PIE_THREAD_PARAM_BLOCK parameters, PCWSTR read
     HANDLE threadHandle;
     DWORD threadID;
 
+    if (FileManager_Open(parameters->directoryPIDL, (parameters->dwFlags & SH_EXPLORER_CMDLINE_FLAG_SELECT) != 0))
+    {
+        if (readyEvent)
+            SignalReadyEvent(readyEvent);
+        return S_OK;
+    }
+
     start = (BROWSER_THREAD_START *) LocalAlloc(LMEM_ZEROINIT, sizeof(*start));
     if (start)
     {
@@ -797,6 +805,12 @@ BOOL WINAPI SHCreateFromDesktop(_In_ PEXPLORER_CMDLINE_PARSE_RESULTS parseResult
     }
 
     TRACE("Desktop not found or separate flag requested.\n");
+
+    if (FileManager_Open(parameters->directoryPIDL, (parameters->dwFlags & SH_EXPLORER_CMDLINE_FLAG_SELECT) != 0))
+    {
+        SHDestroyIETHREADPARAM(parameters);
+        return TRUE;
+    }
 
     // Else, start our own message loop!
     HRESULT hr = CoInitialize(NULL);

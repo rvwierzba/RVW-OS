@@ -16,6 +16,7 @@ QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 %SystemRoot%\system32\rvwphotos.exe, %PHOTOS_TITLE%, %PHOTOS_DESC%, 0
 %SystemRoot%\system32\winrvw.exe, %WINRVW_TITLE%, %WINRVW_DESC%, 0
 %SystemRoot%\explorer.exe, %EXPLORER_TITLE%, %EXPLORER_DESC%, 1, %HOMEDRIVE%%HOMEPATH%
+%SystemRoot%\Orbit\Orbit.exe, %EXPLORER_TITLE%, %EXPLORER_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\lntget.exe, %LNTGET_TITLE%, %LNTGET_DESC%, 0, %SystemRoot%\system32, gui
 
 [AdminToolsShortcuts]
@@ -52,6 +53,7 @@ QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 
 [QuickLaunchShortcuts]
 %SystemRoot%\explorer.exe, %EXPLORER_TITLE%, %EXPLORER_DESC%, 1, %HOMEDRIVE%%HOMEPATH%
+%SystemRoot%\Orbit\Orbit.exe, %EXPLORER_TITLE%, %EXPLORER_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\terminal.exe, %TERMINAL_TITLE%, %TERMINAL_DESC%, 0, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\lntget.exe, %LNTGET_TITLE%, %LNTGET_DESC%, 0, %SystemRoot%\system32, gui
 

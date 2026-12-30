@@ -7,6 +7,7 @@
 
 #include "cabinet.h"
 #include "reuse.h"
+#include "../filemanager.h"
 #include "../resource.h"
 #include <commoncontrols.h>
 #include <propvarutil.h>
@@ -3048,7 +3049,8 @@ CCabinetWindow::Navigate(PCIDLIST_ABSOLUTE pidl)
 {
     CabinetTab *tab = ActiveTab();
 
-    if (tab && tab->Browser && pidl)
+    /* A folder of the disk leaves this window, which is for places such as the Control Panel */
+    if (tab && tab->Browser && pidl && !FileManager_Open(pidl, FALSE))
         BrowseTab(tab, pidl);
 }
 

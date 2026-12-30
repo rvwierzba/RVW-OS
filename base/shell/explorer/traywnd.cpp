@@ -2675,7 +2675,7 @@ public:
             ExecResourceCmd(IDS_HELP_COMMAND);
             break;
         case IDHK_EXPLORE:
-            ShowFolder(CSIDL_DRIVES, TRUE);
+            ShowFolder(CSIDL_PROFILE, TRUE);
             break;
         case IDHK_FIND:
             SHFindFiles(NULL, NULL);
