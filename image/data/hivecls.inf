@@ -352,7 +352,7 @@ HKCR,".ico","PerceivedType",0x00000000,"image"
 HKCR,"icofile","",0x00000000,"Icon"
 HKCR,"icofile","FriendlyTypeName",0x00020000,"@%SystemRoot%\system32\shell32.dll,-213"
 HKCR,"icofile\DefaultIcon","",0x00000000,"%1"
-HKCR,"icofile\shell\open\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
+HKCR,"icofile\shell\open\command","",0x00020000,"%SystemRoot%\system32\rvwphotos.exe ""%1"""
 
 ; EMF Images
 HKCR,".emf","",0x00000000,"emffile"
@@ -367,7 +367,7 @@ HKCR,".gif","Content Type",0x00000000,"image/gif"
 HKCR,".gif","PerceivedType",0x00000000,"image"
 HKCR,"giffile","",0x00000000,"GIF Image"
 HKCR,"giffile\DefaultIcon","",0x00020000,"%SystemRoot%\system32\shell32.dll,-226"
-HKCR,"giffile\shell\open\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
+HKCR,"giffile\shell\open\command","",0x00020000,"%SystemRoot%\system32\rvwphotos.exe ""%1"""
 
 ; JPEG Images
 HKCR,".jpg","",0x00000000,"jpegfile"
@@ -385,7 +385,7 @@ HKCR,".jfif","PerceivedType",0x00000000,"image"
 HKCR,"jpegfile","",0x00000000,"JPEG Image"
 HKCR,"jpegfile","FriendlyTypeName",0x00020000,"@%SystemRoot%\system32\shell32.dll,-30596"
 HKCR,"jpegfile\DefaultIcon","",0x00020000,"%SystemRoot%\system32\shell32.dll,-226"
-HKCR,"jpegfile\shell\open\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
+HKCR,"jpegfile\shell\open\command","",0x00020000,"%SystemRoot%\system32\rvwphotos.exe ""%1"""
 HKCR,"jpegfile\shell\edit\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
 
 ; Bitmap Images
@@ -399,7 +399,7 @@ HKCR,".dib","Content Type",0x00000000,"image/bmp"
 HKCR,".dib","PerceivedType",0x00000000,"image"
 HKCR,"bmpfile","",0x00000000,"Bitmap Image"
 HKCR,"bmpfile\DefaultIcon","",0x00020000,"%SystemRoot%\system32\shell32.dll,-226"
-HKCR,"bmpfile\shell\open\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
+HKCR,"bmpfile\shell\open\command","",0x00020000,"%SystemRoot%\system32\rvwphotos.exe ""%1"""
 HKCR,"bmpfile\shell\edit\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
 
 ; PNG Images
@@ -409,7 +409,7 @@ HKCR,".png","PerceivedType",0x00000000,"image"
 HKCR,"pngfile","",0x00000000,"PNG Image"
 HKCR,"pngfile","FriendlyTypeName",0x00020000,"@%SystemRoot%\system32\shell32.dll,-30598"
 HKCR,"pngfile\DefaultIcon","",0x00020000,"%SystemRoot%\system32\shell32.dll,-226"
-HKCR,"pngfile\shell\open\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
+HKCR,"pngfile\shell\open\command","",0x00020000,"%SystemRoot%\system32\rvwphotos.exe ""%1"""
 HKCR,"pngfile\shell\edit\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
 
 ; TIF Images
@@ -421,7 +421,7 @@ HKCR,".tiff","Content Type",0x00000000,"image/tiff"
 HKCR,".tiff","PerceivedType",0x00000000,"image"
 HKCR,"TIFImage.Document","",0x00000000,"TIF Image"
 HKCR,"TIFImage.Document\DefaultIcon","",0x00020000,"%SystemRoot%\system32\shell32.dll,-226"
-HKCR,"TIFImage.Document\shell\open\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
+HKCR,"TIFImage.Document\shell\open\command","",0x00020000,"%SystemRoot%\system32\rvwphotos.exe ""%1"""
 HKCR,"TIFImage.Document\shell\edit\command","",0x00020000,"%SystemRoot%\system32\mspaint.exe ""%1"""
 
 ; WMF Images

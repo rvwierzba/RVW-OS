@@ -1,0 +1,29 @@
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Photos"
+    IDS_FILE_TYPE "Picture"
+    IDS_FILTER "Pictures"
+    IDS_EMPTY "Open a picture to see it here"
+    IDS_UNREADABLE "This picture could not be opened."
+    IDS_COUNTER "%d of %d"
+    IDS_NOT_SAVED "The picture could not be saved."
+    IDS_ACTUAL "Actual size"
+    ID_PREVIOUS "Previous"
+    ID_NEXT "Next"
+    ID_ZOOM_OUT "Zoom out"
+    ID_ZOOM_IN "Zoom in"
+    ID_FIT "Fit to the window"
+    ID_ROTATE_LEFT "Rotate left"
+    ID_ROTATE_RIGHT "Rotate right"
+    ID_SAVE "Save the rotation"
+    ID_EDIT "Edit in Paint"
+    ID_COPY "Copy"
+    ID_WALLPAPER "Set as desktop background"
+    ID_DELETE "Delete"
+    ID_SLIDES "Slide show"
+    ID_FULL "Full screen"
+    ID_OPEN "Open..."
+    ID_FOLDER "Show in the folder"
+END

@@ -1,0 +1,29 @@
+LANGUAGE LANG_SPANISH, SUBLANG_SPANISH_MODERN
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Fotos"
+    IDS_FILE_TYPE "Imagen"
+    IDS_FILTER "Imágenes"
+    IDS_EMPTY "Abra una imagen para verla aquí"
+    IDS_UNREADABLE "No se pudo abrir esta imagen."
+    IDS_COUNTER "%d de %d"
+    IDS_NOT_SAVED "No se pudo guardar la imagen."
+    IDS_ACTUAL "Tamaño real"
+    ID_PREVIOUS "Anterior"
+    ID_NEXT "Siguiente"
+    ID_ZOOM_OUT "Alejar"
+    ID_ZOOM_IN "Acercar"
+    ID_FIT "Ajustar a la ventana"
+    ID_ROTATE_LEFT "Girar a la izquierda"
+    ID_ROTATE_RIGHT "Girar a la derecha"
+    ID_SAVE "Guardar la rotación"
+    ID_EDIT "Editar en Paint"
+    ID_COPY "Copiar"
+    ID_WALLPAPER "Usar como fondo de escritorio"
+    ID_DELETE "Eliminar"
+    ID_SLIDES "Presentación"
+    ID_FULL "Pantalla completa"
+    ID_OPEN "Abrir..."
+    ID_FOLDER "Mostrar en la carpeta"
+END

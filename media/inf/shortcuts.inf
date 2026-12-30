@@ -13,6 +13,7 @@ QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 
 [ProgramShortcuts]
 %SystemRoot%\system32\rvwguard.exe, %GUARD_TITLE%, %GUARD_DESC%, 0
+%SystemRoot%\system32\rvwphotos.exe, %PHOTOS_TITLE%, %PHOTOS_DESC%, 0
 %SystemRoot%\system32\winrvw.exe, %WINRVW_TITLE%, %WINRVW_DESC%, 0
 %SystemRoot%\explorer.exe, %EXPLORER_TITLE%, %EXPLORER_DESC%, 1, %HOMEDRIVE%%HOMEPATH%
 %SystemRoot%\system32\lntget.exe, %LNTGET_TITLE%, %LNTGET_DESC%, 0, %SystemRoot%\system32, gui
@@ -59,6 +60,8 @@ QuickLaunchShortcuts=26, Microsoft\Internet Explorer\Quick Launch
 [Strings]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accessories
@@ -131,6 +134,8 @@ UTILMAN_DESC=Launch Accessibility Utility Manager
 [Strings.0402]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Принадлежности
@@ -186,6 +191,8 @@ SNDVOL_DESC=Пускане на упрвлението на силата на з
 [Strings.0404]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=附屬應用程式
@@ -258,6 +265,8 @@ CAMERA_DESC=相機
 [Strings.0405]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Příslušenství
@@ -313,6 +322,8 @@ SNDVOL_DESC=Spustit Ovládání hlasitosti
 [Strings.0407]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Zubehör
@@ -373,6 +384,8 @@ UTILMAN_DESC=Eingabehilfen-Manager starten
 [Strings.0408]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Βοηθήματα
@@ -428,6 +441,8 @@ SNDVOL_DESC=Launch Volume Control
 [Strings.0a]
 GUARD_TITLE=Antivirus
 GUARD_DESC=Ver la protección y analizar archivos
+PHOTOS_TITLE=Fotos
+PHOTOS_DESC=Muestra sus fotos e imágenes
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accesorios
@@ -500,6 +515,8 @@ CAMERA_DESC=Cámara
 [Strings.0425]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Tarvikud
@@ -560,6 +577,8 @@ SNDVOL_DESC=Ava Helitugevuse Kontroll
 [Strings.040C]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accessoires
@@ -622,6 +641,8 @@ UTILMAN_DESC=Lance le gestionnaire d'utilitaires d'accessibilité
 [Strings.040D]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=עזרים
@@ -681,6 +702,8 @@ UTILMAN_DESC=הפעל את מנהל כלי הנגישות
 [Strings.040E]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Kellékek
@@ -743,6 +766,8 @@ UTILMAN_DESC=Kisegítő lehetőségek kezelő indítása
 [Strings.0421]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Aksesoris
@@ -798,6 +823,8 @@ SNDVOL_DESC=Jalankan Pengontrol Volume
 [Strings.0410]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accessori
@@ -856,6 +883,8 @@ SNDVOL_DESC=Esegui Controllo Volume
 [Strings.0411]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=アクセサリ
@@ -911,6 +940,8 @@ SNDVOL_DESC=ボリューム コントロールを起動します
 [Strings.0413]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accessories
@@ -969,6 +1000,8 @@ SNDVOL_DESC=Launch Volume Control
 [Strings.0414]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Tilbehør
@@ -1024,6 +1057,8 @@ SNDVOL_DESC=Start Volumkontroll
 [Strings.0415]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Akcesoria
@@ -1086,6 +1121,8 @@ UTILMAN_DESC=Uruchom Menedżer narzędzi ułatwienia dostępu
 [Strings.0416]
 GUARD_TITLE=Antivírus
 GUARD_DESC=Ver a proteção e verificar arquivos
+PHOTOS_TITLE=Fotos
+PHOTOS_DESC=Mostra suas fotos e imagens
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Abre, extrai e cria arquivos compactados
 ACCESSORIES=Acessórios
@@ -1158,6 +1195,8 @@ UTILMAN_DESC=Iniciar o Gerenciador de Utilitários de Acessibilidade
 [Strings.0816]
 GUARD_TITLE=Antivírus
 GUARD_DESC=Ver a proteção e verificar ficheiros
+PHOTOS_TITLE=Fotos
+PHOTOS_DESC=Mostra as suas fotografias e imagens
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Abre, extrai e cria ficheiros comprimidos
 ACCESSORIES=Acessórios
@@ -1216,6 +1255,8 @@ SNDVOL_DESC=Iniciar Controle de Volume
 [Strings.0418]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Accesorii
@@ -1276,6 +1317,8 @@ SNDVOL_DESC=Ajustare volum sistem
 [Strings.0419]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Стандартные
@@ -1338,6 +1381,8 @@ UTILMAN_DESC=Обеспечивает запуск и настройку про�
 [Strings.041B]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Príslušenstvo
@@ -1393,6 +1438,8 @@ SNDVOL_DESC=Spustiť Ovládanie hlasitosti
 [Strings.041f]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Donatılar
@@ -1453,6 +1500,8 @@ UTILMAN_DESC=Erişilebilirlik Araçları Yöneticisi'ni başlat
 [Strings.0422]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Стандартні
@@ -1513,6 +1562,8 @@ UTILMAN_DESC=Забезпечує запуск і настройку прогр�
 [Strings.042D]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=Osagarriak
@@ -1575,6 +1626,8 @@ UTILMAN_DESC=Gestiona las Herramientas de Accesibilidad y su interacción con el
 [Strings.0804]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=附件
@@ -1647,6 +1700,8 @@ UTILMAN_DESC=启动辅助工具管理器
 [Strings.0c04]
 GUARD_TITLE=Antivirus
 GUARD_DESC=See the protection and scan files
+PHOTOS_TITLE=Photos
+PHOTOS_DESC=Shows your photos and pictures
 WINRVW_TITLE=WinRVW
 WINRVW_DESC=Opens, extracts and creates compressed archives
 ACCESSORIES=附屬應用程式

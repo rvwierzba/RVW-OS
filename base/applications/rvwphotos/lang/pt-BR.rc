@@ -1,0 +1,29 @@
+LANGUAGE LANG_PORTUGUESE, SUBLANG_PORTUGUESE_BRAZILIAN
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Fotos"
+    IDS_FILE_TYPE "Imagem"
+    IDS_FILTER "Imagens"
+    IDS_EMPTY "Abra uma imagem para vê-la aqui"
+    IDS_UNREADABLE "Não foi possível abrir esta imagem."
+    IDS_COUNTER "%d de %d"
+    IDS_NOT_SAVED "Não foi possível salvar a imagem."
+    IDS_ACTUAL "Tamanho real"
+    ID_PREVIOUS "Anterior"
+    ID_NEXT "Próxima"
+    ID_ZOOM_OUT "Diminuir o zoom"
+    ID_ZOOM_IN "Aumentar o zoom"
+    ID_FIT "Ajustar à janela"
+    ID_ROTATE_LEFT "Girar para a esquerda"
+    ID_ROTATE_RIGHT "Girar para a direita"
+    ID_SAVE "Salvar a rotação"
+    ID_EDIT "Editar no Paint"
+    ID_COPY "Copiar"
+    ID_WALLPAPER "Usar como tela de fundo"
+    ID_DELETE "Excluir"
+    ID_SLIDES "Apresentação de slides"
+    ID_FULL "Tela cheia"
+    ID_OPEN "Abrir..."
+    ID_FOLDER "Mostrar na pasta"
+END

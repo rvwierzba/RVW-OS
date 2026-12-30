@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 LANGUAGES = ("pt-BR", "es-ES")
-CORE = ("base/applications/rvwguard", "base/applications/rvwaccount",
+CORE = ("base/applications/rvwguard", "base/applications/rvwphotos", "base/applications/rvwaccount",
         "base/applications/systemsettings", "base/applications/terminal", "base/applications/winrvw", "base/applications/winver", "base/setup/libernt", "base/shell/explorer",
         "base/system/services", "base/system/werfault", "base/system/winlogon", "dll/win32/msgina", "dll/win32/shell32")
 ENTRY = re.compile(r'^\s*(\w+)\s*,?\s*L?"((?:[^"\\]|\\.|"")*)"', re.M)
