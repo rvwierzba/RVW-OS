@@ -1096,17 +1096,27 @@ public:
     ULONGLONG m_AnimT0;
     BOOL m_bTracking;
 
-    struct FLYITEM { UINT nLabel; int nCmd; };
-    static const FLYITEM c_Items[5];
-    UINT m_Visible[5];
+    struct FLYITEM { UINT nLabel; int nCmd; LPCWSTR pszGlyph; };
+    static const FLYITEM c_Items[6];
+    UINT m_Visible[6];
     UINT m_cItems;
+    SM2_FLYOUT_PALETTE m_Pal;
 
     CStartMenu2Flyout() : m_hwndOwner(NULL), m_hFont(NULL), m_iDpi(96),
                           m_iHot(-1), m_AnimT0(0), m_bTracking(FALSE),
                           m_cItems(0) {}
 
     int Sc(int v) const { return MulDiv(v, m_iDpi, 96); }
-    int RowH() const { return Sc(26); }
+    int RowH() const { return Sc(36); }
+
+    RECT ItemRect(int i)
+    {
+        RECT rc;
+
+        GetClientRect(&rc);
+        SetRect(&rc, Sc(6), Sc(6) + RowH() * i, rc.right - Sc(6), Sc(6) + RowH() * (i + 1));
+        return rc;
+    }
 
     BOOL Popup(HWND hwndOwner, HFONT hFont, int iDpi, const RECT *prcAnchor)
     {
@@ -1114,16 +1124,30 @@ public:
         m_hFont = hFont;
         m_iDpi = iDpi;
 
+        StartMenu2_GetFlyoutPalette(&m_Pal);
+
+        int cxText = 0;
+        HDC hdc = ::GetDC(NULL);
+        HGDIOBJ hFontOld = SelectObject(hdc, m_hFont);
+
         m_cItems = 0;
         for (UINT i = 0; i < _countof(c_Items); i++)
         {
             if (!StartMenu2_IsPowerCommandAllowed(c_Items[i].nCmd))
                 continue;
             m_Visible[m_cItems++] = i;
-        }
 
-        int w = Sc(150);
-        int h = RowH() * m_cItems + Sc(10);
+            SM2Str Label(c_Items[i].nLabel);
+            SIZE size;
+
+            if (GetTextExtentPoint32W(hdc, Label, lstrlenW(Label), &size))
+                cxText = max(cxText, size.cx);
+        }
+        SelectObject(hdc, hFontOld);
+        ::ReleaseDC(NULL, hdc);
+
+        int w = max(Sc(180), cxText + Sc(76));
+        int h = RowH() * m_cItems + Sc(12);
         int x = prcAnchor->right - w;
         int y = prcAnchor->top - h - Sc(4);
 
@@ -1131,6 +1155,7 @@ public:
             return FALSE;
 
         SetWindowPos(HWND_TOPMOST, x, y, w, h, SWP_NOACTIVATE);
+        SetPropW(m_hWnd, DWM_PROP_CORNER_RADIUS, (HANDLE)(ULONG_PTR)Sc(12));
         SetLayeredWindowAttributes(m_hWnd, 0, 0, LWA_ALPHA);
         ShowWindow(SW_SHOWNA);
         m_AnimT0 = GetTickCount64();
@@ -1140,11 +1165,9 @@ public:
 
     int HitTest(POINT pt)
     {
-        RECT rc;
-        GetClientRect(&rc);
         for (UINT i = 0; i < m_cItems; i++)
         {
-            RECT rcItem = { Sc(4), Sc(5) + RowH() * (int)i, rc.right - Sc(4), Sc(5) + RowH() * ((int)i + 1) };
+            RECT rcItem = ItemRect(i);
             if (PtInRect(&rcItem, pt))
                 return i;
         }
@@ -1172,30 +1195,32 @@ public:
         HBITMAP hbm = CreateCompatibleBitmap(hdc, rc.right, rc.bottom);
         HGDIOBJ hbmOld = SelectObject(hdcMem, hbm);
 
-        HBRUSH hbr = CreateSolidBrush(SM2_CLR_RIGHT_BG);
-        FillRect(hdcMem, &rc, hbr);
-        DeleteObject(hbr);
-        HBRUSH hbrEdge = CreateSolidBrush(SM2_CLR_SHUT_BORDER);
-        FrameRect(hdcMem, &rc, hbrEdge);
-        DeleteObject(hbrEdge);
+        ShellFillRoundRect(hdcMem, &rc, Sc(12), m_Pal.PanelBg, m_Pal.Border);
 
         SetBkMode(hdcMem, TRANSPARENT);
         HGDIOBJ hFontOld = SelectObject(hdcMem, m_hFont);
 
         for (UINT i = 0; i < m_cItems; i++)
         {
-            RECT rcItem = { Sc(4), Sc(5) + RowH() * (int)i, rc.right - Sc(4), Sc(5) + RowH() * ((int)i + 1) };
+            const FLYITEM &Item = c_Items[m_Visible[i]];
+            RECT rcItem = ItemRect(i);
+
             if ((int)i == m_iHot)
+                ShellFillRoundRect(hdcMem, &rcItem, Sc(8), m_Pal.HotFill, m_Pal.HotFill);
+
+            HICON hIcon = ShellFrame::CreateGlyphIcon(Item.pszGlyph, Sc(20), m_Pal.PanelText);
+            if (hIcon)
             {
-                HBRUSH hbrHot = CreateSolidBrush(SM2_CLR_RIGHT_HOT);
-                FillRect(hdcMem, &rcItem, hbrHot);
-                DeleteObject(hbrHot);
+                DrawIconEx(hdcMem, rcItem.left + Sc(12), (rcItem.top + rcItem.bottom - Sc(20)) / 2, hIcon, Sc(20), Sc(20), 0,
+                           NULL, DI_NORMAL);
+                DestroyIcon(hIcon);
             }
+
             RECT rcText = rcItem;
-            rcText.left += Sc(12);
-            SetTextColor(hdcMem, (int)i == m_iHot ? SM2_CLR_RIGHT_HOT_TEXT : SM2_CLR_RIGHT_TEXT);
-            DrawTextW(hdcMem, SM2Str(c_Items[m_Visible[i]].nLabel), -1, &rcText,
-                      DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
+            rcText.left += Sc(44);
+            rcText.right -= Sc(8);
+            SetTextColor(hdcMem, m_Pal.PanelText);
+            DrawTextW(hdcMem, SM2Str(Item.nLabel), -1, &rcText, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
         }
 
         SelectObject(hdcMem, hFontOld);
@@ -1317,13 +1342,15 @@ public:
     END_MSG_MAP()
 };
 
-const CStartMenu2Flyout::FLYITEM CStartMenu2Flyout::c_Items[5] =
+/* The last one is the closest to the button that opens the list */
+const CStartMenu2Flyout::FLYITEM CStartMenu2Flyout::c_Items[6] =
 {
-    { IDS_SM2_SLEEP, SM2F_SLEEP },
-    { IDS_SM2_HIBERNATE, SM2F_HIBERNATE },
-    { IDS_SM2_RESTART, SM2F_RESTART },
-    { IDS_SM2_LOGOFF, SM2F_LOGOFF },
-    { IDS_SM2_LOCK, SM2F_LOCK },
+    { IDS_SM2_LOCK, SM2F_LOCK, L"lock_closed_20_regular" },
+    { IDS_SM2_LOGOFF, SM2F_LOGOFF, L"sign_out_20_regular" },
+    { IDS_SM2_SLEEP, SM2F_SLEEP, L"weather_moon_20_regular" },
+    { IDS_SM2_HIBERNATE, SM2F_HIBERNATE, L"sleep_20_regular" },
+    { IDS_SM2_RESTART, SM2F_RESTART, L"arrow_counterclockwise_20_regular" },
+    { IDS_SM2_SHUTDOWN, SM2F_SHUTDOWN, L"power_20_regular" },
 };
 
 class CStartMenu2Wnd :
@@ -1912,7 +1939,11 @@ public:
             BOOL bHasShortcut = FALSE;
             for (SIZE_T j = 0; j < m_Flat.GetCount(); ++j)
             {
-                if (SM2GetTargetPath(m_Flat[j]) && !m_Flat[j]->szTargetPath.CompareNoCase(szPath))
+                if (!SM2GetTargetPath(m_Flat[j]))
+                    continue;
+                /* A program next to the one of a shortcut is a part of it, such as editors.exe of ONLYOFFICE */
+                const int cchFolder = (int)(PathFindFileNameW(m_Flat[j]->szTargetPath) - (LPCWSTR)m_Flat[j]->szTargetPath);
+                if (cchFolder > 3 && !_wcsnicmp(m_Flat[j]->szTargetPath, szPath, cchFolder) && !wcschr(szPath + cchFolder, L'\\'))
                 {
                     bHasShortcut = TRUE;
                     break;
@@ -4581,6 +4612,8 @@ public:
             InvalidateRect(NULL, FALSE);
             ShowItemContextMenu(iRow, ptScreen);
         }
+        else if (iRow >= 0 && m_Rows[iRow].nType == SM2R_SHUTARROW)
+            ShowFlyout();
         return 0;
     }
 
