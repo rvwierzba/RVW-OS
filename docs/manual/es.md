@@ -45,7 +45,7 @@
 
 ![Instalador](../assets/setup.png)
 
-En el primer arranque los [programas](#programas) se instalan solos. El asistente pregunta solo dos cosas: si quiere entrar con Google y si quiere Google Antigravity. Para abrirlo después, busque **Componentes opcionales** en el menú Inicio.
+En el primer arranque los [programas](#programas) se instalan solos. El asistente pregunta solo dos cosas: si quiere entrar con Google y si quiere la aplicación Google Antigravity. Para abrirlo después, busque **Componentes opcionales** en el menú Inicio.
 
 Después aparece, una sola vez, la pantalla de **bienvenida**. Dice si el antivirus ya está protegiendo el equipo y lleva al tema, a los programas y a la cuenta. Para verla de nuevo, pulse `Win+R` y escriba `rvwwelcome`.
 
@@ -114,18 +114,34 @@ En una **máquina virtual**, el equipo anfitrión puede quedarse con algunas tec
 | Firefox | http, https, HTML y PDF | mozilla.org |
 | OnlyOffice | Documentos; guarda en `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Audio y vídeo | github.com/clsid2/mpc-hc |
+| Orbit | Carpetas y discos | github.com/danny19862025/orbit-file-manager |
 | Fotos | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif`, `.ico` | Parte de RVW OS |
 | WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Parte de RVW OS |
 | Google Drive | Sus archivos de Google como un disco | dl.google.com |
+| Antigravity CLI | Inteligencia artificial en el Terminal, con el comando `agy` | github.com/google-antigravity |
 | Google Antigravity (opcional) | Inteligencia artificial; entre con su cuenta de Google | antigravity.google |
 
 Las bibliotecas que piden muchos programas también se instalan solas: Visual C++, .NET mediante Wine Mono, códecs de FFmpeg y PowerShell 7. Google Drive, Visual C++ y Wine Mono se descargan de su fabricante en la primera conexión a internet; el resto viene en la ISO. La escritura en japonés se instala solo cuando el idioma del sistema es el japonés. Cada paquete se comprueba por firma digital o SHA-256 antes de instalarse.
+
+**Orbit.** Es el explorador de archivos. Se abre con `Win+E`, con su icono en el Dock, desde **Este equipo**, desde la Papelera y desde cualquier carpeta. Cada carpeta nueva se abre en una pestaña de la misma ventana.
+
+- `Espacio` muestra el archivo sin abrirlo, `Ctrl+T` abre una pestaña, `Ctrl+\` divide la ventana, `Ctrl+K` busca en todos los discos y `Ctrl+H` muestra los elementos ocultos.
+- En el botón derecho están el antivirus, WinRVW y **Más opciones del sistema**, con los comandos de los programas instalados y, en un disco, **Formatear**.
+- **Ver** cambia entre cuadrícula, detalles, columnas y árbol. La **Zona de espera** guarda archivos de varias carpetas para soltarlos todos a la vez.
+- El tema sigue al del sistema. Otros temas y paquetes de iconos están en el engranaje.
+- Se actualiza junto con RVW OS.
+
+El Panel de control, las impresoras y las ventanas para abrir y guardar archivos siguen siendo las del sistema.
+
+![Orbit](../assets/orbit.png)
+
+**Antigravity CLI.** Abra el Terminal, vaya a la carpeta de su proyecto y escriba `agy`. La primera vez abre Firefox para que entre con su cuenta de Google. `agy --help` muestra los comandos. El programa está en `%LOCALAPPDATA%\agy\bin` y se actualiza solo.
 
 **Fotos.** Abre las imágenes con doble clic. Las flechas pasan a las otras de la carpeta, la rueda del ratón hace zoom, `Ctrl+R` gira, `Ctrl+E` edita en Paint, `Supr` envía a la Papelera, `F5` inicia la presentación y `F11` usa la pantalla completa.
 
 ![Fotos](../assets/photos.png)
 
-**WinRVW.** El compresor de RVW OS sigue la organización de WinRAR: lista de archivos, barra con Añadir, Extraer en, Comprobar, Ver, Eliminar, Buscar e Información, y los mismos comandos en el botón derecho del Explorador.
+**WinRVW.** El compresor de RVW OS sigue la organización de WinRAR: lista de archivos, barra con Añadir, Extraer en, Comprobar, Ver, Eliminar, Buscar e Información, y los mismos comandos en el botón derecho de Orbit.
 
 - Abre `.rar`, `.zip`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`, `.iso`, `.cab` y otros.
 - Crea `.7z`, `.zip`, `.tar`, `.gz` y `.xz`, con contraseña, división en partes y archivos autoextraíbles.
@@ -300,6 +316,7 @@ ninja -C output-Clang-amd64-debug liberntimg   # disco ya instalado, para probar
 | Terminal | `base/applications/terminal`; comandos de Linux en `submodules/busybox-payload.cmake` y `profile.ps1` | objetivo `terminal` |
 | Linux y Docker | `subsystems/linux/lxcore`; comando `wsl` en `subsystems/linux/wsl` | objetivos `lxcore` y `wsl` |
 | Antivirus | `base/applications/rvwguard`; versión del motor en `submodules/clamav-payload.cmake` | objetivo `rvwguard` |
+| Explorador de archivos | versión de Orbit en `submodules/orbit-payload.cmake`; botones, tema y traducciones en `base/applications/orbit` | `build.sh` de esa carpeta y objetivo `liberntiso` |
 | Fotos | `base/applications/rvwphotos` | objetivo `rvwphotos` |
 | WinRVW | `base/applications/winrvw`; versión del motor en `submodules/7zip-payload.cmake` | objetivo `winrvw` |
 | Cuenta de Google y Drive | `base/applications/rvwaccount`; el programa de Drive en `base/setup/libernt/oobeapps.inf` | objetivo `rvwaccount` |

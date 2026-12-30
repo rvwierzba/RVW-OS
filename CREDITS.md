@@ -21,6 +21,8 @@ RVW OS ships [ClamAV](https://github.com/Cisco-Talos/clamav) by Cisco Talos, unm
 
 WinRVW runs the engine of [7-Zip](https://www.7-zip.org) by Igor Pavlov, unmodified, under the GNU LGPL and the unRAR restriction. Its licence is in `%SystemRoot%\WinRVW`.
 
+The file explorer is [Orbit](https://github.com/danny19862025/orbit-file-manager) by [danny19862025](https://github.com/danny19862025), under the MIT licence. RVW OS adds one library to the official program, for the window buttons, the theme, the translations and the menus of the system. Its licences are in `%SystemRoot%\Orbit`.
+
 The project page uses the fonts [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), under the SIL Open Font License 1.1.
 
 The Terminal gets its Linux commands from [BusyBox for Windows](https://github.com/git-for-windows/busybox-w32), as Git for Windows publishes it, under the GNU GPL 2.0. Only its manifest is changed, to ask for UTF-8 (`submodules/busybox-utf8.py`).

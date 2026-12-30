@@ -45,7 +45,7 @@
 
 ![Setup](../assets/setup.png)
 
-On first boot the [programs](#programs) install by themselves. The assistant asks only two things: whether you want to sign in with Google and whether you want Google Antigravity. To open it later, search for **Optional Components** in the Start menu.
+On first boot the [programs](#programs) install by themselves. The assistant asks only two things: whether you want to sign in with Google and whether you want the Google Antigravity app. To open it later, search for **Optional Components** in the Start menu.
 
 Then the **welcome** screen shows up, only once. It says whether the antivirus is already protecting the computer and leads to the theme, the programs and the account. To see it again, press `Win+R` and type `rvwwelcome`.
 
@@ -114,18 +114,34 @@ In a **virtual machine** the host may keep some of the keys. In VMware, use `Ctr
 | Firefox | http, https, HTML and PDF | mozilla.org |
 | OnlyOffice | Documents; saves as `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Audio and video | github.com/clsid2/mpc-hc |
+| Orbit | Folders and disks | github.com/danny19862025/orbit-file-manager |
 | Photos | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif`, `.ico` | Part of RVW OS |
 | WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Part of RVW OS |
 | Google Drive | Your Google files as a disk | dl.google.com |
+| Antigravity CLI | Artificial intelligence in the Terminal, with the `agy` command | github.com/google-antigravity |
 | Google Antigravity (optional) | Artificial intelligence; sign in with a Google account | antigravity.google |
 
 The libraries that many programs ask for install by themselves too: Visual C++, .NET through Wine Mono, the FFmpeg codecs and PowerShell 7. Google Drive, Visual C++ and Wine Mono are downloaded from their publishers on the first internet connection; the rest comes in the ISO. Japanese typing installs only when the system language is Japanese. Each package is checked by digital signature or SHA-256 before it installs.
+
+**Orbit.** It is the file explorer. It opens with `Win+E`, from its icon in the Dock, from **This PC**, from the Recycle Bin and from any folder. Each new folder opens in a tab of the same window.
+
+- `Space` shows a file without opening it, `Ctrl+T` opens a tab, `Ctrl+\` splits the window, `Ctrl+K` searches every disk and `Ctrl+H` shows the hidden items.
+- The right-click menu has the antivirus, WinRVW and **More options of the system**, with the commands of the installed programs and, on a disk, **Format**.
+- **View** switches between grid, details, columns and tree. The **Dropzone** keeps files from several folders to drop them all at once.
+- The theme follows the system. Other themes and icon packs are behind the gear.
+- It is updated together with RVW OS.
+
+The Control Panel, the printers and the windows to open and save files are still those of the system.
+
+![Orbit](../assets/orbit.png)
+
+**Antigravity CLI.** Open the Terminal, go to the folder of your project and type `agy`. The first time, it opens Firefox for you to sign in with a Google account. `agy --help` lists the commands. The program is in `%LOCALAPPDATA%\agy\bin` and updates itself.
 
 **Photos.** Opens pictures with a double click. The arrows go through the folder, the mouse wheel zooms, `Ctrl+R` rotates, `Ctrl+E` edits in Paint, `Del` sends to the Recycle Bin, `F5` starts the slide show and `F11` uses the full screen.
 
 ![Photos](../assets/photos.png)
 
-**WinRVW.** The archiver of RVW OS follows the layout of WinRAR: a file list, a tool bar with Add, Extract To, Test, View, Delete, Find and Info, and the same commands on the right-click menu of Explorer.
+**WinRVW.** The archiver of RVW OS follows the layout of WinRAR: a file list, a tool bar with Add, Extract To, Test, View, Delete, Find and Info, and the same commands on the right-click menu of Orbit.
 
 - It opens `.rar`, `.zip`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`, `.iso`, `.cab` and others.
 - It creates `.7z`, `.zip`, `.tar`, `.gz` and `.xz`, with passwords, split volumes and self-extracting archives.
@@ -300,6 +316,7 @@ ninja -C output-Clang-amd64-debug liberntimg   # preinstalled disk, to test
 | Terminal | `base/applications/terminal`; Linux commands in `submodules/busybox-payload.cmake` and `profile.ps1` | target `terminal` |
 | Linux and Docker | `subsystems/linux/lxcore`; the `wsl` command in `subsystems/linux/wsl` | targets `lxcore` and `wsl` |
 | Antivirus | `base/applications/rvwguard`; engine version in `submodules/clamav-payload.cmake` | target `rvwguard` |
+| File explorer | version of Orbit in `submodules/orbit-payload.cmake`; buttons, theme and translations in `base/applications/orbit` | `build.sh` of that folder and target `liberntiso` |
 | Photos | `base/applications/rvwphotos` | target `rvwphotos` |
 | WinRVW | `base/applications/winrvw`; engine version in `submodules/7zip-payload.cmake` | target `winrvw` |
 | Google account and Drive | `base/applications/rvwaccount`; the Drive program in `base/setup/libernt/oobeapps.inf` | target `rvwaccount` |

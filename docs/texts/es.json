@@ -26,7 +26,7 @@
   "alt_set": "Configuración",
   "alt_light": "Tema claro",
   "apps_h": "Listo para trabajar desde el primer arranque",
-  "apps_p": "Todo se instala solo, en el idioma del sistema. Solo Google Drive se descarga, en la primera conexión a internet. La única elección es si quiere Antigravity.",
+  "apps_p": "Todo se instala solo, en el idioma del sistema. Solo Google Drive se descarga, en la primera conexión a internet. La única elección es si quiere también la aplicación Antigravity.",
   "ff": "El único navegador. Abre páginas, enlaces y PDF.",
   "oo": "Textos, hojas de cálculo y presentaciones, guardados en .docx, .xlsx y .pptx.",
   "mpc": "Audio y vídeo con el reproductor del K-Lite Codec Pack.",
@@ -84,5 +84,10 @@
   "alt_setup": "Instalador de RVW OS",
   "wel_h": "Se presenta en el primer uso",
   "wel_p": "Una pantalla, una sola vez: el antivirus ya trabajando, su motor y la fecha de sus firmas, y el camino al tema, los programas y su cuenta.",
-  "alt_wel": "Pantalla de bienvenida con el antivirus activo"
+  "alt_wel": "Pantalla de bienvenida con el antivirus activo",
+  "orb": "El explorador de archivos: pestañas, ventana dividida, búsqueda en todos los discos y vista previa con la barra espaciadora.",
+  "cli": "La inteligencia artificial de Google en el Terminal. Escriba agy y entre con su cuenta.",
+  "orb_h": "Un explorador de archivos con pestañas",
+  "orb_p": "Orbit abre las carpetas, los discos y la Papelera. Pulse espacio para ver un archivo sin abrirlo, divida la ventana para mover cosas y vea qué ocupa el espacio de un disco. El antivirus y WinRVW están en el botón derecho.",
+  "alt_orb": "Orbit con la carpeta Documentos"
 }
