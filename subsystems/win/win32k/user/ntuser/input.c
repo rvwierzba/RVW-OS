@@ -663,6 +663,8 @@ InputKeyboardConnected(
     }
     InputDeviceUnlock(State);
     UserEnterExclusive();
+    /* The lights must show what the system uses: a virtual machine presses the key again when they differ */
+    UserRefreshKeyboardIndicators();
     UserRegisterHotKey(PWND_BOTTOM, IDHK_WINKEY, MOD_WIN, 0);
     UserRegisterHotKey(PWND_BOTTOM, IDHK_SNAP_LEFT, MOD_WIN, VK_LEFT);
     UserRegisterHotKey(PWND_BOTTOM, IDHK_SNAP_RIGHT, MOD_WIN, VK_RIGHT);

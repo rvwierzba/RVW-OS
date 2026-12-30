@@ -473,6 +473,97 @@ KbdHid_Close(
 }
 
 NTSTATUS
+KbdHid_SubmitRequest(
+    PDEVICE_OBJECT DeviceObject,
+    ULONG IoControlCode,
+    ULONG InputBufferSize,
+    PVOID InputBuffer,
+    ULONG OutputBufferSize,
+    PVOID OutputBuffer);
+
+static
+VOID
+NTAPI
+KbdHid_IndicatorWorker(
+    IN PDEVICE_OBJECT DeviceObject,
+    IN PVOID Context)
+{
+    static const struct { USHORT Flag; USAGE Usage; } Lights[] =
+    {
+        { KEYBOARD_NUM_LOCK_ON, HID_USAGE_LED_NUM_LOCK },
+        { KEYBOARD_CAPS_LOCK_ON, HID_USAGE_LED_CAPS_LOCK },
+        { KEYBOARD_SCROLL_LOCK_ON, HID_USAGE_LED_SCROLL_LOCK },
+    };
+    PKBDHID_DEVICE_EXTENSION DeviceExtension = DeviceObject->DeviceExtension;
+    ULONG Length = DeviceExtension->OutputReportLength, Count, Index;
+    BOOLEAN Ready = FALSE;
+    USAGE Usage;
+    PCHAR Report;
+    NTSTATUS Status;
+    KIRQL OldIrql;
+
+    UNREFERENCED_PARAMETER(Context);
+
+    /* A change from here on queues the worker again */
+    InterlockedExchange(&DeviceExtension->IndicatorQueued, FALSE);
+
+    Report = ExAllocatePoolWithTag(NonPagedPool, Length, KBDHID_TAG);
+    if (Report)
+    {
+        RtlZeroMemory(Report, Length);
+
+        /* The preparsed data goes away only after the device is marked as stopped */
+        KeAcquireSpinLock(&DeviceExtension->InputLock, &OldIrql);
+        for (Index = 0; DeviceExtension->DeviceStarted && Index < RTL_NUMBER_OF(Lights); Index++)
+        {
+            Usage = Lights[Index].Usage;
+            Count = 1;
+
+            /* Setting a light also puts the report ID, so a report with no light is made by setting and clearing one */
+            Status = HidP_SetUsages(HidP_Output, HID_USAGE_PAGE_LED, HIDP_LINK_COLLECTION_UNSPECIFIED, &Usage, &Count,
+                                    DeviceExtension->PreparsedData, Report, Length);
+            if (Status == HIDP_STATUS_SUCCESS && !(DeviceExtension->KeyboardIndicator.LedFlags & Lights[Index].Flag))
+            {
+                Count = 1;
+                Status = HidP_UnsetUsages(HidP_Output, HID_USAGE_PAGE_LED, HIDP_LINK_COLLECTION_UNSPECIFIED, &Usage, &Count,
+                                          DeviceExtension->PreparsedData, Report, Length);
+            }
+            if (Status == HIDP_STATUS_SUCCESS)
+                Ready = TRUE;
+        }
+        KeReleaseSpinLock(&DeviceExtension->InputLock, OldIrql);
+
+        if (Ready)
+        {
+            Status = KbdHid_SubmitRequest(DeviceObject, IOCTL_HID_SET_OUTPUT_REPORT, Length, Report, 0, NULL);
+            if (!NT_SUCCESS(Status))
+                DPRINT1("[KBDHID] failed to set the lights with %x\n", Status);
+        }
+        ExFreePoolWithTag(Report, KBDHID_TAG);
+    }
+    IoReleaseRemoveLock(&DeviceExtension->Read.RemoveLock, DeviceExtension->IndicatorItem);
+}
+
+/* The caller can hold the lock of the USER subsystem, so it does not wait for the transfer */
+static
+VOID
+KbdHid_UpdateIndicators(
+    IN PKBDHID_DEVICE_EXTENSION DeviceExtension)
+{
+    if (!DeviceExtension->IndicatorItem || !DeviceExtension->OutputReportLength ||
+        InterlockedExchange(&DeviceExtension->IndicatorQueued, TRUE))
+    {
+        return;
+    }
+    if (!NT_SUCCESS(IoAcquireRemoveLock(&DeviceExtension->Read.RemoveLock, DeviceExtension->IndicatorItem)))
+    {
+        InterlockedExchange(&DeviceExtension->IndicatorQueued, FALSE);
+        return;
+    }
+    IoQueueWorkItem(DeviceExtension->IndicatorItem, KbdHid_IndicatorWorker, DelayedWorkQueue, NULL);
+}
+
+NTSTATUS
 NTAPI
 KbdHid_InternalDeviceControl(
     IN PDEVICE_OBJECT DeviceObject,
@@ -620,6 +711,7 @@ KbdHid_InternalDeviceControl(
             RtlCopyMemory(&DeviceExtension->KeyboardIndicator,
                           Irp->AssociatedIrp.SystemBuffer,
                           sizeof(KEYBOARD_INDICATOR_PARAMETERS));
+            KbdHid_UpdateIndicators(DeviceExtension);
 
             /* done */
             Irp->IoStatus.Status = STATUS_SUCCESS;
@@ -844,6 +936,7 @@ KbdHid_StartDevice(
 
     /* init input report */
     DeviceExtension->ReportLength = Capabilities.InputReportByteLength;
+    DeviceExtension->OutputReportLength = Capabilities.OutputReportByteLength;
     ASSERT(DeviceExtension->ReportLength);
     DeviceExtension->Report = ExAllocatePoolWithTag(NonPagedPool, DeviceExtension->ReportLength, KBDHID_TAG);
     if (!DeviceExtension->Report)
@@ -1040,6 +1133,8 @@ KbdHid_Pnp(
             IoReleaseRemoveLockAndWait(&Read->RemoveLock, Irp);
             KbdHid_FreeResources(DeviceObject);
             IoFreeIrp(Read->Irp);
+            if (DeviceExtension->IndicatorItem)
+                IoFreeWorkItem(DeviceExtension->IndicatorItem);
             IoDetachDevice(DeviceExtension->NextDeviceObject);
             IoDeleteDevice(DeviceObject);
         }
@@ -1248,6 +1343,9 @@ KbdHid_AddDevice(
         IoDeleteDevice(DeviceObject);
         return STATUS_INSUFFICIENT_RESOURCES;
     }
+
+    /* without it the lights just stay as they are */
+    DeviceExtension->IndicatorItem = IoAllocateWorkItem(DeviceObject);
 
     /* set power state to D0 */
     State.DeviceState =  PowerDeviceD0;

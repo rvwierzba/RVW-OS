@@ -103,6 +103,13 @@ typedef struct
     KEYBOARD_INDICATOR_PARAMETERS KeyboardIndicator;
 
     //
+    // sends the indicators to the lights of the keyboard
+    //
+    PIO_WORKITEM IndicatorItem;
+    LONG IndicatorQueued;
+    ULONG OutputReportLength;
+
+    //
     // keyboard type matic
     //
     KEYBOARD_TYPEMATIC_PARAMETERS KeyboardTypematic;
