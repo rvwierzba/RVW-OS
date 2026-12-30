@@ -51,6 +51,7 @@
 #define IDM_GROUP_CLOSE 7
 #define IDM_JUMP_PIN 8
 #define IDM_JUMP_UNPIN 9
+#define IDM_JUMP_RUNAS 10
 #define VALIDATE_RUDE_INTERVAL 1000
 #define VALIDATE_RUDE_MAX_COUNT 5
 #define TIMER_ID_BUTTON_ANIM 7
@@ -2588,7 +2589,8 @@ public:
         WCHAR szExePath[MAX_PATH];
         BOOL OfWindow = GetWindowAppId(hWnd, pszAppId, cchAppId);
 
-        if ((!OfWindow && !GetProcessAppId(dwProcessId, pszAppId, cchAppId)) || FindTaskGroupByAppId(pszAppId))
+        if ((!OfWindow && !GetProcessAppId(dwProcessId, pszAppId, cchAppId)) || FindTaskGroupByAppId(pszAppId) ||
+            !StrCmpNW(pszAppId, L"RVW.", 4))
             return;
 
         /* An id that no button carries gives way to the program path, or a pin without an id would show the program twice */
@@ -2620,6 +2622,8 @@ public:
         }
 
         GetTaskExePath(dwProcessId, szExePath, _countof(szExePath));
+        if (ShellIsNotes(szExePath))
+            ShellDressNotes(hWnd);
         GetTaskAppId(hWnd, dwProcessId, szAppId, _countof(szAppId));
 
         TaskGroup = szAppId[0] ? NULL : FindLaunchingTaskGroup(dwProcessId);
@@ -4184,7 +4188,19 @@ public:
         if (!szName[0])
             GetAppDisplayName(Target, szName, _countof(szName));
         if (szName[0])
-            AppendMenuW(hMenu, MF_STRING, IDM_JUMP_LAUNCH, szName);
+        {
+            CStringW Run, Format;
+            Format.LoadStringW(hExplorerInstance, IDS_WK_RUN);
+            Run.Format(Format, szName);
+            AppendMenuW(hMenu, MF_STRING, IDM_JUMP_LAUNCH, Run);
+        }
+        if (Target[0] && !lstrcmpiW(PathFindExtensionW(Target), L".exe") && PathFileExistsW(Target))
+        {
+            CStringW RunAs;
+            RunAs.LoadStringW(hExplorerInstance, IDS_WK_RUN_AS_ADMIN);
+            AppendMenuW(hMenu, MF_STRING, IDM_JUMP_RUNAS, RunAs);
+            ShellFrame::SetMenuGlyph(hMenu, IDM_JUMP_RUNAS, FALSE, L"shield_16_regular");
+        }
 
         if (!TaskbarPin_IsDisabled() && (bPinned || (!bPrevented && (bRelaunch || TaskbarPin_IsPinnable(Source)))))
         {
@@ -4206,6 +4222,8 @@ public:
         DestroyMenu(hMenu);
         if (cmd == IDM_JUMP_LAUNCH)
             LaunchTaskPath(Key, Source, !bPinned && bRelaunch ? Command.GetString() : NULL);
+        else if (cmd == IDM_JUMP_RUNAS)
+            ShellExecuteW(m_hWnd, L"runas", Target, NULL, NULL, SW_SHOWNORMAL);
         else if (cmd == IDM_JUMP_PIN || cmd == IDM_JUMP_UNPIN)
         {
             CStringW Shortcut;

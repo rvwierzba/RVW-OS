@@ -34,3 +34,5 @@ HRESULT TaskbarPin_LaunchCommand(PCWSTR pszCommand, HMONITOR hMonitor, HANDLE *p
 HRESULT TaskbarPin_LoadOrder(CAtlArray<TASKBAR_PIN_ORDER> &Order);
 HRESULT TaskbarPin_SaveOrder(const CAtlArray<TASKBAR_PIN_ORDER> &Order);
 VOID ShellStartAutoPin(VOID);
+BOOL ShellIsNotes(IN PCWSTR Program);
+VOID ShellDressNotes(IN HWND hWnd);

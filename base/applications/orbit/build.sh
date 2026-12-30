@@ -18,7 +18,8 @@ for library in "$work"/*.dll; do
 done
 dotnet "$compiler" -nologo -noconfig -nostdlib -deterministic -pathmap:"$here"=/orbit -target:library -optimize \
     -langversion:latest -out:"$here/RvwFiles.dll" -resource:"$here/texts.txt",texts.txt \
-    "${references[@]}" "$here"/hook.cs "$here"/buttons.cs "$here"/language.cs "$here"/menu.cs
-for file in hook.cs buttons.cs language.cs menu.cs texts.txt; do
+    -resource:"$here/orbit.ico",orbit.ico -resource:"$here/note.ico",note.ico \
+    "${references[@]}" "$here"/hook.cs "$here"/buttons.cs "$here"/language.cs "$here"/menu.cs "$here"/editor.cs
+for file in hook.cs buttons.cs language.cs menu.cs editor.cs texts.txt; do
     sha256sum < <(tr -d '\r' < "$here/$file") | cut -d' ' -f1
 done | sha256sum | cut -d' ' -f1 > "$here/RvwFiles.source"

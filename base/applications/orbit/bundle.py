@@ -8,7 +8,8 @@
        bundle.py --extract orbit.zip outdir        writes the managed libraries that Orbit carries
 
 Orbit is one .NET program file that carries its libraries. This writes the same file again
-with one more library and tells the runtime to load it first; nothing of Orbit is changed."""
+with one more library and tells the runtime to load it first, and gives the program the icon
+and the name that it has in the system; the code of Orbit is not changed."""
 
 import io
 import json
@@ -21,6 +22,7 @@ import zlib
 MARK = bytes.fromhex("8b1202b96a612038727b930214d7a03213f5b9e6efae3318ee3b2dce24b36aae")
 UNKNOWN, ASSEMBLY, NATIVE, DEPS, CONFIG = range(5)
 LAYER = "RvwFiles"
+NAME = "Orbit Explorer"
 
 
 def read_string(stream):
@@ -91,6 +93,86 @@ def extend(entries, layer):
     return result
 
 
+def resources(host):
+    """Yield the (type, place of the data entry, position of the data, size) of each resource."""
+    pe, = struct.unpack_from("<I", host, 0x3C)
+    sections, optional = struct.unpack_from("<H12xH", host, pe + 6)
+    table = pe + 24 + optional
+    root, = struct.unpack_from("<I", host, pe + 24 + 112 + 2 * 8)
+    for i in range(sections):
+        size, address, length, start = struct.unpack_from("<IIII", host, table + 40 * i + 8)
+        if address <= root < address + max(size, length):
+            break
+    else:
+        sys.exit("bundle.py: Orbit has no resources")
+    base = start + root - address
+
+    def walk(place, kind):
+        named, numbered = struct.unpack_from("<HH", host, place + 12)
+        for n in range(named + numbered):
+            ident, offset = struct.unpack_from("<II", host, place + 16 + 8 * n)
+            if offset >> 31:
+                yield from walk(base + (offset & 0x7FFFFFFF), ident if kind is None else kind)
+            else:
+                rva, length = struct.unpack_from("<II", host, base + offset)
+                yield kind, base + offset, rva - address + start, length
+
+    return start - address, list(walk(base, None))
+
+
+def rename(block, names):
+    """Write a version block again with other values for some of its strings."""
+    length, size, text = struct.unpack_from("<HHH", block)
+    end = 6
+    while block[end:end + 2] != b"\0\0":
+        end += 2
+    key = block[6:end].decode("utf-16-le")
+    head = (end + 2 + 3) & ~3
+    body = block[head:length]
+    value = body[:size * 2 if text else size]
+    if key in names:
+        value = (names[key] + "\0").encode("utf-16-le")
+        size = len(value) // 2
+    result = block[:head] + value
+    at = (len(body[:len(value)]) + 3) & ~3 if key not in names else len(body)
+    while at < len(body):
+        child, = struct.unpack_from("<H", body, at)
+        if child == 0:
+            break
+        result += b"\0" * (-len(result) % 4) + rename(body[at:at + child], names)
+        at = (at + child + 3) & ~3
+    return struct.pack("<HHH", len(result), size, text) + result[6:]
+
+
+def dress(host, icon):
+    """The icon and the name are written where the old pictures were."""
+    delta, found = resources(host)
+    old = [item for item in found if item[0] == 3]
+    group = next(item for item in found if item[0] == 14)
+    version = next(item for item in found if item[0] == 16)
+    count, = struct.unpack_from("<H", icon, 4)
+    if count != len(old) or struct.unpack_from("<H", host, group[2] + 4)[0] != count:
+        sys.exit("bundle.py: orbit.ico needs %d pictures" % len(old))
+    place, limit = min(item[2] for item in old), max(item[2] + item[3] for item in old)
+    pieces = []
+    for i in range(count):
+        width, height, _, _, planes, bits, size, offset = struct.unpack_from("<BBBBHHII", icon, 6 + 16 * i)
+        ident, = struct.unpack_from("<H", host, group[2] + 6 + 14 * i + 12)
+        struct.pack_into("<BBBBHHIH", host, group[2] + 6 + 14 * i, width, height, 0, 0, planes, bits, size, ident)
+        pieces.append((old[ident - 1][1], icon[offset:offset + size]))
+    block = bytes(host[version[2]:version[2] + version[3]])
+    pieces.append((version[1], rename(block, {"FileDescription": NAME, "ProductName": NAME})))
+    host[place:limit] = bytes(limit - place)
+    for entry, data in pieces:
+        place = (place + 7) & ~7
+        if place + len(data) > limit:
+            sys.exit("bundle.py: orbit.ico is too large")
+        host[place:place + len(data)] = data
+        struct.pack_into("<II", host, entry, place - delta, len(data))
+        place += len(data)
+    return host
+
+
 def pack(host, mark, ident, flags, entries, path):
     places, special = [], {DEPS: (0, 0), CONFIG: (0, 0)}
     with open(path, "wb") as out:
@@ -142,6 +224,8 @@ def main():
             host, mark, ident, flags, entries = unpack(data)
             with open(layer, "rb") as stream:
                 entries = extend(entries, stream.read())
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "orbit.ico"), "rb") as stream:
+                host = dress(host, stream.read())
             pack(host, mark, "RVW" + ident[3:], flags, entries, path)
 
 

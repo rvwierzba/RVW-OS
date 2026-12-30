@@ -36,6 +36,62 @@ namespace Rvw
         static string TextOf(object item) =>
             item is MenuItem { Header: TextBlock block } ? block.ReadLocalValue(TextBlock.TextProperty) as string : null;
 
+        /* What the verb of the administrator exists for */
+        static bool IsProgram(string path) =>
+            Path.GetExtension(path).ToLowerInvariant() is ".exe" or ".com" or ".bat" or ".cmd" or ".msi" or ".ps1" ||
+            (path.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) && Target(path) is string target && IsProgram(target));
+
+        static string Target(string link)
+        {
+            try
+            {
+                dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+
+                return (string)shell.CreateShortcut(link).TargetPath is { Length: > 0 } target &&
+                       !target.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ? target : null;
+            }
+            catch (Exception e) when (e is COMException or ArgumentException or UnauthorizedAccessException)
+            {
+                return null;
+            }
+        }
+
+        static void RunAsAdministrator(string path)
+        {
+            ProcessStartInfo start = new(path) { UseShellExecute = true, Verb = "runas", WorkingDirectory = Path.GetDirectoryName(path) };
+
+            switch (Path.GetExtension(path).ToLowerInvariant())
+            {
+                case ".msi":
+                    start.FileName = Program("msiexec.exe");
+                    start.Arguments = $"/i \"{path}\"";
+                    break;
+                case ".ps1":
+                    start.FileName = "pwsh.exe";
+                    start.Arguments = $"-NoExit -ExecutionPolicy Bypass -File \"{path}\"";
+                    break;
+            }
+            try
+            {
+                Process.Start(start)?.Dispose();
+            }
+            catch (System.ComponentModel.Win32Exception)
+            {
+                /* The user said no */
+            }
+        }
+
+        static void AddRun(Window window, ContextMenu menu, List<string> paths)
+        {
+            object open = menu.Items.Cast<object>().FirstOrDefault(i => TextOf(i) == "Open");
+
+            if (open == null || paths.Count != 1 || !File.Exists(paths[0]) || !IsProgram(paths[0]))
+                return;
+            ((TextBlock)((MenuItem)open).Header).Text = "Run";
+            menu.Items.Insert(menu.Items.IndexOf(open) + 1,
+                              Item(window, "Run as administrator", "\uEA18", () => RunAsAdministrator(paths[0])));
+        }
+
         static void OnMenu(object sender, RoutedEventArgs e)
         {
             ContextMenu menu = (ContextMenu)sender;
@@ -49,6 +105,8 @@ namespace Rvw
             menu.Items.RemoveAt(at);
             if (paths.Count == 0)
                 return;
+            AddRun(window, menu, paths);
+            at = Math.Min(at + (menu.Items.Cast<object>().Any(i => TextOf(i) == "Run as administrator") ? 1 : 0), menu.Items.Count);
 
             List<Control> items = new();
             if (paths.Count == 1 && File.Exists(Program(Guard)))

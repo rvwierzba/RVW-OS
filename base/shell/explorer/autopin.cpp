@@ -16,6 +16,8 @@
 #define AUTOPIN_SETTLE_MS   4000
 
 #define FILE_MANAGER        L"%SystemRoot%\\Orbit\\Orbit.exe"
+#define NOTES_NAME          L"Logseq Note"
+#define NOTES_ICON          L"%SystemRoot%\\system32\\notepad.exe"
 #define FILE_EXPLORER       L"%SystemRoot%\\explorer.exe"
 
 struct AUTOPIN_LINK
@@ -206,6 +208,56 @@ ReplaceExplorerPin(VOID)
     return TRUE;
 }
 
+/* The notes program keeps its own files, so its name and its icon here are the ones of its shortcut. Its setup and its own
+   updates write the shortcut again */
+static VOID
+NameNotes(VOID)
+{
+    WCHAR From[MAX_PATH], To[MAX_PATH];
+    CComPtr<IShellLinkW> Link;
+    CComPtr<IPersistFile> File;
+
+    if (!SHGetSpecialFolderPathW(NULL, From, CSIDL_PROGRAMS, FALSE) || !PathCombineW(To, From, NOTES_NAME L".lnk") ||
+        !PathAppendW(From, L"Logseq.lnk") || GetFileAttributesW(From) == INVALID_FILE_ATTRIBUTES ||
+        FAILED(CoCreateInstance(CLSID_ShellLink, NULL, CLSCTX_INPROC_SERVER, IID_PPV_ARG(IShellLinkW, &Link))) ||
+        FAILED(Link->QueryInterface(IID_PPV_ARG(IPersistFile, &File))) || FAILED(File->Load(From, STGM_READWRITE)))
+    {
+        return;
+    }
+    Link->SetIconLocation(NOTES_ICON, 0);
+    Link->SetDescription(NOTES_NAME);
+    if (FAILED(File->Save(To, TRUE)))
+        return;
+    DeleteFileW(From);
+    if (SHGetSpecialFolderPathW(NULL, From, CSIDL_DESKTOPDIRECTORY, FALSE) && PathAppendW(From, L"Logseq.lnk"))
+        DeleteFileW(From);
+}
+
+BOOL
+ShellIsNotes(IN PCWSTR Program)
+{
+    return !lstrcmpiW(PathFindFileNameW(Program), L"Logseq.exe");
+}
+
+/* What its windows show in the Dock, in the list of windows and in their own title bar */
+VOID
+ShellDressNotes(IN HWND hWnd)
+{
+    static HICON Large, Small;
+    WCHAR Path[MAX_PATH];
+
+    if (!Large)
+    {
+        ExpandEnvironmentStringsW(NOTES_ICON, Path, _countof(Path));
+        PrivateExtractIconsW(Path, 0, 256, 256, &Large, NULL, 1, 0);
+        PrivateExtractIconsW(Path, 0, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), &Small, NULL, 1, 0);
+    }
+    if (Large)
+        PostMessageW(hWnd, WM_SETICON, ICON_BIG, (LPARAM)Large);
+    if (Small)
+        PostMessageW(hWnd, WM_SETICON, ICON_SMALL, (LPARAM)Small);
+}
+
 static VOID
 PinNewPrograms(VOID)
 {
@@ -215,6 +267,7 @@ PinNewPrograms(VOID)
     WCHAR Folder[MAX_PATH];
     BOOL Changed = FALSE, Pinned = FALSE;
 
+    NameNotes();
     if (!LoadKnown(Known))
     {
         Pinned = PinSystemPrograms();

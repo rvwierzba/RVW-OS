@@ -17,6 +17,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
@@ -29,6 +30,12 @@ internal static class StartupHook
 
         if (args.Contains("--uninstall"))
             Environment.Exit(0);
+        int edit = Array.IndexOf(args, "--edit");
+        if (edit >= 0)
+        {
+            Rvw.Editor.Start(edit + 1 < args.Length ? args[edit + 1] : null);
+            Environment.Exit(0);
+        }
         try
         {
             if (Rvw.Single.Forward(args))
@@ -50,7 +57,9 @@ namespace Rvw
         const string Personalize = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
         static readonly string[] Titled = { "ConnectDialog", "ConvertWindow", "LockWindow", "PropertiesWindow",
                                             "SettingsWindow", "SpaceWindow", "MainWindow" };
+        const string Name = "Orbit Explorer";
         static bool light;
+        static int maximizeMessage;
 
         /* The menus and dialogs of the system follow its theme only in programs that ask for it */
         [DllImport("user32.dll")]
@@ -58,6 +67,21 @@ namespace Rvw
 
         [DllImport("uxtheme.dll", EntryPoint = "#135")]
         static extern int SetPreferredAppMode(int allowDark);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        static extern int RegisterWindowMessage(string name);
+
+        /* The picture of an icon that is closest to a size */
+        public static ImageSource Picture(string icon, int size)
+        {
+            using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(icon);
+            BitmapDecoder decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+            double scale = SystemParameters.PrimaryScreenHeight > 0 && Application.Current?.MainWindow is Window window
+                ? VisualTreeHelper.GetDpi(window).DpiScaleX : 1;
+
+            return decoder.Frames.OrderBy(f => f.PixelWidth).FirstOrDefault(f => f.PixelWidth >= size * scale) ??
+                   decoder.Frames.OrderBy(f => f.PixelWidth).Last();
+        }
 
         public static void Start()
         {
@@ -122,6 +146,7 @@ namespace Rvw
 
             if (!Titled.Contains(window.GetType().Name))
                 return;
+            window.Icon = Picture("orbit.ico", 256);
             KeepOnScreen(window);
             Buttons.Refresh(window);
             Round(window);
@@ -129,6 +154,8 @@ namespace Rvw
             {
                 HwndSource.FromHwnd(new WindowInteropHelper(window).Handle)?.AddHook(OnMessage);
                 Dialogs.Install();
+                maximizeMessage = RegisterWindowMessage("RvwIsOverMaximizeButton");
+                Rename(window);
                 window.StateChanged += (_, _) => Round(window);
                 Single.Select(window, Environment.GetCommandLineArgs());
             }
@@ -141,6 +168,42 @@ namespace Rvw
                         part.Visibility = Visibility.Collapsed;
                 }
             }
+        }
+
+        /* The name and the folder icon of the system instead of the ones of Orbit */
+        static void Rename(Window window)
+        {
+            System.ComponentModel.DependencyPropertyDescriptor title =
+                System.ComponentModel.DependencyPropertyDescriptor.FromProperty(Window.TitleProperty, typeof(Window));
+            void Follow()
+            {
+                if (window.Title.EndsWith("Orbit"))
+                    window.Title += " Explorer";
+            }
+
+            title.AddValueChanged(window, (_, _) => Follow());
+            Follow();
+            if (window.FindName("TitleIcon") is not Canvas old || old.Parent is not StackPanel panel)
+                return;
+            panel.Children.Insert(panel.Children.IndexOf(old), new Image
+            {
+                Source = Picture("orbit.ico", 26), Width = 26, Height = 26, Margin = new Thickness(0, 0, 10, 0),
+                VerticalAlignment = VerticalAlignment.Center
+            });
+            old.Visibility = Visibility.Collapsed;
+            foreach (TextBlock text in panel.Children.OfType<TextBlock>())
+            {
+                text.Text = Name;
+                text.TextTrimming = TextTrimming.CharacterEllipsis;
+            }
+        }
+
+        static bool IsOverMaximize(Window window, IntPtr position)
+        {
+            Point point = new((short)((long)position & 0xFFFF), (short)(((long)position >> 16) & 0xFFFF));
+
+            return (window.FindName("MaxBtn") ?? (window.Content as FrameworkElement)?.FindName("MaxBtn")) is Button { IsVisible: true } button &&
+                   new Rect(button.RenderSize).Contains(button.PointFromScreen(point));
         }
 
         static void KeepOnScreen(Window window)
@@ -170,7 +233,7 @@ namespace Rvw
         static extern bool SetProp(IntPtr window, string name, IntPtr value);
 
         /* The compositor rounds windows without a system caption only when they ask for it */
-        static void Round(Window window)
+        public static void Round(Window window)
         {
             const string CornerRadius = "LiberNT.Dwm.CornerRadius";
             double radius = window.WindowState == WindowState.Normal ? 7 * VisualTreeHelper.GetDpi(window).DpiScaleX : 0;
@@ -178,16 +241,31 @@ namespace Rvw
             SetProp(new WindowInteropHelper(window).Handle, CornerRadius, (IntPtr)(int)radius);
         }
 
+        /* The window of the editor follows the theme and answers for its maximize button too */
+        public static void Follow(Window window)
+        {
+            maximizeMessage = RegisterWindowMessage("RvwIsOverMaximizeButton");
+            HwndSource.FromHwnd(new WindowInteropHelper(window).Handle)?.AddHook(OnMessage);
+            KeepOnScreen(window);
+        }
+
         static IntPtr OnMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
             const int WM_SETTINGCHANGE = 0x1A;
 
+            if (message == maximizeMessage && maximizeMessage != 0)
+            {
+                handled = true;
+                return HwndSource.FromHwnd(hwnd)?.RootVisual is Window over && IsOverMaximize(over, lParam) ? 1 : 0;
+            }
             if (message == WM_SETTINGCHANGE && SystemIsLight() != light)
             {
                 light = !light;
                 FollowColors();
                 SetTheme();
-                if (Orbit.Themes.Current.Name == ThemeName && Application.Current.MainWindow is Window window)
+                if (Editor.IsOpen)
+                    Orbit.Themes.Apply(ThemeName, 0);
+                else if (Orbit.Themes.Current.Name == ThemeName && Application.Current.MainWindow is Window window)
                     Reach.Call(window, "ApplyTheme", ThemeName, Reach.Setting<bool>("Translucent"));
             }
             return IntPtr.Zero;
