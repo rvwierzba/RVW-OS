@@ -52,7 +52,10 @@ namespace Rvw
                                             "SettingsWindow", "SpaceWindow", "MainWindow" };
         static bool light;
 
-        /* The menus of the system follow its theme only in programs that ask for it */
+        /* The menus and dialogs of the system follow its theme only in programs that ask for it */
+        [DllImport("user32.dll")]
+        static extern bool UserUseSystemColorScheme(bool use);
+
         [DllImport("uxtheme.dll", EntryPoint = "#135")]
         static extern int SetPreferredAppMode(int allowDark);
 
@@ -61,11 +64,23 @@ namespace Rvw
             light = SystemIsLight();
             FirstSettings();
             SetTheme();
-            SetPreferredAppMode(1);
+            FollowColors();
             Orbit.Themes.Changed += Buttons.Install;
             Language.Install();
             SystemItems.Install();
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnLoaded));
+        }
+
+        static void FollowColors()
+        {
+            SetPreferredAppMode(1);
+            try
+            {
+                UserUseSystemColorScheme(true);
+            }
+            catch (EntryPointNotFoundException)
+            {
+            }
         }
 
         static bool SystemIsLight() => Registry.GetValue(Personalize, "AppsUseLightTheme", 0) is int value && value != 0;
@@ -170,6 +185,7 @@ namespace Rvw
             if (message == WM_SETTINGCHANGE && SystemIsLight() != light)
             {
                 light = !light;
+                FollowColors();
                 SetTheme();
                 if (Orbit.Themes.Current.Name == ThemeName && Application.Current.MainWindow is Window window)
                     Reach.Call(window, "ApplyTheme", ThemeName, Reach.Setting<bool>("Translucent"));
