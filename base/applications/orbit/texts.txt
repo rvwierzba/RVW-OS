@@ -541,3 +541,4 @@ From {0}|De {0}|De {0}
 Deleted {0}|Excluído em {0}|Eliminado el {0}
 More options of the system|Mais opções do sistema|Más opciones del sistema
 Convert…|Converter…|Convertir…
+{0}  ·  Modified {1}|{0}  ·  Modificado em {1}|{0}  ·  Modificado el {1}

@@ -59,7 +59,7 @@ namespace Rvw
                 }
                 string pattern = Regex.Escape(from).Replace(@"\{0}", "(?<a>.+?)").Replace(@"\{1}", "(?<b>.+?)").Replace(@"\{2}", "(?<c>.+?)");
                 /* A short text such as "{0} of {1}" would also match names of files */
-                if (from.StartsWith("{0}") && !from.StartsWith("{0} —"))
+                if (from.StartsWith("{0}") && !from.StartsWith("{0} —") && !from.Contains("Modified"))
                     pattern = "(?=[0-9])" + pattern;
                 patterns.Add((new Regex("^" + pattern + "$", RegexOptions.Singleline | RegexOptions.CultureInvariant), to));
             }
