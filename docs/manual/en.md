@@ -66,6 +66,7 @@ Then the **welcome** screen shows up, only once. It says whether the antivirus i
 - **Pointer:** **Settings → Accessibility → Mouse pointer style**. Black is the default; white and inverted are there too.
 - **Language:** **Settings → Time & language → Language & region**. Sign out and back in to finish.
 - **Shortcuts:** they are all in [Keyboard shortcuts](#keyboard-shortcuts).
+- **Shut down:** Start menu, button in the lower corner: Shut down, Restart, Log off and Lock.
 - **Desktop:** starts with the Recycle Bin, This PC and Control Panel only. Programs are in the Dock and in the Start menu.
 
 ![Settings](../assets/settings.png)
@@ -113,11 +114,16 @@ In a **virtual machine** the host may keep some of the keys. In VMware, use `Ctr
 | Firefox | http, https, HTML and PDF | mozilla.org |
 | OnlyOffice | Documents; saves as `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Audio and video | github.com/clsid2/mpc-hc |
+| Photos | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif`, `.ico` | Part of RVW OS |
 | WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Part of RVW OS |
 | Google Drive | Your Google files as a disk | dl.google.com |
 | Google Antigravity (optional) | Artificial intelligence; sign in with a Google account | antigravity.google |
 
 The libraries that many programs ask for install by themselves too: Visual C++, .NET through Wine Mono, the FFmpeg codecs and PowerShell 7. Google Drive, Visual C++ and Wine Mono are downloaded from their publishers on the first internet connection; the rest comes in the ISO. Japanese typing installs only when the system language is Japanese. Each package is checked by digital signature or SHA-256 before it installs.
+
+**Photos.** Opens pictures with a double click. The arrows go through the folder, the mouse wheel zooms, `Ctrl+R` rotates, `Ctrl+E` edits in Paint, `Del` sends to the Recycle Bin, `F5` starts the slide show and `F11` uses the full screen.
+
+![Photos](../assets/photos.png)
 
 **WinRVW.** The archiver of RVW OS follows the layout of WinRAR: a file list, a tool bar with Add, Extract To, Test, View, Delete, Find and Info, and the same commands on the right-click menu of Explorer.
 
@@ -294,6 +300,7 @@ ninja -C output-Clang-amd64-debug liberntimg   # preinstalled disk, to test
 | Terminal | `base/applications/terminal`; Linux commands in `submodules/busybox-payload.cmake` and `profile.ps1` | target `terminal` |
 | Linux and Docker | `subsystems/linux/lxcore`; the `wsl` command in `subsystems/linux/wsl` | targets `lxcore` and `wsl` |
 | Antivirus | `base/applications/rvwguard`; engine version in `submodules/clamav-payload.cmake` | target `rvwguard` |
+| Photos | `base/applications/rvwphotos` | target `rvwphotos` |
 | WinRVW | `base/applications/winrvw`; engine version in `submodules/7zip-payload.cmake` | target `winrvw` |
 | Google account and Drive | `base/applications/rvwaccount`; the Drive program in `base/setup/libernt/oobeapps.inf` | target `rvwaccount` |
 | Welcome | `base/applications/rvwwelcome` | target `rvwwelcome` |

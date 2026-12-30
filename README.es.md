@@ -94,6 +94,7 @@ Vienen en la ISO y se instalan solos en el idioma del sistema, sin preguntas y s
 | **Firefox** (único navegador) | Páginas, enlaces y PDF |
 | **OnlyOffice** | Documentos, hojas de cálculo y presentaciones; guarda en `.docx`, `.xlsx` y `.pptx` |
 | **Media Player Classic (MPC-HC)** | Audio y vídeo; es el reproductor del K-Lite Codec Pack |
+| **Fotos** | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif` e `.ico`; programa propio de RVW OS, con zoom, rotación, presentación y edición en Paint |
 | **WinRVW** | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` y otros; programa propio de RVW OS, con contraseña, división en partes y archivos autoextraíbles |
 | **Google Drive** | Sus archivos de Google como un disco en el Explorador; programa oficial, que se actualiza solo |
 

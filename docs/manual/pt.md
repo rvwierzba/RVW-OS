@@ -66,6 +66,7 @@ Depois aparece, uma única vez, a tela de **boas-vindas**. Ela mostra se o antiv
 - **Ponteiro:** **Configurações → Acessibilidade → Estilo do ponteiro do mouse**. O padrão é o preto; há também branco e invertido.
 - **Idioma:** **Configurações → Hora e idioma → Idioma e região**. Saia da conta e entre de novo para concluir.
 - **Atalhos:** estão todos em [Atalhos do teclado](#atalhos-do-teclado).
+- **Desligar:** menu Iniciar, botão no canto de baixo: Desligar, Reiniciar, Sair e Bloquear.
 - **Área de Trabalho:** começa só com a Lixeira, Este Computador e o Painel de Controle. Os programas ficam na Dock e no menu Iniciar.
 
 ![Configurações](../assets/settings.png)
@@ -113,11 +114,16 @@ Em uma **máquina virtual**, o computador de fora pode ficar com algumas teclas.
 | Firefox | http, https, HTML e PDF | mozilla.org |
 | OnlyOffice | Documentos; salva em `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Áudio e vídeo | github.com/clsid2/mpc-hc |
+| Fotos | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif`, `.ico` | Parte do RVW OS |
 | WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Parte do RVW OS |
 | Google Drive | Os seus arquivos do Google como um disco | dl.google.com |
 | Google Antigravity (opcional) | Inteligência artificial; entre com a conta Google | antigravity.google |
 
 As bibliotecas que muitos programas pedem também entram sozinhas: Visual C++, .NET pelo Wine Mono, codecs do FFmpeg e PowerShell 7. O Google Drive, o Visual C++ e o Wine Mono são baixados do fabricante na primeira conexão com a internet; o resto já vem na ISO. A digitação em japonês é instalada só quando o idioma do sistema é o japonês. Cada pacote é conferido pela assinatura digital ou pelo SHA-256 antes de instalar.
+
+**Fotos.** Abre as imagens com dois cliques. As setas passam para as outras da pasta, a roda do mouse dá zoom, `Ctrl+R` gira, `Ctrl+E` edita no Paint, `Del` manda para a Lixeira, `F5` faz a apresentação e `F11` usa a tela cheia.
+
+![Fotos](../assets/photos.png)
 
 **WinRVW.** O compactador do RVW OS segue a organização do WinRAR: lista de arquivos, barra com Adicionar, Extrair, Testar, Ver, Excluir, Localizar e Informações, e os mesmos comandos no botão direito do Explorador.
 
@@ -294,6 +300,7 @@ ninja -C output-Clang-amd64-debug liberntimg   # disco já instalado, para testa
 | Terminal | `base/applications/terminal`; comandos do Linux em `submodules/busybox-payload.cmake` e `profile.ps1` | alvo `terminal` |
 | Linux e Docker | `subsystems/linux/lxcore`; comando `wsl` em `subsystems/linux/wsl` | alvos `lxcore` e `wsl` |
 | Antivírus | `base/applications/rvwguard`; versão do motor em `submodules/clamav-payload.cmake` | alvo `rvwguard` |
+| Fotos | `base/applications/rvwphotos` | alvo `rvwphotos` |
 | WinRVW | `base/applications/winrvw`; versão do motor em `submodules/7zip-payload.cmake` | alvo `winrvw` |
 | Conta do Google e Drive | `base/applications/rvwaccount`; o programa do Drive em `base/setup/libernt/oobeapps.inf` | alvo `rvwaccount` |
 | Boas-vindas | `base/applications/rvwwelcome` | alvo `rvwwelcome` |
