@@ -52,14 +52,19 @@ namespace Rvw
                                             "SettingsWindow", "SpaceWindow", "MainWindow" };
         static bool light;
 
+        /* The menus of the system follow its theme only in programs that ask for it */
+        [DllImport("uxtheme.dll", EntryPoint = "#135")]
+        static extern int SetPreferredAppMode(int allowDark);
+
         public static void Start()
         {
             light = SystemIsLight();
             FirstSettings();
             SetTheme();
+            SetPreferredAppMode(1);
             Orbit.Themes.Changed += Buttons.Install;
             Language.Install();
-            EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler(OnMenu));
+            SystemItems.Install();
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnLoaded));
         }
 
@@ -123,16 +128,6 @@ namespace Rvw
             }
         }
 
-        /* The file explorer that these commands open is Orbit itself */
-        static void OnMenu(object sender, RoutedEventArgs e)
-        {
-            foreach (MenuItem item in ((ContextMenu)sender).Items.OfType<MenuItem>())
-            {
-                if (item.Header is "Show in Explorer" or "Open in Explorer" or "Open in File Explorer")
-                    item.Visibility = Visibility.Collapsed;
-            }
-        }
-
         static void KeepOnScreen(Window window)
         {
             Rect area = SystemParameters.WorkArea;
@@ -190,6 +185,9 @@ namespace Rvw
 
         public static void Call(object target, string name, params object[] args) =>
             target.GetType().GetMethod(name, All)?.Invoke(target, args);
+
+        public static object Invoke(object target, string name) =>
+            target.GetType().GetMethod(name, All, Type.EmptyTypes)?.Invoke(target, null);
 
         public static object Get(object target, string name) =>
             target.GetType().GetProperty(name, All)?.GetValue(target) ?? target.GetType().GetField(name, All)?.GetValue(target);

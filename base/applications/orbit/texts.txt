@@ -455,7 +455,7 @@ Context menu|Menu de contexto|Menú contextual
 Copy / move while dragging|Copiar ou mover ao arrastar|Copiar o mover al arrastrar
 Drag on empty space|Arrastar no espaço vazio|Arrastrar en el espacio vacío
 Type a path|Digitar um caminho|Escribir una ruta
-A fast, modern file manager for Windows.|O explorador de arquivos do RVW OS. Orbit, de Danny Rudd, licença MIT.|El explorador de archivos de RVW OS. Orbit, de Danny Rudd, licencia MIT.
+A fast, modern file manager for Windows.|O explorador de arquivos do RVW OS. Orbit, de danny19862025, licença MIT.|El explorador de archivos de RVW OS. Orbit, de Danny Rudd, licencia MIT.
 Updates|Atualizações|Actualizaciones
 Check for updates|Procurar atualizações|Buscar actualizaciones
 Check whether a newer Orbit is available|O Orbit é atualizado junto com o RVW OS|Orbit se actualiza junto con RVW OS
@@ -539,3 +539,5 @@ Calculating…|Calculando…|Calculando…
 {0} files, {1} folders  …|{0} arquivos, {1} pastas  …|{0} archivos, {1} carpetas  …
 From {0}|De {0}|De {0}
 Deleted {0}|Excluído em {0}|Eliminado el {0}
+More options of the system|Mais opções do sistema|Más opciones del sistema
+Convert…|Converter…|Convertir…
