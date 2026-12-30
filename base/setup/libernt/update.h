@@ -101,6 +101,14 @@ ReadInventoryBuild(
     _In_ PCWSTR Path);
 
 DWORD
+ExtractZipMember(
+    _In_ PCWSTR ZipPath,
+    _In_ PCSTR Extension,
+    _In_ PCWSTR OutPath,
+    _In_opt_ PUPDATE_PROGRESS Progress,
+    _In_opt_ PVOID Context);
+
+DWORD
 ExtractZipImage(
     _In_ PCWSTR ZipPath,
     _In_ PCWSTR OutPath,

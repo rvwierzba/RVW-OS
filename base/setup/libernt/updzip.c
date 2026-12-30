@@ -182,6 +182,7 @@ static BOOL
 FindImageEntry(
     _In_reads_bytes_(Size) const BYTE* Directory,
     _In_ ULONG Size,
+    _In_ PCSTR Extension,
     _Out_ PZIP_ENTRY Entry)
 {
     ULONG Offset = 0, NameLength, ExtraLength, CommentLength;
@@ -199,7 +200,7 @@ FindImageEntry(
         if (Offset + ZIP_CENTRAL_SIZE + NameLength + ExtraLength + CommentLength > Size)
             return FALSE;
 
-        if (NameLength > 4 && _strnicmp((PCSTR)Record + ZIP_CENTRAL_SIZE + NameLength - 4, ".iso", 4) == 0)
+        if (NameLength > 4 && _strnicmp((PCSTR)Record + ZIP_CENTRAL_SIZE + NameLength - 4, Extension, 4) == 0)
         {
             Entry->HasCrc = TRUE;
             Entry->Method = Le16(Record + 10);
@@ -230,6 +231,7 @@ static BOOL
 FindPackedImage(
     _In_ HANDLE Zip,
     _In_ ULONGLONG FileSize,
+    _In_ PCSTR Extension,
     _Out_ PZIP_ENTRY Entry,
     _Out_ PULONGLONG DataOffset)
 {
@@ -241,7 +243,7 @@ FindPackedImage(
     Found = FindCentralDirectory(Zip, FileSize, &DirectoryOffset, &DirectorySize) &&
             (Directory = HeapAlloc(ProcessHeap, 0, (SIZE_T)DirectorySize + 1)) != NULL &&
             ReadAt(Zip, DirectoryOffset, Directory, (DWORD)DirectorySize) &&
-            FindImageEntry(Directory, (ULONG)DirectorySize, Entry) &&
+            FindImageEntry(Directory, (ULONG)DirectorySize, Extension, Entry) &&
             (Entry->Method == ZIP_STORED || Entry->Method == ZIP_DEFLATED) &&
             ReadAt(Zip, Entry->Offset, Local, sizeof(Local)) &&
             Le32(Local) == ZIP_LOCAL_SIGNATURE;
@@ -354,9 +356,11 @@ CopyEntryData(
     return Error;
 }
 
+/* Extension has a dot and three letters */
 DWORD
-ExtractZipImage(
+ExtractZipMember(
     _In_ PCWSTR ZipPath,
+    _In_ PCSTR Extension,
     _In_ PCWSTR OutPath,
     _In_opt_ PUPDATE_PROGRESS Progress,
     _In_opt_ PVOID Context)
@@ -383,7 +387,7 @@ ExtractZipImage(
         }
         else
         {
-            Found = FindPackedImage(Zip, (ULONGLONG)FileSize.QuadPart, &Entry, &DataOffset);
+            Found = FindPackedImage(Zip, (ULONGLONG)FileSize.QuadPart, Extension, &Entry, &DataOffset);
         }
     }
 
@@ -410,6 +414,16 @@ ExtractZipImage(
     CloseHandle(Zip);
     DPRINT1("Image extracted from %S: %lu\n", ZipPath, Error);
     return Error;
+}
+
+DWORD
+ExtractZipImage(
+    _In_ PCWSTR ZipPath,
+    _In_ PCWSTR OutPath,
+    _In_opt_ PUPDATE_PROGRESS Progress,
+    _In_opt_ PVOID Context)
+{
+    return ExtractZipMember(ZipPath, ".iso", OutPath, Progress, Context);
 }
 
 static BOOL

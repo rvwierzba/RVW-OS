@@ -6,6 +6,7 @@
  */
 
 #include "libernt.h"
+#include <shlwapi.h>
 #include "update.h"
 #include "desklinks.h"
 
@@ -385,6 +386,7 @@ LoadOobeApps(
             }
             GetInfString(hInf, AppSection, L"Extract", App->Extract, ARRAYSIZE(App->Extract));
             GetInfString(hInf, AppSection, L"Package", App->Package, ARRAYSIZE(App->Package));
+            GetInfString(hInf, AppSection, L"Program", App->Program, ARRAYSIZE(App->Program));
             GetInfString(hInf, AppSection, L"WindowsLicense", App->WindowsLicense, ARRAYSIZE(App->WindowsLicense));
             GetInfString(hInf, AppSection, L"Terms", App->Terms, ARRAYSIZE(App->Terms));
             GetInfString(hInf, AppSection, L"Notice", App->Notice, ARRAYSIZE(App->Notice));
@@ -437,6 +439,11 @@ LoadOobeApps(
                 (App->Extract[0] && !App->Msi))
             {
                 DPRINT1("Component %S does not name the MSI its package carries\n", AppSection);
+                continue;
+            }
+            if ((_wcsicmp(Type, L"zip") == 0) != (App->Program[0] != UNICODE_NULL))
+            {
+                DPRINT1("Component %S does not say where its program goes\n", AppSection);
                 continue;
             }
             if (App->WindowsLicense[0] && !App->Extract[0])
@@ -1178,7 +1185,7 @@ RunProcess(
 
     ZeroMemory(&StartupInfo, sizeof(StartupInfo));
     StartupInfo.cb = sizeof(StartupInfo);
-    if (!CreateProcessW(Path, CommandLine, NULL, NULL, FALSE, 0, NULL, NULL, &StartupInfo, &ProcessInfo))
+    if (!CreateProcessW(Path, CommandLine, NULL, NULL, FALSE, CREATE_NO_WINDOW, NULL, NULL, &StartupInfo, &ProcessInfo))
         return GetLastError();
 
     WaitForSingleObject(ProcessInfo.hProcess, INFINITE);
@@ -1254,6 +1261,34 @@ IsLicenseAccepted(
     return License.Accepted;
 }
 
+/* An archive with one program inside. The program is put in its place and called there to finish the installation. */
+static DWORD
+InstallArchive(
+    _In_ POOBE_APP App,
+    _In_ PCWSTR Path)
+{
+    WCHAR Folder[MAX_PATH], New[MAX_PATH];
+    DWORD Error;
+
+    if (FAILED(StringCchCopyW(Folder, ARRAYSIZE(Folder), App->Program)) || !PathRemoveFileSpecW(Folder) ||
+        FAILED(StringCchPrintfW(New, ARRAYSIZE(New), L"%s.new", App->Program)))
+    {
+        return ERROR_BUFFER_OVERFLOW;
+    }
+    Error = SHCreateDirectoryExW(NULL, Folder, NULL);
+    if (Error != ERROR_SUCCESS && Error != ERROR_ALREADY_EXISTS)
+        return Error;
+    Error = ExtractZipMember(Path, ".exe", New, NULL, NULL);
+    if (Error == ERROR_SUCCESS && !MoveFileExW(New, App->Program, MOVEFILE_REPLACE_EXISTING))
+    {
+        Error = GetLastError();
+        DeleteFileW(New);
+    }
+    if (Error == ERROR_SUCCESS && App->Arguments[0])
+        Error = RunProcess(App->Program, App->Arguments);
+    return Error;
+}
+
 /* A package with an Extract switch is an executable that carries the MSI to install. */
 static DWORD
 RunPackage(
@@ -1268,6 +1303,8 @@ RunPackage(
 
     ASSERT(!App->WindowsLicense[0] || App->Extract[0]);
     ASSERT(!App->Terms[0] || App->TermsAccepted);
+    if (App->Program[0])
+        return InstallArchive(App, Path);
     if (!App->Extract[0])
         return App->Msi ? InstallMsi(App, Path) : RunProcess(Path, App->Arguments);
 

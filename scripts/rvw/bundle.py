@@ -132,6 +132,9 @@ def raise_versions():
           "DesktopEditors_x64-%s.msi")
     renew("MPCHC.x64", "clsid2/mpc-hc", r"MPC-HC\.[\d.]+\.x64\.exe", "Media Player Classic - Home Cinema %s",
           "MPC-HC.%s.x64.exe")
+    for arch in ("x64", "arm64"):
+        renew("AntigravityCLI." + arch, "google-antigravity/antigravity-cli", r"agy_cli_windows_%s\.zip" % arch,
+              "Google Antigravity CLI %s" + ("" if arch == "x64" else " (ARM64)"), "agy_cli_windows_" + arch + "-%s.zip")
     with open(LIST, "w", encoding="utf-8", newline="") as target:
         target.write(text)
 

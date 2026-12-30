@@ -13,6 +13,7 @@ Firefox.x64
 OnlyOffice.x64
 MPCHC.x64
 GoogleDrive.x64
+AntigravityCLI.x64
 Antigravity.x64
 GJI.x64
 
@@ -26,6 +27,7 @@ VCRedist.x64
 VCRedist.x86
 WineMono.arm64
 Firefox.arm64
+AntigravityCLI.arm64
 GJI.x64
 
 [Apps.riscv64]
@@ -299,6 +301,33 @@ Space = 1300
 Arguments = "--silent --desktop_shortcut=false --gsuite_shortcuts=false --skip_launch_new"
 Signer = "Google LLC"
 DetectRegistry = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{6BBAE539-2232-434A-A4E5-9A33560C6283}", "VersionMajor"
+
+; The program inside the archive goes to the folder that the installer of Google uses, where it updates itself
+[AntigravityCLI.x64]
+Automatic = "yes"
+Unattended = "yes"
+Name = "Google Antigravity CLI 1.6.6"
+Url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.6/agy_cli_windows_x64.zip"
+File = "agy_cli_windows_x64-1.6.6.zip"
+Type = "zip"
+Space = 450
+Sha256 = "60442ffcdf559a79ac4f3ec1566fecd85ae2fd909e69d7b44c64992516b5738b"
+Program = "%16412%\agy\bin\agy.exe"
+Arguments = "install"
+Detect = "%16412%\agy\bin\agy.exe"
+
+[AntigravityCLI.arm64]
+Automatic = "yes"
+Unattended = "yes"
+Name = "Google Antigravity CLI 1.6.6 (ARM64)"
+Url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.6/agy_cli_windows_arm64.zip"
+File = "agy_cli_windows_arm64-1.6.6.zip"
+Type = "zip"
+Space = 450
+Sha256 = "a78f6bb1feea503a8f095f3b029911b0c7b9b388443753e1dbdd8b4c7eb2f7e1"
+Program = "%16412%\agy\bin\agy.exe"
+Arguments = "install"
+Detect = "%16412%\agy\bin\agy.exe"
 
 [Antigravity.x64]
 Preselected = "no"

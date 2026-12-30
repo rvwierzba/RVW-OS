@@ -23,6 +23,7 @@ typedef struct _OOBE_APP
     WCHAR Arguments[256];
     WCHAR Extract[64];
     WCHAR Package[64];
+    WCHAR Program[MAX_PATH];
     WCHAR WindowsLicense[64];
     WCHAR Terms[64];
     WCHAR Notice[64];
