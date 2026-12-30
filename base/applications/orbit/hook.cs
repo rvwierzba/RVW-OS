@@ -1,0 +1,345 @@
+/*
+ * PROJECT:     RVW OS file manager
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Fit Orbit into the system: window buttons, theme, language and one window with tabs
+ * COPYRIGHT:   Copyright 2026 RVW OS
+ */
+
+using System;
+using System.Collections;
+using System.IO;
+using System.IO.Pipes;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Threading;
+using Microsoft.Win32;
+
+/* The runtime looks for this name, outside of any namespace */
+internal static class StartupHook
+{
+    public static void Initialize()
+    {
+        string[] args = Environment.GetCommandLineArgs().Skip(1).ToArray();
+
+        if (args.Contains("--uninstall"))
+            Environment.Exit(0);
+        try
+        {
+            if (Rvw.Single.Forward(args))
+                Environment.Exit(0);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or TimeoutException)
+        {
+        }
+        Rvw.Look.Start();
+        Rvw.Single.Listen();
+    }
+}
+
+namespace Rvw
+{
+    internal static class Look
+    {
+        public const string ThemeName = "RVW OS";
+        const string Personalize = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
+        static readonly string[] Titled = { "ConnectDialog", "ConvertWindow", "LockWindow", "PropertiesWindow",
+                                            "SettingsWindow", "SpaceWindow", "MainWindow" };
+        static bool light;
+
+        public static void Start()
+        {
+            light = SystemIsLight();
+            FirstSettings();
+            SetTheme();
+            Orbit.Themes.Changed += Buttons.Install;
+            Language.Install();
+            EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler(OnMenu));
+            EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnLoaded));
+        }
+
+        static bool SystemIsLight() => Registry.GetValue(Personalize, "AppsUseLightTheme", 0) is int value && value != 0;
+
+        /* A new window starts clean, as the file explorer always did. The user can change it in the settings of Orbit */
+        static void FirstSettings()
+        {
+            string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Orbit");
+            string file = Path.Combine(folder, "settings.json");
+
+            if (File.Exists(file))
+                return;
+            try
+            {
+                Directory.CreateDirectory(folder);
+                File.WriteAllText(file, "{ \"RestoreTabs\": false, \"IconPack\": \"system\" }");
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+            }
+        }
+
+        /* The first entry is also what Orbit falls back to for a theme it does not know */
+        static void SetTheme()
+        {
+            Orbit.ThemeDef theme = light
+                ? new Orbit.ThemeDef(ThemeName, "Follows the system: light", true,
+                    "#FFFFFF", "#F3F5F8", "#E6EAF0", "#E4E8EE", "#D3D9E1", "#B3BCC8", "#1B1F24", "#5A636E", "#0B69C7", "#4C94DC")
+                : new Orbit.ThemeDef(ThemeName, "Follows the system: dark", false,
+                    "#12181F", "#11161E", "#0C1016", "#1F2832", "#2B3643", "#43505F", "#F6F6F7", "#BDBEC0", "#79BAFF", "#8BC7FF");
+
+            Orbit.Themes.All[0] = theme;
+            Orbit.Themes.Groups[0].Items[0] = theme;
+        }
+
+        static void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            Window window = (Window)sender;
+
+            if (!Titled.Contains(window.GetType().Name))
+                return;
+            KeepOnScreen(window);
+            Buttons.Refresh(window);
+            Round(window);
+            if (window.GetType().Name == "MainWindow")
+            {
+                HwndSource.FromHwnd(new WindowInteropHelper(window).Handle)?.AddHook(OnMessage);
+                Dialogs.Install();
+                window.StateChanged += (_, _) => Round(window);
+                Single.Select(window, Environment.GetCommandLineArgs());
+            }
+            else if (window.GetType().Name == "SettingsWindow")
+            {
+                /* Orbit is updated together with the system */
+                foreach (string name in new[] { "UpdatesHeader", "UpdatesRow" })
+                {
+                    if (window.FindName(name) is UIElement part)
+                        part.Visibility = Visibility.Collapsed;
+                }
+            }
+        }
+
+        /* The file explorer that these commands open is Orbit itself */
+        static void OnMenu(object sender, RoutedEventArgs e)
+        {
+            foreach (MenuItem item in ((ContextMenu)sender).Items.OfType<MenuItem>())
+            {
+                if (item.Header is "Show in Explorer" or "Open in Explorer" or "Open in File Explorer")
+                    item.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        static void KeepOnScreen(Window window)
+        {
+            Rect area = SystemParameters.WorkArea;
+
+            if (window.WindowState != WindowState.Normal || double.IsNaN(window.Left) || double.IsNaN(window.Top))
+                return;
+            if (window.ResizeMode is ResizeMode.CanResize or ResizeMode.CanResizeWithGrip)
+            {
+                if (window.ActualWidth > area.Width - 48)
+                    window.Width = Math.Max(window.MinWidth, area.Width - 48);
+                if (window.ActualHeight > area.Height - 32)
+                    window.Height = Math.Max(window.MinHeight, area.Height - 32);
+            }
+            double width = double.IsNaN(window.Width) ? window.ActualWidth : window.Width;
+            double height = double.IsNaN(window.Height) ? window.ActualHeight : window.Height;
+            window.Left = Math.Max(area.Left, Math.Min(window.Left, area.Right - width));
+            window.Top = Math.Max(area.Top, Math.Min(window.Top, area.Bottom - height));
+            if (width > area.Width - 60)
+                window.Left = area.Left + (area.Width - width) / 2;
+            if (height > area.Height - 40)
+                window.Top = area.Top + (area.Height - height) / 2;
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        static extern bool SetProp(IntPtr window, string name, IntPtr value);
+
+        /* The compositor rounds windows without a system caption only when they ask for it */
+        static void Round(Window window)
+        {
+            const string CornerRadius = "LiberNT.Dwm.CornerRadius";
+            double radius = window.WindowState == WindowState.Normal ? 7 * VisualTreeHelper.GetDpi(window).DpiScaleX : 0;
+
+            SetProp(new WindowInteropHelper(window).Handle, CornerRadius, (IntPtr)(int)radius);
+        }
+
+        static IntPtr OnMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            const int WM_SETTINGCHANGE = 0x1A;
+
+            if (message == WM_SETTINGCHANGE && SystemIsLight() != light)
+            {
+                light = !light;
+                SetTheme();
+                if (Orbit.Themes.Current.Name == ThemeName && Application.Current.MainWindow is Window window)
+                    Reach.Call(window, "ApplyTheme", ThemeName, Reach.Setting<bool>("Translucent"));
+            }
+            return IntPtr.Zero;
+        }
+    }
+
+    /* Orbit keeps most of its members private */
+    internal static class Reach
+    {
+        const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+
+        public static void Call(object target, string name, params object[] args) =>
+            target.GetType().GetMethod(name, All)?.Invoke(target, args);
+
+        public static object Get(object target, string name) =>
+            target.GetType().GetProperty(name, All)?.GetValue(target) ?? target.GetType().GetField(name, All)?.GetValue(target);
+
+        public static T Setting<T>(string name) =>
+            typeof(Orbit.AppSettings).GetProperty(name)?.GetValue(Orbit.AppSettings.Current) is T value ? value : default;
+    }
+
+    /* A second start hands its folder to the window that is already open */
+    internal static class Single
+    {
+        static string Name => "RvwFiles-" + System.Diagnostics.Process.GetCurrentProcess().SessionId + "-" + Environment.UserName;
+
+        [DllImport("user32.dll")]
+        static extern bool AllowSetForegroundWindow(int process);
+
+        [DllImport("user32.dll")]
+        static extern bool SetForegroundWindow(IntPtr window);
+
+        public static bool Forward(string[] args)
+        {
+            if (!Mutex.TryOpenExisting(Name, out Mutex open))
+                return false;
+            open.Dispose();
+            using var pipe = new NamedPipeClientStream(".", Name, PipeDirection.InOut);
+            pipe.Connect(3000);
+            AllowSetForegroundWindow(-1);
+            using var writer = new BinaryWriter(pipe);
+            writer.Write(args.Length);
+            foreach (string arg in args)
+                writer.Write(arg.Contains(':') || arg.StartsWith('-') || arg.StartsWith('\\') ? arg : Path.GetFullPath(arg));
+            writer.Flush();
+            return pipe.ReadByte() == 1;
+        }
+
+        static Mutex held;
+
+        public static void Listen()
+        {
+            held = new Mutex(false, Name);
+            new Thread(Serve) { IsBackground = true, Name = "RvwFiles" }.Start();
+        }
+
+        static void Serve()
+        {
+            while (true)
+            {
+                try
+                {
+                    using var pipe = new NamedPipeServerStream(Name, PipeDirection.InOut, 1, PipeTransmissionMode.Byte);
+                    pipe.WaitForConnection();
+                    using var reader = new BinaryReader(pipe);
+                    int count = reader.ReadInt32();
+                    if (count < 0 || count > 64)
+                        continue;
+                    string[] args = new string[count];
+                    for (int i = 0; i < count; i++)
+                        args[i] = reader.ReadString();
+                    pipe.WriteByte(Deliver(args) ? (byte)1 : (byte)0);
+                    pipe.Flush();
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException or ObjectDisposedException)
+                {
+                    Thread.Sleep(200);
+                }
+            }
+        }
+
+        static bool Deliver(string[] args)
+        {
+            /* The window may still be starting */
+            for (int i = 0; i < 50; i++)
+            {
+                Dispatcher dispatcher = Application.Current?.Dispatcher;
+                if (dispatcher is { HasShutdownStarted: true })
+                    return false;
+                if (dispatcher != null && dispatcher.Invoke(() => Application.Current.MainWindow is { IsLoaded: true }))
+                {
+                    dispatcher.BeginInvoke(() => Open(args));
+                    return true;
+                }
+                Thread.Sleep(100);
+            }
+            return false;
+        }
+
+        static void Open(string[] args)
+        {
+            Window window = Application.Current.MainWindow;
+            string path = args.FirstOrDefault(a => !a.StartsWith("--"))?.Trim('"');
+            string mode = args.FirstOrDefault(a => a.StartsWith("--"));
+
+            if (window == null)
+                return;
+            if (window.WindowState == WindowState.Minimized)
+                SystemCommands.RestoreWindow(window);
+            window.Activate();
+            SetForegroundWindow(new WindowInteropHelper(window).Handle);
+            if (string.IsNullOrEmpty(path))
+                return;
+            if (path.Equals("shell:RecycleBinFolder", StringComparison.OrdinalIgnoreCase))
+                path = "recycle:";
+            switch (mode)
+            {
+                case "--space": Reach.Call(window, "OpenSpace", path); return;
+                case "--convert": Reach.Call(window, "OpenConvertPaths", new System.Collections.Generic.List<string> { path }); return;
+                case "--lock": Reach.Call(window, "OpenLock", path, true); return;
+                case "--unlock": Reach.Call(window, "OpenLock", path, false); return;
+            }
+
+            if (Select(window, args))
+                return;
+            string select = null;
+            if (File.Exists(path))
+            {
+                select = path;
+                path = Path.GetDirectoryName(path);
+            }
+            ShowTab(window, path);
+            if (select != null)
+                Reach.Call(window, "Navigate", path, select, false, false);
+        }
+
+        /* folder --select item */
+        public static bool Select(Window window, string[] args)
+        {
+            int at = Array.IndexOf(args, "--select");
+
+            if (at < 1 || at + 1 >= args.Length)
+                return false;
+            ShowTab(window, args[at - 1]);
+            Reach.Call(window, "Navigate", args[at - 1], args[at + 1], false, false);
+            return true;
+        }
+
+        static void ShowTab(Window window, string path)
+        {
+            if (Reach.Get(window, "Tabs") is IEnumerable tabs)
+            {
+                foreach (object tab in tabs)
+                {
+                    if (string.Equals((string)Reach.Get(tab, "Path"), path.Length > 3 ? path.TrimEnd('\\') : path,
+                                      StringComparison.OrdinalIgnoreCase))
+                    {
+                        Reach.Call(window, "SwitchTo", tab);
+                        return;
+                    }
+                }
+            }
+            Reach.Call(window, "AddTab", path, true);
+        }
+    }
+}

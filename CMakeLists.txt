@@ -413,6 +413,7 @@ Enable this if the module uses typeid or dynamic_cast. You will probably need to
     if(ARCH STREQUAL "amd64")
         include(submodules/clamav-payload.cmake)
         include(submodules/7zip-payload.cmake)
+        include(submodules/orbit-payload.cmake)
         include(submodules/busybox-payload.cmake)
     endif()
     if(MESA_LLVMPIPE_WOW64_PAYLOAD AND NOT MESA_SWCORE_WOW64)
