@@ -254,6 +254,7 @@ E740 ic_fluent_arrow_maximize_20_regular FullScreen
 E749 ic_fluent_print_20_regular Print
 E74A ic_fluent_arrow_up_20_regular Up
 E74B ic_fluent_arrow_down_20_regular Down
+E74C ic_fluent_apps_20_regular OEM
 E74D ic_fluent_delete_16_regular Delete
 E74E ic_fluent_save_20_regular Save
 E74F ic_fluent_speaker_mute_16_regular Mute
@@ -263,6 +264,7 @@ E753 ic_fluent_cloud_20_regular Cloud
 E754 ic_fluent_flashlight_16_regular Flashlight
 E756 ic_fluent_window_console_20_regular CommandPrompt
 E75F ic_fluent_dialpad_20_regular Dialpad
+E765 ic_fluent_keyboard_20_regular KeyboardClassic
 E767 ic_fluent_speaker_2_16_regular Volume
 E768 ic_fluent_play_20_regular Play
 E769 ic_fluent_pause_20_regular Pause
@@ -323,6 +325,7 @@ E7FC ic_fluent_xbox_controller_16_regular Game
 E80F ic_fluent_home_20_regular Home
 E81C ic_fluent_history_20_regular History
 E81D ic_fluent_record_20_regular Location
+E81E ic_fluent_layer_20_regular MapLayers
 E823 ic_fluent_clock_20_regular Recent
 E82D ic_fluent_book_20_regular Dictionary
 E838 ic_fluent_folder_open_16_regular FolderOpen
@@ -478,6 +481,7 @@ E948 ic_fluent_add_16_regular CalculatorAddition
 E949 ic_fluent_subtract_20_regular CalculatorSubtract
 E950 ic_fluent_developer_board_20_regular Component
 E952 ic_fluent_dock_20_regular Dock
+E958 ic_fluent_cd_16_regular Disc
 E95B ic_fluent_headset_20_regular Headset
 E962 ic_fluent_cursor_20_regular Mouse
 E96D ic_fluent_chevron_up_20_filled ChevronUpSmall
@@ -529,6 +533,7 @@ EBE8 ic_fluent_bug_20_regular Bug
 EC15 ic_fluent_cast_20_regular MiracastLogoSmall
 EC1B ic_fluent_shield_badge_20_regular Badge
 EC4F ic_fluent_music_note_2_20_regular MusicNote
+EC50 ic_fluent_folder_20_regular FileExplorer
 EC54 ic_fluent_mic_off_20_regular MicOff
 EC57 ic_fluent_top_speed_16_regular PlaybackRate1x
 EC5A ic_fluent_barcode_scanner_20_regular BarcodeScanner
