@@ -171,3 +171,6 @@ MonitorClassName = "顯示器"
 StdMfg = "(標準顯示器類型)"
 DefaultMonitor.DeviceDesc = "預設顯示器"
 PnPMonitor.DeviceDesc = "隨插即用顯示器"
+
+[Strings.0416]
+MonitorClassName = "Monitores"

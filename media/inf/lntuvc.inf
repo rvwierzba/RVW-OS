@@ -78,3 +78,9 @@ USB\Class_0E&SubClass_03.DeviceDesc    = "USB Video Device"
 USB\Class_0E&SubClass_01.DeviceDesc    = "USB Video Device"
 USB\Class_0E.DeviceDesc                = "USB Video Device"
 USB\Vid_174f&Pid_181f&MI_00.DeviceDesc = "USB Video Device (Integrated Camera)"
+
+[Strings.0416]
+ClassName = "Câmeras"
+
+[Strings.0a]
+ClassName = "Cámaras"

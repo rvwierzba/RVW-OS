@@ -64,3 +64,6 @@ LegacyDriverClassName = "非隨插即用驅動程式"
 [Strings.0804]
 ReactOS = "LiberNT 项目"
 LegacyDriverClassName = "非即插即用驱动程序"
+
+[Strings.0416]
+LegacyDriverClassName = "Drivers que não são Plug and Play"

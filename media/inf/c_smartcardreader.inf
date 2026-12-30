@@ -26,3 +26,9 @@ ReactOS = "LiberNT Project"
 
 ; Localizable
 SmartCardReaderClassName = "Smart card readers"
+
+[Strings.0416]
+SmartCardReaderClassName = "Leitores de cartão inteligente"
+
+[Strings.0a]
+SmartCardReaderClassName = "Lectores de tarjetas inteligentes"

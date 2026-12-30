@@ -196,3 +196,6 @@ HID.ClassName="人性化介面裝置"
 StdMfg="（標準人性化介面裝置）"
 HID.DeviceDesc="USB 人性化介面裝置"
 HID_DEVICE="HID 相容裝置"
+
+[Strings.0416]
+ClassName = "Dispositivos de interface humana"

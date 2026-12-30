@@ -52,3 +52,9 @@ StdMfg = "(Standard system devices)"
 AppleBatt.DeviceDesc = "Apple silicon internal battery"
 AppleBatt.ServiceDesc = "Apple Silicon Battery Driver"
 BatteryClassName = "Batteries"
+
+[Strings.0416]
+BatteryClassName = "Baterias"
+
+[Strings.0a]
+BatteryClassName = "Baterías"

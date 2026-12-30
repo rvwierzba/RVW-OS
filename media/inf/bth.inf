@@ -162,3 +162,6 @@ BluetoothClassName="Rádios Bluetooth"
 [Strings.0C04]
 BTUSB.DeviceDesc="標準 USB 藍牙無線電"
 BluetoothClassName="藍牙無線電"
+
+[Strings.0416]
+BluetoothClassName = "Bluetooth"

@@ -57,3 +57,9 @@ ClassName = "Cameras"
 CapturePinName = "Capture"
 AppleIsp.DeviceDesc = "FaceTime HD Camera"
 AppleIsp.ServiceDesc = "Apple Silicon ISP Camera Driver"
+
+[Strings.0416]
+ClassName = "Câmeras"
+
+[Strings.0a]
+ClassName = "Cámaras"

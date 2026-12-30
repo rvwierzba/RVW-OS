@@ -67,3 +67,9 @@ WinUsbMfg = "WinUsb Device"
 USB\MS_COMP_WINUSB.DeviceDesc = "WinUsb Device"
 WinUsbServiceName = "WinUsb Driver"
 WinUsbDiskName = "WinUSB driver files"
+
+[Strings.0416]
+USBDeviceClassName = "Dispositivos USB"
+
+[Strings.0a]
+USBDeviceClassName = "Dispositivos USB"

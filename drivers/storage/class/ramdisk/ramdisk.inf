@@ -110,3 +110,9 @@ RamdiskBus.Desc = "RAM 磁碟控制器"
 RamdiskVolume.Desc = "RAM 磁碟裝置（磁碟區）"
 RamdiskRoot.Desc = "RAM 磁碟開機裝置"
 Ramdisk.ServiceDesc = "LiberNT RAM 磁碟驅動程式"
+
+[Strings.0416]
+RamdiskClassName = "Disco em memória"
+
+[Strings.0a]
+RamdiskClassName = "Disco en memoria"

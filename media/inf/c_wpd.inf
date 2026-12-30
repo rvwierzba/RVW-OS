@@ -25,3 +25,9 @@ LiberNT = "LiberNT Project"
 
 ; Localizable
 WpdClassName = "Portable Devices"
+
+[Strings.0416]
+WpdClassName = "Dispositivos portáteis"
+
+[Strings.0a]
+WpdClassName = "Dispositivos portátiles"

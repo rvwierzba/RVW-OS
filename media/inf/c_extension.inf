@@ -26,3 +26,9 @@ LiberNT = "LiberNT Project"
 
 ; Localizable
 ExtensionClassName = "Extensions"
+
+[Strings.0416]
+ExtensionClassName = "Extensões"
+
+[Strings.0a]
+ExtensionClassName = "Extensiones"

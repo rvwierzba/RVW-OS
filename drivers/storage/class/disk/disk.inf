@@ -276,3 +276,6 @@ compaq_array.DeviceDesc = "Compaq SCSI 磁碟機陣列"
 mylex_array.DeviceDesc = "Mylex RAID 磁碟機裝置"
 
 VHD_Generic_FriendlyName = "Microsoft 虛擬磁碟"
+
+[Strings.0416]
+DiskClassName = "Unidades de disco"

@@ -162,3 +162,6 @@ GenericMfg = "(標準電腦)"
 acpipic_up.DeviceDesc = "ACPI 單處理器 PC"
 acpi_arm64.DeviceDesc = "ACPI ARM64-based PC"
 e_isa_up.DeviceDesc = "標準單處理器 PC"
+
+[Strings.0416]
+ComputerClassName = "Computador"

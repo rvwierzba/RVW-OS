@@ -64,3 +64,6 @@ ImageClassName = "圖像"
 [Strings.0804]
 ReactOS = "LiberNT 项目"
 ImageClassName = "图像"
+
+[Strings.0416]
+ImageClassName = "Dispositivos de imagem"

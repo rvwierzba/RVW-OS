@@ -58,3 +58,9 @@ ProcessorClassName = "Processors"
 StdMfg = "(Standard processor types)"
 processor.DeviceDesc = "Processor"
 Processor.SvcDesc = "Processor Driver"
+
+[Strings.0416]
+ProcessorClassName = "Processadores"
+
+[Strings.0a]
+ProcessorClassName = "Procesadores"

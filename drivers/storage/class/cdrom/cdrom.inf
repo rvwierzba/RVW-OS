@@ -261,3 +261,9 @@ ISO_Generic_FriendlyName = "Microsoft 虛擬 DVD-ROM"
 
 ;; Service descriptions
 cdrom_ServiceDesc   = "CD-ROM 驅動程式"
+
+[Strings.0416]
+CDROMClassName = "Unidades de DVD/CD-ROM"
+
+[Strings.0a]
+CDROMClassName = "Unidades de DVD o CD-ROM"

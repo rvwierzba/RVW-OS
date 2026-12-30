@@ -79,3 +79,9 @@ ReactOS = "LiberNT 项目"
 VolumeClassName = "存放磁碟區"
 GenericMfg = "（標準存放磁碟區）"
 STORAGE\Volume.DeviceDesc = "存放磁碟區"
+
+[Strings.0416]
+VolumeClassName = "Volumes de armazenamento"
+
+[Strings.0a]
+VolumeClassName = "Volúmenes de almacenamiento"

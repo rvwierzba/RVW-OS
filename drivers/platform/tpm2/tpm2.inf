@@ -46,3 +46,9 @@ LiberNT = "LiberNT Project"
 Tpm2.DeviceDesc = "Trusted Platform Module 2.0"
 Tpm2.ServiceDesc = "LiberNT TPM 2.0 Driver"
 SecurityDevicesClassName = "Security devices"
+
+[Strings.0416]
+SecurityDevicesClassName = "Dispositivos de segurança"
+
+[Strings.0a]
+SecurityDevicesClassName = "Dispositivos de seguridad"

@@ -46,3 +46,9 @@ LiberNT = "LiberNT Project"
 SoftwareComponentClassName = "Software components"
 GenericMfg = "(Standard software components)"
 SoftwareComponent.DeviceDesc = "Generic software component"
+
+[Strings.0416]
+SoftwareComponentClassName = "Componentes de software"
+
+[Strings.0a]
+SoftwareComponentClassName = "Componentes de software"
