@@ -16,6 +16,7 @@ static const CHAR BrowserPreferences[] =
     "pref(\"startup.homepage_welcome_url.additional\", \"\");\r\n"
     "pref(\"browser.shell.checkDefaultBrowser\", false);\r\n"
     "pref(\"browser.startup.windowsLaunchOnLogin.enabled\", false);\r\n"
+    "pref(\"browser.startup.windowsLaunchOnLogin.defaultEnabled\", false);\r\n"
     "pref(\"browser.startup.windowsLaunchOnLogin.disableLaunchOnLoginPrompt\", true);\r\n"
     "pref(\"browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons\", false);\r\n"
     "pref(\"browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features\", false);\r\n";

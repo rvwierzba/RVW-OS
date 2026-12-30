@@ -2270,28 +2270,71 @@ UpdateWallpaperName(VOID)
     SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, Path, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
 }
 
+/* TRUE the first time that this user gets here with this name */
+static BOOL
+IsFirstTime(
+    _In_ PCWSTR Name)
+{
+    DWORD Done, Size = sizeof(Done);
+    LSTATUS Status;
+    HKEY hKey;
+
+    if (RegGetValueW(HKEY_CURRENT_USER, UPDATE_KEY, Name, RRF_RT_REG_DWORD, NULL, &Done, &Size) == ERROR_SUCCESS ||
+        RegCreateKeyExW(HKEY_CURRENT_USER, UPDATE_KEY, 0, NULL, 0, KEY_SET_VALUE, NULL, &hKey, NULL) != ERROR_SUCCESS)
+    {
+        return FALSE;
+    }
+    Done = 1;
+    Status = RegSetValueExW(hKey, Name, 0, REG_DWORD, (const BYTE*)&Done, sizeof(Done));
+    RegCloseKey(hKey);
+    return Status == ERROR_SUCCESS;
+}
+
 /* Up to version 1.0.4 the installers left their shortcuts on the desktop. They go away once; the ones that the user
  * puts there later stay */
 static VOID
 ClearDesktopOnce(VOID)
 {
     static DESKTOP_LINKS None;
-    DWORD Done, Size = sizeof(Done);
+
+    if (!IsFirstTime(L"DesktopCleared"))
+        return;
+    None.Complete = TRUE;
+    None.Folder = CSIDL_COMMON_DESKTOPDIRECTORY;
+    RemoveNewDesktopLinks(&None, TRUE);
+    None.Folder = CSIDL_DESKTOPDIRECTORY;
+    RemoveNewDesktopLinks(&None, TRUE);
+}
+
+/* On its first run Firefox adds itself to the programs that start with the system. That goes away once; who turns it on
+ * in the settings of Firefox later keeps it */
+static VOID
+StopBrowserStartupOnce(VOID)
+{
+    static const WCHAR Prefix[] = L"Mozilla-Firefox-";
+    WCHAR Name[128];
+    DWORD Index = 0, Length;
     HKEY hKey;
 
-    if (RegGetValueW(HKEY_CURRENT_USER, UPDATE_KEY, L"DesktopCleared", RRF_RT_REG_DWORD, NULL, &Done, &Size) == ERROR_SUCCESS ||
-        RegCreateKeyExW(HKEY_CURRENT_USER, UPDATE_KEY, 0, NULL, 0, KEY_SET_VALUE, NULL, &hKey, NULL) != ERROR_SUCCESS)
+    if (!IsFirstTime(L"BrowserStartupStopped") ||
+        RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0,
+                      KEY_QUERY_VALUE | KEY_SET_VALUE, &hKey) != ERROR_SUCCESS)
     {
         return;
     }
-    Done = 1;
-    if (RegSetValueExW(hKey, L"DesktopCleared", 0, REG_DWORD, (const BYTE*)&Done, sizeof(Done)) == ERROR_SUCCESS)
+    for (;;)
     {
-        None.Complete = TRUE;
-        None.Folder = CSIDL_COMMON_DESKTOPDIRECTORY;
-        RemoveNewDesktopLinks(&None, TRUE);
-        None.Folder = CSIDL_DESKTOPDIRECTORY;
-        RemoveNewDesktopLinks(&None, TRUE);
+        LSTATUS Status;
+
+        Length = ARRAYSIZE(Name);
+        Status = RegEnumValueW(hKey, Index, Name, &Length, NULL, NULL, NULL, NULL);
+        if (Status != ERROR_SUCCESS && Status != ERROR_MORE_DATA)
+            break;
+        if (Status != ERROR_SUCCESS || _wcsnicmp(Name, Prefix, ARRAYSIZE(Prefix) - 1) != 0 ||
+            RegDeleteValueW(hKey, Name) != ERROR_SUCCESS)
+        {
+            Index++;
+        }
     }
     RegCloseKey(hKey);
 }
@@ -2313,6 +2356,7 @@ RunAgent(VOID)
 
     UpdateWallpaperName();
     ClearDesktopOnce();
+    StopBrowserStartupOnce();
     UpdateBrowserPreferences();
 
     ZeroMemory(&Class, sizeof(Class));
