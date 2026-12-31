@@ -44,9 +44,8 @@ namespace Rvw
             if (!IsAllowed)
                 Environment.Exit(0);
             unseen = true;
-            SetPriority(ProcessPriorityClass.BelowNormal);
             /* The programs that the user sees come first */
-            wanted.Wait(TimeSpan.FromSeconds(10));
+            SetPriority(ProcessPriorityClass.BelowNormal);
         }
 
         public static void Want()
@@ -104,11 +103,13 @@ namespace Rvw
         static void Uncover(Window window)
         {
             Stopwatch time = Stopwatch.StartNew();
-            DispatcherTimer timer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(15) };
+            /* Runs when the window has nothing left to lay out; the next time, what it laid out was drawn too */
+            DispatcherTimer timer = new(DispatcherPriority.ContextIdle) { Interval = TimeSpan.FromMilliseconds(15) };
+            int ready = 0;
 
             timer.Tick += (_, _) =>
             {
-                if (Reach.Get(window, "loading") is true && time.ElapsedMilliseconds < 400)
+                if ((Reach.Get(window, "loading") is true || ++ready < 3) && time.ElapsedMilliseconds < 400)
                     return;
                 timer.Stop();
                 Cloak(window, false);
@@ -133,6 +134,8 @@ namespace Rvw
                     window.WindowState = WindowState.Maximized;
             }
             Cloak(window, true);
+            /* What was drawn out of the screen is not there when the window comes into it */
+            window.Hide();
             window.Show();
             Uncover(window);
             Reach.Call(window, "RefreshDrives");

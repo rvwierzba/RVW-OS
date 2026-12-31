@@ -87,6 +87,7 @@ namespace Rvw
 
         public static void Start()
         {
+            DrawInMemory();
             light = SystemIsLight();
             FirstSettings();
             SetTheme();
@@ -95,6 +96,26 @@ namespace Rvw
             Language.Install();
             SystemItems.Install();
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnLoaded));
+        }
+
+        /* The pictures that a graphics card makes for a window come back to the memory before they are composed, and
+           that costs more than drawing them there. On a very large screen the card is still ahead */
+        public static void DrawInMemory()
+        {
+            const double Large = 2560 * 1600;
+
+            if (SystemParameters.VirtualScreenWidth * SystemParameters.VirtualScreenHeight <= Large)
+                RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
+        }
+
+        /* Without a card, a wide soft shadow is made again for each picture of what is over it */
+        static void DropShadows(Window window)
+        {
+            foreach (string name in new[] { "PreviewCard", "SearchCard" })
+            {
+                if (RenderOptions.ProcessRenderMode == RenderMode.SoftwareOnly && window.FindName(name) is UIElement card)
+                    card.Effect = null;
+            }
         }
 
         static void FollowColors()
@@ -160,6 +181,7 @@ namespace Rvw
                 maximizeMessage = RegisterWindowMessage("RvwIsOverMaximizeButton");
                 Rename(window);
                 Warm.Loaded(window);
+                DropShadows(window);
                 window.StateChanged += (_, _) => Round(window);
                 Single.Begin(window, Environment.GetCommandLineArgs().Skip(1).ToArray());
             }

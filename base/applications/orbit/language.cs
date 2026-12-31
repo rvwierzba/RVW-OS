@@ -13,7 +13,6 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -23,7 +22,7 @@ namespace Rvw
     internal static class Language
     {
         static readonly Dictionary<string, string> exact = new();
-        static readonly List<(Regex From, string To)> patterns = new();
+        static readonly List<Pattern> patterns = new();
         static readonly ConcurrentDictionary<string, string> seen = new();
 
         public static void Install()
@@ -49,24 +48,59 @@ namespace Rvw
             {
                 if (line.Length == 0 || line[0] == ';')
                     continue;
-                string[] parts = Regex.Split(line, @"(?<!\\)\|");
+                string[] parts = line.Replace(@"\|", "\0").Split('|');
                 if (parts.Length != 3)
                     continue;
-                string from = Plain(parts[0]), to = Plain(parts[column]);
+                string from = Plain(parts[0]).Replace('\0', '|'), to = Plain(parts[column]).Replace('\0', '|');
                 if (!from.Contains("{0}"))
                 {
                     exact[from] = to;
                     continue;
                 }
-                string pattern = Regex.Escape(from).Replace(@"\{0}", "(?<a>.+?)").Replace(@"\{1}", "(?<b>.+?)").Replace(@"\{2}", "(?<c>.+?)");
                 /* A short text such as "{0} of {1}" would also match names of files */
-                if (from.StartsWith("{0}") && !from.StartsWith("{0} —") && !from.Contains("Modified"))
-                    pattern = "(?=[0-9])" + pattern;
-                patterns.Add((new Regex("^" + pattern + "$", RegexOptions.Singleline | RegexOptions.CultureInvariant), to));
+                patterns.Add(new Pattern(from, to, from.StartsWith("{0}") && !from.StartsWith("{0} —") && !from.Contains("Modified")));
             }
         }
 
-        static string Plain(string text) => text.Replace(@"\|", "|").Replace(@"\n", "\n").Replace(@"\\", @"\");
+        /* A text with {0}, {1} and {2}, always in that order, where the parts that change are. Making regular expressions of
+           all of them takes longer than the rest of the start */
+        sealed class Pattern
+        {
+            public readonly string To;
+            readonly string[] fixedParts;
+            readonly bool number;
+
+            public Pattern(string from, string to, bool startsWithNumber)
+            {
+                To = to;
+                fixedParts = from.Split(new[] { "{0}", "{1}", "{2}" }, StringSplitOptions.None);
+                number = startsWithNumber;
+            }
+
+            public bool Match(string text, out string[] parts)
+            {
+                parts = null;
+                if (!text.StartsWith(fixedParts[0], StringComparison.Ordinal) || !text.EndsWith(fixedParts[^1], StringComparison.Ordinal) ||
+                    (number && !char.IsAsciiDigit(text[0])))
+                    return false;
+                string[] found = new string[fixedParts.Length - 1];
+                int at = fixedParts[0].Length, last = text.Length - fixedParts[^1].Length;
+                for (int i = 0; i < found.Length; i++)
+                {
+                    int end = last;
+                    if (i < found.Length - 1)
+                        end = at < last ? text.IndexOf(fixedParts[i + 1], at + 1, last - at - 1, StringComparison.Ordinal) : -1;
+                    if (end <= at)
+                        return false;
+                    found[i] = text[at..end];
+                    at = end + (i < found.Length - 1 ? fixedParts[i + 1].Length : 0);
+                }
+                parts = found;
+                return true;
+            }
+        }
+
+        static string Plain(string text) => text.Replace(@"\n", "\n").Replace(@"\\", @"\");
 
         public static string Translate(string text)
         {
@@ -76,13 +110,13 @@ namespace Rvw
                 return known;
 
             string result = LongDate(Dates(text));
-            foreach ((Regex from, string to) in patterns)
+            foreach (Pattern pattern in patterns)
             {
-                Match match = from.Match(text);
-                if (!match.Success)
+                if (!pattern.Match(text, out string[] parts))
                     continue;
-                result = Fill(Fill(Fill(to, "{0}", match.Groups["a"].Value), "{1}", match.Groups["b"].Value),
-                              "{2}", match.Groups["c"].Value);
+                result = pattern.To;
+                for (int i = 0; i < parts.Length; i++)
+                    result = Fill(result, $"{{{i}}}", parts[i]);
                 break;
             }
             if (seen.Count > 4000)
