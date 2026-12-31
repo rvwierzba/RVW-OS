@@ -89,7 +89,7 @@
   "cli": "The artificial intelligence of Google in the Terminal. Type agy and sign in with your account.",
   "orb_h": "A file explorer with tabs",
   "orb_p": "Orbit Explorer is the only explorer of the system: This PC, the Control Panel, the network, the folders and the Recycle Bin all open in it. Press space to see a file without opening it, split the window to move things and see what takes the space of a disk. The antivirus and WinRVW are on the right-click menu.",
-  "alt_orb": "Orbit Explorer showing the Documents folder",
+  "alt_orb": "Orbit Explorer showing the Control Panel",
   "note": "Notes in bullets, a journal and linked pages. It is Logseq, with a notepad for an icon.",
   "sn_h": "Divide the screen in one gesture",
   "sn_p": "Drag a window to a side and RVW OS shows the others: choose the one that completes the screen. <code>Win+Z</code> brings ready layouts, the border between two windows moves both and <code>Win+.</code> opens the emoji.",

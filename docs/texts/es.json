@@ -89,7 +89,7 @@
   "cli": "La inteligencia artificial de Google en el Terminal. Escriba agy y entre con su cuenta.",
   "orb_h": "Un explorador de archivos con pestañas",
   "orb_p": "Orbit Explorer es el único explorador del sistema: Este equipo, el Panel de control, la red, las carpetas y la Papelera se abren en él. Pulse espacio para ver un archivo sin abrirlo, divida la ventana para mover cosas y vea qué ocupa el espacio de un disco. El antivirus y WinRVW están en el botón derecho.",
-  "alt_orb": "Orbit Explorer con la carpeta Documentos",
+  "alt_orb": "Orbit Explorer con el Panel de control",
   "note": "Notas en viñetas, un diario y páginas enlazadas. Es Logseq, con icono de bloc de notas.",
   "sn_h": "Divida la pantalla en un gesto",
   "sn_p": "Arrastre una ventana a un lado y RVW OS muestra las otras: elija la que completa la pantalla. <code>Win+Z</code> trae divisiones listas, el borde entre dos ventanas mueve las dos y <code>Win+.</code> abre los emojis.",
