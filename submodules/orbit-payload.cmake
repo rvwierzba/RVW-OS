@@ -21,7 +21,7 @@ endif()
 
 # RvwFiles.dll is in the repository because .NET is not one of the build tools
 set(_orbit_text "")
-foreach(_orbit_file hook.cs buttons.cs language.cs menu.cs editor.cs places.cs weave.cs texts.txt)
+foreach(_orbit_file hook.cs buttons.cs language.cs menu.cs editor.cs places.cs warm.cs weave.cs texts.txt)
     file(READ "${_orbit_source}/${_orbit_file}" _orbit_part)
     string(REPLACE "\r\n" "\n" _orbit_part "${_orbit_part}")
     string(SHA256 _orbit_part "${_orbit_part}")

@@ -1,7 +1,7 @@
 /*
  * PROJECT:     RVW OS file manager
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
- * PURPOSE:     Call the hooks of places.cs from the methods of Orbit
+ * PURPOSE:     Call the hooks of places.cs and warm.cs from the methods of Orbit
  * COPYRIGHT:   Copyright 2026 RVW OS
  */
 
@@ -14,10 +14,12 @@ using Mono.Cecil.Rocks;
 static class Weave
 {
     static ModuleDefinition orbit;
-    static TypeDefinition hooks;
+    static TypeDefinition hooks, warm;
 
     static MethodReference Hook(string name, params string[] types) =>
         orbit.Import(hooks.Methods.Single(m => m.Name == name && (types.Length == 0 || m.Parameters.Select(p => p.ParameterType.Name).SequenceEqual(types))));
+
+    static MethodReference WarmHook(string name) => orbit.Import(warm.Methods.Single(m => m.Name == name));
 
     static MethodDefinition Method(string type, string name, int parameters) =>
         orbit.GetType(type).Methods.Single(m => m.Name == name && m.Parameters.Count == parameters);
@@ -69,6 +71,8 @@ static class Weave
             leave.Operand = call;
         }
         code.Append(call);
+        foreach (ParameterDefinition parameter in method.Parameters.Where((_, i) => i < hook.Parameters.Count - 1))
+            code.Append(code.Create(OpCodes.Ldarg, parameter));
         code.Append(code.Create(OpCodes.Call, hook));
         code.Append(code.Create(OpCodes.Ret));
         method.Body.OptimizeMacros();
@@ -79,6 +83,7 @@ static class Weave
         const string Window = "Orbit.MainWindow";
 
         orbit = ModuleDefinition.ReadModule(args[0]);
+        warm = ModuleDefinition.ReadModule(args[1]).GetType("Rvw.Warm");
         hooks = ModuleDefinition.ReadModule(args[1]).GetType("Rvw.SystemPlaces");
 
         Before(Method(Window, "IsTag", 1), Hook("Tag"));
@@ -108,6 +113,13 @@ static class Weave
         After(Method(Window, "UpdateChrome", 0), Hook("Chrome"));
         After(Method(Window, "UpdateCommandBar", 0), Hook("Commands"));
         After(Method(Window, "UpdateStatus", 0), Hook("Status"));
+
+        Before(Method(Window, "get_AnimationsOn", 0), WarmHook("Still"));
+        Before(Method(Window, "CaptureState", 0), WarmHook("Capture"));
+        Before(Method(Window, "OpenFind", 0), WarmHook("SearchNow"));
+        Before(Method("Orbit.SearchService", "Start", 0), WarmHook("Search"));
+        After(Method(Window, "RestorePlacement", 0), WarmHook("Place"));
+        After(Method(Window, "OnClosing", 2), WarmHook("Closing"));
 
         orbit.Write(args[2]);
     }

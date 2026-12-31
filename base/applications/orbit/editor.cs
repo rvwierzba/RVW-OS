@@ -10,6 +10,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Windows;
@@ -30,18 +31,65 @@ namespace Rvw
     {
         public static bool IsOpen { get; private set; }
 
-        [System.Runtime.InteropServices.DllImport("shell32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        /* A button of its own in the Dock */
+        const string ModelId = "RVW.Text";
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         static extern int SetCurrentProcessExplicitAppUserModelID(string id);
 
         public static void Start(string path)
         {
-            /* A button of its own in the Dock */
-            SetCurrentProcessExplicitAppUserModelID("RVW.Text");
+            SetCurrentProcessExplicitAppUserModelID(ModelId);
             IsOpen = true;
             Thread thread = new(() => Run(path));
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
             thread.Join();
+        }
+
+        [StructLayout(LayoutKind.Sequential, Pack = 4)]
+        struct PROPERTYKEY { public Guid Format; public int Id; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct PROPVARIANT { public short Type, Reserved1, Reserved2, Reserved3; public IntPtr Value, More; }
+
+        [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        interface IPropertyStore
+        {
+            void GetCount();
+            void GetAt();
+            void GetValue();
+            [PreserveSig] int SetValue(in PROPERTYKEY key, in PROPVARIANT value);
+        }
+
+        [DllImport("shell32.dll")]
+        static extern int SHGetPropertyStoreForWindow(IntPtr window, in Guid id, [MarshalAs(UnmanagedType.Interface)] out IPropertyStore store);
+
+        /* In the process of the folders, which is ready already. The event is for the program that waits for the window */
+        public static void Show(string path, string done)
+        {
+            EditorWindow window = new(path);
+
+            window.SourceInitialized += (_, _) =>
+            {
+                const short VT_LPWSTR = 31;
+                PROPERTYKEY key = new() { Format = new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3"), Id = 5 };
+                PROPVARIANT value = new() { Type = VT_LPWSTR, Value = Marshal.StringToCoTaskMemUni(ModelId) };
+
+                if (SHGetPropertyStoreForWindow(new WindowInteropHelper(window).Handle, typeof(IPropertyStore).GUID, out IPropertyStore store) >= 0)
+                    store.SetValue(key, value);
+                Marshal.FreeCoTaskMem(value.Value);
+            };
+            window.Closed += (_, _) =>
+            {
+                if (done != null && EventWaitHandle.TryOpenExisting(done, out EventWaitHandle waiting))
+                {
+                    waiting.Set();
+                    waiting.Dispose();
+                }
+            };
+            window.Show();
+            window.Activate();
         }
 
         static void Run(string path)
@@ -405,9 +453,14 @@ namespace Rvw
             ShowPlace();
         }
 
-        /* Each file has a window and a process of its own */
+        /* Each file has a window of its own */
         static void Another(string file)
         {
+            if (!Editor.IsOpen)
+            {
+                Editor.Show(file, null);
+                return;
+            }
             System.Diagnostics.ProcessStartInfo start = new(Environment.ProcessPath) { UseShellExecute = false };
 
             start.ArgumentList.Add("--edit");

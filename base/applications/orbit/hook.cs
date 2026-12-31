@@ -44,8 +44,10 @@ internal static class StartupHook
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or TimeoutException)
         {
         }
-        Rvw.Look.Start();
         Rvw.Single.Listen();
+        if (args.Contains("--background"))
+            Rvw.Warm.Start();
+        Rvw.Look.Start();
     }
 }
 
@@ -147,7 +149,8 @@ namespace Rvw
             if (!Titled.Contains(window.GetType().Name))
                 return;
             window.Icon = Picture("orbit.ico", 256);
-            KeepOnScreen(window);
+            if (!Warm.Unseen)
+                KeepOnScreen(window);
             Buttons.Refresh(window);
             Round(window);
             if (window.GetType().Name == "MainWindow")
@@ -156,6 +159,7 @@ namespace Rvw
                 Dialogs.Install();
                 maximizeMessage = RegisterWindowMessage("RvwIsOverMaximizeButton");
                 Rename(window);
+                Warm.Loaded(window);
                 window.StateChanged += (_, _) => Round(window);
                 Single.Begin(window, Environment.GetCommandLineArgs().Skip(1).ToArray());
             }
@@ -206,7 +210,7 @@ namespace Rvw
                    new Rect(button.RenderSize).Contains(button.PointFromScreen(point));
         }
 
-        static void KeepOnScreen(Window window)
+        public static void KeepOnScreen(Window window)
         {
             Rect area = SystemParameters.WorkArea;
 
@@ -354,8 +358,9 @@ namespace Rvw
 
         static bool Deliver(string[] args)
         {
+            Warm.Want();
             /* The window may still be starting */
-            for (int i = 0; i < 50; i++)
+            for (int i = 0; i < 600; i++)
             {
                 Dispatcher dispatcher = Application.Current?.Dispatcher;
                 if (dispatcher is { HasShutdownStarted: true })
@@ -370,14 +375,27 @@ namespace Rvw
             return false;
         }
 
+        static string After(string[] args, string option)
+        {
+            int at = Array.IndexOf(args, option);
+
+            return at >= 0 && at + 1 < args.Length && !args[at + 1].StartsWith("--") ? args[at + 1] : null;
+        }
+
         static void Open(string[] args)
         {
             Window window = Application.Current.MainWindow;
             string path = args.FirstOrDefault(a => !a.StartsWith("--"))?.Trim('"');
             string mode = args.FirstOrDefault(a => a.StartsWith("--"));
 
-            if (window == null)
+            if (window == null || args.Contains("--background"))
                 return;
+            if (mode == "--edit")
+            {
+                Editor.Show(After(args, "--edit"), After(args, "--done"));
+                return;
+            }
+            bool opened = Warm.Show(window);
             if (window.WindowState == WindowState.Minimized)
                 SystemCommands.RestoreWindow(window);
             window.Activate();
@@ -395,7 +413,7 @@ namespace Rvw
                 case "--unlock": Reach.Call(window, "OpenLock", path, false); return;
             }
 
-            if (Select(window, args))
+            if (Select(window, args, opened))
                 return;
             string select = null;
             if (File.Exists(path) && Orbit.Archives.IsArchiveFile(path))
@@ -405,9 +423,7 @@ namespace Rvw
                 select = path;
                 path = Path.GetDirectoryName(path);
             }
-            ShowTab(window, path);
-            if (select != null)
-                Reach.Call(window, "Navigate", path, select, false, false);
+            ShowTab(window, path, opened, select);
         }
 
         /* Orbit does not know the folders of the system when it reads its command line */
@@ -419,23 +435,31 @@ namespace Rvw
                 first.Path = path;
             if (args.Contains("--find"))
                 window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () => Reach.Call(window, "OpenFind"));
-            Select(window, args);
+            Select(window, args, true);
         }
 
         /* folder --select item */
-        static bool Select(Window window, string[] args)
+        static bool Select(Window window, string[] args, bool replace)
         {
             int at = Array.IndexOf(args, "--select");
 
             if (at < 1 || at + 1 >= args.Length)
                 return false;
             string folder = SystemPlaces.Resolve(args[at - 1]);
-            ShowTab(window, folder);
-            Reach.Call(window, "Navigate", folder, args[at + 1], false, false);
+            ShowTab(window, folder, replace, args[at + 1]);
             return true;
         }
 
-        static void ShowTab(Window window, string path)
+        /* A window that was just opened has one tab that nobody chose */
+        static void ShowTab(Window window, string path, bool replace, string select)
+        {
+            if (!replace || Reach.Setting<bool>("RestoreTabs"))
+                FindTab(window, path);
+            if (replace || select != null)
+                Reach.Call(window, "Navigate", path, select, false, false);
+        }
+
+        static void FindTab(Window window, string path)
         {
             if (Reach.Get(window, "Tabs") is IEnumerable tabs)
             {
