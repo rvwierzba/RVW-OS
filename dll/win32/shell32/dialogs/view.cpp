@@ -162,9 +162,7 @@ PostCabinetMessageCallback(HWND hWnd, LPARAM param)
     WCHAR ClassName[100];
     if (GetClassNameW(hWnd, ClassName, _countof(ClassName)))
     {
-        if (!wcscmp(ClassName, L"Progman") ||
-            !wcscmp(ClassName, L"CabinetWClass") ||
-            !wcscmp(ClassName, L"ExploreWClass"))
+        if (!wcscmp(ClassName, L"Progman"))
         {
             PostMessage(hWnd, data.message, data.wParam, data.lParam);
         }

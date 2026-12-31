@@ -58,7 +58,6 @@ static const struct {
     {&CLSID_ProgressDialog, ProgressDialog_Constructor},
 #endif
     {&CLSID_CompCatCacheDaemon, CompCatCacheDaemon_Constructor},
-    {&CLSID_DeskBarApp, DeskBarApp_Constructor},
 #ifndef __LIBERNT__
     {&CLSID_ACListISF, ACLShellSource_Constructor},
 #endif

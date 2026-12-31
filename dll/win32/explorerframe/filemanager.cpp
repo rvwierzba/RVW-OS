@@ -1,7 +1,7 @@
 /*
  * PROJECT:     RVW OS Explorer Frame
  * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
- * PURPOSE:     Open the folders of the disk in the file manager
+ * PURPOSE:     Open the folders in the file manager
  * COPYRIGHT:   Copyright 2026 RVW OS
  */
 
@@ -20,20 +20,24 @@ IsFolder(PCIDLIST_ABSOLUTE Folder, INT Csidl)
     return SUCCEEDED(SHGetSpecialFolderLocation(NULL, Csidl, &Special)) && ILIsEqual(Folder, Special);
 }
 
-static BOOL
-GetFolderPath(PCIDLIST_ABSOLUTE Folder, PWSTR Path, DWORD Length)
+/* The address that the file manager gives to a folder: a path, or "shell:" and its name when it is not on a disk */
+static HRESULT
+GetFolderAddress(PCIDLIST_ABSOLUTE Folder, PWSTR Address, DWORD Length)
 {
-    if (IsFolder(Folder, CSIDL_BITBUCKET))
-        return SUCCEEDED(StringCchCopyW(Path, Length, L"recycle:"));
-    if (IsFolder(Folder, CSIDL_DRIVES))
-    {
-        DWORD Count = GetEnvironmentVariableW(L"SystemDrive", Path, Length);
+    CComHeapPtr<WCHAR> Name;
+    HRESULT hr;
 
-        return Count && Count < Length && SUCCEEDED(StringCchCatW(Path, Length, L"\\"));
-    }
+    if (IsFolder(Folder, CSIDL_BITBUCKET))
+        return StringCchCopyW(Address, Length, L"recycle:");
     if (ILIsEmpty(Folder))
-        return SHGetSpecialFolderPathW(NULL, Path, CSIDL_DESKTOPDIRECTORY, FALSE);
-    return SHGetPathFromIDListEx(Folder, Path, Length, GPFIDL_DEFAULT) && *Path;
+        return SHGetFolderPathW(NULL, CSIDL_DESKTOPDIRECTORY, NULL, SHGFP_TYPE_CURRENT, Address);
+    if (SHGetPathFromIDListEx(Folder, Address, Length, GPFIDL_DEFAULT) &&
+        GetFileAttributesW(Address) != INVALID_FILE_ATTRIBUTES)
+    {
+        return S_OK;
+    }
+    hr = SHGetNameFromIDList(Folder, SIGDN_DESKTOPABSOLUTEPARSING, &Name);
+    return FAILED(hr) ? hr : StringCchPrintfW(Address, Length, L"shell:%s", (PWSTR)Name);
 }
 
 /* A backslash before the closing quotation mark would be taken as part of the text */
@@ -46,56 +50,64 @@ AddArgument(PWSTR Command, SIZE_T Length, PCWSTR Text)
                             Count && Text[Count - 1] == L'\\' ? L"\\" : L"");
 }
 
-BOOL
+static HRESULT
+AddFolder(PWSTR Command, SIZE_T Length, PCIDLIST_ABSOLUTE Folder)
+{
+    CComHeapPtr<WCHAR> Address;
+    HRESULT hr;
+
+    if (!Address.Allocate(MAX_LONG_PATH))
+        return E_OUTOFMEMORY;
+    hr = GetFolderAddress(Folder, Address, MAX_LONG_PATH);
+    return FAILED(hr) ? hr : AddArgument(Command, Length, Address);
+}
+
+static HRESULT
+AddFolderAndItem(PWSTR Command, SIZE_T Length, PCIDLIST_ABSOLUTE Item)
+{
+    CComHeapPtr<ITEMIDLIST_ABSOLUTE> Parent;
+    HRESULT hr;
+
+    Parent.Attach(ILClone(Item));
+    if (!Parent || !ILRemoveLastID(Parent))
+        return E_OUTOFMEMORY;
+    hr = AddFolder(Command, Length, Parent);
+    if (SUCCEEDED(hr))
+        hr = StringCchCatW(Command, Length, L" --select");
+    return FAILED(hr) ? hr : AddFolder(Command, Length, Item);
+}
+
+HRESULT
 FileManager_Open(PCIDLIST_ABSOLUTE Folder, BOOL Select)
 {
-    CComHeapPtr<WCHAR> Path, Command;
-    CComHeapPtr<ITEMIDLIST_ABSOLUTE> Parent;
+    CComHeapPtr<WCHAR> Command;
     PROCESS_INFORMATION Process;
     STARTUPINFOW Startup = { sizeof(Startup) };
     WCHAR Program[MAX_PATH];
-    DWORD Attributes;
+    HRESULT hr;
 
-    if (!ExpandEnvironmentStringsW(FILE_MANAGER, Program, _countof(Program)) ||
-        GetFileAttributesW(Program) == INVALID_FILE_ATTRIBUTES ||
-        !Path.Allocate(MAX_LONG_PATH) || !Command.Allocate(MAX_LONG_PATH) ||
-        FAILED(StringCchPrintfW(Command, MAX_LONG_PATH, L"\"%s\"", Program)))
+    if (!Command.Allocate(MAX_LONG_PATH))
+        return E_OUTOFMEMORY;
+    if (!ExpandEnvironmentStringsW(FILE_MANAGER, Program, _countof(Program)))
+        return HRESULT_FROM_WIN32(GetLastError());
+    hr = StringCchPrintfW(Command, MAX_LONG_PATH, L"\"%s\"", Program);
+    if (SUCCEEDED(hr) && Folder)
     {
-        return FALSE;
+        hr = Select && ILGetNext(Folder) ? AddFolderAndItem(Command, MAX_LONG_PATH, Folder)
+                                         : AddFolder(Command, MAX_LONG_PATH, Folder);
     }
-
-    if (Folder)
-    {
-        if (!GetFolderPath(Folder, Path, MAX_LONG_PATH))
-            return FALSE;
-        Attributes = wcscmp(Path, L"recycle:") ? GetFileAttributesW(Path) : FILE_ATTRIBUTE_DIRECTORY;
-        if (Attributes == INVALID_FILE_ATTRIBUTES)
-            return FALSE;
-        if (Select && ILGetNext(Folder))
-        {
-            CComHeapPtr<WCHAR> ParentPath;
-
-            Parent.Attach(ILClone(Folder));
-            if (!ParentPath.Allocate(MAX_LONG_PATH) || !Parent || !ILRemoveLastID(Parent) ||
-                !GetFolderPath(Parent, ParentPath, MAX_LONG_PATH) ||
-                FAILED(AddArgument(Command, MAX_LONG_PATH, ParentPath)) ||
-                FAILED(StringCchCatW(Command, MAX_LONG_PATH, L" --select")) ||
-                FAILED(AddArgument(Command, MAX_LONG_PATH, Path)))
-            {
-                return FALSE;
-            }
-        }
-        else if (!(Attributes & FILE_ATTRIBUTE_DIRECTORY) || FAILED(AddArgument(Command, MAX_LONG_PATH, Path)))
-        {
-            return FALSE;
-        }
-    }
+    if (FAILED(hr))
+        return hr;
 
     AllowSetForegroundWindow(ASFW_ANY);
     if (!CreateProcessW(Program, Command, NULL, NULL, FALSE, 0, NULL, NULL, &Startup, &Process))
-        return FALSE;
+    {
+        hr = HRESULT_FROM_WIN32(GetLastError());
+        ERR("Could not start %S: 0x%08lx\n", Program, hr);
+        return hr;
+    }
     AllowSetForegroundWindow(Process.dwProcessId);
     CloseHandle(Process.hThread);
     CloseHandle(Process.hProcess);
-    return TRUE;
+    return S_OK;
 }

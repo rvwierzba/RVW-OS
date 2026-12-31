@@ -52,42 +52,6 @@ HRESULT CBandProxy_CreateInstance(REFIID riid, void **ppv)
     return CoCreateInstance(CLSID_BandProxy, NULL, CLSCTX_INPROC_SERVER, riid, ppv);
 }
 
-HRESULT CBrandBand_CreateInstance(REFIID riid, void **ppv)
-{
-#if USE_CUSTOM_BRANDBAND
-    return ShellObjectCreator<CBrandBand>(riid, ppv);
-#else
-    return CoCreateInstance(CLSID_BrandBand, NULL, CLSCTX_INPROC_SERVER, riid, ppv);
-#endif
-}
-
-HRESULT CSearchBar_CreateInstance(REFIID riid, LPVOID *ppv)
-{
-#if USE_CUSTOM_SEARCHBAND
-    return ShellObjectCreator<CSearchBar>(riid, ppv);
-#else
-    return CoCreateInstance(CLSID_FileSearchBand, NULL, CLSCTX_INPROC_SERVER, riid, ppv);
-#endif
-}
-
-HRESULT CExplorerBand_CreateInstance(REFIID riid, LPVOID *ppv)
-{
-#if USE_CUSTOM_EXPLORERBAND
-    return ShellObjectCreator<CExplorerBand>(riid, ppv);
-#else
-    return CoCreateInstance(CLSID_ExplorerBand, NULL, CLSCTX_INPROC_SERVER, riid, ppv);
-#endif
-}
-
-HRESULT CInternetToolbar_CreateInstance(REFIID riid, void **ppv)
-{
-#if USE_CUSTOM_INTERNETTOOLBAR
-    return ShellObjectCreator<CInternetToolbar>(riid, ppv);
-#else
-    return CoCreateInstance(CLSID_InternetToolbar, NULL, CLSCTX_INPROC_SERVER, riid, ppv);
-#endif
-}
-
 HRESULT CMergedFolder_CreateInstance(REFIID riid, void **ppv)
 {
     return CoCreateInstance(CLSID_MergedFolder, NULL, CLSCTX_INPROC_SERVER, riid, ppv);
@@ -110,14 +74,8 @@ OBJECT_ENTRY(CLSID_SH_AddressBand, CAddressBand)
 OBJECT_ENTRY(CLSID_AddressEditBox, CAddressEditBox)
 OBJECT_ENTRY(CLSID_RebarBandSite, CBandSite)
 OBJECT_ENTRY(CLSID_BandSiteMenu, CBandSiteMenu)
-OBJECT_ENTRY(CLSID_BrandBand, CBrandBand)
-OBJECT_ENTRY(CLSID_CCommonBrowser, CCommonBrowser)
 OBJECT_ENTRY(CLSID_GlobalFolderSettings, CGlobalFolderSettings)
-OBJECT_ENTRY(CLSID_InternetToolbar, CInternetToolbar)
 OBJECT_ENTRY(CLSID_TaskbarList, CTaskbarList)
-//OBJECT_ENTRY(CLSID_ExplorerBand, CExplorerBand) // Moved to shdocvw.dll
-OBJECT_ENTRY(CLSID_FileSearchBand, CSearchBar)
-OBJECT_ENTRY(CLSID_FindFolder, CFindFolder)
 OBJECT_ENTRY(CLSID_CDockingBarPropertyBag, CDockingBarPropertyBag)
 OBJECT_ENTRY(CLSID_ExecuteFolder, CExecuteFolder)
 END_OBJECT_MAP()
@@ -142,8 +100,6 @@ STDAPI_(BOOL) DllMain(HINSTANCE hInstance, DWORD dwReason, LPVOID fImpLoad)
     }
     else if (dwReason == DLL_PROCESS_DETACH)
     {
-        if (!fImpLoad)
-            FreeToolbarImages();
         gModule.Term();
     }
     return TRUE;

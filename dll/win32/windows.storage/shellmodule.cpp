@@ -7,7 +7,6 @@
 
 #include "precomp.h"
 #include "folders/CUsersFilesFolder.h"
-#include "folders/CQuickAccessFolder.h"
 
 HINSTANCE shell32_hInstance;
 WCHAR swShell32Name[MAX_PATH];
@@ -23,9 +22,6 @@ OBJECT_ENTRY_AUTO(CLSID_DestinationList, CDestinationList)
 OBJECT_ENTRY_AUTO(CLSID_ApplicationDocumentLists, CApplicationDocumentLists)
 OBJECT_ENTRY_AUTO(CLSID_ApplicationDestinations, CApplicationDestinations)
 OBJECT_ENTRY_AUTO(CLSID_UsersFilesFolder, CUsersFilesFolder)
-OBJECT_ENTRY_AUTO(CLSID_QuickAccessFolder, CQuickAccessFolder)
-OBJECT_ENTRY_AUTO(CLSID_PinToFrequentCommand, CPinToFrequentCommand)
-OBJECT_ENTRY_AUTO(CLSID_UnpinFromFrequentCommand, CUnpinFromFrequentCommand)
 
 EXTERN_C VOID
 WSTORAGE_InitShell(HINSTANCE hInstance)

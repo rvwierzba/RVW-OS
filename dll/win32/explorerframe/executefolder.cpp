@@ -6,28 +6,20 @@
  */
 
 #include "precomp.h"
-#include "cabinet/reuse.h"
-
-HWND FindShellProxy(LPITEMIDLIST pidl);
 
 CExecuteFolder::CExecuteFolder() :
     m_Show(SW_SHOWNORMAL),
-    m_Explore(FALSE),
-    m_ReuseOpen(FALSE),
-    m_HasParameters(FALSE),
-    m_KeyState(0)
+    m_Explore(FALSE)
 {
 }
 
 HRESULT STDMETHODCALLTYPE CExecuteFolder::SetKeyState(DWORD grfKeyState)
 {
-    m_KeyState = grfKeyState;
     return S_OK;
 }
 
 HRESULT STDMETHODCALLTYPE CExecuteFolder::SetParameters(LPCWSTR pszParameters)
 {
-    m_HasParameters = pszParameters && *pszParameters;
     return S_OK;
 }
 
@@ -58,8 +50,6 @@ HRESULT STDMETHODCALLTYPE CExecuteFolder::Execute()
     CComPtr<IShellItem> Item;
     CComHeapPtr<ITEMIDLIST> Pidl;
     HRESULT hr;
-    HWND proxy;
-    DWORD proxyPid = 0, count = 0;
 
     if (!m_Selection)
         return E_UNEXPECTED;
@@ -69,15 +59,6 @@ HRESULT STDMETHODCALLTYPE CExecuteFolder::Execute()
     hr = SHGetIDListFromObject(Item, &Pidl);
     if (FAILED_UNEXPECTEDLY(hr))
         return hr;
-    proxy = FindShellProxy(Pidl);
-    if (!proxy)
-        return HRESULT_FROM_WIN32(ERROR_NOT_FOUND);
-    GetWindowThreadProcessId(proxy, &proxyPid);
-    if (proxyPid == GetCurrentProcessId() && m_ReuseOpen && !m_HasParameters &&
-        !m_KeyState && m_Show == SW_SHOWNORMAL &&
-        SUCCEEDED(m_Selection->GetCount(&count)) && count == 1 && Cabinet_TryReuse(Pidl))
-        return S_OK;
-
     Results.dwFlags = SH_EXPLORER_CMDLINE_FLAG_IDLIST;
     if (m_Explore)
         Results.dwFlags |= SH_EXPLORER_CMDLINE_FLAG_E;
@@ -105,6 +86,5 @@ HRESULT STDMETHODCALLTYPE CExecuteFolder::GetSelection(REFIID riid, void **ppv)
 HRESULT STDMETHODCALLTYPE CExecuteFolder::Initialize(LPCWSTR pszCommandName, IPropertyBag *ppb)
 {
     m_Explore = pszCommandName && !_wcsicmp(pszCommandName, L"explore");
-    m_ReuseOpen = pszCommandName && !_wcsicmp(pszCommandName, L"open");
     return S_OK;
 }

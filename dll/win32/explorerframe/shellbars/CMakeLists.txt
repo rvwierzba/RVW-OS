@@ -6,7 +6,6 @@ add_definitions(-DUNICODE -D_UNICODE)
 list(APPEND SOURCE
     CBandSite.cpp
     CBandSiteMenu.cpp
-    CBaseBar.cpp
     CSHEnumClassesOfCategories.cpp
     shellbars.h)
 

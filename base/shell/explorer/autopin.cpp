@@ -173,8 +173,6 @@ PinSystemPrograms(VOID)
     for (UINT i = 0; i < _countof(Programs); i++)
     {
         ExpandEnvironmentStringsW(Programs[i], Path, _countof(Path));
-        if (!i && GetFileAttributesW(Path) == INVALID_FILE_ATTRIBUTES)
-            ExpandEnvironmentStringsW(FILE_EXPLORER, Path, _countof(Path));
         if (SUCCEEDED(TaskbarPin_Create(Path)))
             Pinned = TRUE;
     }

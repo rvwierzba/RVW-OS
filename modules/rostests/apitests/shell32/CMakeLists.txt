@@ -39,7 +39,6 @@ list(APPEND SOURCE
     FileTypeName.cpp
     FindExecutable.cpp
     FolderItemsEnum.c
-    FolderReuseObserver.c
     GetDisplayNameOf.cpp
     GUIDFromString.cpp
     DesktopIconPlaces.cpp
@@ -63,8 +62,6 @@ list(APPEND SOURCE
     PathResolve.cpp
     PreviewHandler.cpp
     ProgramFilesDir.cpp
-    QuickAccessPin.cpp
-    QuickAccessPins.cpp
     SHGetFolderPathToken.cpp
     SHSetFolderPath.cpp
     RealShellExecuteEx.cpp

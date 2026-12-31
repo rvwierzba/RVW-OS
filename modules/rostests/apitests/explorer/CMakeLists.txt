@@ -1,20 +1,11 @@
 
 list(APPEND SOURCE
-    AddressCommand.c
     Autostart.c
     ExplorerPin.c
     DockRunningDots.c
-    FilesChrome.c
-    FilesNavCutRow.c
-    FilesNavLane.c
-    FilesQuickAccess.c
-    FilesRows.c
-    FolderNavigation.c
     LaunchMonitor.c
-    LiveTheme.c
     MinimizeTarget.c
     OpenFolderCalls.c
-    OpenFolderHotkey.c
     QuickLinks.c
     RoundShapes.c
     RunOnce.c

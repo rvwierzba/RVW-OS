@@ -47,9 +47,6 @@ BEGIN
     IDS_PROGRAM_FILES "Arquivos de programas"
     IDS_SHORTCUT_INFOTIP_LOCATION "Local: %s (%s)"
     IDS_PROGRAM_FILES_COMMON "Arquivos de programas\\Arquivos comuns"
-    IDS_QUICKACCESS_NAME "Início"
-    IDS_PINTOHOME "Fixar no &Acesso rápido"
-    IDS_UNPINFROMHOME "Desafixar do &Acesso rápido"
 END
 
 STRINGTABLE

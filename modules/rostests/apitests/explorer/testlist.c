@@ -1,43 +1,12 @@
 #define STANDALONE
 #include <apitest.h>
 
-extern void func_AddressCommand(void);
 extern void func_AutostartUser(void);
 extern void func_ExplorerPin(void);
 extern void func_DisplayChangeInDisplayChange(void);
-extern void func_FilesChrome(void);
-extern void func_FilesClassicChrome(void);
-extern void func_FilesDefaultChrome(void);
-extern void func_FilesCommands(void);
-extern void func_FilesComputer(void);
-extern void func_FilesRows(void);
-extern void func_FilesFirstOpen(void);
-extern void func_FilesNavigationScroll(void);
-extern void func_FilesNavCutRow(void);
-extern void func_FilesNavLane(void);
-extern void func_FilesNavButtons(void);
-extern void func_FilesNavDriveRemoved(void);
-extern void func_FilesNavDriveReplaced(void);
-extern void func_FilesNavDriveExpanded(void);
-extern void func_FilesQuickAccessPane(void);
-extern void func_FilesSavedColumns(void);
-extern void func_FilesComputerLayout(void);
-extern void func_FilesEmptyLayout(void);
-extern void func_FilesGrid(void);
-extern void func_FilesGlassText(void);
-extern void func_FilesSelectionBreeze(void);
-extern void func_FilesSelectionLiberNT(void);
-extern void func_FilesSelectionOxygen(void);
-extern void func_EarzuListHeader(void);
-extern void func_FilesNavSelection(void);
-extern void func_FilesNavigation(void);
-extern void func_FolderIcons(void);
-extern void func_FolderNavigation(void);
 extern void func_MinimizeTarget(void);
 extern void func_OpenFolderCalls(void);
-extern void func_OpenFolderHotkey(void);
 extern void func_LaunchMonitor(void);
-extern void func_LiveTheme(void);
 extern void func_QuickLinks(void);
 extern void func_RoundShapes(void);
 extern void func_RunOnceCommand(void);
@@ -72,42 +41,11 @@ extern void func_ZoomedWorkArea(void);
 
 const struct test winetest_testlist[] =
 {
-    { "AddressCommand", func_AddressCommand },
     { "ExplorerPin", func_ExplorerPin },
     { "DisplayChangeInDisplayChange", func_DisplayChangeInDisplayChange },
-    { "FilesChrome", func_FilesChrome },
-    { "FilesClassicChrome", func_FilesClassicChrome },
-    { "FilesDefaultChrome", func_FilesDefaultChrome },
-    { "FilesCommands", func_FilesCommands },
-    { "FilesComputer", func_FilesComputer },
-    { "FilesRows", func_FilesRows },
-    { "FilesFirstOpen", func_FilesFirstOpen },
-    { "FilesNavigationScroll", func_FilesNavigationScroll },
-    { "FilesNavCutRow", func_FilesNavCutRow },
-    { "FilesNavLane", func_FilesNavLane },
-    { "FilesNavButtons", func_FilesNavButtons },
-    { "FilesNavDriveRemoved", func_FilesNavDriveRemoved },
-    { "FilesNavDriveReplaced", func_FilesNavDriveReplaced },
-    { "FilesNavDriveExpanded", func_FilesNavDriveExpanded },
-    { "FilesQuickAccessPane", func_FilesQuickAccessPane },
-    { "FilesSavedColumns", func_FilesSavedColumns },
-    { "FilesComputerLayout", func_FilesComputerLayout },
-    { "FilesEmptyLayout", func_FilesEmptyLayout },
-    { "FilesGrid", func_FilesGrid },
-    { "FilesGlassText", func_FilesGlassText },
-    { "FilesSelectionBreeze", func_FilesSelectionBreeze },
-    { "FilesSelectionLiberNT", func_FilesSelectionLiberNT },
-    { "FilesSelectionOxygen", func_FilesSelectionOxygen },
-    { "EarzuListHeader", func_EarzuListHeader },
-    { "FilesNavSelection", func_FilesNavSelection },
-    { "FilesNavigation", func_FilesNavigation },
-    { "FolderIcons", func_FolderIcons },
-    { "FolderNavigation", func_FolderNavigation },
     { "MinimizeTarget", func_MinimizeTarget },
     { "OpenFolderCalls", func_OpenFolderCalls },
-    { "OpenFolderHotkey", func_OpenFolderHotkey },
     { "LaunchMonitor", func_LaunchMonitor },
-    { "LiveTheme", func_LiveTheme },
     { "QuickLinks", func_QuickLinks },
     { "RoundShapes", func_RoundShapes },
     { "RunOnceCommand", func_RunOnceCommand },

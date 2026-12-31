@@ -526,7 +526,6 @@ public:
         }
         AddFavorite(OwnedItem(szSettings, IDS_KO_SETTINGS));
         AddFavorite(FindAppByTarget(L"Orbit.exe"));
-        AddFavorite(FindAppByTarget(L"explorer.exe"));
         AddFavorite(FindAppByTarget(L"lntget.exe"));
         AddFavorite(FindAppByTarget(L"rvwguard.exe"));
     }

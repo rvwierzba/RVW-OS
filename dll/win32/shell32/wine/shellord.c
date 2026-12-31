@@ -2070,6 +2070,7 @@ WINE_DEFAULT_DEBUG_CHANNEL(shell);
 WINE_DECLARE_DEBUG_CHANNEL(pidl);
 
 #ifdef __LIBERNT__
+#include <strsafe.h>
 #include <comctl32_undoc.h>
 #include <shlwapi_undoc.h>
 #else
@@ -4654,14 +4655,17 @@ HRESULT WINAPI SHCreateStdEnumFmtEtc(
  */
 BOOL WINAPI SHFindFiles( PCIDLIST_ABSOLUTE pidlFolder, PCIDLIST_ABSOLUTE pidlSaveFile )
 {
-    FIXME("params ignored: %p %p\n", pidlFolder, pidlSaveFile);
-    if (SHRestricted(REST_NOFIND))
+    WCHAR program[MAX_PATH], path[MAX_PATH], parameters[MAX_PATH + 16] = L"--find";
+
+    TRACE("%p %p\n", pidlFolder, pidlSaveFile);
+    if (SHRestricted(REST_NOFIND) || !ExpandEnvironmentStringsW(L"%SystemRoot%\\Orbit\\Orbit.exe", program, ARRAY_SIZE(program)))
     {
         return FALSE;
     }
-    /* Open the search results folder */
-    /* FIXME: CSearchBar should be opened as well */
-    return ShellExecuteW(NULL, NULL, L"explorer.exe", L"shell:::{E17D4FC0-5564-11D1-83F2-00A0C90DC849}", NULL, SW_SHOWNORMAL) > (HINSTANCE)32;
+    /* The root of a drive ends in a backslash, which would escape the quotation mark */
+    if (pidlFolder && SHGetPathFromIDListW(pidlFolder, path))
+        StringCchPrintfW(parameters, ARRAY_SIZE(parameters), L"--find \"%s%s\"", path, PathIsRootW(path) ? L"\\" : L"");
+    return ShellExecuteW(NULL, NULL, program, parameters, NULL, SW_SHOWNORMAL) > (HINSTANCE)32;
 }
 
 /*************************************************************************

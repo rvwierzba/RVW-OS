@@ -45,12 +45,6 @@ coclass ProgressDialog { interface IProgressDialog; }
 ]
 coclass CompCatCacheDaemon { interface IRunnableTask; }
 
-[
-    threading(apartment),
-    uuid(3ccf8a41-5c85-11d0-9796-00aa00b90adf)
-]
-coclass DeskBarApp { interface IDeskBar; }
-
 #ifndef __LIBERNT__
 [
     helpstring("Shell Folder AutoComplete List"),

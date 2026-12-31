@@ -4,10 +4,7 @@
 #include <sddl.h>
 #include "filemanager.h"
 
-#define PROXY_DESKTOP_CLASS L"Proxy Desktop"
-
 BOOL g_SeparateFolders = FALSE;
-HWND g_hwndProxyDesktop = NULL;
 
 #define READY_EVENT_NAME_LENGTH 21
 
@@ -33,86 +30,6 @@ struct HNFBlock
     UINT                pidlSize80;
     UINT                pathLength;
 };
-
-struct BROWSER_THREAD_START
-{
-    PIE_THREAD_PARAM_BLOCK Parameters;
-    WCHAR ReadyEvent[READY_EVENT_NAME_LENGTH];
-};
-
-class CProxyDesktop :
-    public CComObjectRootEx<CComMultiThreadModelNoCS>,
-    public CWindowImpl < CProxyDesktop, CWindow, CFrameWinTraits >
-{
-
-public:
-    CProxyDesktop(IEThreadParamBlock * parameters)
-    {
-    }
-
-    virtual ~CProxyDesktop()
-    {
-    }
-
-    LRESULT OnMessage1037(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
-    {
-        TRACE("Proxy Desktop message 1037.\n");
-        bHandled = TRUE;
-        return TRUE;
-    }
-
-    LRESULT OnOpenNewWindow(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
-    {
-        TRACE("Proxy Desktop message 1035 received.\n");
-        bHandled = TRUE;
-        HANDLE hData = (HANDLE)lParam;
-        if (wParam)
-            hData = SHMapHandle(hData, (DWORD)wParam, GetCurrentProcessId(), FILE_MAP_ALL_ACCESS, 0);
-        if (hData)
-            SHOnCWMCommandLine(hData);
-        return 0;
-    }
-
-    DECLARE_WND_CLASS_EX(PROXY_DESKTOP_CLASS, CS_SAVEBITS | CS_DROPSHADOW, COLOR_3DFACE)
-
-    BEGIN_MSG_MAP(CProxyDesktop)
-        MESSAGE_HANDLER(WM_EXPLORER_1037, OnMessage1037)
-        MESSAGE_HANDLER(WM_EXPLORER_OPEN_NEW_WINDOW, OnOpenNewWindow)
-    END_MSG_MAP()
-};
-
-HWND FindShellProxy(LPITEMIDLIST pidl)
-{
-    /* If there is a proxy desktop in the current process use it */
-    if (g_hwndProxyDesktop)
-        return g_hwndProxyDesktop;
-
-    /* Try to find the desktop of the main explorer process */
-    if (!g_SeparateFolders)
-    {
-        HWND shell = GetShellWindow();
-
-        if (shell)
-        {
-            TRACE("Found main desktop.\n");
-            return shell;
-        }
-    }
-    else
-    {
-        TRACE("Separate folders setting enabled. Ignoring main desktop.\n");
-    }
-
-    /* The main desktop can't be find so try to see if another process has a proxy desktop */
-    HWND proxy = FindWindow(PROXY_DESKTOP_CLASS, NULL);
-    if (proxy)
-    {
-        TRACE("Found proxy desktop.\n");
-        return proxy;
-    }
-
-    return NULL;
-}
 
 HANDLE MakeSharedPacket(IEThreadParamBlock * threadParams, LPCWSTR strPath, int dwProcessId, LPCWSTR readyEvent)
 {
@@ -432,58 +349,6 @@ static void WaitForReadyEvent(HANDLE ready, HANDLE process)
     }
 }
 
-static HRESULT ExplorerMessageLoop(IEThreadParamBlock * parameters, PCWSTR readyEvent)
-{
-    HRESULT hResult;
-
-    // Tell the thread ref we are using it.
-    if (parameters && parameters->pExplorerInstance)
-        parameters->pExplorerInstance->AddRef();
-
-    /* Handle /select parameter */
-    PUITEMID_CHILD pidlSelect = NULL;
-    if ((parameters->dwFlags & SH_EXPLORER_CMDLINE_FLAG_SELECT) &&
-        (ILGetNext(parameters->directoryPIDL) != NULL))
-    {
-        pidlSelect = ILClone(ILFindLastID(parameters->directoryPIDL));
-        ILRemoveLastID(parameters->directoryPIDL);
-    }
-
-    hResult = Cabinet_RunWindow(parameters->directoryPIDL, pidlSelect, parameters->offset8,
-                                readyEvent[0] ? readyEvent : NULL);
-    SignalReadyEvent(readyEvent);
-
-    if (pidlSelect != NULL)
-        ILFree(pidlSelect);
-
-    // Tell the thread ref we are not using it anymore.
-    if (parameters && parameters->pExplorerInstance)
-        parameters->pExplorerInstance->Release();
-
-    return hResult;
-}
-
-static DWORD WINAPI BrowserThreadProc(LPVOID lpThreadParameter)
-{
-    BROWSER_THREAD_START *start = (BROWSER_THREAD_START *) lpThreadParameter;
-    IEThreadParamBlock * parameters = start->Parameters;
-
-    OleInitialize(NULL);
-    ExplorerMessageLoop(parameters, start->ReadyEvent);
-
-    /* Destroying the parameters releases the thread reference */
-    SHDestroyIETHREADPARAM(parameters);
-    LocalFree(start);
-
-    /* Wake up the proxy desktop thread so it can check whether the last browser thread exited */
-    /* Use PostMessage in order to force GetMessage to return and check if all browser windows have exited */
-    PostMessageW(FindShellProxy(NULL), WM_EXPLORER_1037, 0, 0);
-
-    OleUninitialize();
-
-    return 0;
-}
-
 /*************************************************************************
 * SHCreateIETHREADPARAM		[BROWSEUI.123]
 */
@@ -564,46 +429,9 @@ extern "C" void WINAPI SHDestroyIETHREADPARAM(IEThreadParamBlock *param)
     LocalFree(param);
 }
 
-static HRESULT StartBrowserThread(PIE_THREAD_PARAM_BLOCK parameters, PCWSTR readyEvent)
+static HRESULT OpenFolder(PIE_THREAD_PARAM_BLOCK parameters)
 {
-    BROWSER_THREAD_START *start;
-    HANDLE threadHandle;
-    DWORD threadID;
-
-    if (FileManager_Open(parameters->directoryPIDL, (parameters->dwFlags & SH_EXPLORER_CMDLINE_FLAG_SELECT) != 0))
-    {
-        if (readyEvent)
-            SignalReadyEvent(readyEvent);
-        return S_OK;
-    }
-
-    start = (BROWSER_THREAD_START *) LocalAlloc(LMEM_ZEROINIT, sizeof(*start));
-    if (start)
-    {
-        if (readyEvent)
-            StringCchCopyW(start->ReadyEvent, _countof(start->ReadyEvent), readyEvent);
-        start->Parameters = SHCloneIETHREADPARAM(parameters);
-    }
-    if (!start || !start->Parameters)
-    {
-        if (readyEvent)
-            SignalReadyEvent(readyEvent);
-        if (start)
-            LocalFree(start);
-        return E_OUTOFMEMORY;
-    }
-
-    SHGetInstanceExplorer(&(start->Parameters->pExplorerInstance));
-    threadHandle = CreateThread(NULL, 0x10000, BrowserThreadProc, start, 0, &threadID);
-    if (threadHandle != NULL)
-    {
-        CloseHandle(threadHandle);
-        return S_OK;
-    }
-    SignalReadyEvent(start->ReadyEvent);
-    SHDestroyIETHREADPARAM(start->Parameters);
-    LocalFree(start);
-    return E_FAIL;
+    return FileManager_Open(parameters->directoryPIDL, (parameters->dwFlags & SH_EXPLORER_CMDLINE_FLAG_SELECT) != 0);
 }
 
 /*************************************************************************
@@ -616,13 +444,12 @@ extern "C" BOOL WINAPI SHOnCWMCommandLine(HANDLE hSharedInfo)
     WCHAR readyEvent[READY_EVENT_NAME_LENGTH] = { 0 };
     PIE_THREAD_PARAM_BLOCK params = ParseSharedPacket(hSharedInfo, readyEvent, _countof(readyEvent));
 
-    if (params)
-        return StartBrowserThread(params, readyEvent);
+    HRESULT hr = params ? OpenFolder(params) : E_INVALIDARG;
 
     SignalReadyEvent(readyEvent);
     SHDestroyIETHREADPARAM(params);
 
-    return FALSE;
+    return SUCCEEDED(hr);
 }
 
 /*************************************************************************
@@ -642,13 +469,11 @@ extern "C" HRESULT WINAPI SHOpenFolderWindow(PIE_THREAD_PARAM_BLOCK parameters)
         TRACE("SHOpenFolderWindow %p(%S)\n", parameters->directoryPIDL, debugStr);
     }
 
-    return StartBrowserThread(parameters, NULL);
+    return OpenFolder(parameters);
 }
 
 // 75FA56C1h
 // (pidl, 0, -1, 1)
-// this function should handle creating a new process if needed, but I'm leaving that out for now
-// this function always opens a new window - it does NOT check for duplicates
 /*************************************************************************
 * SHOpenNewFrame				[BROWSEUI.103]
 */
@@ -749,10 +574,10 @@ BOOL WINAPI SHCreateFromDesktop(_In_ PEXPLORER_CMDLINE_PARSE_RESULTS parseResult
 
     parameters->directoryPIDL = pidl;
 
-    // Try to find the owner of the idlist, if we aren't running /SEPARATE
+    // Try to find the desktop, if we aren't running /SEPARATE
     HWND desktop = NULL;
-    if (!(parseResults->dwFlags & SH_EXPLORER_CMDLINE_FLAG_SEPARATE))
-        desktop = FindShellProxy(parameters->directoryPIDL);
+    if (!(parseResults->dwFlags & SH_EXPLORER_CMDLINE_FLAG_SEPARATE) && !g_SeparateFolders)
+        desktop = GetShellWindow();
 
     // If found, ask it to open the new window
     if (desktop)
@@ -806,49 +631,7 @@ BOOL WINAPI SHCreateFromDesktop(_In_ PEXPLORER_CMDLINE_PARSE_RESULTS parseResult
 
     TRACE("Desktop not found or separate flag requested.\n");
 
-    if (FileManager_Open(parameters->directoryPIDL, (parameters->dwFlags & SH_EXPLORER_CMDLINE_FLAG_SELECT) != 0))
-    {
-        SHDestroyIETHREADPARAM(parameters);
-        return TRUE;
-    }
-
-    // Else, start our own message loop!
-    HRESULT hr = CoInitialize(NULL);
-    CProxyDesktop * proxy = new CProxyDesktop(parameters);
-    if (proxy)
-    {
-        g_hwndProxyDesktop = proxy->Create(0);
-        if (g_hwndProxyDesktop)
-            ChangeWindowMessageFilterEx(g_hwndProxyDesktop, WM_EXPLORER_OPEN_NEW_WINDOW, MSGFLT_ALLOW, NULL);
-
-        LONG refCount;
-        CComPtr<IUnknown> thread;
-        if (SHCreateThreadRef(&refCount, &thread) >= 0)
-        {
-            SHSetInstanceExplorer(thread);
-            if (strPath)
-                parameters->directoryPIDL = ILCreateFromPath(strPath);
-            SHOpenFolderWindow(parameters);
-            parameters = NULL;
-            thread.Release();
-        }
-
-        MSG Msg;
-        while (GetMessageW(&Msg, 0, 0, 0) && refCount)
-        {
-            TranslateMessage(&Msg);
-            DispatchMessageW(&Msg);
-        }
-
-        DestroyWindow(g_hwndProxyDesktop);
-
-        delete proxy;
-    }
-
-    if (SUCCEEDED(hr))
-        CoUninitialize();
-
+    HRESULT hr = OpenFolder(parameters);
     SHDestroyIETHREADPARAM(parameters);
-
-    return TRUE;
+    return SUCCEEDED(hr);
 }

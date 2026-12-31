@@ -34,19 +34,12 @@ IDR_ADDRESSBAND REGISTRY "res/addressband.rgs"
 IDR_ADDRESSEDITBOX REGISTRY "res/addresseditbox.rgs"
 IDR_BANDSITE REGISTRY "res/rebarbandsite.rgs"
 IDR_BANDSITEMENU REGISTRY "res/bandsitemenu.rgs"
-IDR_BRANDBAND REGISTRY "res/brandband.rgs"
-IDR_COMMONBROWSER REGISTRY "res/commonbrowser.rgs"
 IDR_GLOBALFOLDERSETTINGS REGISTRY "res/globalfoldersettings.rgs"
-IDR_INTERNETTOOLBAR REGISTRY "res/internettoolbar.rgs"
 IDR_TASKBARLIST REGISTRY "res/taskbarlist.rgs"
-IDR_FILESEARCHBAND REGISTRY "res/filesearchband.rgs"
-IDR_FINDFOLDER REGISTRY "res/findfolder.rgs"
 IDR_DOCKINGBARPROPERTYBAG REGISTRY "res/dockingbarpropertybag.rgs"
 IDR_EXECUTEFOLDER REGISTRY "res/executefolder.rgs"
 
 #include <libernt/manifest_dll.rc>
-
-#include "cabinet/cabinet.rc"
 
 /*
  * Everything specific to any language goes
@@ -129,31 +122,3 @@ IDR_EXECUTEFOLDER REGISTRY "res/executefolder.rgs"
 #ifdef LANGUAGE_ZH_TW
     #include "lang/zh-TW.rc"
 #endif
-
-/* Supplied toolbar artwork, numbered in left-to-right placement order. */
-IDI_TOOLBAR_IMAGE_1  ICON "res/toolbar/01-back.ico"
-IDI_TOOLBAR_IMAGE_2  ICON "res/toolbar/02-forward.ico"
-IDI_TOOLBAR_IMAGE_3  ICON "res/toolbar/03-up.ico"
-IDI_TOOLBAR_IMAGE_4  ICON "res/toolbar/04-search.ico"
-IDI_TOOLBAR_IMAGE_5  ICON "res/toolbar/05-folders.ico"
-IDI_TOOLBAR_IMAGE_6  ICON "res/toolbar/06-move.ico"
-IDI_TOOLBAR_IMAGE_7  ICON "res/toolbar/07-copy.ico"
-IDI_TOOLBAR_IMAGE_8  ICON "res/toolbar/08-delete.ico"
-IDI_TOOLBAR_IMAGE_9  ICON "res/toolbar/09-undo.ico"
-IDI_TOOLBAR_IMAGE_10 ICON "res/toolbar/10-views.ico"
-IDI_TOOLBAR_IMAGE_11 ICON "res/toolbar/11-dropdown.ico"
-
-/* Include band button bitmaps */
-IDB_BANDBUTTONS BITMAP "res/barbtn.bmp"
-IDB_SHELL_EXPLORER_LG        BITMAP "res/214.bmp"
-IDB_SHELL_EXPLORER_LG_HOT    BITMAP "res/215.bmp"
-IDB_SHELL_EXPLORER_SM        BITMAP "res/216.bmp"
-IDB_SHELL_EXPLORER_SM_HOT    BITMAP "res/217.bmp"
-IDB_SHELL_GO                 BITMAP "res/230.bmp"
-IDB_SHELL_GO_HOT             BITMAP "res/231.bmp"
-IDB_SHELL_BRANDBAND_SM_HI    BITMAP "res/240.bmp"
-/*IDB_SHELL_BRANDBAND_MD_HI    BITMAP "res/241.bmp"
-IDB_SHELL_BRANDBAND_LG_HI    BITMAP "res/242.bmp"
-IDB_SHELL_BRANDBAND_SM_LO    BITMAP "res/245.bmp"
-IDB_SHELL_BRANDBAND_MD_LO    BITMAP "res/246.bmp"
-IDB_SHELL_BRANDBAND_LG_LO    BITMAP "res/247.bmp"*/
