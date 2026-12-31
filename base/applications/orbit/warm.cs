@@ -24,7 +24,8 @@ namespace Rvw
        hides it again. weave.cs calls the hooks from Orbit */
     public static class Warm
     {
-        const long EnoughMemory = 3L << 30;
+        /* A computer with 3 GB says a little less */
+        const long EnoughMemory = 5L << 29;
         const double OutOfSight = -30000;
         static readonly ManualResetEventSlim wanted = new();
         static bool unseen, searching, startSearch, maximized;
