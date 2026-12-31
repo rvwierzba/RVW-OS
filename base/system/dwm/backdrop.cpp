@@ -300,8 +300,15 @@ FilterShown(const DWM_WIN *Window, const DWM_BACKDROP_PLAN *Plan, LONG OriginX, 
         Count = BuildMaskBands(Window, &Geometry, Plan->Mask, Bands);
     for (ULONG Index = 0; Index < Count; ++Index)
         DwmGpuDamageUnion(&Shown, &Bands[Index]);
-    DwmGlassSetSaturation(Window->BackdropGlass != 0 ? DWM_BACKDROP_GLASS_SATURATION(Window->BackdropGlass) :
-                          Plan->Effect == DwmBackdropEffectGaussianAcrylic ? 100 + DWM_MATERIAL_SATURATION : 100);
+    ULONG Side = 0;
+    if (Window->BackdropGlass != 0 && Plan->Effect == DwmBackdropEffectGaussianAcrylic && Window->BackdropOpacity != 0 &&
+        !DwmBackdropIsShellWindowGlass(Window))
+    {
+        COLORREF Tint = (COLORREF)Window->BackdropColor;
+        Side = GetRValue(Tint) * 213u + GetGValue(Tint) * 715u + GetBValue(Tint) * 72u < 127500u ? 1 : 2;
+    }
+    DwmGlassSetTone(Window->BackdropGlass != 0 ? DWM_BACKDROP_GLASS_SATURATION(Window->BackdropGlass) :
+                    Plan->Effect == DwmBackdropEffectGaussianAcrylic ? 100 + DWM_MATERIAL_SATURATION : 100, Side);
     return DwmGpuInternalFilterCapture(Capture, Plan->Filter, Count != 0 ? &Shown : NULL, Out);
 }
 

@@ -26,7 +26,8 @@ extern LONG DwmGlassChanged;
 BOOL DwmGlassFilter(const DwmGpuTexture &Canvas, const RECT &Bounds, ULONG Radius, ULONG Scale, LONG Width, LONG Height,
                     DwmGpuTexture &Result);
 BOOL DwmGlassDraw(DwmGpuTexture &Canvas, const RECT &Clip, const DwmGpuConstants &Data, ID3D11ShaderResourceView *Source);
-void DwmGlassSetSaturation(ULONG Percent);
+/* Side is 1 under light text, 2 under dark text and 0 where the glass has no tint */
+void DwmGlassSetTone(ULONG Saturation, ULONG Side);
 void DwmGlassProbeBegin(DwmGpuTexture &Canvas, const RECT &Band);
 void DwmGlassProbeEnd(DwmGpuTexture &Canvas, const FLOAT Tint[4], BOOL Blurred);
 void DwmGlassResetResources(void);

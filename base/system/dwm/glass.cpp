@@ -27,7 +27,7 @@ ID3D11Texture2D *g_Staging, *g_ProbeStaging;
 LONG g_StagingWidth, g_StagingHeight;
 DwmGpuTexture g_Tint;
 ULONG g_TintColor;
-ULONG g_Saturation = 100;
+ULONG g_Saturation = 100, g_Side;
 RECT g_Probe[GLASS_PROBES];
 BOOL g_ProbePending;
 ULONG g_ProbeTries, g_ProbePasses;
@@ -117,7 +117,22 @@ Finish(const USHORT *Pixel)
     ULONG Result = 0xFF000000;
 
     for (ULONG Channel = 0; Channel < 3; ++Channel)
-        Result |= (ULONG)(min(max(Value[Channel], 0.0f), 255.0f) + 0.5f) << (8 * Channel);
+        Value[Channel] = min(max(Value[Channel], 0.0f), 255.0f);
+    if (g_Side != 0)
+    {
+        FLOAT Side = g_Side == 1 ? 0.0f : 255.0f, Knee = 0.35f * 255.0f;
+        FLOAT Far = fabsf(Side - (0.213f * Value[2] + 0.715f * Value[1] + 0.072f * Value[0]));
+
+        if (Far > Knee)
+        {
+            FLOAT Scale = (Knee + (Far - Knee) * 0.25f) / Far;
+
+            for (ULONG Channel = 0; Channel < 3; ++Channel)
+                Value[Channel] = Side + (Value[Channel] - Side) * Scale;
+        }
+    }
+    for (ULONG Channel = 0; Channel < 3; ++Channel)
+        Result |= (ULONG)(Value[Channel] + 0.5f) << (8 * Channel);
     return Result;
 }
 
@@ -149,9 +164,10 @@ Measure(const D3D11_MAPPED_SUBRESOURCE &Map, LONG Left, LONG Top, FLOAT Mean[3],
 } // namespace
 
 void
-DwmGlassSetSaturation(ULONG Percent)
+DwmGlassSetTone(ULONG Saturation, ULONG Side)
 {
-    g_Saturation = Percent;
+    g_Saturation = Saturation;
+    g_Side = Side;
 }
 
 BOOL

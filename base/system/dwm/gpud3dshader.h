@@ -218,6 +218,12 @@ static const char DwmD3dShaderSource[] =
     "  }\n"
     "  float luma = dot(bg, flags.x != 0 ? float3(0.213, 0.715, 0.072) : float3(0.299, 0.587, 0.114));\n"
     "  float3 satBg = saturate(luma + (bg - luma) * extra.y);\n"
+    /* What is as bright as the text over a tinted glass is brought closer to the tint, as DwmGlassFilter does */
+    "  if (flags.x != 0 && brush.a > 0.0) {\n"
+    "    float side = dot(brush.rgb, float3(0.213, 0.715, 0.072)) < 0.5 ? 0.0 : 1.0;\n"
+    "    float far = abs(side - dot(satBg, float3(0.213, 0.715, 0.072)));\n"
+    "    satBg = side + (satBg - side) * (min(far, 0.35) + max(far - 0.35, 0.0) * 0.25) / max(far, 0.001);\n"
+    "  }\n"
     "  float3 mixed = lerp(lerp(satBg, luma.xxx, extra.z), brush.rgb, brush.a);\n"
     "  return float4(mixed * op, op);\n"
     "}\n"
