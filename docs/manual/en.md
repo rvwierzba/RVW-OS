@@ -66,6 +66,7 @@ Then the **welcome** screen shows up, only once. It says whether the antivirus i
 - **Pointer:** **Settings → Accessibility → Mouse pointer style**. Black is the default; white and inverted are there too.
 - **Language:** **Settings → Time & language → Language & region**. Sign out and back in to finish.
 - **Shortcuts:** they are all in [Keyboard shortcuts](#keyboard-shortcuts).
+- **Right-click a program:** **Run** and **Run as administrator**. On the desktop, in the Start menu, in Orbit Explorer and on the Dock.
 - **Shut down:** Start menu, button in the lower corner: Shut down, Restart, Log off and Lock.
 - **Desktop:** starts with the Recycle Bin, This PC and Control Panel only. Programs are in the Dock and in the Start menu.
 
@@ -91,9 +92,13 @@ They work as in Windows.
 | `Ctrl+Shift+Esc` | Task Manager |
 | `Win+D`, `Win+M` | Show the desktop, minimize everything |
 | `Win+Home` | Minimize every window but the current one |
-| `Win+arrows` | Snap, maximize and minimize the window |
+| `Win+arrows` | Snap the window to a half or a quarter, maximize and minimize |
+| `Win+Z` | Choose how to divide the screen: halves, thirds, quarters |
+| `Win+Ctrl+T` | Keep the window always on top; again to let it go |
+| `Win+.` | Emoji, straight into the text you are writing |
+| `Win+Shift+C` | Pick the color of any point of the screen; its code is copied |
 | `Win+1` to `Win+9` | Open the program in that position of the Dock |
-| `Win+E`, `Win+R`, `Win+I` | File Explorer, Run, Settings |
+| `Win+E`, `Win+R`, `Win+I` | Orbit Explorer, Run, Settings |
 | `Win+A`, `Win+N` | Quick settings, notifications and calendar |
 | `Win+X` | System tools |
 | `Win+P`, `Win+U`, `Win++` | Display, Accessibility, Magnifier |
@@ -102,6 +107,15 @@ They work as in Windows.
 Captures are copied and also saved in **Pictures → Screenshots**. The `Win+V` history keeps up to 25 items, in memory only: it is gone when you sign out, and passwords copied from a password manager are left out.
 
 ![All open windows](../assets/windows.png)
+
+### Divide the screen
+
+- **Drag the window to a side or a corner.** It takes that part, and the other windows show up in the free space for you to choose the one that goes there. `Esc` or a click outside dismisses them.
+- **Drag to the top of the screen** and drop on one of the layouts that show up. They also come with `Win+Z` and when the pointer rests on the green maximize button.
+- **Resize one and its neighbour follows:** drag the border between the two.
+- **Shake the window** by its title bar to minimize the others; shake again to bring them back.
+
+![Choosing the window for the other side](../assets/snap.png)
 
 The **Registry Editor** opens with `Win+R` and `regedit`.
 
@@ -114,7 +128,9 @@ In a **virtual machine** the host may keep some of the keys. In VMware, use `Ctr
 | Firefox | http, https, HTML and PDF | mozilla.org |
 | OnlyOffice | Documents; saves as `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Audio and video | github.com/clsid2/mpc-hc |
-| Orbit | Folders and disks | github.com/danny19862025/orbit-file-manager |
+| Orbit Explorer | Folders and disks | github.com/danny19862025/orbit-file-manager |
+| WhatsApp | Messages and calls | web.whatsapp.com, in the Firefox of the system |
+| Logseq Note | Notes, journals and pages linked to each other | github.com/logseq/logseq |
 | Photos | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif`, `.ico` | Part of RVW OS |
 | WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Part of RVW OS |
 | Google Drive | Your Google files as a disk | dl.google.com |
@@ -123,7 +139,7 @@ In a **virtual machine** the host may keep some of the keys. In VMware, use `Ctr
 
 The libraries that many programs ask for install by themselves too: Visual C++, .NET through Wine Mono, the FFmpeg codecs and PowerShell 7. Google Drive, Visual C++ and Wine Mono are downloaded from their publishers on the first internet connection; the rest comes in the ISO. Japanese typing installs only when the system language is Japanese. Each package is checked by digital signature or SHA-256 before it installs.
 
-**Orbit.** It is the file explorer. It opens with `Win+E`, from its icon in the Dock, from **This PC**, from the Recycle Bin and from any folder. Each new folder opens in a tab of the same window.
+**Orbit Explorer.** It is the file explorer. It opens with `Win+E`, from its icon in the Dock, from **This PC**, from the Recycle Bin and from any folder. Each new folder opens in a tab of the same window.
 
 - `Space` shows a file without opening it, `Ctrl+T` opens a tab, `Ctrl+\` splits the window, `Ctrl+K` searches every disk and `Ctrl+H` shows the hidden items.
 - The right-click menu has the antivirus, WinRVW and **More options of the system**, with the commands of the installed programs and, on a disk, **Format**.
@@ -136,6 +152,14 @@ The Control Panel, the printers and the windows to open and save files are still
 ![Orbit](../assets/orbit.png)
 
 **Antigravity CLI.** Open the Terminal, go to the folder of your project and type `agy`. The first time, it opens Firefox for you to sign in with a Google account. `agy --help` lists the commands. The program is in `%LOCALAPPDATA%\agy\bin` and updates itself.
+
+**Logseq Note.** It is Logseq with the name and the notepad icon of RVW OS, and the only text program of the system. Write in bullets, link a page to another with `[[name]]` and use the journal of the day. It updates itself. Its makers still call version 2 of Logseq a beta: export what matters from time to time.
+
+Logseq keeps everything in its own pages and does not open loose files. So a double click on a `.txt`, `.ini` or `.log` opens a simple text window, with find and replace, zoom and printing. It keeps the encoding and the line endings of the file.
+
+![Text window](../assets/note.png)
+
+**WhatsApp.** It is WhatsApp Web in a window of its own, with a button on the Dock and no browser around it. To sign in, open WhatsApp on your phone, tap **Linked devices → Link a device** and point it at the code on the screen. The features are the ones that WhatsApp offers on the web to Firefox. The company distributes its Windows program only through the Microsoft Store, which RVW OS does not have; this one is neither made nor maintained by WhatsApp. The icon comes from the site itself, on the first connection to the internet.
 
 **Photos.** Opens pictures with a double click. The arrows go through the folder, the mouse wheel zooms, `Ctrl+R` rotates, `Ctrl+E` edits in Paint, `Del` sends to the Recycle Bin, `F5` starts the slide show and `F11` uses the full screen.
 
@@ -165,6 +189,8 @@ The Terminal opens in PowerShell 7 and understands both ways of writing:
 - **Look and shortcuts:** open **Settings** in the arrow menu.
 
 The **Linux** tab is a light shell (BusyBox) with more than a hundred commands over your own files. For a complete Linux, with `apt`, see the next part.
+
+`winget` works too, in the Terminal and in the Command Prompt: `winget search vlc`, `winget install VideoLAN.VLC`, `winget upgrade --all`. It is another name of `lntget`, the package manager of the system, which uses the same catalog.
 
 ![Terminal](../assets/terminal.png)
 

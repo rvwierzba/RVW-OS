@@ -21,7 +21,11 @@ RVW OS ships [ClamAV](https://github.com/Cisco-Talos/clamav) by Cisco Talos, unm
 
 WinRVW runs the engine of [7-Zip](https://www.7-zip.org) by Igor Pavlov, unmodified, under the GNU LGPL and the unRAR restriction. Its licence is in `%SystemRoot%\WinRVW`.
 
-The file explorer is [Orbit](https://github.com/danny19862025/orbit-file-manager) by [danny19862025](https://github.com/danny19862025), under the MIT licence. RVW OS adds one library to the official program, for the window buttons, the theme, the translations and the menus of the system. Its licences are in `%SystemRoot%\Orbit`.
+The file explorer, Orbit Explorer, is [Orbit](https://github.com/danny19862025/orbit-file-manager) by [danny19862025](https://github.com/danny19862025), under the MIT licence. RVW OS adds one library to the official program, for the window buttons, the theme, the translations and the menus of the system. Its licences are in `%SystemRoot%\Orbit`.
+
+Logseq Note is [Logseq](https://github.com/logseq/logseq), by its authors, under the AGPL-3.0 licence. RVW OS installs the official program unchanged; the name and the icon belong to its shortcut only.
+
+The emoji of `Win+.` are drawn from [Noto Emoji](https://github.com/googlefonts/noto-emoji), under the OFL-1.1.
 
 The project page uses the fonts [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), under the SIL Open Font License 1.1.
 

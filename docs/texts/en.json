@@ -88,6 +88,11 @@
   "orb": "The file explorer: tabs, split view, search on every disk and preview with the space bar.",
   "cli": "The artificial intelligence of Google in the Terminal. Type agy and sign in with your account.",
   "orb_h": "A file explorer with tabs",
-  "orb_p": "Orbit opens the folders, the disks and the Recycle Bin. Press space to see a file without opening it, split the window to move things and see what takes the space of a disk. The antivirus and WinRVW are on the right-click menu.",
-  "alt_orb": "Orbit showing the Documents folder"
+  "orb_p": "Orbit Explorer opens the folders, the disks and the Recycle Bin. Press space to see a file without opening it, split the window to move things and see what takes the space of a disk. The antivirus and WinRVW are on the right-click menu.",
+  "alt_orb": "Orbit Explorer showing the Documents folder",
+  "note": "Notes in bullets, a journal and linked pages. It is Logseq, with a notepad for an icon.",
+  "sn_h": "Divide the screen in one gesture",
+  "sn_p": "Drag a window to a side and RVW OS shows the others: choose the one that completes the screen. <code>Win+Z</code> brings ready layouts, the border between two windows moves both and <code>Win+.</code> opens the emoji.",
+  "alt_sn": "Two windows side by side, while the second one is chosen",
+  "wa": "WhatsApp Web in a window of its own, with a button on the Dock."
 }

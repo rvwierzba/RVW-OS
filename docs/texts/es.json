@@ -88,6 +88,11 @@
   "orb": "El explorador de archivos: pestañas, ventana dividida, búsqueda en todos los discos y vista previa con la barra espaciadora.",
   "cli": "La inteligencia artificial de Google en el Terminal. Escriba agy y entre con su cuenta.",
   "orb_h": "Un explorador de archivos con pestañas",
-  "orb_p": "Orbit abre las carpetas, los discos y la Papelera. Pulse espacio para ver un archivo sin abrirlo, divida la ventana para mover cosas y vea qué ocupa el espacio de un disco. El antivirus y WinRVW están en el botón derecho.",
-  "alt_orb": "Orbit con la carpeta Documentos"
+  "orb_p": "Orbit Explorer abre las carpetas, los discos y la Papelera. Pulse espacio para ver un archivo sin abrirlo, divida la ventana para mover cosas y vea qué ocupa el espacio de un disco. El antivirus y WinRVW están en el botón derecho.",
+  "alt_orb": "Orbit Explorer con la carpeta Documentos",
+  "note": "Notas en viñetas, un diario y páginas enlazadas. Es Logseq, con icono de bloc de notas.",
+  "sn_h": "Divida la pantalla en un gesto",
+  "sn_p": "Arrastre una ventana a un lado y RVW OS muestra las otras: elija la que completa la pantalla. <code>Win+Z</code> trae divisiones listas, el borde entre dos ventanas mueve las dos y <code>Win+.</code> abre los emojis.",
+  "alt_sn": "Dos ventanas lado a lado, con la elección de la segunda",
+  "wa": "WhatsApp Web en una ventana propia, con botón en el Dock."
 }

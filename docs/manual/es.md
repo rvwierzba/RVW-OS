@@ -66,6 +66,7 @@ Después aparece, una sola vez, la pantalla de **bienvenida**. Dice si el antivi
 - **Puntero:** **Configuración → Accesibilidad → Estilo del puntero del ratón**. El predeterminado es el negro; también hay blanco e invertido.
 - **Idioma:** **Configuración → Hora e idioma → Idioma y región**. Cierre la sesión y vuelva a entrar para terminar.
 - **Atajos:** están todos en [Atajos de teclado](#atajos-de-teclado).
+- **Botón derecho en un programa:** **Ejecutar** y **Ejecutar como administrador**. En el Escritorio, en el menú Inicio, en Orbit Explorer y en el Dock.
 - **Apagar:** menú Inicio, botón de la esquina inferior: Apagar, Reiniciar, Cerrar sesión y Bloquear.
 - **Escritorio:** empieza solo con la Papelera, Este equipo y el Panel de control. Los programas están en el Dock y en el menú Inicio.
 
@@ -91,9 +92,13 @@ Funcionan como en Windows.
 | `Ctrl+Shift+Esc` | Administrador de tareas |
 | `Win+D`, `Win+M` | Mostrar el Escritorio, minimizar todo |
 | `Win+Inicio` | Minimizar todas menos la ventana actual |
-| `Win+flechas` | Acoplar, maximizar y minimizar la ventana |
+| `Win+flechas` | Acoplar la ventana a una mitad o a un cuarto, maximizar y minimizar |
+| `Win+Z` | Elegir la división de la pantalla: mitades, tercios, cuartos |
+| `Win+Ctrl+T` | Mantener la ventana siempre visible; otra vez para soltarla |
+| `Win+.` | Emojis, directo en el texto que está escribiendo |
+| `Win+Shift+C` | Tomar el color de cualquier punto de la pantalla; el código se copia |
 | `Win+1` a `Win+9` | Abrir el programa de esa posición del Dock |
-| `Win+E`, `Win+R`, `Win+I` | Explorador de archivos, Ejecutar, Configuración |
+| `Win+E`, `Win+R`, `Win+I` | Orbit Explorer, Ejecutar, Configuración |
 | `Win+A`, `Win+N` | Ajustes rápidos, notificaciones y calendario |
 | `Win+X` | Herramientas del sistema |
 | `Win+P`, `Win+U`, `Win++` | Pantalla, Accesibilidad, Lupa |
@@ -102,6 +107,15 @@ Funcionan como en Windows.
 Las capturas se copian y también se guardan en **Imágenes → Screenshots**. El historial de `Win+V` guarda hasta 25 elementos, solo en la memoria: desaparece al cerrar la sesión, y las contraseñas copiadas de un gestor de contraseñas quedan fuera.
 
 ![Todas las ventanas abiertas](../assets/windows.png)
+
+### Dividir la pantalla
+
+- **Arrastre la ventana a un lado o a una esquina.** Ocupa esa parte, y las otras ventanas aparecen en el espacio libre para que elija la que va allí. `Esc` o un clic fuera las descarta.
+- **Arrastre hasta lo alto de la pantalla** y suelte sobre una de las divisiones que aparecen. También aparecen con `Win+Z` y con el puntero quieto en el botón verde de maximizar.
+- **Cambie el tamaño de una y la vecina la sigue:** arrastre el borde entre las dos.
+- **Sacuda la ventana** por la barra de título para minimizar las demás; sacuda otra vez para traerlas de vuelta.
+
+![Elección de la ventana para el otro lado](../assets/snap.png)
 
 El **Editor del Registro** se abre con `Win+R` y `regedit`.
 
@@ -114,7 +128,9 @@ En una **máquina virtual**, el equipo anfitrión puede quedarse con algunas tec
 | Firefox | http, https, HTML y PDF | mozilla.org |
 | OnlyOffice | Documentos; guarda en `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Audio y vídeo | github.com/clsid2/mpc-hc |
-| Orbit | Carpetas y discos | github.com/danny19862025/orbit-file-manager |
+| Orbit Explorer | Carpetas y discos | github.com/danny19862025/orbit-file-manager |
+| WhatsApp | Mensajes y llamadas | web.whatsapp.com, en el Firefox del sistema |
+| Logseq Note | Notas, diarios y páginas enlazadas entre sí | github.com/logseq/logseq |
 | Fotos | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif`, `.ico` | Parte de RVW OS |
 | WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Parte de RVW OS |
 | Google Drive | Sus archivos de Google como un disco | dl.google.com |
@@ -123,7 +139,7 @@ En una **máquina virtual**, el equipo anfitrión puede quedarse con algunas tec
 
 Las bibliotecas que piden muchos programas también se instalan solas: Visual C++, .NET mediante Wine Mono, códecs de FFmpeg y PowerShell 7. Google Drive, Visual C++ y Wine Mono se descargan de su fabricante en la primera conexión a internet; el resto viene en la ISO. La escritura en japonés se instala solo cuando el idioma del sistema es el japonés. Cada paquete se comprueba por firma digital o SHA-256 antes de instalarse.
 
-**Orbit.** Es el explorador de archivos. Se abre con `Win+E`, con su icono en el Dock, desde **Este equipo**, desde la Papelera y desde cualquier carpeta. Cada carpeta nueva se abre en una pestaña de la misma ventana.
+**Orbit Explorer.** Es el explorador de archivos. Se abre con `Win+E`, con su icono en el Dock, desde **Este equipo**, desde la Papelera y desde cualquier carpeta. Cada carpeta nueva se abre en una pestaña de la misma ventana.
 
 - `Espacio` muestra el archivo sin abrirlo, `Ctrl+T` abre una pestaña, `Ctrl+\` divide la ventana, `Ctrl+K` busca en todos los discos y `Ctrl+H` muestra los elementos ocultos.
 - En el botón derecho están el antivirus, WinRVW y **Más opciones del sistema**, con los comandos de los programas instalados y, en un disco, **Formatear**.
@@ -136,6 +152,14 @@ El Panel de control, las impresoras y las ventanas para abrir y guardar archivos
 ![Orbit](../assets/orbit.png)
 
 **Antigravity CLI.** Abra el Terminal, vaya a la carpeta de su proyecto y escriba `agy`. La primera vez abre Firefox para que entre con su cuenta de Google. `agy --help` muestra los comandos. El programa está en `%LOCALAPPDATA%\agy\bin` y se actualiza solo.
+
+**Logseq Note.** Es Logseq con el nombre y el icono de bloc de notas de RVW OS, y el único programa de texto del sistema. Escriba en viñetas, enlace una página con otra con `[[nombre]]` y use el diario del día. Se actualiza solo. Sus autores aún llaman beta a la versión 2 de Logseq: exporte de vez en cuando lo importante.
+
+Logseq guarda todo en sus propias páginas y no abre archivos sueltos. Por eso, un doble clic en un `.txt`, `.ini` o `.log` abre una ventana de texto sencilla, con buscar y reemplazar, zoom e impresión. Conserva la codificación y el fin de línea del archivo.
+
+![Ventana de texto](../assets/note.png)
+
+**WhatsApp.** Es WhatsApp Web en una ventana propia, con botón en el Dock y sin barra de navegador. Para entrar, abra WhatsApp en el teléfono, toque **Dispositivos vinculados → Vincular un dispositivo** y apunte al código de la pantalla. Las funciones son las que WhatsApp ofrece en la web para Firefox. La empresa distribuye su programa para Windows solo por Microsoft Store, que RVW OS no tiene; este no está hecho ni mantenido por WhatsApp. El icono viene del propio sitio, en la primera conexión a internet.
 
 **Fotos.** Abre las imágenes con doble clic. Las flechas pasan a las otras de la carpeta, la rueda del ratón hace zoom, `Ctrl+R` gira, `Ctrl+E` edita en Paint, `Supr` envía a la Papelera, `F5` inicia la presentación y `F11` usa la pantalla completa.
 
@@ -165,6 +189,8 @@ El Terminal se abre en PowerShell 7 y entiende las dos formas de escribir:
 - **Aspecto y atajos:** abra **Configuración** en el menú de la flecha.
 
 La pestaña **Linux** es un shell ligero (BusyBox) con más de cien comandos sobre sus propios archivos. Para un Linux completo, con `apt`, vea la parte siguiente.
+
+`winget` también funciona, en el Terminal y en el Símbolo del sistema: `winget search vlc`, `winget install VideoLAN.VLC`, `winget upgrade --all`. Es otro nombre de `lntget`, el gestor de paquetes del sistema, que usa el mismo catálogo.
 
 ![Terminal](../assets/terminal.png)
 

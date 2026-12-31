@@ -66,6 +66,7 @@ Depois aparece, uma única vez, a tela de **boas-vindas**. Ela mostra se o antiv
 - **Ponteiro:** **Configurações → Acessibilidade → Estilo do ponteiro do mouse**. O padrão é o preto; há também branco e invertido.
 - **Idioma:** **Configurações → Hora e idioma → Idioma e região**. Saia da conta e entre de novo para concluir.
 - **Atalhos:** estão todos em [Atalhos do teclado](#atalhos-do-teclado).
+- **Botão direito em um programa:** **Executar** e **Executar como administrador**. Vale na Área de Trabalho, no menu Iniciar, no Orbit Explorer e na Dock.
 - **Desligar:** menu Iniciar, botão no canto de baixo: Desligar, Reiniciar, Sair e Bloquear.
 - **Área de Trabalho:** começa só com a Lixeira, Este Computador e o Painel de Controle. Os programas ficam na Dock e no menu Iniciar.
 
@@ -91,9 +92,13 @@ Funcionam como no Windows.
 | `Ctrl+Shift+Esc` | Gerenciador de Tarefas |
 | `Win+D`, `Win+M` | Mostrar a Área de Trabalho, minimizar tudo |
 | `Win+Home` | Minimizar todas, menos a janela atual |
-| `Win+setas` | Encaixar, maximizar e minimizar a janela |
+| `Win+setas` | Encaixar a janela em uma metade ou em um quarto, maximizar e minimizar |
+| `Win+Z` | Escolher a divisão da tela: metades, terços, quartos |
+| `Win+Ctrl+T` | Manter a janela sempre na frente; de novo para soltar |
+| `Win+.` | Emojis, direto no texto que você está escrevendo |
+| `Win+Shift+C` | Pegar a cor de qualquer ponto da tela; o código é copiado |
 | `Win+1` a `Win+9` | Abrir o programa daquela posição na Dock |
-| `Win+E`, `Win+R`, `Win+I` | Explorador de Arquivos, Executar, Configurações |
+| `Win+E`, `Win+R`, `Win+I` | Orbit Explorer, Executar, Configurações |
 | `Win+A`, `Win+N` | Ajustes rápidos, notificações e calendário |
 | `Win+X` | Ferramentas do sistema |
 | `Win+P`, `Win+U`, `Win++` | Tela, Acessibilidade, Lupa |
@@ -102,6 +107,15 @@ Funcionam como no Windows.
 As capturas são copiadas e também salvas em **Imagens → Screenshots**. O histórico do `Win+V` guarda até 25 itens, só na memória: some ao sair da conta, e senhas copiadas de um gerenciador de senhas ficam de fora.
 
 ![Todas as janelas abertas](../assets/windows.png)
+
+### Dividir a tela
+
+- **Arraste a janela para um lado ou um canto.** Ela ocupa aquela parte, e as outras janelas aparecem no espaço livre para você escolher a que vai ali. `Esc` ou um clique fora dispensa.
+- **Arraste até o alto da tela** e solte sobre uma das divisões que aparecem. Elas aparecem também com `Win+Z` e com o ponteiro parado no botão verde de maximizar.
+- **Mude o tamanho de uma e a vizinha acompanha:** arraste a borda entre as duas.
+- **Sacuda a janela** pela barra de título para minimizar as outras; sacuda de novo para trazer de volta.
+
+![Escolha da janela para o outro lado](../assets/snap.png)
 
 O **Editor do Registro** abre com `Win+R` e `regedit`.
 
@@ -114,7 +128,9 @@ Em uma **máquina virtual**, o computador de fora pode ficar com algumas teclas.
 | Firefox | http, https, HTML e PDF | mozilla.org |
 | OnlyOffice | Documentos; salva em `.docx`, `.xlsx`, `.pptx` | github.com/ONLYOFFICE |
 | Media Player Classic (MPC-HC) | Áudio e vídeo | github.com/clsid2/mpc-hc |
-| Orbit | Pastas e discos | github.com/danny19862025/orbit-file-manager |
+| Orbit Explorer | Pastas e discos | github.com/danny19862025/orbit-file-manager |
+| WhatsApp | Mensagens e chamadas | web.whatsapp.com, no Firefox do sistema |
+| Logseq Note | Anotações, diários e páginas ligadas entre si | github.com/logseq/logseq |
 | Fotos | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif`, `.ico` | Parte do RVW OS |
 | WinRVW | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` | Parte do RVW OS |
 | Google Drive | Os seus arquivos do Google como um disco | dl.google.com |
@@ -123,7 +139,7 @@ Em uma **máquina virtual**, o computador de fora pode ficar com algumas teclas.
 
 As bibliotecas que muitos programas pedem também entram sozinhas: Visual C++, .NET pelo Wine Mono, codecs do FFmpeg e PowerShell 7. O Google Drive, o Visual C++ e o Wine Mono são baixados do fabricante na primeira conexão com a internet; o resto já vem na ISO. A digitação em japonês é instalada só quando o idioma do sistema é o japonês. Cada pacote é conferido pela assinatura digital ou pelo SHA-256 antes de instalar.
 
-**Orbit.** É o explorador de arquivos. Abre com `Win+E`, pelo ícone na Dock, por **Este Computador**, pela Lixeira e por qualquer pasta. Cada pasta nova abre em uma aba da mesma janela.
+**Orbit Explorer.** É o explorador de arquivos. Abre com `Win+E`, pelo ícone na Dock, por **Este Computador**, pela Lixeira e por qualquer pasta. Cada pasta nova abre em uma aba da mesma janela.
 
 - `Espaço` mostra o arquivo sem abrir, `Ctrl+T` abre uma aba, `Ctrl+\` divide a janela, `Ctrl+K` pesquisa em todos os discos e `Ctrl+H` mostra os itens ocultos.
 - No botão direito estão o antivírus, o WinRVW e **Mais opções do sistema**, com os comandos dos programas instalados e, em um disco, **Formatar**.
@@ -136,6 +152,14 @@ O Painel de Controle, as impressoras e as janelas de abrir e salvar arquivos con
 ![Orbit](../assets/orbit.png)
 
 **Antigravity CLI.** Abra o Terminal, entre na pasta do seu projeto e digite `agy`. No primeiro uso ele abre o Firefox para você entrar com a conta Google. `agy --help` mostra os comandos. O programa fica em `%LOCALAPPDATA%\agy\bin` e se atualiza sozinho.
+
+**Logseq Note.** É o Logseq com o nome e o ícone de bloco de notas do RVW OS, e o único programa de texto do sistema. Escreva em tópicos, ligue uma página à outra com `[[nome]]` e use o diário do dia. Ele se atualiza sozinho. A versão 2 do Logseq ainda é chamada de beta por quem a faz: exporte de vez em quando o que for importante.
+
+O Logseq guarda tudo nas páginas dele e não abre arquivos soltos. Por isso, dois cliques em um `.txt`, `.ini` ou `.log` abrem uma janela simples de texto, com localizar e substituir, zoom e impressão. Ela mantém a codificação e o fim de linha do arquivo.
+
+![Janela de texto](../assets/note.png)
+
+**WhatsApp.** É o WhatsApp Web em uma janela própria, com botão na Dock e sem barra de navegador. Para entrar, abra o WhatsApp no celular, toque em **Aparelhos conectados → Conectar um aparelho** e aponte para o código da tela. Os recursos são os que o WhatsApp oferece na web para o Firefox. O programa para Windows da empresa só é distribuído pela Microsoft Store, que o RVW OS não tem; este aqui não é feito nem mantido pelo WhatsApp. O ícone vem do próprio site, na primeira conexão com a internet.
 
 **Fotos.** Abre as imagens com dois cliques. As setas passam para as outras da pasta, a roda do mouse dá zoom, `Ctrl+R` gira, `Ctrl+E` edita no Paint, `Del` manda para a Lixeira, `F5` faz a apresentação e `F11` usa a tela cheia.
 
@@ -165,6 +189,8 @@ O Terminal abre no PowerShell 7 e entende os dois jeitos de escrever:
 - **Aparência e atalhos:** abra **Configurações** no menu da seta.
 
 A aba **Linux** é um shell leve (BusyBox) com mais de cem comandos sobre os seus próprios arquivos. Para um Linux completo, com `apt`, veja a parte seguinte.
+
+O `winget` também funciona, no Terminal e no Prompt: `winget search vlc`, `winget install VideoLAN.VLC`, `winget upgrade --all`. É outro nome do `lntget`, o gerenciador de pacotes do sistema, que usa o mesmo catálogo.
 
 ![Terminal](../assets/terminal.png)
 

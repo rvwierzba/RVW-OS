@@ -79,6 +79,7 @@
 - **Antivírus já ligado:** interface própria sobre o motor livre ClamAV. Verifica sozinho downloads, Área de Trabalho e pen drives, confere os programas da internet antes de abrir e isola ameaças. Você também escolhe o que verificar: pastas, discos ou programas.
 - **Boas-vindas no primeiro uso:** uma tela mostra que o antivírus está trabalhando e leva ao tema, aos programas e à conta.
 - **Os atalhos que você já conhece:** `Win+Shift+S` captura a tela, `Win+V` abre o histórico da área de transferência, `Win+Tab` mostra as janelas e `Win+L` bloqueia. A lista completa está no [manual](docs/manual/pt.md#atalhos-do-teclado).
+- **Divida a tela sem esforço:** arraste uma janela para o lado e escolha a outra. `Win+Z` mostra as divisões prontas, a borda entre duas janelas move as duas e `Win+.` abre os emojis.
 - **Sem bloatware:** nada de propaganda, telemetria, OneDrive ou programa que você não possa remover.
 - **Conta do seu jeito:** uma conta neste computador, sem internet, ou a sua conta do Google, se quiser. O **programa oficial do Google Drive** já vem instalado e mostra os seus arquivos como um disco.
 - **Um Terminal só para tudo:** `cls` e `clear`, `dir` e `ls -la` funcionam na mesma janela, com abas e opção de administrador.
@@ -94,7 +95,9 @@ Já vêm na ISO e são instalados sozinhos no idioma do sistema, sem perguntas e
 | **Firefox** (único navegador) | Páginas, links e PDF |
 | **OnlyOffice** | Documentos, planilhas e apresentações; salva em `.docx`, `.xlsx` e `.pptx` |
 | **Media Player Classic (MPC-HC)** | Áudio e vídeo; é o player do K-Lite Codec Pack |
-| **Orbit** | Pastas e discos: é o explorador de arquivos, com abas, janela dividida, pesquisa em tudo e visualização com a barra de espaço |
+| **Orbit Explorer** | Pastas e discos: é o explorador de arquivos, com abas, janela dividida, pesquisa em tudo e visualização com a barra de espaço |
+| **WhatsApp** | Mensagens: é o WhatsApp Web em uma janela própria, com botão na Dock |
+| **Logseq Note** | Anotações, diários e páginas ligadas; é o Logseq com ícone de bloco de notas. Arquivos `.txt` abrem em uma janela simples de texto |
 | **Fotos** | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif` e `.ico`; programa próprio do RVW OS, com zoom, rotação, apresentação e edição no Paint |
 | **WinRVW** | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` e outros; programa próprio do RVW OS, com senha, divisão em partes e arquivo que se extrai sozinho |
 | **Google Drive** | Os seus arquivos do Google como um disco no Explorador; programa oficial, que se atualiza sozinho |

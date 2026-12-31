@@ -79,6 +79,7 @@
 - **Antivirus already on:** our own interface over the free ClamAV engine. It checks downloads, the desktop and USB drives by itself, looks at programs from the internet before they open and isolates threats. You can also choose what to scan: folders, drives or programs.
 - **A welcome on first use:** one screen shows that the antivirus is working and leads to the theme, the programs and the account.
 - **The shortcuts you already know:** `Win+Shift+S` captures the screen, `Win+V` opens the clipboard history, `Win+Tab` shows the windows and `Win+L` locks. The full list is in the [manual](docs/manual/en.md#keyboard-shortcuts).
+- **Divide the screen with no effort:** drag a window to a side and choose the other one. `Win+Z` shows the ready layouts, the border between two windows moves both and `Win+.` opens the emoji.
 - **No bloatware:** no ads, telemetry, OneDrive or program you cannot remove.
 - **An account your way:** one on this computer, with no internet, or your Google account, if you want. The **official Google Drive program** comes installed and shows your files as a disk.
 - **One Terminal for everything:** `cls` and `clear`, `dir` and `ls -la` work in the same window, with tabs and an administrator option.
@@ -94,7 +95,9 @@ They come in the ISO and install by themselves in the language of the system, wi
 | **Firefox** (the only browser) | Pages, links and PDF |
 | **OnlyOffice** | Documents, spreadsheets and slides; saves as `.docx`, `.xlsx` and `.pptx` |
 | **Media Player Classic (MPC-HC)** | Audio and video; it is the player of the K-Lite Codec Pack |
-| **Orbit** | Folders and disks: it is the file explorer, with tabs, split view, search everywhere and preview with the space bar |
+| **Orbit Explorer** | Folders and disks: it is the file explorer, with tabs, split view, search everywhere and preview with the space bar |
+| **WhatsApp** | Messages: it is WhatsApp Web in a window of its own, with a button on the Dock |
+| **Logseq Note** | Notes, journals and linked pages; it is Logseq with a notepad for an icon. `.txt` files open in a simple text window |
 | **Photos** | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif` and `.ico`; a program of RVW OS itself, with zoom, rotation, slide show and editing in Paint |
 | **WinRVW** | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` and others; a program of RVW OS itself, with passwords, split volumes and self-extracting archives |
 | **Google Drive** | Your Google files as a disk in File Explorer; the official program, which updates itself |

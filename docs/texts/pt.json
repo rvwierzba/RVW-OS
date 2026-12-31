@@ -88,6 +88,11 @@
   "orb": "O explorador de arquivos: abas, janela dividida, pesquisa em todos os discos e visualização com a barra de espaço.",
   "cli": "A inteligência artificial do Google no Terminal. Digite agy e entre com a sua conta.",
   "orb_h": "Um explorador de arquivos com abas",
-  "orb_p": "O Orbit abre as pastas, os discos e a Lixeira. Aperte espaço para ver um arquivo sem abrir, divida a janela para mover coisas e veja o que ocupa espaço no disco. O antivírus e o WinRVW estão no botão direito.",
-  "alt_orb": "Orbit mostrando a pasta Documentos"
+  "orb_p": "O Orbit Explorer abre as pastas, os discos e a Lixeira. Aperte espaço para ver um arquivo sem abrir, divida a janela para mover coisas e veja o que ocupa espaço no disco. O antivírus e o WinRVW estão no botão direito.",
+  "alt_orb": "Orbit Explorer mostrando a pasta Documentos",
+  "note": "Notas em tópicos, diário e páginas ligadas. É o Logseq, com ícone de bloco de notas.",
+  "sn_h": "Divida a tela em um gesto",
+  "sn_p": "Arraste uma janela para o lado e o RVW OS mostra as outras: escolha a que completa a tela. <code>Win+Z</code> traz divisões prontas, a borda entre duas janelas move as duas e <code>Win+.</code> abre os emojis.",
+  "alt_sn": "Duas janelas lado a lado, com a escolha da segunda",
+  "wa": "O WhatsApp Web em uma janela própria, com botão na Dock."
 }

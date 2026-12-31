@@ -267,23 +267,23 @@ BEGIN
     BEGIN
         MENUITEM "E&xit",                       IDM_EXIT
     END
-    POPUP "Action"
+    POPUP "Açã&o"
     BEGIN
-        MENUITEM "Scan for hardware changes",   IDM_SCAN_HARDWARE
-        MENUITEM "Add hardware",                IDM_ADD_HARDWARE
+        MENUITEM "Verificar se há alterações de hardware",   IDM_SCAN_HARDWARE
+        MENUITEM "Adicionar hardware",                IDM_ADD_HARDWARE
     END
-    POPUP "View"
+    POPUP "E&xibir"
     BEGIN
-        MENUITEM "Devices by type",             IDM_DEVBYTYPE
-        MENUITEM "Devices by connection",       IDM_DEVBYCONN
-        MENUITEM "Resources by type",           IDM_RESBYTYPE
-        MENUITEM "Resources by connection",     IDM_RESBYCONN, GRAYED
+        MENUITEM "Dispositivos por tipo",             IDM_DEVBYTYPE
+        MENUITEM "Dispositivos por conexão",       IDM_DEVBYCONN
+        MENUITEM "Recursos por tipo",           IDM_RESBYTYPE
+        MENUITEM "Recursos por conexão",     IDM_RESBYCONN, GRAYED
         MENUITEM SEPARATOR
         MENUITEM "Mostrar dispositivos ocultos",         IDM_SHOWHIDDEN
     END
-    POPUP "Help"
+    POPUP "Aj&uda"
     BEGIN
-        MENUITEM "About",                       IDM_ABOUT
+        MENUITEM "Sobre",                       IDM_ABOUT
     END
 END
 
@@ -302,15 +302,15 @@ BEGIN
   IDS_MENU_ENABLE           "Enable"
   IDS_MENU_DISABLE          "Disable"
   IDS_MENU_UNINSTALL        "Uninstall"
-  IDS_MENU_SCAN             "Scan for hardware changes"
-  IDS_MENU_ADD              "Add hardware"
+  IDS_MENU_SCAN             "Verificar se há alterações de hardware"
+  IDS_MENU_ADD              "Adicionar hardware"
   IDS_MENU_PROPERTIES       "Properties"
 END
 
 STRINGTABLE
 BEGIN
   IDS_TOOLTIP_PROPERTIES    "Properties"
-  IDS_TOOLTIP_SCAN          "Scan for hardware changes"
+  IDS_TOOLTIP_SCAN          "Verificar se há alterações de hardware"
   IDS_TOOLTIP_ENABLE        "Enable"
   IDS_TOOLTIP_DISABLE       "Disable"
   IDS_TOOLTIP_UPDATE        "Update Driver Software"
