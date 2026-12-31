@@ -139,7 +139,7 @@ In a **virtual machine** the host may keep some of the keys. In VMware, use `Ctr
 
 The libraries that many programs ask for install by themselves too: Visual C++, .NET through Wine Mono, the FFmpeg codecs and PowerShell 7. Google Drive, Visual C++ and Wine Mono are downloaded from their publishers on the first internet connection; the rest comes in the ISO. Japanese typing installs only when the system language is Japanese. Each package is checked by digital signature or SHA-256 before it installs.
 
-**Orbit Explorer.** It is the file explorer. It opens with `Win+E`, from its icon in the Dock, from **This PC**, from the Recycle Bin and from any folder. Each new folder opens in a tab of the same window.
+**Orbit Explorer.** It is the file explorer. It opens with `Win+E`, from its icon in the Dock, from **This PC**, from the Recycle Bin and from any folder. Each new folder opens in a tab of the same window. On computers with 3 GB of memory or more it is ready from the moment you sign in, so its window opens at once; closing the window only hides it. To turn this off, use **Settings → Apps → Startup**.
 
 - `Space` shows a file without opening it, `Ctrl+T` opens a tab, `Ctrl+\` splits the window, `Ctrl+K` searches every disk and `Ctrl+H` shows the hidden items.
 - The right-click menu has the antivirus, WinRVW and **More options of the system**, with the commands of the installed programs and, on a disk, **Format**.

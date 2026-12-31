@@ -139,7 +139,7 @@ Em uma **máquina virtual**, o computador de fora pode ficar com algumas teclas.
 
 As bibliotecas que muitos programas pedem também entram sozinhas: Visual C++, .NET pelo Wine Mono, codecs do FFmpeg e PowerShell 7. O Google Drive, o Visual C++ e o Wine Mono são baixados do fabricante na primeira conexão com a internet; o resto já vem na ISO. A digitação em japonês é instalada só quando o idioma do sistema é o japonês. Cada pacote é conferido pela assinatura digital ou pelo SHA-256 antes de instalar.
 
-**Orbit Explorer.** É o explorador de arquivos. Abre com `Win+E`, pelo ícone na Dock, por **Este Computador**, pela Lixeira e por qualquer pasta. Cada pasta nova abre em uma aba da mesma janela.
+**Orbit Explorer.** É o explorador de arquivos. Abre com `Win+E`, pelo ícone na Dock, por **Este Computador**, pela Lixeira e por qualquer pasta. Cada pasta nova abre em uma aba da mesma janela. Em computadores com 3 GB de memória ou mais, ele já fica pronto desde a entrada no sistema, e a janela abre na hora; fechar a janela só a esconde. Para desligar isso, use **Configurações → Aplicativos → Inicialização**.
 
 - `Espaço` mostra o arquivo sem abrir, `Ctrl+T` abre uma aba, `Ctrl+\` divide a janela, `Ctrl+K` pesquisa em todos os discos e `Ctrl+H` mostra os itens ocultos.
 - No botão direito estão o antivírus, o WinRVW e **Mais opções do sistema**, com os comandos dos programas instalados e, em um disco, **Formatar**.
