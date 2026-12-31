@@ -83,6 +83,8 @@ def extend(entries, layer, library):
             properties = config["runtimeOptions"].setdefault("configProperties", {})
             properties["STARTUP_HOOKS"] = LAYER
             properties["System.Runtime.TieredPGO"] = False
+            # The live system and the first start after the installation do not have the libraries of ICU
+            properties["System.Globalization.UseNls"] = True
             data = json.dumps(config, indent=2).encode()
         elif kind == DEPS:
             deps = json.loads(data.decode("utf-8-sig"))
