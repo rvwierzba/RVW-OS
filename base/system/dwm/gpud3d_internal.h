@@ -105,6 +105,9 @@ void DwmGpuInternalSetSampleExtent(DwmGpuConstants &Data, const DwmGpuTexture &I
                                    LONG Width, LONG Height);
 RECT DwmGpuInternalClipDraw(const RECT &Bounds);
 BOOL DwmGpuInternalDrawIntersects(const RECT &Bounds);
+/* This frame draws all of Bounds, and no window above hides it */
+BOOL DwmGpuInternalDrawsWhole(const RECT &Bounds);
+void DwmGpuInternalDropBlurs(void);
 BOOL DwmGpuInternalDraw(DwmGpuTexture &Target, DwmGpuShader Program, const RECT &Clip,
                         DwmGpuConstants &Data,
                         ID3D11ShaderResourceView *Source = NULL,

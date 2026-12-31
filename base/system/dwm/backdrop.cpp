@@ -18,6 +18,7 @@
 #endif
 
 #include "backdrop.h"
+#include "glass.h"
 #include "gpud3d_internal.h"
 #include "gpugeometry.h"
 #include "gpublurdamage.h"
@@ -107,6 +108,14 @@ SetGlassSaturation(DwmGpuConstants &Data, const DWM_WIN *Window, FLOAT Default)
 
     Data.Flags[0] = (FLOAT)Glass;
     Data.Extra[1] = Glass ? DWM_BACKDROP_GLASS_SATURATION(Window->BackdropGlass) / 100.0f : Default;
+}
+
+static BOOL
+DrawBackdrop(DwmGpuTexture &Canvas, const RECT &Clip, DwmGpuConstants &Data, ID3D11ShaderResourceView *Source)
+{
+    if (DwmGlassPlain)
+        return DwmGlassDraw(Canvas, Clip, Data, Source);
+    return DwmGpuInternalDraw(Canvas, DwmShaderBackdrop, Clip, Data, Source, Source, TRUE, TRUE);
 }
 
 static ULONG
@@ -291,6 +300,8 @@ FilterShown(const DWM_WIN *Window, const DWM_BACKDROP_PLAN *Plan, LONG OriginX, 
         Count = BuildMaskBands(Window, &Geometry, Plan->Mask, Bands);
     for (ULONG Index = 0; Index < Count; ++Index)
         DwmGpuDamageUnion(&Shown, &Bands[Index]);
+    DwmGlassSetSaturation(Window->BackdropGlass != 0 ? DWM_BACKDROP_GLASS_SATURATION(Window->BackdropGlass) :
+                          Plan->Effect == DwmBackdropEffectGaussianAcrylic ? 100 + DWM_MATERIAL_SATURATION : 100);
     return DwmGpuInternalFilterCapture(Capture, Plan->Filter, Count != 0 ? &Shown : NULL, Out);
 }
 
@@ -524,8 +535,7 @@ DwmBackdropRenderWindow(const DWM_WIN *Window, const RECTL *BlurRects,
             RECT Part;
             if (DwmGpuBlurRegionRect(Window, &BlurRects[i], OriginX, OriginY, DwmGpuInternalCanvasWidth(),
                                      DwmGpuInternalCanvasHeight(), &Part) &&
-                !DwmGpuInternalDraw(*Canvas, DwmShaderBackdrop, DwmGpuInternalClipDraw(Part),
-                                    Data, Blur.Texture->View, Blur.Texture->View, TRUE, TRUE))
+                !DrawBackdrop(*Canvas, DwmGpuInternalClipDraw(Part), Data, Blur.Texture->View))
             {
                 return FALSE;
             }
@@ -539,11 +549,13 @@ DwmBackdropRenderWindow(const DWM_WIN *Window, const RECTL *BlurRects,
     {
         if (!DwmGpuInternalDrawIntersects(Bands[i]))
             continue;
-        if (!DwmGpuInternalDraw(*Canvas, DwmShaderBackdrop, DwmGpuInternalClipDraw(Bands[i]),
-                                Data, BackdropSrv, BackdropSrv, TRUE, TRUE))
-        {
+        BOOL Probe = BackdropSrv != NULL && WinAlpha == 1.0f && !Reading;
+        if (Probe)
+            DwmGlassProbeBegin(*Canvas, Bands[i]);
+        if (!DrawBackdrop(*Canvas, DwmGpuInternalClipDraw(Bands[i]), Data, BackdropSrv))
             return FALSE;
-        }
+        if (Probe)
+            DwmGlassProbeEnd(*Canvas, Data.Brush, Plan.BlurRadius >= 8);
     }
 
     LONG CanvasW = DwmGpuInternalCanvasWidth();
@@ -583,8 +595,7 @@ DwmBackdropRenderSolidBands(DwmGpuTexture &Canvas,
     for (ULONG i = 0; i < BandCount; ++i)
     {
         if (DwmGpuInternalDrawIntersects(Bands[i]) &&
-            !DwmGpuInternalDraw(Canvas, DwmShaderBackdrop, DwmGpuInternalClipDraw(Bands[i]),
-                                Data, NULL, NULL, TRUE, TRUE))
+            !DrawBackdrop(Canvas, DwmGpuInternalClipDraw(Bands[i]), Data, NULL))
         {
             return FALSE;
         }

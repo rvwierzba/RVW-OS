@@ -17,6 +17,7 @@
 #include <libernt/ntdcomp.h>
 
 #include "backdrop.h"
+#include "glass.h"
 #include "canvas.h"
 #include "dxsurface.h"
 #include "framebuttons.h"
@@ -1951,7 +1952,8 @@ DwmComposeLoop(HANDLE hStopEvent)
                     ++g_frameSeq;
                     if ((g_frameSeq & 255) == 0)
                         DwmSweepViews();
-                    forceFull = screenMirrorNeeded != 0 && !screenMirrorPrimed;
+                    forceFull = (screenMirrorNeeded != 0 && !screenMirrorPrimed) ||
+                                InterlockedExchange(&DwmGlassChanged, FALSE);
                     continue;
                 }
                 DptEnd(&g_DwmPresentTrace, FrameTrace, gpuResult == DWM_GPU_DEFERRED, 0);

@@ -37,6 +37,7 @@
 #include "animation.h"
 #include "gpugeometry.h"
 #include "backdrop.h"
+#include "glass.h"
 #include "chrome.h"
 #include "windowshape.h"
 #include "kawase.h"
@@ -2446,6 +2447,20 @@ BOOL FilterGaussian(BlurTarget *Target, const RECT &Bounds, ULONG Radius, BOOL M
     return TRUE;
 }
 
+BOOL FilterPlain(BlurTarget *Target, const RECT &Bounds, ULONG Radius)
+{
+    ULONG Reach = (Radius & DWM_BACKDROP_FILTER_KAWASE) ? 40 : (Radius & DWM_BACKDROP_FILTER_RADIUS);
+    ULONG Scale = DwmGaussianScale(Reach);
+    LONG Width = (Bounds.right - Bounds.left + Scale - 1) / Scale, Height = (Bounds.bottom - Bounds.top + Scale - 1) / Scale;
+
+    if (!EnsureScratch(Target->Result, Width, Height, TRUE) ||
+        !DwmGlassFilter(State.Canvas, Bounds, Reach, Scale, Width, Height, Target->Result))
+        return FALSE;
+    Target->Width = Width;
+    Target->Height = Height;
+    return TRUE;
+}
+
 BlurTarget *FilterCaptureImpl(const RECT &Bounds, ULONG Radius, ULONG Call, const RECT &Shown)
 {
     BlurTarget *Oldest = NULL, *Reusable = NULL;
@@ -2466,7 +2481,8 @@ BlurTarget *FilterCaptureImpl(const RECT &Bounds, ULONG Radius, ULONG Call, cons
     BlurTarget *Target = Reusable ? Reusable : Oldest;
     Target->Valid = FALSE;
     Target->Owner = State.BlurOwner;
-    BOOL Filtered = (Radius & DWM_BACKDROP_FILTER_KAWASE) ? FilterKawase(Target, Bounds) :
+    BOOL Filtered = DwmGlassPlain && !(Radius & DWM_BACKDROP_FILTER_PROGRESSIVE) ? FilterPlain(Target, Bounds, Radius) :
+                    (Radius & DWM_BACKDROP_FILTER_KAWASE) ? FilterKawase(Target, Bounds) :
                     (Radius & DWM_BACKDROP_FILTER_PROGRESSIVE) ? FilterProgressive(Target, Bounds) :
                     FilterGaussian(Target, Bounds, Radius & DWM_BACKDROP_FILTER_RADIUS,
                                    (Radius & DWM_BACKDROP_FILTER_MIRROR) != 0, Shown);
@@ -3271,6 +3287,7 @@ static void ReleaseSessionResources(void)
     for (ULONG Index = 0; Index < ARRAYSIZE(State.FilterLevels); ++Index)
         State.FilterLevels[Index].Reset();
     DwmBackdropResetResources();
+    DwmGlassResetResources();
     DwmChromeResetResources();
     State.Backdrop.Reset();
     State.ShadowTable.Reset();
@@ -5256,6 +5273,28 @@ DwmGpuInternalDraw(DwmGpuTexture &Target, DwmGpuShader Program, const RECT &Clip
 {
     return Draw(Target, Program, Clip, Data, Source, Backdrop,
                 Blend, Premultiplied, Aux, BlendOverride);
+}
+
+void
+DwmGpuInternalDropBlurs(void)
+{
+    for (ULONG Index = 0; Index < ARRAYSIZE(State.Blurs); ++Index)
+        State.Blurs[Index].Valid = FALSE;
+}
+
+BOOL
+DwmGpuInternalDrawsWhole(const RECT &Bounds)
+{
+    RECT Part;
+
+    if (State.CapturingSnapshot || (State.OccluderActive && IntersectRect(&Part, &Bounds, &State.Occluder)))
+        return FALSE;
+    for (ULONG Index = 0; Index < State.Clip.Count; ++Index)
+    {
+        if (IntersectRect(&Part, &Bounds, &State.Clip.Parts[Index]) && EqualRect(&Part, &Bounds))
+            return TRUE;
+    }
+    return FALSE;
 }
 
 BOOL

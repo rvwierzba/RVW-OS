@@ -21,8 +21,8 @@ tint-a0=0.8
 tint-a1=0.5
 tint-chroma=0.014
 tint-hue=255
-mica-a0=0.9
-mica-a1=0.74
+mica-a0=0.82
+mica-a1=0.45
 
 [LiberNT:Shadow]
 active=0 36px 90px #0000004d, 0 10px 26px #00000024
