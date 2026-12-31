@@ -7,10 +7,13 @@
 
 #include "precomp.h"
 #include <knownfolders.h>
+#include <lmcons.h>
+#include <atlconv.h>
 #include "filemanager.h"
 
 #define FILE_MANAGER    L"%SystemRoot%\\Orbit\\Orbit.exe"
 #define MAX_LONG_PATH   0x7FFF
+#define REPLY_MS        2000
 
 static BOOL
 IsFolder(PCIDLIST_ABSOLUTE Folder, INT Csidl)
@@ -77,6 +80,141 @@ AddFolderAndItem(PWSTR Command, SIZE_T Length, PCIDLIST_ABSOLUTE Item)
     return FAILED(hr) ? hr : AddFolder(Command, Length, Item);
 }
 
+/* The arguments as the BinaryReader of .NET reads them: their number, and each one after its length in 7 bit groups */
+static BOOL
+PackArguments(INT Count, PWSTR *Arguments, CSimpleArray<BYTE> &Packet)
+{
+    INT i;
+
+    for (i = 0; i < (INT)sizeof(Count); i++)
+    {
+        BYTE Part = (BYTE)(Count >> (8 * i));
+        if (!Packet.Add(Part))
+            return FALSE;
+    }
+    for (i = 0; i < Count; i++)
+    {
+        CStringA Text(CW2A(Arguments[i], CP_UTF8));
+        UINT Length = Text.GetLength();
+        do
+        {
+            BYTE Part = (BYTE)((Length & 0x7F) | (Length > 0x7F ? 0x80 : 0));
+            if (!Packet.Add(Part))
+                return FALSE;
+        } while (Length >>= 7);
+        for (INT k = 0; k < Text.GetLength(); k++)
+        {
+            BYTE Part = (BYTE)Text[k];
+            if (!Packet.Add(Part))
+                return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+static BOOL
+IsElevated(HANDLE Process)
+{
+    TOKEN_ELEVATION Elevation = {};
+    DWORD Length = 0;
+    HANDLE Token;
+
+    if (!OpenProcessToken(Process, TOKEN_QUERY, &Token))
+        return -1;
+    if (!GetTokenInformation(Token, TokenElevation, &Elevation, sizeof(Elevation), &Length))
+        Elevation.TokenIsElevated = -1;
+    CloseHandle(Token);
+    return Elevation.TokenIsElevated;
+}
+
+/* Hand the arguments to the file manager that is already running, without starting its program again */
+static HRESULT
+SendToRunning(INT Count, PWSTR *Arguments, HANDLE *Process, BOOL SameRights)
+{
+    WCHAR User[UNLEN + 1], Name[UNLEN + 64];
+    DWORD Length = _countof(User), Session = 0, Server = 0, Done = 0;
+    CSimpleArray<BYTE> Packet;
+    OVERLAPPED Reading = {};
+    BYTE Reply = 0;
+    HRESULT hr = S_OK;
+    CHandle Pipe, Event, Running;
+    HANDLE File;
+
+    if (!PackArguments(Count, Arguments, Packet))
+        return E_OUTOFMEMORY;
+    if (!GetUserNameW(User, &Length) || !ProcessIdToSessionId(GetCurrentProcessId(), &Session))
+        return HRESULT_FROM_WIN32(GetLastError());
+    hr = StringCchPrintfW(Name, _countof(Name), L"\\\\.\\pipe\\RvwFiles-%lu-%s", Session, User);
+    if (FAILED(hr))
+        return hr;
+    for (INT Try = 0; ; Try++)
+    {
+        File = CreateFileW(Name, GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, FILE_FLAG_OVERLAPPED | SECURITY_SQOS_PRESENT | SECURITY_IDENTIFICATION, NULL);
+        if (File != INVALID_HANDLE_VALUE)
+            break;
+        if (GetLastError() != ERROR_PIPE_BUSY || Try > 3 || !WaitNamedPipeW(Name, REPLY_MS))
+            return HRESULT_FROM_WIN32(GetLastError());
+    }
+    Pipe.Attach(File);
+    Event.Attach(CreateEventW(NULL, TRUE, FALSE, NULL));
+    if (!Event)
+        return HRESULT_FROM_WIN32(GetLastError());
+
+    AllowSetForegroundWindow(ASFW_ANY);
+    if (GetNamedPipeServerProcessId(Pipe, &Server))
+        Running.Attach(OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, Server));
+    /* A file that was opened as administrator is saved as one */
+    if (SameRights && (!Running || IsElevated(Running) != IsElevated(GetCurrentProcess())))
+        return E_ACCESSDENIED;
+
+    Reading.hEvent = Event;
+    if (!WriteFile(Pipe, Packet.GetData(), Packet.GetSize(), NULL, &Reading) && GetLastError() != ERROR_IO_PENDING)
+        hr = HRESULT_FROM_WIN32(GetLastError());
+    else if (!GetOverlappedResultEx(Pipe, &Reading, &Done, REPLY_MS, FALSE))
+        hr = HRESULT_FROM_WIN32(GetLastError());
+    if (SUCCEEDED(hr) && !ReadFile(Pipe, &Reply, sizeof(Reply), NULL, &Reading) && GetLastError() != ERROR_IO_PENDING)
+        hr = HRESULT_FROM_WIN32(GetLastError());
+    else if (SUCCEEDED(hr))
+    {
+        /* One that is still starting answers later, and opens the folder then */
+        if (!GetOverlappedResultEx(Pipe, &Reading, &Done, REPLY_MS, FALSE))
+            hr = GetLastError() == WAIT_TIMEOUT ? S_OK : HRESULT_FROM_WIN32(GetLastError());
+        else
+            hr = Done == sizeof(Reply) && Reply == 1 ? S_OK : E_FAIL;
+    }
+    if (CancelIoEx(Pipe, &Reading))
+        GetOverlappedResult(Pipe, &Reading, &Done, TRUE);
+    if (SUCCEEDED(hr) && Process)
+        *Process = Running.Detach();
+    return hr;
+}
+
+/*************************************************************************
+ * RvwShowFileManager			[BROWSEUI.900]
+ *
+ * Hand a command line of the file manager to the one that is running. Fails when there is none.
+ */
+extern "C" HRESULT WINAPI
+RvwShowFileManager(PCWSTR Command, HANDLE *Process)
+{
+    WCHAR Program[MAX_PATH];
+    HRESULT hr = E_INVALIDARG;
+    INT Count = 0;
+    PWSTR *Arguments;
+
+    if (Process)
+        *Process = NULL;
+    if (!ExpandEnvironmentStringsW(FILE_MANAGER, Program, _countof(Program)))
+        return HRESULT_FROM_WIN32(GetLastError());
+    Arguments = CommandLineToArgvW(Command, &Count);
+    if (!Arguments)
+        return HRESULT_FROM_WIN32(GetLastError());
+    if (Count && !_wcsicmp(Arguments[0], Program))
+        hr = SendToRunning(Count - 1, Arguments + 1, Process, Count > 1 && !_wcsicmp(Arguments[1], L"--edit"));
+    LocalFree(Arguments);
+    return hr;
+}
+
 HRESULT
 FileManager_Open(PCIDLIST_ABSOLUTE Folder, BOOL Select)
 {
@@ -98,6 +236,9 @@ FileManager_Open(PCIDLIST_ABSOLUTE Folder, BOOL Select)
     }
     if (FAILED(hr))
         return hr;
+
+    if (SUCCEEDED(RvwShowFileManager(Command, NULL)))
+        return S_OK;
 
     AllowSetForegroundWindow(ASFW_ANY);
     if (!CreateProcessW(Program, Command, NULL, NULL, FALSE, 0, NULL, NULL, &Startup, &Process))

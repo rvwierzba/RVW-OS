@@ -13,6 +13,7 @@
 #include <shlobj.h>
 #include <shlwapi.h>
 #include <strsafe.h>
+#include <browseui_undoc.h>
 
 /* The way of the old program to say a file: no quotation marks are needed, not even around spaces */
 static BOOL
@@ -71,6 +72,32 @@ Run(_In_ PCWSTR Program, _In_opt_ PCWSTR Option, _In_opt_ PCWSTR File, _In_ BOOL
     return TRUE;
 }
 
+/* The one that shows the folders is ready already, and opens the window sooner than a new one */
+static BOOL
+ShowInRunning(_In_ PCWSTR Program, _In_opt_ PCWSTR File)
+{
+    static WCHAR CommandLine[32768], Path[32768];
+    WCHAR Name[32];
+    HANDLE Handles[2] = { NULL, NULL };
+    BOOL Shown;
+
+    if (File && !GetFullPathNameW(File, ARRAYSIZE(Path), Path, NULL))
+        return FALSE;
+    StringCchPrintfW(Name, ARRAYSIZE(Name), L"RvwNote-%lu", GetCurrentProcessId());
+    if (FAILED(StringCchPrintfW(CommandLine, ARRAYSIZE(CommandLine), File ? L"\"%s\" --edit \"%s\" --done %s" : L"\"%s\" --edit%s --done %s",
+                                Program, File ? Path : L"", Name)))
+        return FALSE;
+    Handles[0] = CreateEventW(NULL, TRUE, FALSE, Name);
+    Shown = Handles[0] && SUCCEEDED(RvwShowFileManager(CommandLine, &Handles[1]));
+    if (Shown)
+        WaitForMultipleObjects(Handles[1] ? 2 : 1, Handles, FALSE, INFINITE);
+    if (Handles[0])
+        CloseHandle(Handles[0]);
+    if (Handles[1])
+        CloseHandle(Handles[1]);
+    return Shown;
+}
+
 int WINAPI
 wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPWSTR lpCmdLine, _In_ int nShowCmd)
 {
@@ -86,7 +113,7 @@ wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPWSTR
         PathAppendW(Notes, L"Programs\\Logseq\\Logseq.exe") && Run(Notes, NULL, NULL, FALSE))
         return 0;
     if (GetSystemWindowsDirectoryW(Orbit, ARRAYSIZE(Orbit)) && PathAppendW(Orbit, L"Orbit\\Orbit.exe") &&
-        Run(Orbit, L"--edit", HasFile ? File : NULL, TRUE))
+        (ShowInRunning(Orbit, HasFile ? File : NULL) || Run(Orbit, L"--edit", HasFile ? File : NULL, TRUE)))
         return 0;
     LoadStringW(hInstance, 513, Message, ARRAYSIZE(Message));
     MessageBoxW(NULL, Message, NULL, MB_OK | MB_ICONERROR);

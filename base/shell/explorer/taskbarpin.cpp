@@ -12,6 +12,7 @@
 #include <olectl.h>
 #include <propsys.h>
 #include <winbase_undoc.h>
+#include <browseui_undoc.h>
 
 static const PROPERTYKEY TaskbarPinPkeyAppUserModelId =
     { { 0x9f4c2855, 0x9f79, 0x4b39, { 0xa8, 0xd0, 0xe1, 0xd4, 0x2d, 0xe1, 0xd5, 0xf3 } }, 5 };
@@ -211,6 +212,8 @@ TaskbarPin_Launch(PCWSTR pszSource, HMONITOR hMonitor, HANDLE *phProcess)
         CommandLine.Format(L"\"%s\"%s%s", Target.GetString(), Arguments.IsEmpty() ? L"" : L" ", Arguments.GetString());
         if (CommandLine.GetLength() >= 32767)
             return HRESULT_FROM_WIN32(ERROR_FILENAME_EXCED_RANGE);
+        if (SUCCEEDED(RvwShowFileManager(CommandLine, phProcess)))
+            return S_OK;
         STARTUPINFOW Startup = { sizeof(Startup) };
         Startup.dwFlags = STARTF_USESHOWWINDOW | STARTF_SHELLPRIVATE;
         Startup.hStdOutput = hMonitor;
@@ -778,6 +781,8 @@ TaskbarPin_LaunchCommand(PCWSTR pszCommand, HMONITOR hMonitor, HANDLE *phProcess
     if (!SplitTaskbarPinCommand(pszCommand, Target, Arguments))
         return HRESULT_FROM_WIN32(ERROR_BAD_EXE_FORMAT);
     CommandLine = pszCommand;
+    if (SUCCEEDED(RvwShowFileManager(CommandLine, phProcess)))
+        return S_OK;
     STARTUPINFOW Startup = { sizeof(Startup) };
     Startup.dwFlags = STARTF_SHELLPRIVATE;
     Startup.hStdOutput = hMonitor;

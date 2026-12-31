@@ -946,6 +946,7 @@ HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace\{5399
 
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run",,0x00000012
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","RVWGuard",0x00020000,"%SystemRoot%\system32\rvwguard.exe /background"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Run","Orbit Explorer",0x00020000,"%SystemRoot%\Orbit\Orbit.exe --background"
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce",,0x00000012
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnceEx",,0x00000012
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Setup",,0x00000012

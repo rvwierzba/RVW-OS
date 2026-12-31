@@ -171,6 +171,7 @@ HRESULT WINAPI SHEnumClassesOfCategories(ULONG cImplemented, CATID *pImplemented
 HRESULT WINAPI SHWriteClassesOfCategories(long param8, long paramC, long param10, long param14, long param18, long param1C, long param20);
 BOOL WINAPI SHIsExplorerBrowser(void);
 HRESULT WINAPI SHOpenNewFrame(LPITEMIDLIST pidl, IUnknown *paramC, long param10, DWORD dwFlags);
+HRESULT WINAPI RvwShowFileManager(_In_ PCWSTR Command, _Out_opt_ HANDLE *Process);
 
 
 #define INTERFACE IACLCustomMRU

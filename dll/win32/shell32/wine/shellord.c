@@ -2071,6 +2071,7 @@ WINE_DECLARE_DEBUG_CHANNEL(pidl);
 
 #ifdef __LIBERNT__
 #include <strsafe.h>
+#include <browseui_undoc.h>
 #include <comctl32_undoc.h>
 #include <shlwapi_undoc.h>
 #else
@@ -4655,7 +4656,7 @@ HRESULT WINAPI SHCreateStdEnumFmtEtc(
  */
 BOOL WINAPI SHFindFiles( PCIDLIST_ABSOLUTE pidlFolder, PCIDLIST_ABSOLUTE pidlSaveFile )
 {
-    WCHAR program[MAX_PATH], path[MAX_PATH], parameters[MAX_PATH + 16] = L"--find";
+    WCHAR program[MAX_PATH], path[MAX_PATH], parameters[MAX_PATH + 16] = L"--find", command[2 * MAX_PATH + 32];
 
     TRACE("%p %p\n", pidlFolder, pidlSaveFile);
     if (SHRestricted(REST_NOFIND) || !ExpandEnvironmentStringsW(L"%SystemRoot%\\Orbit\\Orbit.exe", program, ARRAY_SIZE(program)))
@@ -4665,6 +4666,11 @@ BOOL WINAPI SHFindFiles( PCIDLIST_ABSOLUTE pidlFolder, PCIDLIST_ABSOLUTE pidlSav
     /* The root of a drive ends in a backslash, which would escape the quotation mark */
     if (pidlFolder && SHGetPathFromIDListW(pidlFolder, path))
         StringCchPrintfW(parameters, ARRAY_SIZE(parameters), L"--find \"%s%s\"", path, PathIsRootW(path) ? L"\\" : L"");
+    if (SUCCEEDED(StringCchPrintfW(command, ARRAY_SIZE(command), L"\"%s\" %s", program, parameters)) &&
+        SUCCEEDED(RvwShowFileManager(command, NULL)))
+    {
+        return TRUE;
+    }
     return ShellExecuteW(NULL, NULL, program, parameters, NULL, SW_SHOWNORMAL) > (HINSTANCE)32;
 }
 
