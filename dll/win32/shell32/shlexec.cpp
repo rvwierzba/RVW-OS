@@ -23,6 +23,7 @@
 #include "precomp.h"
 #include <winbase_undoc.h>
 #include <undocshell.h>
+#include <browseui_undoc.h>
 
 WINE_DEFAULT_DEBUG_CHANNEL(exec);
 
@@ -798,6 +799,20 @@ static UINT_PTR SHELL_ExecuteW(const WCHAR *lpCmd, WCHAR *env, BOOL shWait,
     {
         retval = 33; // Pretend cancel is success.
         goto done;
+    }
+    if (StrStrIW(lpCmd, L"\\Orbit\\Orbit.exe") && (!psei->lpVerb || StrCmpIW(L"runas", psei->lpVerb)))
+    {
+        /* The file manager that is running shows it sooner than a new one */
+        HANDLE process = NULL;
+        if (SUCCEEDED(RvwShowFileManager(lpCmd, &process)))
+        {
+            if (psei->fMask & SEE_MASK_NOCLOSEPROCESS)
+                psei_out->hProcess = process;
+            else if (process)
+                CloseHandle(process);
+            retval = 42;
+            goto done;
+        }
     }
     if (psei->lpVerb && !StrCmpIW(L"runas", psei->lpVerb) && !SHELL_IsTokenElevated())
     {
