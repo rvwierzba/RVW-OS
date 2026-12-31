@@ -4,12 +4,13 @@
 # PURPOSE:     Add the RVW OS layer to the official Orbit program
 # COPYRIGHT:   Copyright 2026 RVW OS
 
-"""usage: bundle.py orbit.zip RvwFiles.dll outdir
+"""usage: bundle.py orbit.zip RvwFiles.dll outdir      Orbit.dll, made by build.sh, is beside RvwFiles.dll
        bundle.py --extract orbit.zip outdir        writes the managed libraries that Orbit carries
 
 Orbit is one .NET program file that carries its libraries. This writes the same file again
 with one more library and tells the runtime to load it first, and gives the program the icon
-and the name that it has in the system; the code of Orbit is not changed."""
+and the name that it has in the system. The library of Orbit is replaced by the one that also
+asks the added one about the folders of the system."""
 
 import io
 import json
@@ -72,10 +73,12 @@ def unpack(program):
     return bytearray(program[:first]), mark, ident, flags, entries
 
 
-def extend(entries, layer):
+def extend(entries, layer, library):
     result = []
     for kind, name, data in entries:
-        if kind == CONFIG:
+        if name == "Orbit.dll":
+            data = library
+        elif kind == CONFIG:
             config = json.loads(data.decode("utf-8-sig"))
             properties = config["runtimeOptions"].setdefault("configProperties", {})
             properties["STARTUP_HOOKS"] = LAYER
@@ -222,8 +225,9 @@ def main():
                     out.write(data)
                 continue
             host, mark, ident, flags, entries = unpack(data)
-            with open(layer, "rb") as stream:
-                entries = extend(entries, stream.read())
+            library = os.path.join(os.path.dirname(os.path.abspath(layer)), "Orbit.dll")
+            with open(layer, "rb") as stream, open(library, "rb") as other:
+                entries = extend(entries, stream.read(), other.read())
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "orbit.ico"), "rb") as stream:
                 host = dress(host, stream.read())
             pack(host, mark, "RVW" + ident[3:], flags, entries, path)

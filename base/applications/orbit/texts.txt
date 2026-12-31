@@ -544,3 +544,21 @@ Convert…|Converter…|Convertir…
 {0}  ·  Modified {1}|{0}  ·  Modificado em {1}|{0}  ·  Modificado el {1}
 Run|Executar|Ejecutar
 Run as administrator|Executar como administrador|Ejecutar como administrador
+; Control Panel
+Add Hardware|Adicionar hardware|Agregar hardware
+Date and Time|Data e hora|Fecha y hora
+Device Manager|Gerenciador de Dispositivos|Administrador de dispositivos
+Display|Vídeo|Pantalla
+Ease of Access Center|Central de Facilidade de Acesso|Centro de accesibilidad
+Game Controllers|Controladores de jogo|Dispositivos de juego
+Internet Options|Opções da Internet|Opciones de Internet
+Keyboard|Teclado|Teclado
+Mouse|Mouse|Mouse
+Personalization|Personalização|Personalización
+Phone and Modem|Telefone e modem|Teléfono y módem
+Power Options|Opções de energia|Opciones de energía
+Programs and Features|Programas e recursos|Programas y características
+Region and Language|Região e idioma|Región e idioma
+Sound|Som|Sonido
+System|Sistema|Sistema
+User Accounts|Contas de usuário|Cuentas de usuario

@@ -157,7 +157,7 @@ namespace Rvw
                 maximizeMessage = RegisterWindowMessage("RvwIsOverMaximizeButton");
                 Rename(window);
                 window.StateChanged += (_, _) => Round(window);
-                Single.Select(window, Environment.GetCommandLineArgs());
+                Single.Begin(window, Environment.GetCommandLineArgs().Skip(1).ToArray());
             }
             else if (window.GetType().Name == "SettingsWindow")
             {
@@ -251,13 +251,15 @@ namespace Rvw
 
         static IntPtr OnMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
-            const int WM_SETTINGCHANGE = 0x1A;
+            const int WM_SETTINGCHANGE = 0x1A, WM_DEVICECHANGE = 0x219;
 
             if (message == maximizeMessage && maximizeMessage != 0)
             {
                 handled = true;
                 return HwndSource.FromHwnd(hwnd)?.RootVisual is Window over && IsOverMaximize(over, lParam) ? 1 : 0;
             }
+            if (message == WM_DEVICECHANGE && Application.Current.MainWindow is { IsLoaded: true } main && !Editor.IsOpen)
+                main.Dispatcher.BeginInvoke(() => SystemPlaces.DrivesChanged(main));
             if (message == WM_SETTINGCHANGE && SystemIsLight() != light)
             {
                 light = !light;
@@ -380,10 +382,11 @@ namespace Rvw
                 SystemCommands.RestoreWindow(window);
             window.Activate();
             SetForegroundWindow(new WindowInteropHelper(window).Handle);
+            if (mode == "--find")
+                Reach.Call(window, "OpenFind");
             if (string.IsNullOrEmpty(path))
                 return;
-            if (path.Equals("shell:RecycleBinFolder", StringComparison.OrdinalIgnoreCase))
-                path = "recycle:";
+            path = SystemPlaces.Resolve(path);
             switch (mode)
             {
                 case "--space": Reach.Call(window, "OpenSpace", path); return;
@@ -395,7 +398,9 @@ namespace Rvw
             if (Select(window, args))
                 return;
             string select = null;
-            if (File.Exists(path))
+            if (File.Exists(path) && Orbit.Archives.IsArchiveFile(path))
+                path = Orbit.Archives.Make(path, "");
+            else if (File.Exists(path))
             {
                 select = path;
                 path = Path.GetDirectoryName(path);
@@ -405,15 +410,28 @@ namespace Rvw
                 Reach.Call(window, "Navigate", path, select, false, false);
         }
 
+        /* Orbit does not know the folders of the system when it reads its command line */
+        public static void Begin(Window window, string[] args)
+        {
+            string path = SystemPlaces.Resolve(args.FirstOrDefault(a => !a.StartsWith("--"))?.Trim('"'));
+
+            if (SystemPlaces.Is(path) && Reach.Get(window, "startTab") is Orbit.TabState first)
+                first.Path = path;
+            if (args.Contains("--find"))
+                window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () => Reach.Call(window, "OpenFind"));
+            Select(window, args);
+        }
+
         /* folder --select item */
-        public static bool Select(Window window, string[] args)
+        static bool Select(Window window, string[] args)
         {
             int at = Array.IndexOf(args, "--select");
 
             if (at < 1 || at + 1 >= args.Length)
                 return false;
-            ShowTab(window, args[at - 1]);
-            Reach.Call(window, "Navigate", args[at - 1], args[at + 1], false, false);
+            string folder = SystemPlaces.Resolve(args[at - 1]);
+            ShowTab(window, folder);
+            Reach.Call(window, "Navigate", folder, args[at + 1], false, false);
             return true;
         }
 

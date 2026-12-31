@@ -6,6 +6,7 @@
  */
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -23,7 +24,7 @@ namespace Rvw
     {
         static readonly Dictionary<string, string> exact = new();
         static readonly List<(Regex From, string To)> patterns = new();
-        static readonly Dictionary<string, string> seen = new();
+        static readonly ConcurrentDictionary<string, string> seen = new();
 
         public static void Install()
         {
@@ -120,7 +121,7 @@ namespace Rvw
             string[] lines = text.Split('\n');
             for (int i = 1; i < lines.Length; i++)
             {
-                if (lines[i].StartsWith("Modified ") || lines[i].StartsWith("From ") || lines[i].StartsWith("Deleted "))
+                if (lines[i].StartsWith("Modified ") || lines[i].StartsWith("From ") || lines[i].StartsWith("Deleted ") || lines[i] == "File folder")
                     lines[i] = Translate(lines[i]);
             }
             return string.Join("\n", lines);

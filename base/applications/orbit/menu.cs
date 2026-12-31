@@ -95,7 +95,7 @@ namespace Rvw
         static void OnMenu(object sender, RoutedEventArgs e)
         {
             ContextMenu menu = (ContextMenu)sender;
-            object explorer = menu.Items.Cast<object>().FirstOrDefault(i => TextOf(i) is "Show in Explorer" or "Open in Explorer");
+            object explorer = menu.Items.Cast<object>().FirstOrDefault(i => TextOf(i) is "Show in Explorer" or "Open in Explorer" or "Open in File Explorer");
 
             if (explorer == null || Application.Current.MainWindow is not Window window)
                 return;
@@ -139,7 +139,7 @@ namespace Rvw
                 ? label.ToString().Replace("&", "") : program;
         }
 
-        static MenuItem Item(Window window, string text, string glyph, Action action)
+        public static MenuItem Item(Window window, string text, string glyph, Action action)
         {
             MenuItem item = new()
             {
@@ -206,8 +206,6 @@ namespace Rvw
         [StructLayout(LayoutKind.Sequential)]
         struct POINT { public int X, Y; }
 
-        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
-        static extern int SHParseDisplayName(string name, IntPtr context, out IntPtr item, uint asked, out uint attributes);
         [DllImport("shell32.dll")]
         static extern int SHBindToParent(IntPtr item, in Guid id, [MarshalAs(UnmanagedType.IUnknown)] out object folder, out IntPtr child);
         [DllImport("user32.dll")] static extern IntPtr CreatePopupMenu();
@@ -232,7 +230,8 @@ namespace Rvw
             {
                 foreach (string path in paths)
                 {
-                    if (SHParseDisplayName(path, IntPtr.Zero, out IntPtr item, 0, out _) < 0)
+                    IntPtr item = SystemPlaces.ItemOf(path);
+                    if (item == IntPtr.Zero)
                         continue;
                     items.Add(item);
                     /* One menu serves the items of one folder */

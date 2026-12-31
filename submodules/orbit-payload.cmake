@@ -21,7 +21,7 @@ endif()
 
 # RvwFiles.dll is in the repository because .NET is not one of the build tools
 set(_orbit_text "")
-foreach(_orbit_file hook.cs buttons.cs language.cs menu.cs editor.cs texts.txt)
+foreach(_orbit_file hook.cs buttons.cs language.cs menu.cs editor.cs places.cs weave.cs texts.txt)
     file(READ "${_orbit_source}/${_orbit_file}" _orbit_part)
     string(REPLACE "\r\n" "\n" _orbit_part "${_orbit_part}")
     string(SHA256 _orbit_part "${_orbit_part}")
@@ -34,8 +34,9 @@ if(NOT _orbit_built STREQUAL _orbit_hash)
 endif()
 
 file(SHA256 "${_orbit_source}/RvwFiles.dll" _orbit_layer)
+file(SHA256 "${_orbit_source}/Orbit.dll" _orbit_library)
 file(SHA256 "${_orbit_source}/bundle.py" _orbit_script)
-string(SHA256 _orbit_key "${ORBIT_SHA256}${_orbit_layer}${_orbit_script}")
+string(SHA256 _orbit_key "${ORBIT_SHA256}${_orbit_layer}${_orbit_library}${_orbit_script}")
 string(SUBSTRING "${_orbit_key}" 0 16 _orbit_key)
 set(_orbit_root "${_orbit_dir}/${ORBIT_VERSION}-${_orbit_key}")
 if(NOT EXISTS "${_orbit_root}/Orbit.exe")
@@ -43,7 +44,7 @@ if(NOT EXISTS "${_orbit_root}/Orbit.exe")
     execute_process(COMMAND "${ORBIT_PYTHON}" "${_orbit_source}/bundle.py" "${_orbit_dir}/${_orbit_name}"
                             "${_orbit_source}/RvwFiles.dll" "${_orbit_root}" COMMAND_ERROR_IS_FATAL ANY)
 endif()
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_orbit_source}/RvwFiles.dll" "${_orbit_source}/bundle.py")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_orbit_source}/RvwFiles.dll" "${_orbit_source}/Orbit.dll" "${_orbit_source}/bundle.py")
 
 file(GLOB_RECURSE _orbit_files RELATIVE "${_orbit_root}" "${_orbit_root}/*")
 foreach(_orbit_file ${_orbit_files})
