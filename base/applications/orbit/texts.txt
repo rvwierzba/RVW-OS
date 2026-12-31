@@ -273,6 +273,7 @@ Invert selection|Inverter seleção|Invertir selección
 {0} item|{0} item|{0} elemento
 {0} folders, {1} files|{0} pastas, {1} arquivos|{0} carpetas, {1} archivos
 {0} files, {1} folders|{0} arquivos, {1} pastas|{0} archivos, {1} carpetas
+{0} in files here|{0} em arquivos aqui|{0} en archivos aquí
 {0} folders|{0} pastas|{0} carpetas
 {0} files|{0} arquivos|{0} archivos
 This folder is empty|Esta pasta está vazia|Esta carpeta está vacía

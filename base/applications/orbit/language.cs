@@ -119,6 +119,9 @@ namespace Rvw
                     result = Fill(result, $"{{{i}}}", parts[i]);
                 break;
             }
+            /* Orbit adds to a line that is on the screen already, so some of its parts may be translated and others not */
+            if (result == text && text.Contains("  ·  "))
+                result = string.Join("  ·  ", Array.ConvertAll(text.Split("  ·  "), Translate));
             if (seen.Count > 4000)
                 seen.Clear();
             return seen[text] = result;
