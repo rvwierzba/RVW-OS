@@ -1897,8 +1897,8 @@ NC_HandleNCLButtonDblClk(PWND pWnd, WPARAM wParam, LPARAM lParam)
   {
     case HTCAPTION:
     {
-      /* Maximize/Restore the window */
-      if((Style & WS_CAPTION) == WS_CAPTION && (Style & WS_MAXIMIZEBOX))
+      /* Maximize or restore the window. Programs that draw their own title do not have WS_CAPTION */
+      if (Style & WS_MAXIMIZEBOX)
       {
         co_IntSendSystemMessage(UserHMGetHandle(pWnd), WM_SYSCOMMAND, ((Style & (WS_MINIMIZE | WS_MAXIMIZE)) ? SC_RESTORE : SC_MAXIMIZE), 0);
       }
