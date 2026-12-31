@@ -1574,6 +1574,37 @@ ImportRegistryInf(
     return Error;
 }
 
+static VOID
+RemoveObsoleteSettings(
+    _In_ HINF hSetup,
+    _In_ HKEY DefaultUser)
+{
+    WCHAR RootName[16], Key[MAX_PATH], Value[MAX_PATH];
+    INFCONTEXT Context;
+    HKEY Root;
+    LONG Error;
+
+    if (!SetupFindFirstLineW(hSetup, L"HiveInfs.Upgrade.Remove", NULL, &Context))
+        return;
+
+    do
+    {
+        if (!SetupGetStringFieldW(&Context, 1, RootName, ARRAYSIZE(RootName), NULL) ||
+            !SetupGetStringFieldW(&Context, 2, Key, ARRAYSIZE(Key), NULL) ||
+            !(Root = KeptRoot(RootName, DefaultUser)))
+        {
+            continue;
+        }
+
+        if (SetupGetFieldCount(&Context) >= 3 && SetupGetStringFieldW(&Context, 3, Value, ARRAYSIZE(Value), NULL))
+            Error = RegDeleteKeyValueW(Root, Key, Value);
+        else
+            Error = RegDeleteTreeW(Root, Key);
+        if (Error != ERROR_SUCCESS && Error != ERROR_FILE_NOT_FOUND)
+            DPRINT1("Setting %S\\%S is not removed: %ld\n", RootName, Key, Error);
+    } while (SetupFindNextLine(&Context, &Context));
+}
+
 static DWORD
 MigrateRegistry(
     _In_ PCWSTR Image,
@@ -1613,6 +1644,7 @@ MigrateRegistry(
     }
     RegOverridePredefKey(HKEY_CURRENT_USER, NULL);
     RestoreKeptSettings(Kept);
+    RemoveObsoleteSettings(hSetup, DefaultUser);
     RegCloseKey(DefaultUser);
     return Error;
 }

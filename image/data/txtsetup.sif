@@ -529,6 +529,18 @@ HKCU,"Keyboard Layout\Preload"
 HKLM,"SYSTEM\CurrentControlSet\Services\DiagData"
 HKLM,"SOFTWARE\LiberNT\DiagnosticData"
 HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection","AllowTelemetry"
+HKCR,"CLSID\{E17D4FC0-5564-11D1-83F2-00A0C90DC849}"
+HKCR,"CLSID\{C4EE31F3-4768-11D2-BE5C-00A0C9A83DA1}"
+HKCR,"CLSID\{22BF0C20-6DA7-11D0-B373-00A0C9034938}"
+HKCR,"CLSID\{5E6AB780-7743-11CF-A12B-00AA004AE837}"
+HKCR,"CLSID\{AF604EFE-8897-11D1-B944-00A0C90312E1}"
+HKCR,"CLSID\{679F85CB-0220-4080-B29B-5540CC05AAB6}"
+HKCR,"CLSID\{B455F46E-E4AF-4035-B0A4-CF18D2F6F28E}"
+HKCR,"CLSID\{EE20EEBA-DF64-4A4E-B7BB-2D1C6B2DFCC1}"
+HKCR,"PinnedFrequentPlace"
+HKCR,"Folder\shell\pintohome"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel\NameSpace\{6DFD7C5C-2451-11d3-A299-00C04F8EF6AF}"
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\NavPane"
 
 ; Files and directories of such a component, named relative to the system root.
 ; A second field of "dir" removes a directory and everything under it.
