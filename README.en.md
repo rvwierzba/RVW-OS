@@ -95,12 +95,12 @@ They come in the ISO and install by themselves in the language of the system, wi
 | **Firefox** (the only browser) | Pages, links and PDF |
 | **OnlyOffice** | Documents, spreadsheets and slides; saves as `.docx`, `.xlsx` and `.pptx` |
 | **Media Player Classic (MPC-HC)** | Audio and video; it is the player of the K-Lite Codec Pack |
-| **Orbit Explorer** | Folders and disks: it is the file explorer, with tabs, split view, search everywhere and preview with the space bar |
+| **Orbit Explorer** | Folders, disks, This PC, Control Panel and Recycle Bin: it is the only explorer of the system, with tabs, split view, search everywhere and preview with the space bar |
 | **WhatsApp** | Messages: it is WhatsApp Web in a window of its own, with a button on the Dock |
 | **Logseq Note** | Notes, journals and linked pages; it is Logseq with a notepad for an icon. `.txt` files open in a simple text window |
 | **Photos** | `.png`, `.jpg`, `.bmp`, `.gif`, `.tif` and `.ico`; a program of RVW OS itself, with zoom, rotation, slide show and editing in Paint |
 | **WinRVW** | `.rar`, `.zip`, `.7z`, `.tar`, `.gz` and others; a program of RVW OS itself, with passwords, split volumes and self-extracting archives |
-| **Google Drive** | Your Google files as a disk in File Explorer; the official program, which updates itself |
+| **Google Drive** | Your Google files as a disk in Orbit Explorer; the official program, which updates itself |
 | **Antigravity CLI** | The artificial intelligence of Google in the Terminal: type `agy` and sign in with your account |
 
 The only question is whether you also want the **Google Antigravity** app, the artificial intelligence of Google to create and code.

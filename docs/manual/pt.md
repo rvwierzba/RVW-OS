@@ -147,7 +147,7 @@ As bibliotecas que muitos programas pedem também entram sozinhas: Visual C++, .
 - O tema segue o do sistema. Outros temas e pacotes de ícones estão na engrenagem.
 - Ele é atualizado junto com o RVW OS.
 
-O Painel de Controle, as impressoras e as janelas de abrir e salvar arquivos continuam sendo as do sistema.
+Ele é o único explorador do sistema: Este Computador, o Painel de Controle, as conexões de rede, as fontes, as impressoras, as ferramentas administrativas, os arquivos ZIP e a pesquisa (`Win+F`) abrem nele. Só as janelas de abrir e salvar arquivos dos programas continuam sendo as do sistema.
 
 ![Orbit](../assets/orbit.png)
 
@@ -228,13 +228,13 @@ O que ainda não funciona:
 
 ![Conta local ou Google](../assets/google.png)
 
-### Google Drive no Explorador de Arquivos
+### Google Drive no Orbit Explorer
 
 O RVW OS instala o **programa oficial do Google Drive**, baixado do Google na primeira conexão com a internet. Ele fica no menu Iniciar.
 
 1. Abra o **Google Drive** pelo menu, ou pela janela da conta.
 2. Clique em **Iniciar** e em **Fazer login**. O Firefox abre a página do Google; se a sua conta já estiver aberta nele, basta escolhê-la.
-3. O Drive aparece como um disco no Explorador de Arquivos, normalmente `G:`, e volta sozinho cada vez que você entra no computador.
+3. O Drive aparece como um disco no Orbit Explorer, normalmente `G:`, e volta sozinho cada vez que você entra no computador.
 
 - O programa se atualiza sozinho, pelo próprio Google.
 - A conta do RVW OS e a do Google Drive são logins separados: por segurança, um programa não recebe o login do outro.
@@ -342,7 +342,7 @@ ninja -C output-Clang-amd64-debug liberntimg   # disco já instalado, para testa
 | Terminal | `base/applications/terminal`; comandos do Linux em `submodules/busybox-payload.cmake` e `profile.ps1` | alvo `terminal` |
 | Linux e Docker | `subsystems/linux/lxcore`; comando `wsl` em `subsystems/linux/wsl` | alvos `lxcore` e `wsl` |
 | Antivírus | `base/applications/rvwguard`; versão do motor em `submodules/clamav-payload.cmake` | alvo `rvwguard` |
-| Explorador de arquivos | versão do Orbit em `submodules/orbit-payload.cmake`; botões, tema e traduções em `base/applications/orbit` | `build.sh` dessa pasta e alvo `liberntiso` |
+| Explorador de arquivos | versão do Orbit em `submodules/orbit-payload.cmake`; botões, tema, traduções e pastas do sistema (`places.cs`) em `base/applications/orbit` | `build.sh` dessa pasta e alvo `liberntiso` |
 | Fotos | `base/applications/rvwphotos` | alvo `rvwphotos` |
 | WinRVW | `base/applications/winrvw`; versão do motor em `submodules/7zip-payload.cmake` | alvo `winrvw` |
 | Conta do Google e Drive | `base/applications/rvwaccount`; o programa do Drive em `base/setup/libernt/oobeapps.inf` | alvo `rvwaccount` |
