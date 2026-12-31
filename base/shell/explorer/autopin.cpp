@@ -14,6 +14,7 @@
 #define AUTOPIN_KNOWN       L"AutoPinKnown"
 #define AUTOPIN_MANAGER     L"FileManagerPinned"
 #define AUTOPIN_WHATSAPP    L"WhatsAppPinned"
+#define FIREFOX_PATH        L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\firefox.exe"
 #define AUTOPIN_MAX_DEPTH   4
 #define AUTOPIN_SETTLE_MS   4000
 
@@ -279,7 +280,9 @@ PinWhatsApp(VOID)
     ExpandEnvironmentStringsW(WHATSAPP_PROGRAM, Program, _countof(Program));
     ExpandEnvironmentStringsW(WHATSAPP_ICON, Icon, _countof(Icon));
     RegGetValueW(HKEY_CURRENT_USER, AUTOPIN_KEY, AUTOPIN_WHATSAPP, RRF_RT_REG_DWORD, NULL, &Stage, &Size);
-    if (Stage >= 2 || GetFileAttributesW(Program) == INVALID_FILE_ATTRIBUTES)
+    /* Firefox draws its page, so it waits for Firefox */
+    if (Stage >= 2 || GetFileAttributesW(Program) == INVALID_FILE_ATTRIBUTES ||
+        RegGetValueW(HKEY_LOCAL_MACHINE, FIREFOX_PATH, NULL, RRF_RT_REG_SZ, NULL, NULL, NULL) != ERROR_SUCCESS)
         return FALSE;
     if (GetFileAttributesW(Icon) == INVALID_FILE_ATTRIBUTES)
     {
