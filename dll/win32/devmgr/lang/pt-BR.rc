@@ -76,7 +76,7 @@ BEGIN
     IDS_DEV_FAILED_INSTALL "Os drivers para este dispositivo não estão instalados."
     IDS_DEV_HARDWARE_DISABLED "Este dispositivo está desativado porque a BIOS para o dispositivo não lhe deu nenhum recurso."
     IDS_DEV_CANT_SHARE_IRQ "Este dispositivo está utilizando um recurso de Requisição de Interrupção (IRQ) que está em uso por outro dispositivo e não pode ser compartilhado.\nVocê pode alterar a configuração conflitante ou remover o driver de modo real que está causando o conflito."
-    IDS_DEV_FAILED_ADD "This device is not working properly because RVW OS cannot load the drivers required for this device."
+    IDS_DEV_FAILED_ADD "Este dispositivo não está funcionando corretamente porque o RVW OS não consegue carregar os drivers de que ele precisa."
     IDS_DEV_DISABLED_SERVICE "O RVW OS não pode instalar os drivers para este dispositivo porque não consegue acessar o drive ou local de rede que possui os arquivos de configuração."
     IDS_DEV_TRANSLATION_FAILED "Este dispositivo não está respondendo ao seu driver."
     IDS_DEV_NO_SOFTCONFIG "O RVW OS não pode determinar as configurações para este dispositivo. Consulte a documentação que veio com este dispositivo e utilize a guia Recursos para definir a configuração."
@@ -91,7 +91,7 @@ BEGIN
     IDS_DEV_FAILED_POST_START "O RVW OS parou este dispositivo porque ele reportou problemas."
     IDS_DEV_HALTED "Uma aplicação ou serviço desligou este dispositivo de hardware."
     IDS_DEV_PHANTOM "No momento, este dispositivo de hardware não está conectado ao computador."
-    IDS_DEV_PHANTOM_RESOLUTION "To fix this problem, reconnect this hardware device to the computer."
+    IDS_DEV_PHANTOM_RESOLUTION "Para corrigir este problema, conecte este dispositivo ao computador de novo."
     IDS_DEV_SYSTEM_SHUTDOWN "O RVW OS Não pode obter acesso a este dispositivo de hardware porque o sistema operacional está em processo de desligamento."
     IDS_DEV_HELD_FOR_EJECT "O RVW OS não pode utilizar este dispositivo de hardware porque este foi preparado para remoção segura mas não foi removido do computador."
     IDS_DEV_DRIVER_BLOCKED "O software para este dispositivo teve sua inicialização bloqueada pois é conhecido por possuir problemas com o RVW OS. Contate o revendedor do hardware para um novo driver."
@@ -180,11 +180,11 @@ BEGIN
     PUSHBUTTON "&Detalhes do driver...", IDC_DRIVERDETAILS, 7, 106, 75, 15
     LTEXT "Exibir detalhes sobre os arquivos de driver.", -1, 91, 110, 154, 17, SS_NOPREFIX
     PUSHBUTTON "&Update Driver...", IDC_UPDATEDRIVER, 7, 134, 75, 15
-    LTEXT "Update the device driver.", -1, 91, 138, 154, 17, SS_NOPREFIX
+    LTEXT "Atualiza o driver do dispositivo.", -1, 91, 138, 154, 17, SS_NOPREFIX
     PUSHBUTTON "&Roll Back Driver", IDC_ROLLBACKDRIVER, 7, 162, 75, 15
-    LTEXT "If the device fails after updating the driver, roll back to the previously installed driver.", -1, 91, 162, 154, 25, SS_NOPREFIX
+    LTEXT "Se o dispositivo falhar depois da atualização do driver, volta ao driver anterior.", -1, 91, 162, 154, 25, SS_NOPREFIX
     PUSHBUTTON "&Uninstall", IDC_UNINSTALLDRIVER, 7, 190, 75, 15
-    LTEXT "To uninstall the driver (Advanced).", -1, 91, 194, 154, 17, SS_NOPREFIX
+    LTEXT "Desinstala o driver (avançado).", -1, 91, 194, 154, 17, SS_NOPREFIX
 END
 
 IDD_DRIVERDETAILS DIALOGEX 0, 0, 224, 230
@@ -251,7 +251,7 @@ FONT 8, "MS Shell Dlg"
 BEGIN
     ICON "", IDC_DEVICON, 7, 7, 20, 20
     LTEXT "", IDC_DEVNAME, 40, 9, 174, 16, SS_NOPREFIX
-    LTEXT "Warning: You are about to uninstall this device from your system.", -1, 7, 37, 204, 50
+    LTEXT "Atenção: você vai desinstalar este dispositivo do sistema.", -1, 7, 37, 204, 50
     DEFPUSHBUTTON "OK", IDOK, 110, 100, 50, 14
     PUSHBUTTON "Cancel", IDCANCEL, 166, 100, 50, 14
 END
@@ -279,7 +279,7 @@ BEGIN
         MENUITEM "Resources by type",           IDM_RESBYTYPE
         MENUITEM "Resources by connection",     IDM_RESBYCONN, GRAYED
         MENUITEM SEPARATOR
-        MENUITEM "Show hidden devices",         IDM_SHOWHIDDEN
+        MENUITEM "Mostrar dispositivos ocultos",         IDM_SHOWHIDDEN
     END
     POPUP "Help"
     BEGIN
@@ -290,10 +290,10 @@ END
 
 STRINGTABLE
 BEGIN
-  IDS_APPNAME               "RVW OS Device Manager"
+  IDS_APPNAME               "Gerenciador de Dispositivos"
   IDS_APP_AUTHORS           "Copyright 2015 Ged Murphy"
-  IDS_CONFIRM_DISABLE       "Disabling this device will cause it to stop functioning.\nDo you really want to disable it?"
-  IDS_CONFIRM_UNINSTALL     "Warning: You are about to uninstall this device from your system.\nDo you want to continue?"
+  IDS_CONFIRM_DISABLE       "Desativar este dispositivo faz com que ele pare de funcionar.\nQuer mesmo desativar?"
+  IDS_CONFIRM_UNINSTALL     "Atenção: você vai desinstalar este dispositivo do sistema.\nQuer continuar?"
 END
 
 STRINGTABLE
@@ -330,15 +330,15 @@ END
 STRINGTABLE
 BEGIN
   IDS_HINT_BLANK        " "
-  IDS_HINT_PROPERTIES   " Open property dialog for the current selection."
+  IDS_HINT_PROPERTIES   " Abre as propriedades do item selecionado."
   IDS_HINT_SCAN         " Scan for changed or new plug and play devices."
-  IDS_HINT_ENABLE       " Enables the selected device."
-  IDS_HINT_DISABLE      " Disables the selected device."
-  IDS_HINT_UPDATE       " Launches the Update Driver Software wizard for the selected device."
-  IDS_HINT_UNINSTALL    " Uninstalls the driver for the selected device."
-  IDS_HINT_ADD          " Adds a legacy (non-Plug and Play) device to the computer."
+  IDS_HINT_ENABLE       " Ativa o dispositivo selecionado."
+  IDS_HINT_DISABLE      " Desativa o dispositivo selecionado."
+  IDS_HINT_UPDATE       " Atualiza o driver do dispositivo selecionado."
+  IDS_HINT_UNINSTALL    " Desinstala o driver do dispositivo selecionado."
+  IDS_HINT_ADD          " Adiciona ao computador um dispositivo antigo (sem Plug and Play)."
   IDS_HINT_ABOUT        " About RVW OS Device Manager."
-  IDS_HINT_EXIT         " Exits the program."
+  IDS_HINT_EXIT         " Fecha o programa."
 
   IDS_HINT_DEV_BY_TYPE  " Displays devices by hardware type."
   IDS_HINT_DEV_BY_CONN  " Displays devices by connection."

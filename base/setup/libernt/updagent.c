@@ -2073,6 +2073,7 @@ HideNotification(
 #define OFFICE_KEY L"Software\\ONLYOFFICE\\DesktopEditors"
 
 static VOID UpdateBrowserPreferences(VOID);
+static VOID TakeBackFilesOnce(VOID);
 
 static BOOL
 RunHidden(
@@ -2173,6 +2174,7 @@ AppsThread(
         RemoveNewDesktopLinks(&UserLinks, TRUE);
         UpdateBrowserPreferences();
     }
+    TakeBackFilesOnce();
 
     if (HasOffice &&
         RegGetValueW(HKEY_CURRENT_USER, OFFICE_KEY, L"locale", RRF_RT_REG_SZ, NULL, Current, &CurrentSize) == ERROR_SUCCESS &&
@@ -2199,6 +2201,7 @@ AgentWindowProc(
     {
         case WM_TIMER:
             KillTimer(hwnd, AGENT_TIMER);
+            TakeBackFilesOnce();
             SetTimer(hwnd, AGENT_TIMER, AGENT_INTERVAL * 1000, NULL);
             if (ReadSetting(L"Apps", 1) != 0 &&
                 (IsNewBuild() || CurrentTime() - ReadSettingTime(L"LastAppCheck") >= APPS_INTERVAL * 10000000ULL))
@@ -2306,6 +2309,37 @@ ClearDesktopOnce(VOID)
     RemoveNewDesktopLinks(&None, TRUE);
 }
 
+/* ONLYOFFICE makes itself the choice of the user for every type that it can read, web pages, PDF and plain text too.
+ * Those go back to their programs once; who chooses ONLYOFFICE for them later keeps it */
+static VOID
+TakeBackFilesOnce(VOID)
+{
+    static const PCWSTR Types[] = { L".txt", L".html", L".pdf", L".xml" };
+    WCHAR Key[128], Program[64];
+    DWORD Done, Size = sizeof(Done), Index;
+    BOOL Found = FALSE;
+
+    if (RegGetValueW(HKEY_CURRENT_USER, UPDATE_KEY, L"FilesTakenBack", RRF_RT_REG_DWORD, NULL, &Done, &Size) == ERROR_SUCCESS)
+        return;
+    for (Index = 0; Index < ARRAYSIZE(Types); Index++)
+    {
+        Size = sizeof(Program);
+        if (SUCCEEDED(StringCchPrintfW(Key, ARRAYSIZE(Key),
+                                       L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\%s\\UserChoice",
+                                       Types[Index])) &&
+            RegGetValueW(HKEY_CURRENT_USER, Key, L"ProgId", RRF_RT_REG_SZ, NULL, Program, &Size) == ERROR_SUCCESS &&
+            _wcsnicmp(Program, L"ASC.", 4) == 0 && RegDeleteTreeW(HKEY_CURRENT_USER, Key) == ERROR_SUCCESS)
+        {
+            Found = TRUE;
+        }
+    }
+    if (Found)
+    {
+        IsFirstTime(L"FilesTakenBack");
+        SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, NULL, NULL);
+    }
+}
+
 /* On its first run Firefox adds itself to the programs that start with the system. That goes away once; who turns it on
  * in the settings of Firefox later keeps it */
 static VOID
@@ -2357,6 +2391,7 @@ RunAgent(VOID)
     UpdateWallpaperName();
     ClearDesktopOnce();
     StopBrowserStartupOnce();
+    TakeBackFilesOnce();
     UpdateBrowserPreferences();
 
     ZeroMemory(&Class, sizeof(Class));

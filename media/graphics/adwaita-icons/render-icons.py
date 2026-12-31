@@ -198,7 +198,6 @@ TARGETS = (
     ("legacy:legacy/preferences-desktop-remote-desktop", "base/applications/mstsc/res/", ("mstsc",)),
     ("devices/video-display", "base/applications/mstsc/res/", ("remote",)),
     ("legacy:legacy/utilities-terminal", "base/applications/network/telnet/", ("telnet",)),
-    ("legacy:legacy/accessories-text-editor", "base/applications/notepad/res/", ("notepad",)),
     ("devices/input-keyboard", "base/applications/osk/res/", ("osk",)),
     ("legacy:legacy/applications-system", "base/applications/regedit/res/", ("regedit",)),
     ("mimetypes/text-x-script", "base/applications/regedit/res/", ("regfile",)),
