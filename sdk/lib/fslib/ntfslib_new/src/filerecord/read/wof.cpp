@@ -921,7 +921,7 @@ NtfsWofPostprocessLzx(_Inout_ PUCHAR Buffer,
     if (Size <= 10)
         return;
 
-    for (ULONG Index = 0; Index < Size - 6;)
+    for (ULONG Index = 0; Index < Size - 10;)
     {
         LONG AbsoluteOffset;
         LONG RelativeOffset;
@@ -1003,8 +1003,9 @@ NtfsWofDecompressLzx(
                           Stream.Next,
                           BlockSize);
             Stream.Next += BlockSize;
-            if (BlockSize & 1)
-                (void)NtfsWofReadByte(&Stream);
+            /* The byte realigning an odd block is absent when the block ends the chunk */
+            if ((BlockSize & 1) && Stream.Next < Stream.End)
+                Stream.Next++;
             NeedsPostprocessing = TRUE;
         }
         else
