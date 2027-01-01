@@ -90,7 +90,7 @@ namespace Rvw
 
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         static extern int SHParseDisplayName(string name, IntPtr context, out IntPtr item, uint asked, out uint attributes);
-        [DllImport("shell32.dll")] static extern int SHGetDesktopFolder([MarshalAs(UnmanagedType.IUnknown)] out object folder);
+        [DllImport("shell32.dll")] static extern int SHGetDesktopFolder(out IntPtr folder);
         [DllImport("shell32.dll")] static extern int SHGetNameFromIDList(IntPtr item, uint kind, out IntPtr name);
         [DllImport("shell32.dll")] static extern int SHCreateItemFromIDList(IntPtr item, in Guid id, [MarshalAs(UnmanagedType.IUnknown)] out object result);
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
@@ -113,6 +113,15 @@ namespace Rvw
 
         static string PathOf(Window window) => (Reach.Get(window, "current") as TabState)?.Path;
 
+        /* The shell has one object for the desktop, and the runtime would tie it to the first thread that asks for it */
+        public static object Own(IntPtr unknown)
+        {
+            object own = Marshal.GetUniqueObjectForIUnknown(unknown);
+
+            Marshal.Release(unknown);
+            return own;
+        }
+
         /* The caller frees the item */
         public static IntPtr ItemOf(string path)
         {
@@ -123,7 +132,7 @@ namespace Rvw
                 return copy;
             }
             /* What is not the name of a known folder is parsed without the prefix */
-            string name = Is(path) ? path[Prefix.Length..] : path;
+            string name = path == RecycleBin.Path ? RecycleBinId : Is(path) ? path[Prefix.Length..] : path;
             if (Is(path) && !name.StartsWith("::") && !name.StartsWith(@"\\") && name.IndexOf(':') != 1)
                 name = path;
             return SHParseDisplayName(name, IntPtr.Zero, out IntPtr item, 0, out _) >= 0 ? item : IntPtr.Zero;
@@ -275,7 +284,8 @@ namespace Rvw
                 throw new DirectoryNotFoundException();
             try
             {
-                Marshal.ThrowExceptionForHR(SHGetDesktopFolder(out object desktop));
+                Marshal.ThrowExceptionForHR(SHGetDesktopFolder(out IntPtr root));
+                object desktop = Own(root);
                 Marshal.ThrowExceptionForHR(((IShellFolder)desktop).BindToObject(item, IntPtr.Zero, typeof(IShellFolder).GUID, out object folder));
                 if (((IShellFolder)folder).EnumObjects(IntPtr.Zero, SHCONTF_FOLDERS | SHCONTF_NONFOLDERS, out IEnumIDList items) != 0 || items == null)
                     return files;
@@ -297,13 +307,77 @@ namespace Rvw
             }
         }
 
+        static readonly string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+        static readonly string[] desktopIcons = { Computer, ControlPanel, RecycleBin.Path };
+        [ThreadStatic] static bool reading;
+
+        static bool IsDesktop(string path) => path != null && string.Equals(path.TrimEnd('\\'), desktop, StringComparison.OrdinalIgnoreCase);
+
+        /* The icons of the system, which also stand among the files of the desktop */
+        static bool IsIcon(FileItem file) => Is(file.FullPath) || file.FullPath == RecycleBin.Path;
+
+        /* Where the user chose what the desktop shows, and where the system says what it shows at first */
+        static bool IsOnDesktop(string id)
+        {
+            const string Hidden = @"Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel";
+
+            foreach (RegistryKey root in new[] { Registry.CurrentUser, Registry.LocalMachine })
+            {
+                using RegistryKey key = root.OpenSubKey(Hidden);
+                if (key?.GetValue(id) is int hidden)
+                    return hidden == 0;
+            }
+            return true;
+        }
+
+        static List<FileItem> ReadDesktop(string path)
+        {
+            List<FileItem> files = new();
+
+            foreach (string icon in desktopIcons)
+            {
+                IntPtr item = ItemOf(icon);
+                if (item == IntPtr.Zero)
+                    continue;
+                string name = NameOf(item, DesktopAbsoluteParsing) ?? "";
+                int at = name.LastIndexOf("::{", StringComparison.Ordinal);
+                bool shown = icon == ControlPanel ? IsOnDesktop("{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}") : at >= 0 && IsOnDesktop(name[(at + 2)..]);
+                if (shown && Entry(item, false) is FileItem file)
+                    files.Add(file);
+                Marshal.FreeCoTaskMem(item);
+            }
+            reading = true;
+            try
+            {
+                MethodInfo read = typeof(FileItem).Assembly.GetType("Orbit.MainWindow").GetMethod("Enumerate", BindingFlags.Static | BindingFlags.NonPublic);
+                files.AddRange((List<FileItem>)read.Invoke(null, BindingFlags.DoNotWrapExceptions, null, new object[] { path }, null));
+            }
+            finally
+            {
+                reading = false;
+            }
+            return files;
+        }
+
+        /* What is done to files leaves the icons of the system out. True when nothing else is selected */
+        static bool OnlyIcons(Window window)
+        {
+            if (!IsDesktop(PathOf(window)) || Reach.Invoke(window, "Selected") is not List<FileItem> files || !files.Any(IsIcon))
+                return false;
+            if (files.All(IsIcon))
+                return true;
+            foreach (FileItem file in files.Where(IsIcon))
+                (Reach.Get(window, "ActiveList") as ListBox)?.SelectedItems.Remove(file);
+            return false;
+        }
+
         /* Hooks. The ones that return true replace what Orbit does */
 
         public static bool Tag(string path, out bool result) => result = Is(path);
 
         public static bool List(string path, out List<FileItem> files)
         {
-            files = Is(path) ? InApartment(() => Read(path)) : null;
+            files = Is(path) ? InApartment(() => Read(path)) : !reading && IsDesktop(path) ? InApartment(() => ReadDesktop(path)) : null;
             return files != null;
         }
 
@@ -352,7 +426,7 @@ namespace Rvw
         public static bool Picture(string path, int size, int flags, out BitmapSource picture)
         {
             picture = null;
-            if (!Is(path))
+            if (!Is(path) && path != RecycleBin.Path)
             {
                 /* The shell has the fonts by their names there, not by their files */
                 if (!string.Equals(Path.GetDirectoryName(path), fonts, StringComparison.OrdinalIgnoreCase))
@@ -389,7 +463,7 @@ namespace Rvw
         public static bool Pack(FileItem file, bool _, out bool result)
         {
             result = false;
-            return Is(file.FullPath);
+            return IsIcon(file);
         }
 
         /* A part of the Control Panel that starts a program says so in its class */
@@ -440,17 +514,29 @@ namespace Rvw
                 return false;
             foreach (FileItem file in files.Where(f => Is(f.FullPath)))
                 Open(window, file.FullPath, newTab || files.Count > 1);
+            List<FileItem> others = files.Where(f => !Is(f.FullPath)).ToList();
+            if (others.Count > 0)
+                Reach.Call(window, "OpenItems", others, true);
             return true;
         }
 
         /* The files of the user can be changed there; what the system shows cannot */
-        public static bool Block(Window window) => IsHere(window);
-        public static bool Block(Window window, bool _) => IsHere(window);
-        public static bool Block(Window window, ListBox _, string[] __) => IsHere(window);
+        public static bool Block(Window window) => IsHere(window) || OnlyIcons(window);
+        public static bool Block(Window window, bool _) => IsHere(window) || OnlyIcons(window);
+        public static bool Block(Window window, ListBox _, string[] files) => IsHere(window) || files.Any(f => Is(f) || f == RecycleBin.Path);
+
+        /* Nothing can be put into them */
+        public static bool Drop(Window _, DragEventArgs e, string[] __, out FileItem over, out string target)
+        {
+            over = null;
+            target = null;
+            return (e.OriginalSource as FrameworkElement)?.DataContext is FileItem file && IsIcon(file);
+        }
 
         public static bool Properties(Window window)
         {
-            if (!IsHere(window) || Reach.Invoke(window, "Selected") is not List<FileItem> { Count: 1 } files || !Is(files[0].FullPath))
+            bool icon = OnlyIcons(window);
+            if (!(icon || IsHere(window)) || Reach.Invoke(window, "Selected") is not List<FileItem> { Count: 1 } files || !IsIcon(files[0]))
                 return IsHere(window) && Reach.Invoke(window, "Selected") is List<FileItem> { Count: 0 };
             Execute(window, files[0].FullPath, "properties");
             return true;
@@ -458,7 +544,7 @@ namespace Rvw
 
         public static bool Menu(Window window, ListBox list, UIElement anchor)
         {
-            if (!IsHere(window))
+            if (!IsHere(window) && !OnlyIcons(window))
                 return false;
             if (Reach.Invoke(window, "Selected") is List<FileItem> { Count: > 0 } files)
             {
@@ -532,7 +618,7 @@ namespace Rvw
 
         public static void Commands(Window window)
         {
-            if (!IsHere(window))
+            if (!IsHere(window) && !(IsDesktop(PathOf(window)) && Reach.Invoke(window, "Selected") is List<FileItem> { Count: > 0 } files && files.All(IsIcon)))
                 return;
             foreach (string name in new[] { "CmdCut", "CmdCopy", "CmdRename", "CmdShare", "CmdDelete" })
             {

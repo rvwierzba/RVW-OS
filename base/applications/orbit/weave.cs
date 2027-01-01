@@ -109,6 +109,8 @@ static class Weave
             Before(Method(Window, name, 1), Hook("Block", "Window", "Boolean"));
         Before(Method(Window, "StartFileDrag", 2), Hook("Block", "Window", "ListBox", "String[]"));
 
+        Before(Method(Window, "DropTargetFor", 3), Hook("Drop"));
+
         After(Method(Window, "BuildPlaces", 0), Hook("Sidebar"));
         After(Method(Window, "UpdateChrome", 0), Hook("Chrome"));
         After(Method(Window, "UpdateCommandBar", 0), Hook("Commands"));

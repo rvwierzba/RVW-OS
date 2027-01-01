@@ -380,7 +380,8 @@ namespace Rvw
 
         static bool Deliver(string[] args)
         {
-            Warm.Want();
+            if (!args.Contains("--background"))
+                Warm.Want();
             /* The window may still be starting */
             for (int i = 0; i < 600; i++)
             {

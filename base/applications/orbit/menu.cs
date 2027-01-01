@@ -207,7 +207,7 @@ namespace Rvw
         struct POINT { public int X, Y; }
 
         [DllImport("shell32.dll")]
-        static extern int SHBindToParent(IntPtr item, in Guid id, [MarshalAs(UnmanagedType.IUnknown)] out object folder, out IntPtr child);
+        static extern int SHBindToParent(IntPtr item, in Guid id, out IntPtr folder, out IntPtr child);
         [DllImport("user32.dll")] static extern IntPtr CreatePopupMenu();
         [DllImport("user32.dll")] static extern bool DestroyMenu(IntPtr menu);
         [DllImport("user32.dll")] static extern bool GetCursorPos(out POINT point);
@@ -235,9 +235,12 @@ namespace Rvw
                         continue;
                     items.Add(item);
                     /* One menu serves the items of one folder */
-                    if (SHBindToParent(item, typeof(IShellFolder).GUID, out object parent, out IntPtr child) < 0)
+                    if (SHBindToParent(item, typeof(IShellFolder).GUID, out IntPtr parent, out IntPtr child) < 0)
                         continue;
-                    folder ??= parent;
+                    if (folder == null)
+                        folder = SystemPlaces.Own(parent);
+                    else
+                        Marshal.Release(parent);
                     children.Add(child);
                 }
                 if (folder is not IShellFolder shell || children.Count == 0 ||
