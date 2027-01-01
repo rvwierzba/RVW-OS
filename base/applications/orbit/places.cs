@@ -351,6 +351,10 @@ namespace Rvw
             {
                 MethodInfo read = typeof(FileItem).Assembly.GetType("Orbit.MainWindow").GetMethod("Enumerate", BindingFlags.Static | BindingFlags.NonPublic);
                 files.AddRange((List<FileItem>)read.Invoke(null, BindingFlags.DoNotWrapExceptions, null, new object[] { path }, null));
+                /* What the programs put there for all the users */
+                string common = Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory);
+                if (Directory.Exists(common) && !IsDesktop(common))
+                    files.AddRange((List<FileItem>)read.Invoke(null, BindingFlags.DoNotWrapExceptions, null, new object[] { common }, null));
             }
             finally
             {
