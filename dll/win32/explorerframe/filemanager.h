@@ -8,3 +8,4 @@
 #pragma once
 
 HRESULT FileManager_Open(PCIDLIST_ABSOLUTE Folder, BOOL Select);
+BOOL FileManager_IsUnasked(VOID);

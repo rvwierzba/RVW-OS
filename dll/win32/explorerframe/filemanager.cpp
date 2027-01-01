@@ -9,6 +9,8 @@
 #include <knownfolders.h>
 #include <lmcons.h>
 #include <atlconv.h>
+#include <dwmapi.h>
+#include <winternl.h>
 #include "filemanager.h"
 
 #define FILE_MANAGER    L"%SystemRoot%\\Orbit\\Orbit.exe"
@@ -189,6 +191,81 @@ SendToRunning(INT Count, PWSTR *Arguments, HANDLE *Process, BOOL SameRights)
     return hr;
 }
 
+static BOOL CALLBACK
+FindShownWindow(HWND Window, LPARAM Context)
+{
+    DWORD *Process = (DWORD *)Context, Owner;
+    DWORD Cloaked = 0;
+    RECT Rect;
+
+    GetWindowThreadProcessId(Window, &Owner);
+    if (Owner != *Process || !IsWindowVisible(Window) || !GetWindowRect(Window, &Rect) || IsRectEmpty(&Rect) ||
+        (SUCCEEDED(DwmGetWindowAttribute(Window, DWMWA_CLOAKED, &Cloaked, sizeof(Cloaked))) && Cloaked))
+    {
+        return TRUE;
+    }
+    *Process = 0;
+    return FALSE;
+}
+
+static ULONGLONG
+GetProcessStart(DWORD Id, DWORD *Parent)
+{
+    CHandle Process(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, Id));
+    ULONG_PTR Basic[sizeof(PROCESS_BASIC_INFORMATION) / sizeof(ULONG_PTR)];
+    FILETIME Start, Unused[3];
+
+    if (!Process || !GetProcessTimes(Process, &Start, &Unused[0], &Unused[1], &Unused[2]))
+        return 0;
+    if (Parent)
+    {
+        if (!NT_SUCCESS(NtQueryInformationProcess(Process, ProcessBasicInformation, Basic, sizeof(Basic), NULL)))
+            return 0;
+        *Parent = (DWORD)Basic[_countof(Basic) - 1];
+    }
+    return ((ULONGLONG)Start.dwHighDateTime << 32) | Start.dwLowDateTime;
+}
+
+/* A program that starts with the system and shows no window of its own opens a folder that nobody asked for */
+BOOL
+FileManager_IsUnasked(VOID)
+{
+    const ULONGLONG Second = 10000000;
+    DWORD Shell = 0, Id = GetCurrentProcessId(), Parent, Shown;
+    ULONGLONG ShellStart, Start = 0, Now;
+    WCHAR Program[MAX_PATH];
+
+    GetWindowThreadProcessId(GetShellWindow(), &Shell);
+    if (!Shell || Shell == Id)
+        return FALSE;
+    ShellStart = GetProcessStart(Shell, NULL);
+    GetSystemTimeAsFileTime((FILETIME *)&Now);
+    if (!ShellStart || Now < ShellStart || Now - ShellStart > 180 * Second)
+        return FALSE;
+    /* The one that asks may be a helper, such as explorer.exe with a folder, so the one that the shell started counts */
+    for (INT Level = 0; Level < 16; Level++)
+    {
+        ULONGLONG Older = GetProcessStart(Id, &Parent);
+
+        if (!Older || (Start && Older > Start))
+            return FALSE;
+        Start = Older;
+        Shown = Id;
+        EnumWindows(FindShownWindow, (LPARAM)&Shown);
+        if (!Shown)
+            return FALSE;
+        if (Parent == Shell)
+        {
+            /* The shell itself opens the folders that the user clicks this way */
+            if (!Level && GetModuleFileNameW(NULL, Program, _countof(Program)) && !_wcsicmp(PathFindFileNameW(Program), L"explorer.exe"))
+                return FALSE;
+            return Start > ShellStart && Start - ShellStart < 30 * Second;
+        }
+        Id = Parent;
+    }
+    return FALSE;
+}
+
 /*************************************************************************
  * RvwShowFileManager			[BROWSEUI.900]
  *
@@ -210,7 +287,11 @@ RvwShowFileManager(PCWSTR Command, HANDLE *Process)
     if (!Arguments)
         return HRESULT_FROM_WIN32(GetLastError());
     if (Count && !_wcsicmp(Arguments[0], Program))
-        hr = SendToRunning(Count - 1, Arguments + 1, Process, Count > 1 && !_wcsicmp(Arguments[1], L"--edit"));
+    {
+        BOOL Edit = Count > 1 && !_wcsicmp(Arguments[1], L"--edit");
+
+        hr = !Edit && FileManager_IsUnasked() ? S_OK : SendToRunning(Count - 1, Arguments + 1, Process, Edit);
+    }
     LocalFree(Arguments);
     return hr;
 }

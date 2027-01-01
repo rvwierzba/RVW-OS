@@ -509,6 +509,9 @@ BOOL WINAPI SHCreateFromDesktop(_In_ PEXPLORER_CMDLINE_PARSE_RESULTS parseResult
 {
     TRACE("SHCreateFromDesktop\n");
 
+    if (FileManager_IsUnasked())
+        return TRUE;
+
     IEThreadParamBlock * parameters = SHCreateIETHREADPARAM(0, 0, 0, 0);
     if (!parameters)
         return FALSE;
